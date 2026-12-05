@@ -6,7 +6,7 @@ import type { SchemaTable } from './introspect';
 
 export type SubsystemGroup =
   | 'argument-map' | 'signals-pipeline' | 'sources-evidence' | 'research' | 'scout'
-  | 'scan' | 'intel' | 'tooling' | 'portal' | 'agent' | 'reports' | 'editions' | 'prefs-and-meta' | 'unplaced';
+  | 'scan' | 'intel' | 'tooling' | 'portal' | 'accounts' | 'agent' | 'reports' | 'editions' | 'prefs-and-meta' | 'unplaced';
 
 export const GROUP_LABELS: Record<SubsystemGroup, string> = {
   'argument-map': 'Argument map',
@@ -18,6 +18,7 @@ export const GROUP_LABELS: Record<SubsystemGroup, string> = {
   intel: 'Intel Desk',
   tooling: 'Tooling Monitor',
   portal: 'Data Portal access',
+  accounts: 'Sign-in accounts',
   agent: 'Atlas Agent',
   reports: 'Reports',
   editions: 'Daily Edition',
@@ -105,8 +106,13 @@ export const SUBSYSTEMS: Record<string, SubsystemGroup> = {
   ui_jobs: 'prefs-and-meta',
   ai_cost_log: 'prefs-and-meta', ai_rate_cards: 'prefs-and-meta',
   tickets: 'prefs-and-meta', ticket_images: 'prefs-and-meta',
+  decisions: 'prefs-and-meta',
   // ---- ask (retrieval) ------------------------------------------------------
   embeddings: 'prefs-and-meta', ask_prefs: 'prefs-and-meta',
+  conversations: 'prefs-and-meta', conversation_messages: 'prefs-and-meta',
+  // ---- sign-in accounts -----------------------------------------------------
+  accounts: 'accounts', account_sessions: 'accounts', account_setup_tokens: 'accounts',
+  account_recovery_codes: 'accounts', auth_events: 'accounts', auth_pow_spent: 'accounts',
 };
 
 export type AccessTier = 'public' | 'key' | 'admin';
@@ -234,6 +240,17 @@ export const ACCESS_TIER: Record<string, TierInfo> = {
   ai_rate_cards: { tier: 'admin', reason: 'pricing config behind /costs' },
   tickets: { tier: 'admin', reason: 'feedback-box submissions, reviewed only at /tickets' },
   ticket_images: { tier: 'admin', reason: 'ticket screenshots, served only through the admin-gated image route' },
+  decisions: { tier: 'admin', reason: 'the Ask decider log (model, effort, web, clarify); internal to the harness' },
+  conversations: { tier: 'admin', reason: 'the server-side Ask thread mirror, read only by its owner (admin or access key)' },
+  conversation_messages: { tier: 'admin', reason: 'the turns of a server-mirrored Ask thread, read only by its owner' },
+
+  // sign-in accounts (never leave the server; docs/auth.md)
+  accounts: { tier: 'admin', reason: 'sign-in identities; password hashes and sealed authenticator seeds never leave the server' },
+  account_sessions: { tier: 'admin', reason: 'live session rows (hashed tokens); server-side only' },
+  account_setup_tokens: { tier: 'admin', reason: 'one-time setup-link hashes; server-side only' },
+  account_recovery_codes: { tier: 'admin', reason: 'hashed recovery codes; server-side only' },
+  auth_events: { tier: 'admin', reason: 'the sign-in audit log, reviewed only at /access' },
+  auth_pow_spent: { tier: 'admin', reason: 'spent robot-check challenges; server-side bookkeeping' },
 };
 
 // Dataset slug -> the tables its builder reads, derived by hand from

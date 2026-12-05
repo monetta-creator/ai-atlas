@@ -1,0 +1,67 @@
+/* Sign-in + account pages and the People panel on /access (.acct-*). */
+.acct-wrap { width: 100%; max-width: 380px; }
+.acct-wrap--wide { max-width: 440px; }
+.acct-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+  box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 12px 36px rgba(15,23,42,.08);
+}
+.acct-form { display: flex; flex-direction: column; gap: 12px; }
+.acct-title { font-size: 16px; font-weight: 600; color: var(--ink); margin: 0 0 6px; }
+.acct-text { color: var(--dim); font-size: 13.5px; line-height: 1.55; margin: 0 0 12px; }
+.acct-hint { color: var(--faint-ink); font-size: 11.5px; line-height: 1.5; margin: 0; }
+.acct-error { color: var(--heat-4); font-size: 12.5px; line-height: 1.45; margin: 0; }
+.acct-ok { color: var(--supports, var(--ink)); font-size: 12.5px; line-height: 1.45; margin: 0; }
+.acct-pow { color: var(--faint-ink); font-size: 11.5px; margin: 0; min-height: 1.2em; }
+.acct-full { width: 100%; justify-content: center; }
+.acct-pwrow { display: flex; gap: 8px; align-items: stretch; }
+.acct-pwrow .input { flex: 1; min-width: 0; }
+.acct-linkbtn {
+  background: none; border: 0; padding: 0; font: inherit; font-size: 12.5px; color: var(--dim);
+  cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
+}
+.acct-linkbtn:hover { color: var(--ink); }
+.acct-center { text-align: center; }
+.acct-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.acct-sep { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--faint-ink); font-size: 12px; }
+.acct-sep::before, .acct-sep::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+.acct-details { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+.acct-details summary { cursor: pointer; color: var(--faint-ink); font-size: 12px; line-height: 1.5; }
+.acct-details[open] summary { margin-bottom: 12px; }
+
+.acct-qr { display: block; margin: 12px auto; width: 200px; height: 200px; max-width: 100%; background: #fff; border-radius: 2px; }
+.acct-mono { font-family: var(--font-mono); font-size: 12.5px; word-break: break-all; color: var(--ink); }
+.acct-key { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 4px 0 10px; }
+
+.acct-codes { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 12px 0; padding: 12px; border: 1px solid var(--line); border-radius: 2px; background: color-mix(in oklab, var(--ink) 3%, var(--surface)); }
+.acct-codes code { font-family: var(--font-mono); font-size: 12px; color: var(--ink); word-break: break-all; }
+@media (min-width: 560px) { .acct-codes { grid-template-columns: 1fr 1fr; } }
+.acct-check { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--dim); margin: 10px 0; }
+
+/* /account sections */
+.acct-page { max-width: 760px; }
+.acct-section { margin-top: 32px; }
+.acct-section .acct-form { max-width: 420px; margin-top: 12px; }
+.acct-notice { border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--surface); padding: 12px 14px; border-radius: 2px; font-size: 13.5px; line-height: 1.5; color: var(--ink); margin-top: 20px; }
+.acct-table-wrap { overflow-x: auto; margin-top: 12px; }
+.acct-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.acct-table th { text-align: left; padding: 6px 8px; font-family: var(--font-mono); font-size: 11px; font-weight: 400; color: var(--faint-ink); }
+.acct-table td { padding: 6px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+.acct-table .acct-mono { font-size: 11.5px; }
+.acct-tag { display: inline-block; font-family: var(--font-mono); font-size: 10.5px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--dim); white-space: nowrap; }
+.acct-tag--warn { color: var(--heat-4); border-color: color-mix(in oklab, var(--heat-4) 40%, var(--line)); }
+.acct-tag--ok { color: var(--accent); border-color: color-mix(in oklab, var(--accent) 40%, var(--line)); }
+
+/* People panel on /access */
+.acct-people { margin-top: 12px; }
+.acct-add { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: end; max-width: 760px; }
+@media (min-width: 720px) { .acct-add { grid-template-columns: 1fr 1.2fr 140px auto; } }
+.acct-linkpanel { margin-top: 14px; padding: 14px; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--surface); border-radius: 2px; max-width: 760px; }
+.acct-linkpanel .acct-key .input { flex: 1; min-width: 200px; font-family: var(--font-mono); font-size: 12px; }
+.acct-person { padding: 12px 0; border-top: 1px solid var(--line); }
+.acct-person:first-child { border-top: 0; }
+.acct-person-head { display: flex; gap: 8px 12px; align-items: baseline; flex-wrap: wrap; }
+.acct-person-name { font-weight: 600; color: var(--ink); font-size: 14px; }
+.acct-person-meta { color: var(--faint-ink); font-size: 11.5px; font-family: var(--font-mono); display: flex; gap: 4px 14px; flex-wrap: wrap; margin-top: 4px; }
+.acct-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
+.acct-confirm { margin-top: 8px; padding: 10px 12px; border: 1px solid color-mix(in oklab, var(--heat-4) 40%, var(--line)); border-radius: 2px; font-size: 12.5px; line-height: 1.5; color: var(--dim); max-width: 620px; }
+.acct-confirm .acct-actions { margin-top: 8px; }

@@ -3,6 +3,7 @@ import { headers } from 'next/headers';
 import crypto from 'node:crypto';
 import { one, exec } from '../db';
 import { checkPortalKey, isAdmin, readPortalCookie } from '../auth';
+import { getSession } from '../accounts/server';
 import { createLimiter } from '../rate-limit';
 import {
   decideIdentity, hashKey, hashesEqual, headerKey as pureHeaderKey, keyState, LEGACY, legacyCookieGrants,
@@ -64,6 +65,11 @@ export async function identityFromKey(input: string): Promise<PortalIdentity> {
 // The cookie-only identity (no header involved, no admin check — resolve()
 // below supplies admin separately so it is checked exactly once per call).
 async function cookieIdentity(): Promise<PortalIdentity> {
+  // A signed-in member account resolves to its own access-key row (created
+  // with the account), so budgets, usage rows and saved views key off it.
+  // A signed-in account never falls through to a stray portal cookie.
+  const session = await getSession();
+  if (session) return session.portalKeyId ? byId(session.portalKeyId) : NONE;
   const c = await readPortalCookie();
   if (!c) return NONE;
   if (c.legacy) return legacyCookieGrants(c.fp, process.env.AUTH_SECRET ?? '', process.env.PORTAL_KEY) ? LEGACY : NONE;

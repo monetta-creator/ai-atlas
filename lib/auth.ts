@@ -4,14 +4,25 @@ import crypto from 'node:crypto';
 import { cache } from 'react';
 import { one } from './db';
 import {
-  cookieValue, legacyCookieGrants, legacyCookieValue, parseCookieValue, portalCookieGrants,
+  cookieValue, keyState, legacyCookieGrants, legacyCookieValue, parseCookieValue, portalCookieGrants,
   verifySigned, type PortalCookie,
 } from './portal/keys';
+import {
+  enrolledAdminExists, getSession, pendingCookieName, secureCookies, sessionCookieName, SESSION_COOKIE_NAMES,
+} from './accounts/server';
+import { isTokenShape, PENDING_TTL_SEC } from './accounts/core';
+import { revokeSessionByToken } from './mutations/accounts';
 
-// The Admin/Guest gate. Admin sessions are a signed HMAC cookie; the guest
-// cookie is a non-privileged UX flag. The security boundary (can a guest see
-// the personal layer or mutate?) is enforced by isAdmin() in every server
-// component and server action — never by the client.
+// The Admin/Guest gate. Since migration 0088 a person signs in to an
+// ACCOUNT (email + password + authenticator code, docs/auth.md) and holds an
+// opaque session cookie that names a server-side row; isAdmin() is true only
+// for a live session of an active admin account. The older shared-password
+// admin cookie (a signed constant) is honored ONLY until the first admin
+// account finishes setup, so that admin can be added from the console; after
+// that it is dead everywhere, whatever its signature. The guest cookie is a
+// non-privileged UX flag. The security boundary (can a guest see the personal
+// layer or mutate?) is enforced by isAdmin() in every server component and
+// server action, never by the client.
 
 const ADMIN_COOKIE = 'atlas_admin';
 const GUEST_COOKIE = 'atlas_guest';
@@ -51,8 +62,18 @@ function verify(token: string | undefined, expected: 'admin' | 'portal'): boolea
 }
 
 export async function isAdmin(): Promise<boolean> {
+  const session = await getSession();
+  if (session) return session.role === 'admin';
   const store = await cookies();
-  return verify(store.get(ADMIN_COOKIE)?.value, 'admin');
+  if (!verify(store.get(ADMIN_COOKIE)?.value, 'admin')) return false;
+  return !(await enrolledAdminExists());
+}
+
+// Whether the shared ADMIN_PASSWORD sign-in is still open: only while no admin
+// account has finished setup (the bootstrap window). /login shows that form
+// only then, and loginAdmin refuses outside it.
+export async function legacyAdminAllowed(): Promise<boolean> {
+  return !(await enrolledAdminExists());
 }
 
 // The admin PAGE gate: call first in every admin-only page. Centralizing the
@@ -95,6 +116,7 @@ const portalKeyStateRow = cache(async (keyId: string): Promise<PortalKeyStateRow
 
 export async function isPortalCookie(): Promise<boolean> {
   const store = await cookies();
+  if (SESSION_COOKIE_NAMES.some((n) => store.has(n))) return true;
   if (verify(store.get(ADMIN_COOKIE)?.value, 'admin')) return true;
   const c = parseCookieValue(signedValue(store.get(PORTAL_COOKIE)?.value) ?? '');
   if (!c) return false;
@@ -102,8 +124,17 @@ export async function isPortalCookie(): Promise<boolean> {
 }
 
 export async function isPortal(): Promise<boolean> {
+  if (await isAdmin()) return true;
+  // A signed-in member reaches the keyholder tier through the access-key row
+  // created with the account, so Revoke/Renew in /access and the key's expiry
+  // govern it exactly as they govern a key.
+  const session = await getSession();
+  if (session) {
+    if (!session.portalKeyId) return false;
+    const row = await portalKeyStateRow(session.portalKeyId);
+    return Boolean(row) && keyState(row!) === 'active';
+  }
   const store = await cookies();
-  if (verify(store.get(ADMIN_COOKIE)?.value, 'admin')) return true;
   const c = parseCookieValue(signedValue(store.get(PORTAL_COOKIE)?.value) ?? '');
   if (!c) return false;
   if (c.legacy) return legacyCookieGrants(c.fp, secret(), process.env.PORTAL_KEY);
@@ -188,11 +219,59 @@ export async function setGuestSession(): Promise<void> {
 
 export async function clearSession(): Promise<void> {
   const store = await cookies();
+  // Sign-out ends the session on the server (ASVS 7.4.1), not just in this browser.
+  const token = store.get(sessionCookieName())?.value;
+  if (isTokenShape(token)) await revokeSessionByToken(token, 'logout').catch(() => undefined);
+  store.delete(sessionCookieName());
+  store.delete(pendingCookieName());
   store.delete(ADMIN_COOKIE);
   store.delete(GUEST_COOKIE);
   store.delete(EDIT_COOKIE);
   store.delete(PREVIEW_COOKIE);
   store.delete(PORTAL_COOKIE);
+}
+
+// ---------------------------------------------------------------- account sessions
+
+// The opaque session token (only its sha256 is stored). Lax, so arriving from
+// a link in a work chat keeps the person signed in; Secure + __Host- in
+// production. The cookie expires with the session's overall lifetime; the
+// server-side row is what actually decides (idle and overall timeouts).
+export async function setAccountSessionCookie(token: string, expiresAt: Date): Promise<void> {
+  const store = await cookies();
+  store.set(sessionCookieName(), token, {
+    httpOnly: true, secure: secureCookies(), sameSite: 'lax', path: '/', expires: expiresAt,
+  });
+  // An account session replaces every older cookie role.
+  store.delete(ADMIN_COOKIE);
+  store.delete(GUEST_COOKIE);
+  store.delete(PREVIEW_COOKIE);
+  store.delete(pendingCookieName());
+}
+
+// The signed "password accepted, waiting for the code" token between the two
+// sign-in steps (lib/accounts/core.ts signPending). Strict and short-lived.
+export async function setPendingCookie(value: string): Promise<void> {
+  const store = await cookies();
+  store.set(pendingCookieName(), value, {
+    httpOnly: true, secure: secureCookies(), sameSite: 'strict', path: '/', maxAge: PENDING_TTL_SEC,
+  });
+}
+
+export async function readPendingCookie(): Promise<string | undefined> {
+  const store = await cookies();
+  return store.get(pendingCookieName())?.value;
+}
+
+export async function clearPendingCookie(): Promise<void> {
+  const store = await cookies();
+  store.delete(pendingCookieName());
+}
+
+export async function readSessionToken(): Promise<string | undefined> {
+  const store = await cookies();
+  const t = store.get(sessionCookieName())?.value;
+  return isTokenShape(t) ? t : undefined;
 }
 
 // Preview-as-guest (admin-only). When on, the admin sees the public share view

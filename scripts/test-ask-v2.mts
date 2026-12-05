@@ -43,7 +43,7 @@ ok(isNonFlag('Signal S1 says these banks detect unauthorized agents, which match
 ok(!isNonFlag('R105 names Citi as a blocker, but nothing says it detects agents.'), 'a real flag with a "but" survives');
 
 if (process.argv.includes('--live')) {
-  const cookie = `atlas_admin=${readFileSync('private/redo/build/admin-cookie.txt', 'utf8').trim()}`;
+  const cookie = ((s: string) => (s.includes('=') ? s : `atlas_admin=${s}`))(readFileSync('private/redo/build/admin-cookie.txt', 'utf8').trim());
   const url = 'http://localhost:3100/api/ask/v2';
   const post = (body: unknown, withCookie = true) => fetch(url, { method: 'POST', redirect: 'manual', headers: { 'content-type': 'application/json', ...(withCookie ? { cookie } : {}) }, body: JSON.stringify(body) });
   const nc = await post({ query: 'x' }, false);

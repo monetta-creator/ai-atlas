@@ -35,6 +35,7 @@
 @import "./styles/ops.css";      /* /ops the operations console (.ops-*) */
 @import "./styles/field-report.css"; /* /field-reports read view (.frv-*) */
 @import "./styles/capabilities.css"; /* /capabilities catalog (.cap-*) */
+@import "./styles/accounts.css"; /* sign-in, /account, People panel on /access (.acct-*) */
 
 /* Re-base the app's semantic Tailwind color/font utilities onto the design
    tokens so any utility usage (layout helpers, admin tooling, etc.) stays

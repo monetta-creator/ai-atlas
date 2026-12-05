@@ -45,7 +45,7 @@ try {
 
 if (process.argv.includes('--live')) {
   const base = 'http://localhost:3100/api/conversations';
-  const cookie = `atlas_admin=${readFileSync('private/redo/build/admin-cookie.txt', 'utf8').trim()}`;
+  const cookie = ((s: string) => (s.includes('=') ? s : `atlas_admin=${s}`))(readFileSync('private/redo/build/admin-cookie.txt', 'utf8').trim());
   ok((await fetch(base, { redirect: 'manual' })).status === 401, 'no session: 401');
   const created = await fetch(base, { method: 'POST', headers: { cookie, 'content-type': 'application/json' }, body: JSON.stringify({ title: 'live test' }) });
   const { id } = (await created.json()) as { id: string };

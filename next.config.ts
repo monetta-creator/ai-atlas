@@ -6,6 +6,26 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve("."),
   },
+  // Clickjacking: no page of this site may be framed by another origin (or by
+  // itself), so a sign-in form or an admin button can never sit under a
+  // decoy (ASVS 3.4.6). The site frames nothing of its own (the paper reader
+  // frames arXiv, which is outbound). The sign-in and setup pages also send
+  // no Referer, so nothing about them leaks to a page they link to.
+  async headers() {
+    const noFrame = [
+      { key: "X-Frame-Options", value: "DENY" },
+      { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+      { key: "X-Content-Type-Options", value: "nosniff" },
+    ];
+    const noReferrer = [{ key: "Referrer-Policy", value: "no-referrer" }];
+    return [
+      { source: "/:path*", headers: noFrame },
+      { source: "/login", headers: noReferrer },
+      { source: "/login/:path*", headers: noReferrer },
+      { source: "/account", headers: noReferrer },
+      { source: "/account/:path*", headers: noReferrer },
+    ];
+  },
   // The PDF routes read the embedded font binaries at runtime (Font.register with
   // fs paths); the tracer can't see through that, so include them explicitly.
   outputFileTracingIncludes: {

@@ -1,13 +1,31 @@
 import Link from 'next/link';
-import { loginAdmin, enterAsGuest } from './actions';
+import { enterAsGuest, logout } from './actions';
+import { getSession, getIdleSession } from '@/lib/accounts/server';
+import { legacyAdminAllowed } from '@/lib/auth';
+import { safeNext } from '@/lib/accounts/core';
+import { LegacyAdminForm, ResumeForm, SignInForm } from '@/components/accounts/SignInForms';
 import { ATLAS_ONE_LINER } from '@/lib/brand';
+
+export const dynamic = 'force-dynamic';
+
+const ERRORS: Record<string, string> = {
+  '1': 'Incorrect password.',
+  robot: 'The robot check did not finish. Try again.',
+  locked: 'Too many attempts. Wait 15 minutes and try again.',
+  closed: 'The shared maintainer password is retired. Sign in with your account.',
+};
 
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; next?: string }>;
 }) {
-  const { error } = await searchParams;
+  const { error, next: nextRaw } = await searchParams;
+  const next = safeNext(nextRaw);
+  const message = error ? ERRORS[error] ?? null : null;
+  const session = await getSession();
+  const idle = session ? null : await getIdleSession();
+  const legacy = !session && !idle && (await legacyAdminAllowed());
 
   return (
     <main className="min-h-screen flex items-center justify-center px-6">
@@ -47,23 +65,42 @@ export default async function LoginPage({
             boxShadow: '0 1px 2px rgba(15,23,42,.04), 0 12px 36px rgba(15,23,42,.08)',
           }}
         >
-          <form action={loginAdmin} className="flex flex-col gap-3">
-            <div className="field">
-              <label htmlFor="password">Admin</label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                placeholder="Password"
-                autoFocus
-                className="input"
-              />
+          {session ? (
+            <div className="acct-form">
+              <p className="acct-text" style={{ margin: 0 }}>
+                Signed in as <strong>{session.name}</strong> ({session.email})
+              </p>
+              <div className="acct-row">
+                <Link href={next} className="btn btn--primary">Continue</Link>
+                <Link href="/account" className="btn btn--ghost">Your account</Link>
+              </div>
+              <form action={logout}>
+                <button type="submit" className="acct-linkbtn">Sign out</button>
+              </form>
             </div>
-            {error && <p style={{ color: 'var(--heat-4)', fontSize: 12 }}>Incorrect password.</p>}
-            <button type="submit" className="btn btn--primary" style={{ width: '100%', justifyContent: 'center' }}>
-              Admin Login
-            </button>
-          </form>
+          ) : idle ? (
+            <div className="acct-form">
+              <p className="acct-text" style={{ margin: 0 }}>
+                Welcome back, {idle.name}. For your security, enter your password to continue.
+              </p>
+              <ResumeForm next={next} />
+              <form action={logout} className="acct-center">
+                <span className="acct-hint">Not you? </span>
+                <button type="submit" className="acct-linkbtn">Sign out</button>
+              </form>
+            </div>
+          ) : (
+            <>
+              {message && <p className="acct-error" role="alert" style={{ marginBottom: 12 }}>{message}</p>}
+              <SignInForm next={next} />
+              {legacy && (
+                <details className="acct-details">
+                  <summary>Maintainer password (only until the first admin account is set up)</summary>
+                  <LegacyAdminForm />
+                </details>
+              )}
+            </>
+          )}
 
           <div className="flex items-center gap-3" style={{ margin: '20px 0' }}>
             <div style={{ height: 1, flex: 1, background: 'var(--line)' }} />

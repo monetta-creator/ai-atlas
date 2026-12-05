@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { protocolProblems, type V2Event } from '../lib/ask/v2-events';
 
-const cookie = `atlas_admin=${readFileSync('private/redo/build/admin-cookie.txt', 'utf8').trim()}`;
+const cookie = ((s: string) => (s.includes('=') ? s : `atlas_admin=${s}`))(readFileSync('private/redo/build/admin-cookie.txt', 'utf8').trim());
 const PROMPTS: Record<string, string> = {
   help: '/help',
   unknown: '/nope something',

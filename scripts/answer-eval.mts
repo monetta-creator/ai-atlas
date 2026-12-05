@@ -380,7 +380,7 @@ async function armHttp(item: Item, url: string, model: string | null): Promise<A
   try {
     const res = await fetch(url, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', cookie: `atlas_admin=${cookie}` },
+      headers: { 'content-type': 'application/json', cookie: cookie.includes('=') ? cookie : `atlas_admin=${cookie}` },
       body: JSON.stringify({ query: item.prompt, web: true, ...(model ? { model } : {}) }),
       signal: AbortSignal.timeout(300_000),
     });

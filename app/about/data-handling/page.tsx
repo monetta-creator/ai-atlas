@@ -20,7 +20,7 @@ const SECTIONS = [
   {
     id: 'what-and-who',
     heading: 'What this is and who runs it',
-    body: `The AI Atlas is a personal project. It runs on the maintainer’s own hosting accounts (Vercel for the application, Supabase for the Postgres database) and is not an employer system, an official product, or the view of any organization the maintainer works for or with. The site is public by URL: anything not behind the access key or the admin password can be read by anyone who has the address. The public surfaces are ${PORTAL_LIST}. The confidence levels on the argument map are the maintainer’s own judgments and nothing else.`,
+    body: `The AI Atlas is a personal project. It runs on the maintainer’s own hosting accounts (Vercel for the application, Supabase for the Postgres database) and is not an employer system, an official product, or the view of any organization the maintainer works for or with. The site is public by URL: anything not behind an access key or a sign-in can be read by anyone who has the address. The public surfaces are ${PORTAL_LIST}. The confidence levels on the argument map are the maintainer’s own judgments and nothing else.`,
   },
   {
     id: 'sources',
@@ -70,9 +70,18 @@ const SECTIONS = [
           The feedback box stores the email address you enter (it is required), the page you were on, your browser’s
           user-agent string, and any screenshots you attach. Only the maintainer can read a ticket. Source dossiers and
           Scout company profiles carry facts about named authors, founders, and team members drawn from public sources;
-          a dossier notes the basis of each claim, and a Scout profile lists the pages it consulted. Once the
-          access-request form ships, a request will store a name and a
-          work email address.
+          a dossier notes the basis of each claim, and a Scout profile lists the pages it consulted. An access request
+          stores the name, work email address, and reason you enter.
+        </p>
+        <p>
+          Sign-in accounts exist only for people the maintainer adds by email; there is no self-registration. An account
+          stores your name, email address, and role; your password only as a salted scrypt hash; your authenticator
+          app&rsquo;s secret encrypted (AES-256-GCM); your unused recovery codes only as hashes; and each signed-in
+          session as a hash of its cookie, with the browser&rsquo;s user-agent string and network address. Every sign-in
+          attempt, success or failure, is logged with the email typed, the time, the network address, and the
+          user-agent, for security review and to lock out password guessing; the log is visible only to the maintainer,
+          and your own recent activity is listed on your account page. The robot check on the sign-in form runs in your
+          browser and is checked on this server. Sign-in sends nothing to any outside service, and no email is sent.
         </p>
         <p>
           Do not enter confidential information into Ask, a document upload, or any form on this site. Everything you
@@ -84,7 +93,7 @@ const SECTIONS = [
   {
     id: 'access-tiers',
     heading: 'Access tiers',
-    body: `Three tiers. A guest, with no session at all, sees the public layer: the surfaces above with confidences stripped, published signals only, and the ${DATASET_COUNT - KEY_GATED_COUNT} public datasets. An access key (per-person, issued by the maintainer on request through the request form, expiring after 90 days unless renewed; a legacy shared key remains during the migration) unlocks Ask, the ${KEY_GATED_COUNT} key-gated datasets (retained article text, machine-extracted records including items no human has reviewed, agent scores, rigor priors, and dossier fields), tooling reports and drafts, and the Scout research tools and document upload. The admin, one password, sees the personal layer (confidences, rationales, reliability priors), every draft, and the operating consoles.`,
+    body: `Three tiers. A guest, with no session at all, sees the public layer: the surfaces above with confidences stripped, published signals only, and the ${DATASET_COUNT - KEY_GATED_COUNT} public datasets. An access key (per-person, issued by the maintainer on request through the request form, expiring after 90 days unless renewed; a legacy shared key remains during the migration) unlocks Ask, the ${KEY_GATED_COUNT} key-gated datasets (retained article text, machine-extracted records including items no human has reviewed, agent scores, rigor priors, and dossier fields), tooling reports and drafts, and the Scout research tools and document upload. A member account (a person the maintainer adds by email, who signs in with a password and a code from an authenticator app) gets the same access as an access key. The admin, an account with the admin role that signs in the same two-factor way, sees the personal layer (confidences, rationales, reliability priors), every draft, and the operating consoles.`,
   },
   {
     id: 'model-written',

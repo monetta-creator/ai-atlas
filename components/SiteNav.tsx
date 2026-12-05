@@ -189,6 +189,18 @@ export default function SiteNav({
       <div className="navmenu-item navmenu-item--plain"><ShareLinkButton token={shareToken} /></div>
       <div className="navmenu-item navmenu-item--plain"><CopyShowcaseLink /></div>
       <div className="navmenu-sep" />
+      <Link href="/account" className="navmenu-item">Account</Link>
+      <form action={logout}>
+        <button type="submit" className="navmenu-item navmenu-item--btn">Sign out</button>
+      </form>
+    </>
+  );
+
+  // A signed-in member (portal tier, not admin) gets the account link and
+  // sign-out without the admin session controls.
+  const memberRows = (
+    <>
+      <Link href="/account" className="navmenu-item">Account</Link>
       <form action={logout}>
         <button type="submit" className="navmenu-item navmenu-item--btn">Sign out</button>
       </form>
@@ -197,6 +209,8 @@ export default function SiteNav({
 
   const adminArea = showAdmin ? (
     <Dropdown label="Account" align="right" accent>{accountRows}</Dropdown>
+  ) : portal ? (
+    <Dropdown label="Account" align="right" accent>{memberRows}</Dropdown>
   ) : previewing ? (
     <form action={togglePreviewAction}>
       <button type="submit" className="toggle" data-action="preview" data-on="1">Previewing as guest · Exit</button>
@@ -251,7 +265,8 @@ export default function SiteNav({
               <button type="submit" className="navmenu-item navmenu-item--btn">Previewing as guest · Exit</button>
             </form>
           )}
-          {!showAdmin && !previewing && (
+          {!showAdmin && portal && memberRows}
+          {!showAdmin && !portal && !previewing && (
             <Link href="/login" className="navmenu-item">Admin login</Link>
           )}
         </div>

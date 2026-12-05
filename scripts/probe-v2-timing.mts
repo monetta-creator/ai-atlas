@@ -1,7 +1,7 @@
 // Prints elapsed seconds at each v2 NDJSON event (latency profiling).
 // Run: npx -y tsx scripts/probe-v2-timing.mts "question" [model]
 import { readFileSync } from 'node:fs';
-const cookie = `atlas_admin=${readFileSync('private/redo/build/admin-cookie.txt', 'utf8').trim()}`;
+const cookie = ((s: string) => (s.includes('=') ? s : `atlas_admin=${s}`))(readFileSync('private/redo/build/admin-cookie.txt', 'utf8').trim());
 const t0 = Date.now();
 const res = await fetch('http://localhost:3100/api/ask/v2', { method: 'POST', headers: { cookie, 'content-type': 'application/json' }, body: JSON.stringify({ query: process.argv[2], model: process.argv[3] ?? 'claude-haiku-5-5', web: true }) });
 const reader = res.body!.getReader(); const dec = new TextDecoder(); let buf = ''; let firstDelta = 0;

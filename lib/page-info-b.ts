@@ -267,7 +267,7 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
       },
       {
         heading: 'Kept indefinitely, three access tiers',
-        body: 'Full article text, filings, paper text, extracted facts, and report packs are stored with no retention limit or deletion job; archiving hides, it does not delete. A guest sees the public layer, an access key unlocks Ask and the key-gated datasets, and the admin sees the personal layer and the consoles. Do not enter confidential information into Ask, uploads, or forms.',
+        body: 'Full article text, filings, paper text, extracted facts, and report packs are stored with no retention limit or deletion job; archiving hides, it does not delete. A guest sees the public layer, an access key or a member sign-in unlocks Ask and the key-gated datasets, and the admin (password plus an authenticator code) sees the personal layer and the consoles. Do not enter confidential information into Ask, uploads, or forms.',
       },
     ],
   },

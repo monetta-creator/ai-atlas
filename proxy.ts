@@ -26,7 +26,8 @@ export function proxy(req: NextRequest) {
   }
   const { pathname } = req.nextUrl;
   const entered =
-    req.cookies.has('atlas_admin') || req.cookies.has('atlas_guest');
+    req.cookies.has('atlas_admin') || req.cookies.has('atlas_guest') ||
+    req.cookies.has('__Host-atlas_session') || req.cookies.has('atlas_session');
   const isPublic = !pathname.startsWith('/api/') || isPublicApiPath(pathname);
 
   if (!entered && !isPublic) {

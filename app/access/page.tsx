@@ -8,6 +8,9 @@ import { emailConfigured } from '@/lib/email/resend';
 import { timeAgo } from '@/lib/format';
 import PageTop from '@/components/PageTop';
 import AccessConsole from '@/components/access/AccessConsole';
+import PeoplePanel from '@/components/access/PeoplePanel';
+import { listAccounts, listAuthEvents } from '@/lib/data/accounts';
+import { eventWords, stamp } from '@/lib/accounts/labels';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Access · The AI Atlas' };
@@ -22,13 +25,15 @@ export default async function AccessPage() {
   const countsP = getNavCounts().catch(() => null);
   const admin = true as const;
 
-  const [requests, keys, usage, usageSummary, usageByDay, counts] = await Promise.all([
+  const [requests, keys, usage, usageSummary, usageByDay, counts, accounts, authEvents] = await Promise.all([
     listAccessRequests(),
     listPortalKeys(),
     listPortalUsage({ limit: 50 }),
     getKeyUsageSummary(30),
     getPortalUsageByDay(30),
     countsP,
+    listAccounts(),
+    listAuthEvents(40),
   ]);
 
   const defaultDaysRaw = Number(process.env.PORTAL_KEY_DEFAULT_DAYS);
@@ -49,6 +54,12 @@ export default async function AccessPage() {
           {' · '}default validity {defaultDays} days
         </PageTop>
 
+        <div style={{ marginTop: 8 }}>
+          <div className="section-label">People (sign-in accounts)</div>
+          <PeoplePanel accounts={accounts} />
+        </div>
+
+        <div style={{ marginTop: 34 }} />
         <AccessConsole requests={requests} keys={keys} defaultDays={defaultDays} />
 
         <div style={{ marginTop: 34 }}>
@@ -171,6 +182,40 @@ export default async function AccessPage() {
             </div>
           </div>
         )}
+
+        <div style={{ marginTop: 34 }}>
+          <div className="section-label">Sign-in activity · last {authEvents.length}</div>
+          {authEvents.length === 0 ? (
+            <p className="text-sm" style={{ color: 'var(--faint-ink)', marginTop: 10 }}>Nothing logged yet.</p>
+          ) : (
+            <div style={{ marginTop: 12, overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5 }}>
+                <thead>
+                  <tr style={{ ...mono, color: 'var(--faint-ink)', textAlign: 'left' }}>
+                    <th style={{ padding: '6px 8px' }}>time</th>
+                    <th style={{ padding: '6px 8px' }}>person</th>
+                    <th style={{ padding: '6px 8px' }}>event</th>
+                    <th style={{ padding: '6px 8px' }}>result</th>
+                    <th style={{ padding: '6px 8px' }}>ip</th>
+                    <th style={{ padding: '6px 8px' }}>browser</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {authEvents.map((e, i) => (
+                    <tr key={`${e.at}-${i}`} style={{ borderTop: '1px solid var(--line)' }}>
+                      <td style={{ padding: '6px 8px', ...mono, color: 'var(--faint-ink)', whiteSpace: 'nowrap' }}>{stamp(e.at)}</td>
+                      <td style={{ padding: '6px 8px' }}>{e.name ?? e.email ?? '–'}</td>
+                      <td style={{ padding: '6px 8px' }}>{eventWords(e.event, e.ok)}</td>
+                      <td style={{ padding: '6px 8px', ...mono, color: e.ok ? 'var(--dim)' : 'var(--heat-4)' }}>{e.ok ? 'ok' : 'failed'}</td>
+                      <td style={{ padding: '6px 8px', ...mono }}>{e.ip ?? '–'}</td>
+                      <td style={{ padding: '6px 8px', ...mono, color: 'var(--faint-ink)' }}>{(e.userAgent ?? '–').slice(0, 40)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
       </section>
     </>
   );
