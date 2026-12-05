@@ -139,9 +139,16 @@ function scryptAsync(pw: string, salt: Buffer, log2N: number, r: number, p: numb
   });
 }
 
+// Raw input longer than this (UTF-16 units) is refused before any
+// normalization or hashing: no valid password is this long (PASSWORD_MAX is
+// 128 code points), and NFKC + scrypt on a huge string is a cheap way to make
+// the server work.
+export const PASSWORD_INPUT_MAX = 1024;
+
 // Stored as scrypt$<log2N>$<r>$<p>$<salt b64>$<hash b64>, so the cost can be
 // raised later and old hashes upgraded on the next successful sign-in.
 export async function hashPassword(pw: string, rand: RandomBytes = defaultRand, params = SCRYPT): Promise<string> {
+  if (pw.length > PASSWORD_INPUT_MAX) throw new Error('Password input too long.');
   const salt = rand(params.saltLen);
   const key = await scryptAsync(normalizePassword(pw), salt, params.log2N, params.r, params.p, params.keyLen);
   return `scrypt$${params.log2N}$${params.r}$${params.p}$${salt.toString('base64')}$${key.toString('base64')}`;
@@ -150,10 +157,15 @@ export async function hashPassword(pw: string, rand: RandomBytes = defaultRand, 
 const HASH_RE = /^scrypt\$(\d{1,2})\$(\d{1,2})\$(\d{1,2})\$([A-Za-z0-9+/=]{8,64})\$([A-Za-z0-9+/=]{16,128})$/;
 
 export async function verifyPassword(pw: string, stored: string, params = SCRYPT): Promise<{ ok: boolean; needsRehash: boolean }> {
+  if (typeof pw !== 'string' || pw.length > PASSWORD_INPUT_MAX) return { ok: false, needsRehash: false };
   const m = HASH_RE.exec(stored);
   if (!m) return { ok: false, needsRehash: false };
   const [log2N, r, p] = [Number(m[1]), Number(m[2]), Number(m[3])];
-  if (log2N < 10 || log2N > 20 || r < 1 || r > 32 || p < 1 || p > 4) return { ok: false, needsRehash: false };
+  // Bounds on a stored hash's cost, so a tampered row cannot make verify
+  // allocate gigabytes: at most 2^18 x 16 (512 MiB of scrypt memory).
+  if (log2N < 10 || log2N > 18 || r < 1 || r > 16 || p < 1 || p > 4 || 128 * 2 ** log2N * r > 512 * 1024 * 1024) {
+    return { ok: false, needsRehash: false };
+  }
   const salt = Buffer.from(m[4], 'base64');
   const want = Buffer.from(m[5], 'base64');
   const got = await scryptAsync(normalizePassword(pw), salt, log2N, r, p, want.length);

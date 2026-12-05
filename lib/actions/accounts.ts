@@ -42,6 +42,11 @@ async function actor(): Promise<{ id: string | null; email: string | null }> {
   return { id: s?.accountId ?? null, email: s?.email ?? null };
 }
 
+async function otherActiveAdmin(accountId: string): Promise<boolean> {
+  const r = await one<{ n: number }>(`select count(*)::int as n from accounts where role = 'admin' and status = 'active' and id <> $1::uuid`, [accountId]);
+  return Boolean(r?.n);
+}
+
 function uuid(id: unknown): string {
   if (typeof id !== 'string' || !UUID_RE.test(id)) throw new Error('Unknown account.');
   return id;
@@ -82,6 +87,11 @@ export async function resetAccountAction(id: string): Promise<SetupLinkResult | 
   if (by.id === accountId) return { ok: false, error: 'You cannot reset your own account here. Use your account page, or ask another admin.' };
   const account = await getAccountById(accountId);
   if (!account) return { ok: false, error: 'Unknown account.' };
+  // Same guard as Disable: a reset takes an admin out of 'active', and with no
+  // active admin left the shared-password bootstrap window would reopen.
+  if (account.role === 'admin' && account.status === 'active' && !(await otherActiveAdmin(accountId))) {
+    return { ok: false, error: 'This is the last active admin. Add another admin first.' };
+  }
   const meta = await requestMeta();
   const r = await resetAccount(accountId, by.id, authConfig().setupLinkHours);
   if (!r) return { ok: false, error: 'Unknown account.' };
@@ -97,9 +107,8 @@ export async function setAccountDisabledAction(id: string, disabled: boolean): P
   if (disabled && by.id === accountId) return { ok: false, error: 'You cannot disable your own account.' };
   const account = await getAccountById(accountId);
   if (!account) return { ok: false, error: 'Unknown account.' };
-  if (disabled && account.role === 'admin' && account.status === 'active') {
-    const others = await one<{ n: number }>(`select count(*)::int as n from accounts where role = 'admin' and status = 'active' and id <> $1::uuid`, [accountId]);
-    if (!others?.n) return { ok: false, error: 'This is the last active admin. Add another admin first.' };
+  if (disabled && account.role === 'admin' && account.status === 'active' && !(await otherActiveAdmin(accountId))) {
+    return { ok: false, error: 'This is the last active admin. Add another admin first.' };
   }
   const changed = await setAccountDisabled(accountId, disabled);
   if (!changed) return { ok: false, error: 'Nothing to change.' };

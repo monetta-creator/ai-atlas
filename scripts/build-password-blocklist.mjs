@@ -12,7 +12,7 @@
 // Usage: download the three files, then
 //   node scripts/build-password-blocklist.mjs <file> [<file> ...]
 //
-// Kept: entries of 12 to 64 printable-ASCII characters (shorter ones are
+// Kept: entries of 12 to 128 printable-ASCII characters (the policy's range) (shorter ones are
 // already refused by the length rule), lowercased (the check lowercases the
 // candidate too), deduplicated, sorted.
 
@@ -28,7 +28,7 @@ if (!files.length) {
 const set = new Set();
 for (const f of files) {
   for (const line of readFileSync(f, 'utf8').split(/\r?\n/)) {
-    if (line.length < 12 || line.length > 64) continue;
+    if (line.length < 12 || line.length > 128) continue;
     if (!/^[\x20-\x7e]+$/.test(line)) continue;
     set.add(line.toLowerCase());
   }

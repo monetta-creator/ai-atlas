@@ -10,7 +10,10 @@ import { one } from '../db';
 import {
   envNumber, isTokenShape, LOCK, POW, SESSION, sessionState, sha256Hex, type SessionState,
 } from './core';
-import { FAILURE_EVENTS, SQL_EMAIL_FAILURES, SQL_ENROLLED_ADMIN_EXISTS, SQL_IP_FAILURES, SQL_SESSION_BY_HASH } from './sql';
+import {
+  FAILURE_EVENTS, IP_FAILURE_EVENTS, SETUP_FAILURE_EVENTS, SQL_EMAIL_FAILURES, SQL_ENROLLED_ADMIN_EXISTS, SQL_IP_FAILURES,
+  SQL_SESSION_BY_HASH,
+} from './sql';
 import { touchSession } from '../mutations/accounts';
 
 export type AccountRole = 'admin' | 'member';
@@ -58,7 +61,12 @@ export function secureCookies(): boolean {
 // ---------------------------------------------------------------- request metadata
 
 // The caller's address as the platform reports it (first X-Forwarded-For hop,
-// the same rule the rest of the app uses), and a trimmed user agent.
+// the same rule the rest of the app uses), and a trimmed user agent. On
+// Vercel this is trustworthy: the platform overwrites X-Forwarded-For with
+// the connecting client's address and does not forward a client-sent value
+// (Vercel's documented anti-spoofing behavior). Behind any other proxy that
+// passes the header through, the per-address limit would be spoofable; the
+// per-account limit does not depend on it.
 export async function requestMeta(): Promise<{ ip: string; ua: string | null }> {
   const h = await headers();
   const ip = h.get('x-forwarded-for')?.split(',')[0]?.trim() || h.get('x-real-ip')?.trim() || 'unknown';
@@ -165,8 +173,8 @@ export const enrolledAdminExists = cache(async (): Promise<boolean> => {
 
 export async function failureCounts(email: string | null, ip: string): Promise<{ email: number; ip: number }> {
   const [byEmail, byIp] = await Promise.all([
-    email ? one<{ n: number }>(SQL_EMAIL_FAILURES, [email, LOCK.windowMinutes, FAILURE_EVENTS]) : Promise.resolve({ n: 0 }),
-    one<{ n: number }>(SQL_IP_FAILURES, [ip, LOCK.windowMinutes]),
+    email ? one<{ n: number }>(SQL_EMAIL_FAILURES, [email, LOCK.windowMinutes, [...FAILURE_EVENTS, ...SETUP_FAILURE_EVENTS]]) : Promise.resolve({ n: 0 }),
+    one<{ n: number }>(SQL_IP_FAILURES, [ip, LOCK.windowMinutes, IP_FAILURE_EVENTS]),
   ]);
   return { email: byEmail?.n ?? 0, ip: byIp?.n ?? 0 };
 }

@@ -13,11 +13,15 @@ export function SignInForm({ next }: { next: string }) {
   const [state, action, pending] = useActionState(signInPasswordAction, INIT);
   const [ready, setReady] = useState(false);
   const onReady = useCallback((r: boolean) => setReady(r), []);
+  // Controlled, so React 19's reset after a failed attempt keeps the email
+  // (only the password clears).
+  const [email, setEmail] = useState('');
   return (
     <form action={action} className="acct-form">
       <div className="field">
         <label htmlFor="email">Email</label>
-        <input id="email" name="email" type="email" autoComplete="username" autoFocus required className="input" placeholder="you@example.com" />
+        <input id="email" name="email" type="email" autoComplete="username" autoFocus required className="input" placeholder="you@example.com"
+          value={email} onChange={(e) => setEmail(e.target.value)} />
       </div>
       <div className="field">
         <label htmlFor="password">Password</label>

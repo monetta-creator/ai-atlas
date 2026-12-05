@@ -267,6 +267,9 @@ export async function setupConfirmAction(token: string, code: string): Promise<{
   try {
     const t = await findSetupToken(sha256Hex(token));
     if (!t || !t.hasFactors) return { ok: false, error: MSG.setupLink };
+    // Same lockout as sign-in (setup_failed counts per email), so even the
+    // link holder cannot brute-force the first code.
+    if (await lockedOut(t.email, meta, t.accountId)) return { ok: false, error: MSG.locked };
     const account = await getAccountById(t.accountId);
     const key = account ? totpSecretFor(account) : null;
     const v = key ? verifyTotp(key, code, Date.now(), null) : { ok: false as const };

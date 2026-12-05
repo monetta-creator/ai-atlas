@@ -8,7 +8,7 @@ config({ path: '.env.local' });
 import assert from 'node:assert/strict';
 import pg from 'pg';
 import {
-  FAILURE_EVENTS, SQL_EMAIL_FAILURES, SQL_IP_FAILURES, SQL_SESSION_BY_HASH, SQL_ENROLLED_ADMIN_EXISTS, SQL_SPEND_POW, SQL_TRIM_SESSIONS,
+  FAILURE_EVENTS, IP_FAILURE_EVENTS, SQL_EMAIL_FAILURES, SQL_IP_FAILURES, SQL_SESSION_BY_HASH, SQL_ENROLLED_ADMIN_EXISTS, SQL_SPEND_POW, SQL_TRIM_SESSIONS,
 } from '../lib/accounts/sql.ts';
 import { sha256Hex, newToken } from '../lib/accounts/core.ts';
 
@@ -83,10 +83,16 @@ try {
     assert.equal(await n(SQL_EMAIL_FAILURES, [e3, 15, FAILURE_EVENTS]), 1, 'no account row needed');
   });
 
-  await check('lockout: per-address count includes every failed event kind', async () => {
+  await check('lockout: per-address count counts credential guesses only (not free robot-check failures or lock notices)', async () => {
     const ip2 = `${IP}-2`;
-    await c.query(`insert into auth_events (event, ok, ip) values ('pow_failed', false, $1), ('legacy_admin_login', false, $1), ('login_code', true, $1)`, [ip2]);
-    assert.equal(await n(SQL_IP_FAILURES, [ip2, 15]), 2);
+    await c.query(
+      `insert into auth_events (event, ok, ip) values
+         ('pow_failed', false, $1), ('pow_failed', false, $1), ('locked', false, $1),
+         ('legacy_admin_login', false, $1), ('login_password', false, $1), ('setup_failed', false, $1),
+         ('login_code', true, $1)`,
+      [ip2]
+    );
+    assert.equal(await n(SQL_IP_FAILURES, [ip2, 15, IP_FAILURE_EVENTS]), 3);
   });
 
   await check('sessions: lookup by token hash joins the account; trim keeps the newest N', async () => {

@@ -6,6 +6,16 @@
 // password_change_failed counts too: a hijacked session must not become a
 // password-guessing oracle through the change-password form.
 export const FAILURE_EVENTS = ['login_password', 'login_code', 'login_recovery', 'login_resume', 'password_change_failed'];
+// setup_failed counts too: a wrong first code on a setup link is a guess at
+// the authenticator, so a link holder cannot brute-force step 3 either.
+export const SETUP_FAILURE_EVENTS = ['setup_failed'];
+
+// What counts toward the per-address limit: real credential guesses only.
+// A failed robot check costs a client nothing to send (no work solved), so
+// counting it would let anyone on a shared network (one office egress
+// address) lock everyone there out with junk requests; 'locked' rows would
+// also extend a lock forever. Both are logged, neither counts here.
+export const IP_FAILURE_EVENTS = [...FAILURE_EVENTS, 'setup_failed', 'legacy_admin_login'];
 
 // Failures for one email inside the window, counted only since the last
 // success or admin unlock/reset for that email. $1 email, $2 window minutes.
@@ -24,11 +34,12 @@ export const SQL_EMAIL_FAILURES = `
      and auth_events.event = any($3::text[])
      and auth_events.at > greatest(anchor.t, now() - make_interval(mins => $2::int))`;
 
-// Failures of any kind from one client address inside the window. $1 ip, $2 minutes.
+// Credential failures from one client address inside the window (see
+// IP_FAILURE_EVENTS for what counts). $1 ip, $2 minutes, $3 events.
 export const SQL_IP_FAILURES = `
   select count(*)::int as n
     from auth_events
-   where ip = $1 and not ok and at > now() - make_interval(mins => $2::int)`;
+   where ip = $1 and not ok and event = any($3::text[]) and at > now() - make_interval(mins => $2::int)`;
 
 // The session behind a cookie token hash, with its account. Timing (idle,
 // overall) is decided in code by sessionState() so it is unit-tested.

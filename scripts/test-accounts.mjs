@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import {
   deriveKey, KEY_LABELS, base32Encode, base32Decode, safeEqual, normalizeEmail, safeNext,
-  hashPassword, verifyPassword, dummyPasswordHash, checkPasswordPolicy, normalizePassword, PASSWORD_MIN, PASSWORD_MAX,
+  hashPassword, verifyPassword, dummyPasswordHash, checkPasswordPolicy, normalizePassword, PASSWORD_MIN, PASSWORD_MAX, PASSWORD_INPUT_MAX,
   hotp, totpAt, totpStep, verifyTotp, newTotpSecret, otpauthUri, formatSetupKey, TOTP,
   sealSecret, openSecret, newToken, isTokenShape,
   newRecoveryCodes, normalizeRecoveryCode, hashRecoveryCode, RECOVERY,
@@ -92,6 +92,33 @@ check('hashPassword: salted (two hashes differ), NFKC-normalized (composed and d
 check('verifyPassword: weaker stored cost asks for a rehash', async () => {
   const weak = await hashPassword('another long passphrase', undefined, { log2N: 14, r: 8, p: 1, keyLen: 32, saltLen: 16 });
   assert.deepEqual(await verifyPassword('another long passphrase', weak), { ok: true, needsRehash: true });
+});
+
+check('verifyPassword: oversized input is refused before normalizing or hashing (fast, no scrypt)', async () => {
+  const h = await hashPassword('a real passphrase here');
+  const t0 = Date.now();
+  assert.deepEqual(await verifyPassword('x'.repeat(500_000), h), { ok: false, needsRehash: false });
+  assert.deepEqual(await verifyPassword('x'.repeat(PASSWORD_INPUT_MAX + 1), h), { ok: false, needsRehash: false });
+  assert.ok(Date.now() - t0 < 50, 'no scrypt was run');
+  await assert.rejects(hashPassword('x'.repeat(PASSWORD_INPUT_MAX + 1)));
+});
+
+check('verifyPassword: a stored hash with an out-of-bounds cost is refused without hashing (no memory blowup)', async () => {
+  const salt = Buffer.alloc(16).toString('base64');
+  const key = Buffer.alloc(32).toString('base64');
+  for (const [n, r] of [[20, 32], [19, 8], [18, 32], [9, 8]]) {
+    const t0 = Date.now();
+    assert.equal((await verifyPassword('anything', ['scrypt', n, r, 1, salt, key].join('$'))).ok, false, `${n}/${r}`);
+    assert.ok(Date.now() - t0 < 50, `${n}/${r} refused before hashing`);
+  }
+});
+
+check('normalizePassword: NFKC on set and verify alike (ligature and fullwidth forms verify)', async () => {
+  const h = await hashPassword('fine lantern 2026 ok');
+  const ligature = String.fromCodePoint(0xfb01) + 'ne lantern 2026 ok';
+  const fullwidth = 'fine lantern ' + [0xff12, 0xff10, 0xff12, 0xff16].map((c) => String.fromCodePoint(c)).join('') + ' ok';
+  assert.equal((await verifyPassword(ligature, h)).ok, true, 'ligature fi');
+  assert.equal((await verifyPassword(fullwidth, h)).ok, true, 'fullwidth digits');
 });
 
 check('dummyPasswordHash: a real scrypt hash that no input matches', async () => {

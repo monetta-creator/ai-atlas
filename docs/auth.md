@@ -52,7 +52,7 @@ A member reaches the keyholder tier through an access-key row created with the a
 
 | Item | How |
 |---|---|
-| Password | scrypt N=2^17, r=8, p=1, 16-byte salt, 32-byte output (OWASP), stored with its parameters; NFKC-normalized before hashing, never trimmed, case-folded or truncated; rehashed on sign-in if the parameters rise |
+| Password | scrypt N=2^17, r=8, p=1, 16-byte salt, 32-byte output (OWASP), stored with its parameters; NFKC-normalized before hashing, never trimmed, case-folded or truncated; rehashed on sign-in if the parameters rise. Input over 1,024 UTF-16 units is refused before normalizing or hashing; a stored hash whose cost is outside 2^10 to 2^18 and r up to 16 (at most 512 MiB) is refused without hashing, so a tampered row cannot exhaust memory |
 | TOTP seed | 160 random bits; AES-256-GCM with a 96-bit random IV, the account id as associated data (a sealed seed copied to another row fails); key derived with HKDF-SHA256 from `AUTH_SECRET` under its own label |
 | Session token | 256 random bits in the cookie; `sha256` in `account_sessions` |
 | Setup token | 256 random bits in the link fragment; `sha256` stored |
@@ -85,7 +85,8 @@ Every keyed primitive uses its own HKDF-derived key (`KEY_LABELS` in `core.ts`),
 
 - **Robot check.** A proof of work in the style of ALTCHA: the server signs a challenge whose answer is a secret number up to 150,000 (`AUTH_POW_MAX_NUMBER`); the browser finds it by hashing (a fraction of a second); the server verifies it with one HMAC and one hash and records it as spent (`auth_pow_spent`), so each challenge works once and expires in 10 minutes. It runs before the password is checked, so every guess costs the guesser CPU and a fresh challenge, and the server's scrypt cost is never spent on a request without one. It is a cost, not a bot detector: a determined script can still solve it, which is why the lockout below exists.
 - **Per account.** 5 failed sign-in steps (password, code, recovery code, continuation, or a failed password check on the account page) within 15 minutes, counted since the last completed sign-in or admin unlock, lock that email for the rest of the window. Failures are counted from `auth_events` by the email typed, whether or not an account exists, so the lock behaves the same for unknown emails and reveals nothing. A password success alone does not clear the count; only a completed two-factor sign-in, an unlock, or a reset does.
-- **Per network address.** 30 failures of any kind (including failed robot checks) within 15 minutes block that address.
+- **Per network address.** 30 credential failures (wrong password, code, recovery code, setup code, or legacy password) within 15 minutes block that address. Failed robot checks and "locked" notices are logged but do not count: they cost a client nothing to send, so counting them would let anyone behind a shared office address lock everyone there out with junk requests, and a lock would extend itself. The address is the first `X-Forwarded-For` hop, which Vercel overwrites with the connecting client's address (a client-sent value is not forwarded); behind a proxy that passes the header through, this limit would be spoofable, and the per-account limit does not depend on it.
+- **Setup code.** Wrong codes on the setup page count toward the same per-account lock (`setup_failed`), so even a link holder cannot brute-force the first code.
 - **Malicious lockout.** Someone who knows an email can keep it locked by failing 5 times every 15 minutes, paying a robot check per attempt. The lock clears itself; an admin can unlock from `/access` or `scripts/accounts.mts unlock`; the attempts are visible in the sign-in activity log with their addresses. Accepted for a small, admin-provisioned user base.
 - These counts live in Postgres, so they hold across serverless instances (the older in-memory limiter in `lib/rate-limit.ts` does not).
 - Messages never reveal whether an email has an account.
@@ -116,6 +117,12 @@ Every keyed primitive uses its own HKDF-derived key (`KEY_LABELS` in `core.ts`),
 4. **Setup links live 72 hours** (NIST's 10 minutes is for cross-device binding codes). The link is single use, fragment-only, revocable, and useless once the account is set up; the person may not see it for a day.
 5. **Minimum password length 12, not 15.** Always combined with a second factor.
 6. **No breached-password API.** The blocklist is offline (no third party).
+7. **NFKC, not NFC.** Passwords are normalized with NFKC (NIST permits it), which also folds compatibility forms (a ligature "fi", fullwidth digits) into their plain forms. Set and verify use the same normalization, so a password always verifies on the keyboard it was set on and on others.
+8. **Context words shorter than 4 characters are not checked** (a 3-letter email local part or name), to avoid refusing ordinary words that contain them. The rule refuses a password only when fewer than 8 other characters remain.
+
+## Reviews
+
+Two adversarial reviews ran on the first build (Trail of Bits differential-review and fp-check methodology), one on the crypto core and one on the web, session, and gating code. Neither found an authentication or authorization bypass. Fixed from them: the per-address lock counted free robot-check failures (a shared-office lockout); the setup code step had no attempt limit; resetting an admin lacked the last-active-admin guard that disabling has; `verifyPassword` had no input-length cap and accepted stored hash costs up to about 8 GB of memory; the blocklist stopped at 64 characters while the policy allows 128.
 
 ## Configuration
 
