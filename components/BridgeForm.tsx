@@ -20,8 +20,8 @@ const REL_OPTS: { value: Relation; label: string }[] = [
 
 const relSelectStyle: React.CSSProperties = {
   marginLeft: 'auto',
-  fontFamily: 'var(--font-mono)',
-  fontSize: 11,
+  fontFamily: 'var(--font-ui)',
+  fontSize: 12,
   padding: '2px 6px',
   borderRadius: 6,
   border: '1px solid var(--line)',
@@ -175,7 +175,7 @@ export default function BridgeForm({
           <label style={{ margin: 0 }}>Fed by: claims whose truth bears on this bridge</label>
           <span title={canAsk ? undefined : 'Write the statement first'}>
             <ModelCallButton
-              label="✦ AI suggest"
+              label="AI Suggest"
               busyLabel="Reading the bridge…"
               kind="single:bridge_feeders"
               feature="bridge_feeders"
@@ -236,13 +236,13 @@ export default function BridgeForm({
         <label style={{ margin: 0 }}>Preview: the new bridge-claim and what feeds it</label>
         <div className="node" data-proposed="" style={{ marginTop: 8 }}>
           <div className="flex items-center justify-between gap-2">
-            <span className="cnum">⤧ {code.trim() || 'new'}</span>
+            <span className="cnum">{code.trim() || 'new'}</span>
             <span className="proposed-tag">proposed</span>
           </div>
           <div
             style={{
               display: 'flex', alignItems: 'center', gap: 8, margin: '8px 0',
-              fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--faint-ink)',
+              fontSize: 12, color: 'var(--faint-ink)',
             }}
           >
             <span>{DOMAIN_LABEL[domainFrom]}</span>
@@ -254,7 +254,7 @@ export default function BridgeForm({
           </div>
           {feeders.size > 0 && (
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginTop: 10 }}>
-              <span style={{ fontSize: 11, color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>fed by</span>
+              <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--faint-ink)' }}>Fed by</span>
               {[...feeders].map(([c, rel]) => (
                 <span key={c} className={`relchip ${rel === 'contradicts' ? 'con' : 'sup'}`} style={{ display: 'inline-flex' }}>
                   {c}

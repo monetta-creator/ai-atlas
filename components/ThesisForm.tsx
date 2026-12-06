@@ -90,7 +90,7 @@ export default function ThesisForm({
 
       <div className="flex items-center gap-3 flex-wrap">
         <ModelCallButton
-          label="✦ Map to Atlas claims"
+          label="Map to Atlas Claims"
           busyLabel="Mapping to claims…"
           kind="single:thesis_map"
           feature="thesis_map"

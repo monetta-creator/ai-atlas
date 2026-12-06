@@ -40,7 +40,7 @@ export default async function SourcePage({
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 820, paddingBottom: 100 }}>
+      <section className="wrap rec-doc">
         <PageTop
           pathname={`/source/${source.id}`}
           label={sourceTitle.length > 60 ? `${sourceTitle.slice(0, 60)}…` : sourceTitle}
@@ -51,9 +51,7 @@ export default async function SourcePage({
           title={<h1>{sourceTitle}</h1>}
           action={<DeleteSourceButton sourceId={source.id} label={sourceTitle} />}
         >
-          {[source.outlet, source.author].filter(Boolean).join(' · ') || '–'}
-          {source.published_at ? ` · ${source.published_at}` : ''}
-          {source.domain_tag ? ` · ${DOMAIN_LABEL[source.domain_tag]}` : ''}
+          {[source.outlet, source.author, source.published_at, source.domain_tag ? DOMAIN_LABEL[source.domain_tag] : null].filter(Boolean).join(', ') || '–'}
         </PageTop>
 
         {source.url && (
@@ -61,8 +59,7 @@ export default async function SourcePage({
             href={source.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs hover:underline"
-            style={{ color: 'var(--accent)', overflowWrap: 'anywhere' }}
+            className="link rec-sourceurl"
           >
             {source.url}
           </a>
@@ -71,18 +68,16 @@ export default async function SourcePage({
         {/* AI source dossier — descriptive profile, not a score. The reliability
             prior is set below, separately. */}
         <section className="mb-8">
-          <div className="flex items-center justify-between flex-wrap gap-3" style={{ margin: '36px 0 16px' }}>
-            <span className="lbl">Source dossier · AI-generated, not a score</span>
+          <div className="rec-section__head" style={{ marginTop: 'var(--space-7)' }}>
+            <h2>Source dossier</h2>
+            <span className="rec-section__count">AI-generated, not a score</span>
             <GenerateDossierButton sourceId={source.id} hasDossier={!!source.dossier} />
           </div>
           {source.dossier ? (
             <DossierView dossier={source.dossier} />
           ) : (
-            <div
-              className="rounded-[var(--radius)] border p-4"
-              style={{ background: 'var(--bg)', borderColor: 'var(--line)' }}
-            >
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--dim)' }}>
+            <div className="rec-panel">
+              <p>
                 Generate a profile of this source: its thesis, external facts about the author and
                 outlet (each tagged by how it is known), and one analytic caveat. The dossier is
                 descriptive; the reliability prior is set separately.
@@ -94,8 +89,7 @@ export default async function SourcePage({
         {/* reliability prior — set manually, not by the model */}
         <form
           action={setPriorAction}
-          className="rounded-[var(--radius)] border p-4 mb-6 flex items-end gap-3"
-          style={{ background: 'var(--bg)', borderColor: 'var(--line)' }}
+          className="rec-panel rec-panel--row"
         >
           <input type="hidden" name="source_id" value={source.id} />
           <div className="field flex-1">
@@ -113,17 +107,14 @@ export default async function SourcePage({
               style={{ maxWidth: 140 }}
             />
           </div>
-          <button type="submit" className="btn btn--ghost">Save prior</button>
+          <button type="submit" className="btn btn--secondary">Save Prior</button>
         </form>
 
         {source.raw_text && (
           <details className="mb-8">
             <summary className="lbl cursor-pointer">Pasted text</summary>
-            <div
-              className="mt-2 rounded-[var(--radius)] border p-4 max-h-72 overflow-auto"
-              style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
-            >
-              <p className="text-sm whitespace-pre-wrap leading-relaxed" style={{ color: 'var(--dim)' }}>
+            <div className="rec-panel rec-panel--scroll">
+              <p className="whitespace-pre-wrap">
                 {source.raw_text}
               </p>
             </div>
@@ -143,28 +134,24 @@ export default async function SourcePage({
         {/* Research library — independent of the signal path; the same source can go through both. */}
         <section className="mb-8">
           <div className="flex items-center justify-between flex-wrap gap-3" style={{ marginBottom: 8 }}>
-            <span className="lbl">Research · add this source to the research library</span>
+            <span className="lbl">Research: add this source to the research library</span>
           </div>
           <SendToResearchButton sourceId={source.id} />
         </section>
 
         <section>
-          <div className="section-label">Evidence from this source ({evidence.length})</div>
+          <div className="section-label">Evidence from this source <small>{evidence.length}</small></div>
           {evidence.length === 0 ? (
-            <p style={{ color: 'var(--faint-ink)', fontSize: 14 }}>Nothing attached yet.</p>
+            <p className="rec-empty">Nothing attached yet.</p>
           ) : (
             <ul className="flex flex-col gap-2 list-none p-0 m-0">
               {evidence.map((ev) => (
-                <li
-                  key={ev.id}
-                  className="rounded-[var(--radius)] border p-3.5"
-                  style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
-                >
+                <li key={ev.id} className="rec-panel">
                   <div className="flex items-center flex-wrap gap-2 mb-1 text-xs">
                     <span className={`font-medium ${directionColor(ev.direction)}`}>
                       {directionLabel(ev.direction)}
                     </span>
-                    <span style={{ color: 'var(--faint-ink)' }}>· weight {ev.weight} ·</span>
+                    <span style={{ color: 'var(--faint-ink)' }}>Weight {ev.weight}</span>
                     <Link
                       href={
                         ev.target_type === 'bridge_claim'
@@ -174,7 +161,7 @@ export default async function SourcePage({
                       style={{ color: 'var(--dim)' }}
                       className="hover:underline"
                     >
-                      {ev.target_code} · {ev.target_statement}
+                      <span className="mono rec-code">{ev.target_code}</span> {ev.target_statement}
                     </Link>
                   </div>
                   {ev.excerpt && (
@@ -182,7 +169,6 @@ export default async function SourcePage({
                   )}
                   <div
                     className="flex items-center flex-wrap gap-2 mt-2.5 pt-2.5"
-                    style={{ borderTop: '1px solid var(--line)' }}
                   >
                     <form action={reassignEvidenceAction} className="flex items-center flex-wrap gap-2 min-w-0 max-w-full">
                       <input type="hidden" name="evidence_id" value={ev.id} />
@@ -195,23 +181,23 @@ export default async function SourcePage({
                       >
                         <optgroup label="Claims">
                           {claims.map((c) => (
-                            <option key={c.id} value={`claim:${c.id}`}>{c.code} · {truncate(c.statement)}</option>
+                            <option key={c.id} value={`claim:${c.id}`}>{c.code}: {truncate(c.statement)}</option>
                           ))}
                         </optgroup>
                         {bridges.length > 0 && (
                           <optgroup label="Bridge-claims">
                             {bridges.map((b) => (
-                              <option key={b.id} value={`bridge_claim:${b.id}`}>{b.code} · {truncate(b.statement)}</option>
+                              <option key={b.id} value={`bridge_claim:${b.id}`}>{b.code}: {truncate(b.statement)}</option>
                             ))}
                           </optgroup>
                         )}
                       </select>
-                      <button type="submit" className="btn btn--ghost btn--sm">Reassign</button>
+                      <button type="submit" className="btn btn--secondary btn--sm">Reassign</button>
                     </form>
                     <form action={deleteEvidenceAction}>
                       <input type="hidden" name="evidence_id" value={ev.id} />
                       <input type="hidden" name="source_id" value={source.id} />
-                      <button type="submit" className="btn btn--quiet btn--sm" style={{ color: 'var(--heat-4-text)' }}>
+                      <button type="submit" className="btn btn--danger btn--sm">
                         Detach
                       </button>
                     </form>

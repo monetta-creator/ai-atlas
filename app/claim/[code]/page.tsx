@@ -1,15 +1,21 @@
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
 import { isAdmin, isPreview } from '@/lib/auth';
 import { getClaim, getAsOf, getSignalsTouchingClaim, getPapersForTarget, getThesesForTarget } from '@/lib/data';
-import { DOMAIN_LABEL, RESOLVABILITY_LABEL, LENS_LABEL, relationColor, dateLabel } from '@/lib/format';
+import { DOMAIN_LABEL, RESOLVABILITY_LABEL, LENS_LABEL } from '@/lib/format';
 import PageTop from '@/components/PageTop';
-import ConfidenceBadge from '@/components/ConfidenceBadge';
-import EvidenceList from '@/components/EvidenceList';
 import ShareNotice from '@/components/ShareNotice';
+import { Badge, ButtonLink, Callout, Icon, Meter } from '@/components/ui';
+import {
+  EvidenceSection, RecList, RecSection, RelatedPapers, RelatedSignals, RelationWord, RationaleHistory, TrackingTheses,
+} from '@/components/records/RecordParts';
 
 export const dynamic = 'force-dynamic';
 
+// A claim as a document (Native, 2026-12-06): the statement is the title, the
+// falsifiable test sits in a callout, then the evidence (counts beside the
+// bar, the latest rows), what the claim bears on, the signals and research
+// that name it, and (admin) the rationale history. A frame renders its
+// distinct organize-only view and is quarantined from evidence.
 export default async function ClaimPage({
   params,
 }: {
@@ -38,264 +44,128 @@ export default async function ClaimPage({
   // ---- frame view (organizing belief; quarantined from evidence) ----
   if (claim.is_frame) {
     return (
-      <>
-        <section className="wrap" style={{ maxWidth: 820, paddingBottom: 100 }}>
-          <PageTop
-            pathname={`/claim/${claim.code}`}
-            label={`Frame ${claim.code}`}
-            viewer={{ admin: personal, portal: personal }}
-            infoKey="/claim"
-            compact
-            title={
-              <div>
-                <div className="qcode">
-                  <span className="badge badge--accent">◆ Frame · {claim.code}</span>
-                </div>
-                <h1>{claim.statement}</h1>
-              </div>
-            }
-          />
-
-          {!personal && <ShareNotice asOf={asOf} />}
-
-          {organizes.length > 0 && (
-            <section>
-              <div className="section-label">Organizes these claims</div>
-              <div className="rel-list">
-                {organizes.map((c) => (
-                  <Link
-                    key={c.code}
-                    href={`/claim/${encodeURIComponent(c.code)}`}
-                    className="rel-item"
-                    style={{ color: 'var(--dim)' }}
-                  >
-                    <span className="rel-kind" style={{ color: 'var(--faint-ink)' }}>{c.code}</span>
-                    {c.statement}
-                  </Link>
-                ))}
-              </div>
-            </section>
-          )}
-        </section>
-      </>
-    );
-  }
-
-  return (
-    <>
-      <section className="wrap" style={{ maxWidth: 820, paddingBottom: 100 }}>
+      <section className="wrap rec-doc">
         <PageTop
           pathname={`/claim/${claim.code}`}
-          label={`Claim ${claim.code}`}
+          label={`Frame ${claim.code}`}
           viewer={{ admin: personal, portal: personal }}
           infoKey="/claim"
           compact
           title={
-            <div>
-              <div className="qcode" style={{ justifyContent: 'space-between' }}>
-                <span>Claim {claim.code}</span>
-                {personal && <ConfidenceBadge label={claim.confidence_label} size="md" />}
-              </div>
+            <div className="rec-head">
+              <p className="rec-kicker"><Icon name="layers" size={14} />Frame <span className="mono">{claim.code}</span></p>
               <h1>{claim.statement}</h1>
-              <div className="flex items-center flex-wrap gap-2 mt-4">
-                {claim.domain && <span className="badge">{DOMAIN_LABEL[claim.domain]}</span>}
-                {claim.resolvability && (
-                  <span className="badge">{RESOLVABILITY_LABEL[claim.resolvability]} to resolve</span>
-                )}
-                {claim.reflexive && <span className="badge badge--accent">⟳ reflexive</span>}
-                {lenses.map((l) => (
-                  <span key={l} className="badge">{LENS_LABEL[l]}</span>
-                ))}
-              </div>
+              <p className="rec-meta">An organizing belief. It groups claims and carries no evidence or test of its own.</p>
             </div>
           }
         />
 
         {!personal && <ShareNotice asOf={asOf} />}
 
-        {/* the test — prominent */}
-        {claim.test && (
-          <div className="test-panel" style={{ marginBottom: 8 }}>
-            <span className="tlabel">would falsify this claim</span>
-            <p>{claim.test}</p>
-          </div>
-        )}
-
-        {personal && (
-          <p style={{ margin: '4px 0 8px' }}>
-            <Link
-              href={`/reports?generate=claim&code=${encodeURIComponent(claim.code)}`}
-              className="btn btn--ghost btn--sm"
-            >
-              Generate tear sheet →
-            </Link>
-          </p>
-        )}
-
-        {claim.domain_note && personal && (
-          <p className="text-[11px] mt-4" style={{ color: 'var(--faint-ink)' }}>
-            Seed domain tag: <span className="italic">{claim.domain_note}</span>
-          </p>
-        )}
-
-        {/* The confidence editor was retired on 2026-12-06 (the maintainer's call: the
-            human-commit pages went unused). Confidences and rationales stay in
-            the database and still shape answers. */}
-
-        {/* evidence */}
-        <section>
-          <div className="flex items-center justify-between" style={{ margin: '44px 0 18px' }}>
-            <span className="lbl">Evidence</span>
-            <div className="flex items-center gap-3 text-xs">
-              <span style={{ color: 'var(--supports-text)' }}>{counts.supports} support</span>
-              <span style={{ color: 'var(--contradicts-text)' }}>{counts.contradicts} contradict</span>
-              {counts.neutral > 0 && (
-                <span style={{ color: 'var(--heat-against-text)' }}>{counts.neutral} neutral</span>
-              )}
-            </div>
-          </div>
-          {counts.oneSided && (
-            <div
-              className="rounded-[var(--radius)] px-3.5 py-2.5 mb-3 text-xs border"
-              style={{ borderColor: 'var(--heat-4)', color: 'var(--heat-4-text)' }}
-            >
-              ⚠ One-sided. All evidence points the same way.
-            </div>
-          )}
-          <EvidenceList evidence={evidence} admin={personal} />
-        </section>
-
-        {/* signals on the board that touch this claim (a cross-link, distinct from evidence) */}
-        {relatedSignals.length > 0 && (
-          <section>
-            <div className="section-label">Signals on the board</div>
-            <div className="rel-list">
-              {relatedSignals.map((s) => (
-                <Link key={s.id} href={`/signals/${s.id}`} className="rel-item">
-                  <span className="rel-kind" style={{ color: 'var(--faint-ink)' }}>
-                    {dateLabel(s.published_at) ?? '–'}
-                  </span>
-                  <span style={{ color: 'var(--dim)' }}>{s.title}</span>
-                  {personal && !s.is_published && (
-                    <span className="badge badge--dashed" style={{ fontSize: 11, marginLeft: 6 }}>draft</span>
-                  )}
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* reviewed research whose ADVISORY touches name this claim; papers never write evidence */}
-        {relatedPapers.length > 0 && (
-          <section>
-            <div className="section-label">Research bearing on this · advisory</div>
-            <div className="rel-list">
-              {relatedPapers.map((p) => (
-                <Link key={p.id} href={`/research/${p.id}`} className="rel-item" title={p.headline ?? undefined}>
-                  <span className="rel-kind" style={{ color: 'var(--faint-ink)' }}>{p.published_at ?? '–'}</span>
-                  <span style={{ color: 'var(--dim)' }}>{p.title}</span>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* standing theses whose confirmed mapping includes this claim. Statements
-            are public (the tracker/reports already show them); guests link the
-            latest public report, only admins link the workflow page. */}
-        {trackingTheses.length > 0 && (
-          <section>
-            <div className="section-label">Theses tracking this claim</div>
-            <div className="rel-list">
-              {trackingTheses.map((t) => {
-                const href = personal
-                  ? `/theses/${t.id}`
-                  : t.latest_report_id
-                    ? `/thesis-report/${t.latest_report_id}`
-                    : null;
-                const body = (
-                  <>
-                    <span className="rel-kind">thesis</span>
-                    <span style={{ color: 'var(--dim)' }}>{t.statement}</span>
-                  </>
-                );
-                return href ? (
-                  <Link key={t.id} href={href} className="rel-item">{body}</Link>
-                ) : (
-                  <span key={t.id} className="rel-item">{body}</span>
-                );
-              })}
-            </div>
-          </section>
-        )}
-
-        {/* relationships */}
-        {(toStances.length > 0 || toBridges.length > 0) && (
-          <section>
-            <div className="section-label">Bears on</div>
-            <div className="rel-list">
-              {toStances.map((s, i) => (
-                <Link key={`s${i}`} href={`/q/${s.q_slug}`} className="rel-item">
-                  <span className={`rel-kind ${relationColor(s.relation as never)}`}>{s.relation}</span>
-                  <span style={{ color: 'var(--dim)' }}>
-                    <span style={{ color: 'var(--faint-ink)' }}>{s.stance_code}</span> {s.stance_title}
-                  </span>
-                </Link>
-              ))}
-              {toBridges.map((b, i) => (
-                <Link key={`b${i}`} href={`/bridge/${b.bridge_code}`} className="rel-item">
-                  <span className={`rel-kind ${relationColor(b.relation as never)}`}>{b.relation}</span>
-                  <span style={{ color: 'var(--accent)' }}>
-                    {b.bridge_code} · {b.bridge_statement}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {frames.length > 0 && (
-          <section>
-            <div className="section-label">Organized by frame</div>
-            <div className="rel-list">
-              {frames.map((f) => (
-                <Link key={f.code} href={`/claim/${f.code}`} className="rel-item" style={{ color: 'var(--accent)' }}>
-                  <span className="rel-kind" style={{ color: 'var(--faint-ink)' }}>◆ {f.code}</span>
-                  {f.statement}
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* rationale history (admin only) */}
-        {personal && (
-          <section>
-            <div className="section-label">Rationale history</div>
-            {rationales.length === 0 ? (
-              <p style={{ color: 'var(--faint-ink)', fontSize: 14 }}>No confidence moves yet.</p>
-            ) : (
-              <div className="flex flex-col gap-3">
-                {rationales.map((r) => (
-                  <div key={r.id} className="rationale">
-                    <span className="delta">
-                      {r.old_confidence ?? '–'} → {r.new_confidence ?? '–'}
-                    </span>
-                    <p>{r.reason}</p>
-                    {r.evidence_id && (r.evidence_source || r.evidence_excerpt) && (
-                      <p style={{ fontSize: 11.5, color: 'var(--faint-ink)', marginTop: 4 }}>
-                        cites {r.evidence_direction ?? ''} evidence
-                        {r.evidence_source ? ` · ${r.evidence_source}` : ''}
-                        {r.evidence_excerpt ? ` · ${r.evidence_excerpt}` : ''}
-                      </p>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-          </section>
+        {organizes.length > 0 && (
+          <RecSection title="Organizes these claims" count={organizes.length}>
+            <RecList
+              items={organizes.map((c) => ({
+                key: c.code,
+                href: `/claim/${encodeURIComponent(c.code)}`,
+                lead: <span className="mono rec-code">{c.code}</span>,
+                text: c.statement,
+              }))}
+            />
+          </RecSection>
         )}
       </section>
-    </>
+    );
+  }
+
+  return (
+    <section className="wrap rec-doc">
+      <PageTop
+        pathname={`/claim/${claim.code}`}
+        label={`Claim ${claim.code}`}
+        viewer={{ admin: personal, portal: personal }}
+        infoKey="/claim"
+        compact
+        title={
+          <div className="rec-head">
+            <p className="rec-kicker"><Icon name="claim" size={14} />Claim <span className="mono">{claim.code}</span></p>
+            <h1>{claim.statement}</h1>
+            <div className="rec-meta">
+              {personal && <Meter label={claim.confidence_label} />}
+              {claim.domain && <Badge>{DOMAIN_LABEL[claim.domain]}</Badge>}
+              {claim.resolvability && <Badge>{RESOLVABILITY_LABEL[claim.resolvability]} to resolve</Badge>}
+              {claim.reflexive && <Badge tone="accent" icon="retry">Reflexive</Badge>}
+              {lenses.length > 0 && <span className="rec-lenses">Lenses: {lenses.map((l) => LENS_LABEL[l]).join(', ')}</span>}
+            </div>
+          </div>
+        }
+        action={personal ? (
+          <ButtonLink href={`/reports?generate=claim&code=${encodeURIComponent(claim.code)}`} variant="secondary" icon="doc">
+            Generate Tear Sheet
+          </ButtonLink>
+        ) : undefined}
+      />
+
+      {!personal && <ShareNotice asOf={asOf} />}
+
+      {claim.test && (
+        <Callout label="What would falsify this claim">
+          <p>{claim.test}</p>
+        </Callout>
+      )}
+
+      {claim.domain_note && personal && (
+        <p className="rec-note">Seed domain tag: <em>{claim.domain_note}</em></p>
+      )}
+
+      {/* The confidence editor was retired on 2026-12-06 (the maintainer's call: the
+          human-commit pages went unused). Confidences and rationales stay in
+          the database and still shape answers. */}
+
+      <EvidenceSection evidence={evidence} counts={counts} admin={personal} />
+
+      {(toStances.length > 0 || toBridges.length > 0) && (
+        <RecSection title="Bears on">
+          <RecList
+            items={[
+              ...toStances.map((s, i) => ({
+                key: `s${i}`,
+                href: `/q/${s.q_slug}`,
+                lead: <RelationWord relation={s.relation} />,
+                text: <><span className="mono rec-code">{s.stance_code}</span> {s.stance_title}</>,
+              })),
+              ...toBridges.map((b, i) => ({
+                key: `b${i}`,
+                href: `/bridge/${b.bridge_code}`,
+                lead: <RelationWord relation={b.relation} />,
+                text: <><span className="mono rec-code">{b.bridge_code}</span> {b.bridge_statement}</>,
+              })),
+            ]}
+          />
+        </RecSection>
+      )}
+
+      {frames.length > 0 && (
+        <RecSection title="Organized by frame">
+          <RecList
+            items={frames.map((f) => ({
+              key: f.code,
+              href: `/claim/${f.code}`,
+              lead: <span className="mono rec-code">{f.code}</span>,
+              text: f.statement,
+            }))}
+          />
+        </RecSection>
+      )}
+
+      {/* signals on the board that touch this claim (a cross-link, distinct from evidence) */}
+      <RelatedSignals signals={relatedSignals} admin={personal} />
+      {/* reviewed research whose ADVISORY touches name this claim; papers never write evidence */}
+      <RelatedPapers papers={relatedPapers} />
+      {/* standing theses whose confirmed mapping includes this claim */}
+      <TrackingTheses theses={trackingTheses} admin={personal} />
+
+      {personal && <RationaleHistory rationales={rationales} />}
+    </section>
   );
 }

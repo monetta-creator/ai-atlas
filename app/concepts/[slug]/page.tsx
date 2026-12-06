@@ -1,11 +1,11 @@
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
 import { isAdmin, isPreview } from '@/lib/auth';
 import { getConcept, getAsOf, getPapersForConcept } from '@/lib/data';
 import { CONCEPT_STATUS_LABEL } from '@/lib/format';
 import PageTop from '@/components/PageTop';
-import ConfidenceBadge from '@/components/ConfidenceBadge';
 import ShareNotice from '@/components/ShareNotice';
+import { Badge, ButtonLink, Icon, Meter } from '@/components/ui';
+import { RecList, RecSection } from '@/components/records/RecordParts';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,145 +31,93 @@ export default async function ConceptPage({
     .map((p) => p.trim())
     .filter(Boolean);
 
+  const contested = concept.status === 'contested';
   return (
-    <>
-      <section className="wrap" style={{ maxWidth: 820, paddingBottom: 100 }}>
-        <PageTop
-          pathname={`/concepts/${concept.slug}`}
-          label={concept.name}
-          viewer={{ admin: personal, portal: personal }}
-          infoKey="/concepts/[slug]"
-          compact
-          title={
-            <div>
-              <div className="qcode">Concept · {concept.slug}</div>
-              <h1>{concept.name}</h1>
-            </div>
-          }
-          action={
-            personal && (
-              <Link href={`/concepts/${concept.slug}/edit`} className="btn btn--ghost btn--sm">
-                Edit
-              </Link>
-            )
-          }
-        />
+    <section className="wrap rec-doc">
+      <PageTop
+        pathname={`/concepts/${concept.slug}`}
+        label={concept.name}
+        viewer={{ admin: personal, portal: personal }}
+        infoKey="/concepts/[slug]"
+        compact
+        title={
+          <div className="rec-head">
+            <p className="rec-kicker"><Icon name="bulb" size={14} />Concept <span className="mono">{concept.slug}</span></p>
+            <h1>{concept.name}</h1>
+            {concept.short_definition && <p className="rec-lede">{concept.short_definition}</p>}
+          </div>
+        }
+        action={
+          personal && (
+            <ButtonLink href={`/concepts/${concept.slug}/edit`} variant="secondary" icon="pencil">Edit</ButtonLink>
+          )
+        }
+      />
 
-        {concept.short_definition && (
-          <p style={{ fontSize: 16.5, color: 'var(--dim)', maxWidth: '64ch', lineHeight: 1.6, marginBottom: 18 }}>
-            {concept.short_definition}
-          </p>
-        )}
+      {!personal && <ShareNotice asOf={asOf} />}
 
-        {!personal && <ShareNotice asOf={asOf} />}
+      {/* the settled/contested marker: the distinction the scaffold exists to surface */}
+      <div className="concept-status-panel" data-status={concept.status}>
+        <span className="clabel"><Icon name={contested ? 'warning' : 'checkCircle'} size={14} />{CONCEPT_STATUS_LABEL[concept.status]}</span>
+        <p>
+          {contested
+            ? 'The definition itself is disputed: what this term refers to depends on who is using it. Read any argument that leans on it twice.'
+            : 'Broad technical consensus on what this term means. Disagreements that invoke it are about the world, not the word.'}
+        </p>
+      </div>
 
-        {/* the settled/contested marker — the distinction the scaffold exists to surface */}
-        <div className="concept-status-panel" data-status={concept.status} style={{ marginTop: 18 }}>
-          <span className="clabel">{CONCEPT_STATUS_LABEL[concept.status]}</span>
-          <p>
-            {concept.status === 'contested'
-              ? 'The definition itself is disputed: what this term refers to depends on who is using it. Read any argument that leans on it twice.'
-              : 'Broad technical consensus on what this term means. Disagreements that invoke it are about the world, not the word.'}
-          </p>
-        </div>
+      {paragraphs.length > 0 && (
+        <RecSection title="What it is">
+          <div className="rec-prose">
+            {paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+          </div>
+        </RecSection>
+      )}
 
-        {paragraphs.length > 0 && (
-          <section>
-            <div className="section-label">What it is</div>
-            <div className="flex flex-col gap-3">
-              {paragraphs.map((p, i) => (
-                <p key={i} style={{ color: 'var(--dim)', fontSize: 15.5, lineHeight: 1.7, margin: 0 }}>
-                  {p}
-                </p>
-              ))}
-            </div>
-          </section>
-        )}
+      {prerequisites.length > 0 && (
+        <RecSection title="Understand first">
+          <RecList items={prerequisites.map((c) => ({ key: c.id, href: `/concepts/${c.slug}`, lead: <Icon name="bulb" size={14} />, text: <><span className="rec-conceptname">{c.name}</span> <span className="c-2">{c.short_definition}</span></> }))} />
+        </RecSection>
+      )}
 
-        {prerequisites.length > 0 && (
-          <section>
-            <div className="section-label">Understand first</div>
-            <div className="rel-list">
-              {prerequisites.map((c) => (
-                <Link key={c.id} href={`/concepts/${c.slug}`} className="rel-item">
-                  <span className="rel-kind" style={{ color: 'var(--faint-ink)' }}>{c.slug}</span>
-                  <span style={{ color: 'var(--dim)' }}>
-                    {c.name} · {c.short_definition}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
+      {dependents.length > 0 && (
+        <RecSection title="Builds toward">
+          <RecList items={dependents.map((c) => ({ key: c.id, href: `/concepts/${c.slug}`, lead: <Icon name="bulb" size={14} />, text: <><span className="rec-conceptname">{c.name}</span> <span className="c-2">{c.short_definition}</span></> }))} />
+        </RecSection>
+      )}
 
-        {dependents.length > 0 && (
-          <section>
-            <div className="section-label">Builds toward</div>
-            <div className="rel-list">
-              {dependents.map((c) => (
-                <Link key={c.id} href={`/concepts/${c.slug}`} className="rel-item">
-                  <span className="rel-kind" style={{ color: 'var(--faint-ink)' }}>{c.slug}</span>
-                  <span style={{ color: 'var(--dim)' }}>
-                    {c.name} · {c.short_definition}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
+      {claims.length > 0 && (
+        <RecSection title="On the Argument Map">
+          <RecList
+            items={claims.map((c) => ({
+              key: `${c.type}:${c.code}`,
+              href: c.href,
+              lead: <span className="rec-kicker"><Icon name={c.type === 'bridge_claim' ? 'bridge' : 'claim'} size={14} /><span className="mono">{c.code}</span></span>,
+              text: c.statement,
+              end: personal && (c.unresolved || c.confidence_label) ? (
+                <span className="rec-meta">
+                  {c.unresolved && <Badge tone="warning">Unresolved</Badge>}
+                  {c.confidence_label && <Meter label={c.confidence_label} />}
+                </span>
+              ) : undefined,
+            }))}
+          />
+        </RecSection>
+      )}
 
-        {claims.length > 0 && (
-          <section>
-            <div className="section-label">On the Argument Map</div>
-            <div className="rel-list">
-              {claims.map((c) => (
-                <Link key={`${c.type}:${c.code}`} href={c.href} className="rel-item">
-                  <span
-                    className="rel-kind"
-                    style={{ color: c.type === 'bridge_claim' ? 'var(--accent)' : 'var(--faint-ink)' }}
-                  >
-                    {c.type === 'bridge_claim' ? `⤧ ${c.code}` : c.code}
-                  </span>
-                  <span style={{ color: 'var(--dim)' }}>{c.statement}</span>
-                  {personal && c.unresolved && (
-                    <span className="badge badge--dashed" style={{ fontSize: 11, marginLeft: 6 }}>
-                      unresolved
-                    </span>
-                  )}
-                  {personal && c.confidence_label && (
-                    <span style={{ marginLeft: 'auto' }}>
-                      <ConfidenceBadge label={c.confidence_label} />
-                    </span>
-                  )}
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {papers.length > 0 && (
-          <section>
-            <div className="section-label">Recent research</div>
-            <div className="rel-list">
-              {papers.map((p) => (
-                <Link key={p.id} href={`/research/${p.id}`} className="rel-item">
-                  <span className="rel-kind" style={{ color: 'var(--faint-ink)' }}>
-                    {p.arxiv_id ?? 'paper'}
-                  </span>
-                  <span style={{ color: 'var(--dim)' }}>
-                    {p.headline ?? p.title}
-                  </span>
-                  {p.published_at && (
-                    <span className="text-xs" style={{ color: 'var(--faint-ink)', marginLeft: 'auto' }}>
-                      {p.published_at}
-                    </span>
-                  )}
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-      </section>
-    </>
+      {papers.length > 0 && (
+        <RecSection title="Recent research">
+          <RecList
+            items={papers.map((p) => ({
+              key: p.id,
+              href: `/research/${p.id}`,
+              lead: <span className="mono rec-code">{p.arxiv_id ?? 'paper'}</span>,
+              text: p.headline ?? p.title,
+              end: p.published_at ? <span className="rec-date">{p.published_at}</span> : undefined,
+            }))}
+          />
+        </RecSection>
+      )}
+    </section>
   );
 }

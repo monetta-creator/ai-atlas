@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ButtonLink } from '@/components/ui';
 import { isAdmin, isPreview } from '@/lib/auth';
 import { getConceptGraph, getConceptGapScan, reconcileConceptGapScan } from '@/lib/data';
 import { getEditContext } from '@/lib/content';
@@ -39,7 +39,7 @@ export default async function ConceptsPage() {
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 1100, paddingBottom: 100 }}>
+      <section className="wrap rec-page">
         <PageTop
           pathname="/concepts"
           label="Concepts"
@@ -48,15 +48,13 @@ export default async function ConceptsPage() {
             <Editable
               as="h1"
               k="concepts.title"
-              value={txt('concepts.title', 'Concepts · the semantic scaffold')}
+              value={txt('concepts.title', 'Concepts: the semantic scaffold')}
               editing={editing}
             />
           }
           action={
             personal && (
-              <Link href="/concepts/new" className="btn btn--primary">
-                Create concept
-              </Link>
+              <ButtonLink href="/concepts/new" variant="primary" icon="plus">Create Concept</ButtonLink>
             )
           }
         />

@@ -21,8 +21,8 @@ const REL_OPTS: { value: Relation; label: string }[] = [
 
 const relSelectStyle: React.CSSProperties = {
   marginLeft: 'auto',
-  fontFamily: 'var(--font-mono)',
-  fontSize: 11,
+  fontFamily: 'var(--font-ui)',
+  fontSize: 12,
   padding: '2px 6px',
   borderRadius: 6,
   border: '1px solid var(--line)',
@@ -206,7 +206,7 @@ export default function ClaimForm({
           <label style={{ margin: 0 }}>Bears on: stances in {questionLabel} (pick at least one) and bridge-claims it feeds</label>
           <span title={canAsk ? undefined : 'Write the statement first'}>
             <ModelCallButton
-              label="✦ AI suggest"
+              label="AI Suggest"
               busyLabel="Reading the claim…"
               kind="single:claim_edges"
               feature="claim_edges"
@@ -289,10 +289,10 @@ export default function ClaimForm({
       <div className="field">
         <label style={{ margin: 0 }}>Preview: where this claim lands on the {questionLabel} map</label>
         <div className="map-legend" style={{ marginTop: 10 }}>
-          <span className="k sup"><span className="line" /> supports</span>
-          <span className="k con"><span className="line" /> contradicts</span>
-          <span style={{ marginLeft: 'auto', color: 'var(--accent)', fontFamily: 'var(--font-mono)', fontSize: 11 }}>
-            dashed = your proposed claim
+          <span className="k sup"><span className="line" /> Supports</span>
+          <span className="k con"><span className="line" /> Contradicts</span>
+          <span style={{ marginLeft: 'auto', color: 'var(--accent-text)', fontSize: 12 }}>
+            Outlined in blue: your proposed claim
           </span>
         </div>
         <QuestionMap stances={stances} claims={claims} edges={edges} admin proposed={proposed} />

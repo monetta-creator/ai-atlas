@@ -167,7 +167,7 @@ export default function SourcesHub({
                 </div>
                 <div className="flex items-center gap-3 flex-wrap text-[11px]" style={{ color: 'var(--faint-ink)' }}>
                   {s.domain_tag && <span className="badge">{DOMAIN_LABEL[s.domain_tag]}</span>}
-                  {s.dossier && <span style={{ color: 'var(--supports-text)' }}>✦ dossier</span>}
+                  {s.dossier && <span className="badge badge--positive">Dossier</span>}
                   {s.reliability_prior != null && (
                     <span className="flex items-center gap-1.5">
                       <span style={{ display: 'inline-block', width: 40, height: 4, background: 'var(--line)', borderRadius: 2 }}>

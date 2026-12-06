@@ -175,7 +175,7 @@ export default function ConceptForm({
           <label style={{ margin: 0 }}>Prerequisites: understand these first</label>
           <span title={canAsk ? undefined : 'Add a name and short definition first'}>
             <ModelCallButton
-              label="✦ AI suggest"
+              label="AI Suggest"
               busyLabel="Reading the concept…"
               kind="single:concept_prereqs"
               feature="concept_prereqs"
@@ -238,7 +238,7 @@ export default function ConceptForm({
           <label style={{ margin: 0 }}>Argument Map: claims &amp; bridge-claims this concept is relevant to</label>
           <span title={canAsk ? undefined : 'Add a name and short definition first'}>
             <ModelCallButton
-              label="✦ AI suggest"
+              label="AI Suggest"
               busyLabel="Reading the concept…"
               kind="single:concept_claims"
               feature="concept_claims"

@@ -29,11 +29,10 @@ export default function ThesisDraftBox() {
   }
 
   return (
-    <div style={{ marginBottom: 18 }}>
-      <div className="flex items-center gap-2 flex-wrap">
+    <div className="rec-draftbox">
+      <div className="rec-draftbox__row">
         <input
           className="input"
-          style={{ flex: '1 1 380px', fontSize: 15 }}
           maxLength={500}
           placeholder="Draft a thesis: a hypothesis in plain language, e.g. AI coding tools shrink enterprise software teams within two years."
           value={statement}
@@ -48,10 +47,10 @@ export default function ThesisDraftBox() {
           onClick={submit}
           disabled={pending || !statement.trim()}
         >
-          {pending ? 'Creating…' : 'Create thesis'}
+          {pending ? 'Creating…' : 'Create Thesis'}
         </button>
       </div>
-      {error && <p className="editable-error" style={{ marginTop: 6 }}>{error}</p>}
+      {error && <p className="editable-error" role="alert">{error}</p>}
     </div>
   );
 }

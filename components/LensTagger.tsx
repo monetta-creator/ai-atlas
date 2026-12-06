@@ -74,7 +74,7 @@ export default function LensTagger({
           );
         })}
         <ModelCallButton
-          label="✦ suggest"
+          label="Suggest"
           busyLabel="Reading…"
           kind="single:lens_recommendations"
           feature="lens_recommendations"

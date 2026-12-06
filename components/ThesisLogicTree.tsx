@@ -231,7 +231,7 @@ export default function ThesisLogicTree({
           {/* the thesis node */}
           <g transform={`translate(${g.thesisX}, ${PAD})`}>
             <rect width={g.thesisW} height={THESIS_H} rx={10} fill="var(--surface)" stroke="var(--ink)" strokeWidth={1.4} />
-            <text x={14} y={20} fontSize={10} letterSpacing="0.08em" fill="var(--faint-ink)" style={{ textTransform: 'uppercase' }}>
+            <text x={14} y={20} fontSize={11} fontWeight={600} fill="var(--text-3)">
               Thesis
             </text>
             {wrapText(statement, Math.floor(g.thesisW / 7.4), 2).map((line, i) => (

@@ -16,6 +16,7 @@ import {
 import { PROVENANCE_COPY, contextAt, makeToken, type ScriptedRun, type TokenRec } from '@/lib/traceroute/run-types';
 import { DEFAULT_RUN_ID, RUNS, RUN_BY_ID, nearestRun, spliceRun } from '@/lib/traceroute/runs';
 import { hasWebGL } from '@/lib/traceroute/webgl';
+import { Icon } from '@/components/ui';
 import PropDrawer, { type DrawerTarget } from './PropDrawer';
 import type { ArchPartId } from '@/lib/traceroute/architecture';
 
@@ -217,7 +218,7 @@ function RunPlayer({ run, condensed }: { run: ScriptedRun; condensed: boolean })
   return (
     <div className="tr-player" onKeyDown={onKey} tabIndex={0} role="group" aria-label="Inference walkthrough">
       <div className="tr-prov">
-        <span className="tr-prov-tag">{run.provenance === 'tokenizer' ? 'submitted' : 'scripted'}</span>
+        <span className="tr-prov-tag">{run.provenance === 'tokenizer' ? 'Submitted' : 'Scripted'}</span>
         <p>{PROVENANCE_COPY[run.provenance]}</p>
       </div>
 
@@ -229,10 +230,10 @@ function RunPlayer({ run, condensed }: { run: ScriptedRun; condensed: boolean })
 
       <div className="tr-transport">
         <button type="button" className="tr-btn" onClick={() => dispatch({ t: 'restart' })} aria-label="Restart">
-          ⟲
+          <Icon name="retry" />
         </button>
         <button type="button" className="tr-btn" onClick={() => dispatch({ t: 'prev' })} aria-label="Previous step">
-          ‹
+          <Icon name="chevLeft" />
         </button>
         <button
           type="button"
@@ -242,7 +243,7 @@ function RunPlayer({ run, condensed }: { run: ScriptedRun; condensed: boolean })
           {state.playing ? 'Pause' : atEnd(state, timeline) ? 'Replay' : 'Play'}
         </button>
         <button type="button" className="tr-btn" onClick={() => dispatch({ t: 'next' })} aria-label="Next step">
-          ›
+          <Icon name="chevRight" />
         </button>
         <div className="tr-rates">
           {RATES.map((r) => (
@@ -402,7 +403,7 @@ export default function InferencePlayer() {
 
       <div className="tr-detail-toggle">
         <button type="button" className="tr-rate" aria-pressed={!condensed} onClick={() => setCondensed((c) => !c)}>
-          {condensed ? 'Show every step' : 'Condense repeats'}
+          {condensed ? 'Show Every Step' : 'Condense Repeats'}
         </button>
         <span className="tr-detail-hint">
           {condensed

@@ -6,6 +6,7 @@ import { LENS_LABEL } from '@/lib/format';
 import { getEditContext } from '@/lib/content';
 import Editable from '@/components/Editable';
 import PageTop from '@/components/PageTop';
+import { Icon } from '@/components/ui';
 import GenerateSummaryButton from '@/components/GenerateSummaryButton';
 import QuestionSummaryView from '@/components/QuestionSummaryView';
 import ShareNotice from '@/components/ShareNotice';
@@ -40,7 +41,7 @@ export default async function QuestionSummaryHistoryPage({
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 820, paddingBottom: 100 }}>
+      <section className="wrap rec-doc">
         <PageTop
           pathname={`/q/${slug}/summary`}
           label="State summaries"
@@ -48,11 +49,11 @@ export default async function QuestionSummaryHistoryPage({
           counts={counts}
           infoKey="/q/[slug]/summary"
           title={
-            <div>
-              <div className="qcode">
-                Q{question.sort_order}
-                {question.primary_lens && <span className="lens">· lens: {LENS_LABEL[question.primary_lens]}</span>}
-              </div>
+            <div className="rec-head">
+              <p className="rec-kicker">
+                <Icon name="question" size={14} />Question <span className="mono">Q{question.sort_order}</span>
+                {question.primary_lens && <span className="rec-kicker__extra">Lens: {LENS_LABEL[question.primary_lens]}</span>}
+              </p>
               <Editable
                 as="h1"
                 k="q-summary.title"
@@ -65,11 +66,11 @@ export default async function QuestionSummaryHistoryPage({
           {question.title}
         </PageTop>
 
-        <div className="flex items-center gap-3 flex-wrap" style={{ marginBottom: 24 }}>
+        <div className="rec-meta" style={{ marginBottom: 'var(--space-5)' }}>
           {personal && (
-            <GenerateSummaryButton questionId={question.id} slug={slug} label="✦ Generate new summary" />
+            <GenerateSummaryButton questionId={question.id} slug={slug} label="Generate New Summary" />
           )}
-          <span className="text-xs" style={{ color: 'var(--faint-ink)' }}>
+          <span>
             {summaries.length} snapshot{summaries.length === 1 ? '' : 's'} on record
           </span>
         </div>
@@ -77,18 +78,15 @@ export default async function QuestionSummaryHistoryPage({
         {!personal && <ShareNotice asOf={asOf} />}
 
         {!latest ? (
-          <p style={{ color: 'var(--faint-ink)', fontSize: 14 }}>
+          <p className="rec-empty">
             {personal
               ? 'No summaries yet. Generate one to capture the current state of this question.'
               : 'No summary has been published for this question yet.'}
           </p>
         ) : (
           <>
-            <div className="section-label">Latest · {fmt(latest.created_at)}</div>
-            <div
-              className="rounded-[var(--radius)] border p-[var(--card-pad)]"
-              style={{ background: 'var(--surface)', borderColor: 'var(--line)', marginBottom: 28 }}
-            >
+            <div className="section-label">Latest <small>{fmt(latest.created_at)}</small></div>
+            <div className="rec-summarycard">
               <QuestionSummaryView summary={latest.summary} metrics={latest.metrics} />
             </div>
 
@@ -97,14 +95,10 @@ export default async function QuestionSummaryHistoryPage({
                 <div className="section-label">Earlier snapshots</div>
                 <div className="flex flex-col gap-2">
                   {earlier.map((row) => (
-                    <details
-                      key={row.id}
-                      className="rounded-[var(--radius)] border"
-                      style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
-                    >
-                      <summary className="cursor-pointer px-4 py-3 text-sm" style={{ color: 'var(--dim)' }}>
-                        <span style={{ color: 'var(--ink)' }}>{fmt(row.created_at)}</span>
-                        {row.summary.headline ? ` · ${row.summary.headline}` : ''}
+                    <details key={row.id} className="rec-snapshot">
+                      <summary>
+                        <span className="rec-snapshot__date">{fmt(row.created_at)}</span>
+                        {row.summary.headline && <span className="rec-snapshot__head">{row.summary.headline}</span>}
                       </summary>
                       <div className="px-4 pb-4 pt-1">
                         <QuestionSummaryView summary={row.summary} metrics={row.metrics} />

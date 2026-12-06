@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { SavedThesisReport } from '@/lib/types';
 import ThesisStatsView from './ThesisStatsView';
 import { EvidenceTypeTag } from './SignalBadges';
+import { RecList, RecSection } from '@/components/records/RecordParts';
 
 // Public, read-only render of a saved thesis report. Server component, no client
 // JS. The narrative HTML is re-gated against the frozen pack at the page boundary
@@ -21,99 +22,94 @@ function Prose({ html }: { html: string }) {
 
 export default function ThesisReportView({ report }: { report: SavedThesisReport }) {
   const { pack, narrative } = report;
+  // Older saved packs predate some fields; read them as empty.
+  const claims = pack.claims ?? [];
+  const signals = pack.signals ?? [];
+  const peripheral = pack.peripheral ?? [];
+  const notes = pack.notes ?? [];
 
   return (
-    <article className="flex flex-col gap-2">
-      <section>
-        <div className="section-label">Evidence at a glance</div>
+    <article className="rec-thesisreport">
+      <RecSection title="Evidence at a glance">
         <ThesisStatsView stats={pack.stats} delta={pack.delta} />
-      </section>
+      </RecSection>
 
-      {pack.claims.length > 0 && (
-        <section style={{ marginTop: 18 }}>
-          <div className="section-label">Mapped claims</div>
-          <ul style={{ margin: 0, paddingLeft: 18, color: 'var(--dim)', fontSize: 14, lineHeight: 1.6 }}>
-            {pack.claims.map((c) => (
-              <li key={c.code} style={{ margin: '3px 0' }}>
-                <Link href={c.href} style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)' }}>{c.code}</Link>
-                {' · '}<span style={{ color: 'var(--ink)' }}>{c.statement}</span>{' '}
-                ({c.signal_count} signal{c.signal_count === 1 ? '' : 's'})
-              </li>
-            ))}
-          </ul>
-        </section>
+      {claims.length > 0 && (
+        <RecSection title="Mapped claims" count={claims.length}>
+          <RecList
+            items={claims.map((c) => ({
+              key: c.code,
+              href: c.href,
+              lead: <span className="mono rec-code">{c.code}</span>,
+              text: c.statement,
+              end: <span className="rec-date">{c.signal_count} signal{c.signal_count === 1 ? '' : 's'}</span>,
+            }))}
+          />
+        </RecSection>
       )}
 
       {narrative.reading && (
-        <section style={{ marginTop: 18 }}>
-          <div className="section-label">What the signals show</div>
-          <Prose html={narrative.reading} />
-        </section>
+        <RecSection title="What the signals show"><Prose html={narrative.reading} /></RecSection>
       )}
 
       {narrative.counterweight && (
-        <section style={{ marginTop: 18 }}>
-          <div className="section-label">The other read and what is missing</div>
-          <Prose html={narrative.counterweight} />
-        </section>
+        <RecSection title="The other read and what is missing"><Prose html={narrative.counterweight} /></RecSection>
       )}
 
       {narrative.bottomLine && (
-        <section style={{ marginTop: 18 }}>
-          <div className="section-label">Bottom line</div>
-          <Prose html={narrative.bottomLine} />
-        </section>
+        <RecSection title="Bottom line"><Prose html={narrative.bottomLine} /></RecSection>
       )}
 
       {!narrative.reading && !narrative.counterweight && !narrative.bottomLine && (
-        <p style={{ margin: '10px 0 0', fontSize: 13, color: 'var(--faint-ink)' }}>
+        <p className="rec-empty rec-section">
           This run was saved as an evidence pack only: the statistics and signal list above are the
           report, with no AI narrative.
         </p>
       )}
 
-      <section style={{ marginTop: 22 }}>
-        <div className="section-label">Matched signals ({pack.signals.length})</div>
-        <ul style={{ margin: 0, paddingLeft: 18, color: 'var(--dim)', fontSize: 13, lineHeight: 1.7 }}>
-          {pack.signals.map((s) => (
+      <RecSection title="Matched signals" count={signals.length}>
+        <ul className="rec-sigs">
+          {signals.map((s) => (
             <li key={s.id}>
-              <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>{s.tag}</span>{' '}
-              <Link href={`/signals/${s.id}`} style={{ color: 'var(--ink)' }}>{s.title}</Link>
-              {' · '}{s.published_at ?? 'undated'} · {s.significance}
-              {' · '}{STANCE_WORD[s.stance] ?? s.stance}
-              {s.source_domain ? ` · ${s.source_domain}` : ''}
-              {s.evidenceType && <> · <EvidenceTypeTag evidenceType={s.evidenceType} /></>}
+              <span className="mono rec-code">{s.tag}</span>
+              <span className="rec-sigs__main">
+                <Link href={`/signals/${s.id}`} className="rec-sigs__title">{s.title}</Link>
+                <span className="rec-sigs__meta">
+                  <span>{s.published_at ?? 'Undated'}</span>
+                  {s.significance && <span>{s.significance.charAt(0).toUpperCase() + s.significance.slice(1)} significance</span>}
+                  <span>{(STANCE_WORD[s.stance] ?? s.stance).replace(/^./, (c) => c.toUpperCase())}</span>
+                  {s.source_domain && <span>{s.source_domain}</span>}
+                  {s.evidenceType && <EvidenceTypeTag evidenceType={s.evidenceType} />}
+                </span>
+              </span>
             </li>
           ))}
         </ul>
-      </section>
+      </RecSection>
 
-      {pack.peripheral.length > 0 && (
-        <section style={{ marginTop: 18 }}>
-          <div className="section-label">Touches a mapped claim, off-thesis ({pack.peripheral.length})</div>
-          <p style={{ margin: '0 0 8px', fontSize: 12, color: 'var(--faint-ink)' }}>
+      {peripheral.length > 0 && (
+        <RecSection title="Touches a mapped claim, off-thesis" count={peripheral.length}>
+          <p className="rec-thstats__line" style={{ marginBottom: 'var(--space-3)' }}>
             These signals touch a claim this thesis maps to, but scored below the relevance bar for the
             thesis statement itself. Not cited by the narrative above.
           </p>
-          <ul style={{ margin: 0, paddingLeft: 18, color: 'var(--faint-ink)', fontSize: 13, lineHeight: 1.7 }}>
-            {pack.peripheral.map((s) => (
+          <ul className="rec-sigs rec-sigs--quiet">
+            {peripheral.map((s) => (
               <li key={s.id}>
-                <span style={{ fontFamily: 'var(--font-mono)' }}>{s.tag}</span>{' '}
-                <Link href={`/signals/${s.id}`} style={{ color: 'var(--dim)' }}>{s.title}</Link>
-                {s.relevanceWhy ? ` · ${s.relevanceWhy}` : ''}
+                <span className="mono rec-code">{s.tag}</span>
+                <span className="rec-sigs__main">
+                  <Link href={`/signals/${s.id}`} className="rec-sigs__title">{s.title}</Link>
+                  {s.relevanceWhy && <span className="rec-sigs__meta"><span>{s.relevanceWhy}</span></span>}
+                </span>
               </li>
             ))}
           </ul>
-        </section>
+        </RecSection>
       )}
 
-      {pack.notes.length > 0 && (
-        <p style={{ margin: '18px 0 0', fontSize: 12, color: 'var(--heat-4-text)', lineHeight: 1.6 }}>
-          {pack.notes.join(' ')}
-        </p>
-      )}
+      {notes.length > 0 && <p className="rec-warning rec-section">{notes.join(' ')}</p>}
 
-      <p style={{ margin: '18px 0 0', fontSize: 12, color: 'var(--faint-ink)', lineHeight: 1.6 }}>
+      <p className="rec-footnote">
         Orientation, not proof. Every statistic in this report is computed directly from the Atlas&apos;s
         signal corpus; the narrative, where present, is AI-written over that frozen evidence only, and
         every link is checked against it. Coverage limits are stated above; absence of evidence here is

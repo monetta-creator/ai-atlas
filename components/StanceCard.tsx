@@ -1,6 +1,10 @@
 import type { Stance } from '@/lib/types';
-import ConfidenceBadge from './ConfidenceBadge';
+import { Meter, Tally } from '@/components/ui';
 
+// A stance (one candidate answer to a question) as a card: code, title,
+// holder, summary, the test that would move you off it, its strongest
+// opposing stances, and the evidence behind its claims. Confidence is
+// personal-layer (admin only).
 export default function StanceCard({
   stance,
   admin,
@@ -14,45 +18,32 @@ export default function StanceCard({
 }) {
   const evTotal = evidence ? evidence.supports + evidence.contradicts + evidence.neutral : 0;
   return (
-    <div className="stance" style={{ marginBottom: 0, display: 'flex', flexDirection: 'column' }}>
-      <div className="stance-head">
-        <div style={{ flex: 1 }}>
-          <div className="who">{stance.code}</div>
-          <h3>{stance.title}</h3>
-        </div>
-        {admin && <ConfidenceBadge label={stance.confidence_label} />}
-      </div>
+    <article className="rec-stance">
+      <header className="rec-stance__head">
+        <span className="mono rec-code">{stance.code}</span>
+        {admin && <Meter label={stance.confidence_label} />}
+      </header>
+      <h3 className="rec-stance__title">{stance.title}</h3>
+      {stance.holder && <p className="rec-stance__holder">Held by {stance.holder}</p>}
+      {stance.summary && <p className="rec-stance__summary">{stance.summary}</p>}
 
-      {stance.holder && (
-        <p style={{ fontSize: 12.5, color: 'var(--faint-ink)', margin: '8px 0 0' }}>
-          Held by {stance.holder}
-        </p>
-      )}
-      {stance.summary && <p className="strongest">{stance.summary}</p>}
-
-      <div
-        style={{ marginTop: 'auto', paddingTop: 16, borderTop: '1px solid var(--line)' }}
-      >
-        <div className="test">
-          <span className="tlabel">would move me off</span>
+      <div className="rec-stance__foot">
+        <div className="rec-test">
+          <span className="rec-test__label">Would move me off</span>
           <span>{stance.test}</span>
         </div>
         {opposing.length > 0 && (
-          <p style={{ fontSize: 11.5, color: 'var(--faint-ink)', marginTop: 10 }}>
-            Strongest opposing:{' '}
-            <span style={{ color: 'var(--contradicts-text)', fontWeight: 500 }}>{opposing.join(', ')}</span>
+          <p className="rec-stance__line">
+            Strongest opposing: <span className="mono rec-stance__oppose">{opposing.join(', ')}</span>
           </p>
         )}
         {evTotal > 0 && evidence && (
-          <p style={{ fontSize: 11.5, color: 'var(--faint-ink)', marginTop: 10 }}>
-            Evidence behind its claims:{' '}
-            <span style={{ color: 'var(--supports-text)', fontWeight: 500 }}>{evidence.supports} support</span>
-            {' · '}
-            <span style={{ color: 'var(--contradicts-text)', fontWeight: 500 }}>{evidence.contradicts} contradict</span>
-            {evidence.neutral > 0 && <> · {evidence.neutral} neutral</>}
-          </p>
+          <div className="rec-stance__ev">
+            <span className="rec-stance__line">Evidence behind its claims</span>
+            <Tally supports={evidence.supports} contradicts={evidence.contradicts} neutral={evidence.neutral} labels={['Support', 'Contradict', 'Neutral']} />
+          </div>
         )}
       </div>
-    </div>
+    </article>
   );
 }

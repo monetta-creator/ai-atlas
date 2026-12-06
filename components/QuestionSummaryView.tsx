@@ -23,9 +23,9 @@ function MetricsStrip({ m }: { m: SummaryMetrics }) {
     `${m.one_sided} one-sided`,
   ];
   return (
-    <div className="flex flex-wrap gap-x-2 gap-y-1" style={{ fontSize: 11, color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>
+    <div className="rec-metricline">
       {items.map((t, i) => (
-        <span key={i}>{t}{i < items.length - 1 ? ' ·' : ''}</span>
+        <span key={i}>{t}</span>
       ))}
     </div>
   );

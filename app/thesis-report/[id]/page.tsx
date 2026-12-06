@@ -5,6 +5,7 @@ import { gateThesisNarrative } from '@/lib/thesis/citations';
 import { dateLabel } from '@/lib/format';
 import PageTop from '@/components/PageTop';
 import ThesisReportView from '@/components/ThesisReportView';
+import { Callout, Icon } from '@/components/ui';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Thesis report · The AI Atlas' };
@@ -24,30 +25,30 @@ export default async function ThesisReportPage({ params }: { params: Promise<{ i
   const when = dateLabel(report.generated_at) ?? report.generated_at.slice(0, 10);
 
   return (
-    <>
-      <section className="wrap" style={{ maxWidth: 860, paddingBottom: 100 }}>
-        <PageTop
-          pathname={`/thesis-report/${report.id}`}
-          label={report.title.length > 60 ? `${report.title.slice(0, 60)}…` : report.title}
-          viewer={{ admin, portal: admin }}
-          infoKey="/thesis-report/[id]"
-          compact
-          title={<h1>{report.title}</h1>}
-          action={
-            <a href={`/thesis-report/${report.id}/pdf`} className="btn btn--primary btn--sm">
-              Download the PDF
-            </a>
-          }
-        >
-          generated {when} · grounded only in the Atlas&apos;s tracked signals
-        </PageTop>
+    <section className="wrap rec-doc">
+      <PageTop
+        pathname={`/thesis-report/${report.id}`}
+        label={report.title.length > 60 ? `${report.title.slice(0, 60)}…` : report.title}
+        viewer={{ admin, portal: admin }}
+        infoKey="/thesis-report/[id]"
+        compact
+        title={
+          <div className="rec-head">
+            <p className="rec-kicker"><Icon name="flag" size={14} />Thesis report</p>
+            <h1>{report.title}</h1>
+            <p className="rec-meta">Generated {when}, grounded only in the Atlas&apos;s tracked signals</p>
+          </div>
+        }
+        action={
+          <a href={`/thesis-report/${report.id}/pdf`} className="btn btn--primary"><Icon name="download" />Download PDF</a>
+        }
+      />
 
-        <p style={{ margin: '0 0 18px', fontSize: 15, color: 'var(--dim)' }}>
-          Thesis: <span style={{ color: 'var(--ink)' }}>{report.statement}</span>
-        </p>
+      <Callout label="The thesis" icon="flag">
+        <p>{report.statement}</p>
+      </Callout>
 
-        <ThesisReportView report={report} />
-      </section>
-    </>
+      <ThesisReportView report={report} />
+    </section>
   );
 }

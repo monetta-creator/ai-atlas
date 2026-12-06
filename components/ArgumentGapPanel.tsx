@@ -82,7 +82,7 @@ export default function ArgumentGapPanel({
             </button>
           )}
           <ModelCallButton
-            label={scan ? '✦ Re-run diagnosis' : '✦ Diagnose gaps'}
+            label={scan ? 'Re-Run Diagnosis' : 'Diagnose Gaps'}
             busyLabel="Diagnosing…"
             kind={`single:${feature}`}
             subject={thesisId ?? null}

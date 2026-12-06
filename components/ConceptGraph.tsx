@@ -185,10 +185,10 @@ export default function ConceptGraph({
 
   const legend = (
     <div className="concept-legend">
-      <span>foundational at the bottom, each line means “understand the lower concept first”</span>
+      <span>Foundational concepts sit at the bottom; each line means “understand the lower concept first”.</span>
       <span className="concept-legend-key">
-        <i data-status="settled" /> settled
-        <i data-status="contested" /> contested definition
+        <i data-status="settled" /> Settled
+        <i data-status="contested" /> Contested definition
       </span>
     </div>
   );

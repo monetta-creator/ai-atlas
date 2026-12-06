@@ -3,17 +3,14 @@
 import { useFormStatus } from 'react-dom';
 import FormRunStatus from '@/components/jobs/FormRunStatus';
 import { generateQuestionSummaryAction } from '@/lib/actions';
+import { Icon } from '@/components/ui/icons';
 
 function Btn({ label }: { label: string }) {
   const { pending } = useFormStatus();
   return (
     <span className="inline-flex items-center gap-2">
-      <button
-        type="submit"
-        className="btn btn--ghost btn--sm"
-        disabled={pending}
-        style={pending ? { opacity: 0.6, cursor: 'wait' } : undefined}
-      >
+      <button type="submit" className="btn btn--secondary" disabled={pending} aria-busy={pending || undefined}>
+        <Icon name="sparkles" />
         {pending ? 'Summarizing…' : label}
       </button>
       <FormRunStatus busyLabel="Analyzing…" feature="question_summary" calls={2} />
@@ -24,7 +21,7 @@ function Btn({ label }: { label: string }) {
 export default function GenerateSummaryButton({
   questionId,
   slug,
-  label = '✦ Summarize state',
+  label = 'Summarize State',
 }: {
   questionId: string;
   slug: string;

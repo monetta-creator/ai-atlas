@@ -50,23 +50,17 @@ export default async function ThesesPage() {
             {theses.map((t) => (
               <li key={t.id} style={{ opacity: t.status === 'archived' ? 0.6 : 1 }}>
                 <Link href={`/theses/${t.id}`} className="plate">
-                  <span
-                    style={{
-                      display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap',
-                      fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.08em',
-                      textTransform: 'uppercase', color: 'var(--faint-ink)', marginBottom: 8,
-                    }}
-                  >
+                  <span className="rec-platemeta">
                     <span>
                       {t.status === 'archived' ? 'Archived thesis' : 'Standing thesis'}
-                      {t.claim_codes.length > 0 && <> · maps to {t.claim_codes.join(', ')}</>}
+                      {t.claim_codes.length > 0 && <>, maps to <span className="mono">{t.claim_codes.join(', ')}</span></>}
                     </span>
                     <span>
                       {t.report_count ?? 0} run{(t.report_count ?? 0) === 1 ? '' : 's'}
-                      {t.last_generated_at && ` · ${dateLabel(t.last_generated_at) ?? t.last_generated_at.slice(0, 10)}`}
+                      {t.last_generated_at && `, last ${dateLabel(t.last_generated_at) ?? t.last_generated_at.slice(0, 10)}`}
                     </span>
                   </span>
-                  <span style={{ display: 'block', fontSize: 16.5, fontWeight: 600, lineHeight: 1.4 }}>
+                  <span className="rec-platetitle">
                     {t.statement}
                   </span>
                   {t.claim_codes.length === 0 && (

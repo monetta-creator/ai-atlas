@@ -1,5 +1,4 @@
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
 import { isAdmin, isPreview } from '@/lib/auth';
 import { getQuestion, getQuestionSummaries, getAsOf } from '@/lib/data';
 import { LENS_LABEL } from '@/lib/format';
@@ -10,6 +9,8 @@ import ClaimRow from '@/components/ClaimRow';
 import BridgeBand from '@/components/BridgeBand';
 import GenerateSummaryButton from '@/components/GenerateSummaryButton';
 import ShareNotice from '@/components/ShareNotice';
+import { Badge, ButtonLink, Icon } from '@/components/ui';
+import { RecSection } from '@/components/records/RecordParts';
 
 export const dynamic = 'force-dynamic';
 // "Summarize state" runs an Anthropic call (Server Action on this page).
@@ -44,47 +45,40 @@ export default async function QuestionPage({
   }
 
   return (
-    <>
-      <section className="wrap" style={{ paddingBottom: 100 }}>
-        <PageTop
-          pathname={`/q/${question.slug}`}
-          label={`Q${question.sort_order}`}
-          viewer={{ admin: personal, portal: personal }}
-          infoKey="/q"
-          compact
-          title={
-            <div>
-              <div className="qcode">
-                Q{question.sort_order}
-                {question.primary_lens && <span className="lens">· lens: {LENS_LABEL[question.primary_lens]}</span>}
-              </div>
-              <h1>{question.title}</h1>
-              <span className="neutral-tag">◇ Neutral question</span>
-            </div>
-          }
-        />
-
-        {question.summary && (
-          <p style={{ fontSize: 16.5, color: 'var(--dim)', maxWidth: '64ch', lineHeight: 1.6, marginBottom: 18 }}>
-            {question.summary}
-          </p>
-        )}
-
-        {(personal || summaryCount > 0) && (
-          <div className="flex items-center gap-4 flex-wrap" style={{ margin: '18px 0 4px' }}>
-            {personal && <GenerateSummaryButton questionId={question.id} slug={question.slug} />}
-            {summaryCount > 0 && (
-              <Link href={`/q/${question.slug}/summary`} className="text-xs" style={{ color: 'var(--accent)' }}>
-                {personal ? `View state summaries (${summaryCount}) →` : 'View the AI state summary →'}
-              </Link>
-            )}
+    <section className="wrap rec-doc rec-doc--wide">
+      <PageTop
+        pathname={`/q/${question.slug}`}
+        label={`Q${question.sort_order}`}
+        viewer={{ admin: personal, portal: personal }}
+        infoKey="/q"
+        compact
+        title={
+          <div className="rec-head">
+            <p className="rec-kicker">
+              <Icon name="question" size={14} />Question <span className="mono">Q{question.sort_order}</span>
+              {question.primary_lens && <span className="rec-kicker__extra">Lens: {LENS_LABEL[question.primary_lens]}</span>}
+              <Badge tone="neutral">Neutral question</Badge>
+            </p>
+            <h1>{question.title}</h1>
+            {question.summary && <p className="rec-lede">{question.summary}</p>}
           </div>
-        )}
+        }
+        action={(personal || summaryCount > 0) ? (
+          <>
+            {summaryCount > 0 && (
+              <ButtonLink href={`/q/${question.slug}/summary`} variant="plain" iconEnd="chevRight">
+                {personal ? `State Summaries (${summaryCount})` : 'AI State Summary'}
+              </ButtonLink>
+            )}
+            {personal && <GenerateSummaryButton questionId={question.id} slug={question.slug} />}
+          </>
+        ) : undefined}
+      />
 
-        {!personal && <ShareNotice asOf={asOf} />}
+      {!personal && <ShareNotice asOf={asOf} />}
 
-        <div className="section-label">Stances · candidate answers</div>
-        <div className="grid gap-[var(--gap)] sm:grid-cols-2 lg:grid-cols-3">
+      <RecSection title="Stances" count="Candidate answers">
+        <div className="rec-stances">
           {stances.map((s) => (
             <StanceCard
               key={s.id}
@@ -95,43 +89,34 @@ export default async function QuestionPage({
             />
           ))}
         </div>
+      </RecSection>
 
-        <div className="section-label">The map: how claims bear on stances</div>
+      <RecSection title="How claims bear on stances" aside={<span className="rec-hint">Point at a card to trace its links</span>}>
         <div className="map-legend">
-          <span className="k sup"><span className="line" /> supports</span>
-          <span className="k con"><span className="line" /> contradicts</span>
-          <span style={{ marginLeft: 'auto', color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>
-            hover a node to highlight its links
-          </span>
+          <span className="k sup"><span className="line" /> Supports</span>
+          <span className="k con"><span className="line" /> Contradicts</span>
         </div>
         <QuestionMap stances={stances} claims={claims} edges={edges} admin={personal} />
+      </RecSection>
 
-        <div className="flex items-center justify-between gap-3 flex-wrap">
-          <div className="section-label" style={{ margin: 0 }}>Claims, each with its falsifiable test</div>
-          {personal && (
-            <Link href={`/q/${question.slug}/claim/new`} className="btn btn--ghost btn--sm">
-              + Add claim
-            </Link>
-          )}
-        </div>
-        <div className="claims">
+      <RecSection
+        title="Claims"
+        count={`${claims.length}, each with its falsifiable test`}
+        aside={personal ? <ButtonLink href={`/q/${question.slug}/claim/new`} variant="secondary" size="sm" icon="plus">Add Claim</ButtonLink> : undefined}
+      >
+        <div className="rec-claims">
           {claims.map((c) => (
             <ClaimRow key={c.id} claim={c} admin={personal} />
           ))}
         </div>
+      </RecSection>
 
-        <div style={{ marginTop: 8 }} />
-        <BridgeBand bridges={bridges} admin={personal} />
+      <BridgeBand bridges={bridges} admin={personal} />
 
-        <div className="coordbar">
-          <span>
-            Q{question.sort_order} / {claims.length} claims / {stances.length} stances / {bridges.length} bridge
-            {bridges.length === 1 ? '' : 's'}
-          </span>
-          <span>·</span>
-          <span>confidence moves are made manually; AI proposes only</span>
-        </div>
-      </section>
-    </>
+      <p className="rec-footnote">
+        Q{question.sort_order} holds {claims.length} claims, {stances.length} stances and {bridges.length} bridge{bridges.length === 1 ? '' : 's'}.
+        Confidence moves are made by hand; the model only proposes.
+      </p>
+    </section>
   );
 }

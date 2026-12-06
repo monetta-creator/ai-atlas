@@ -199,11 +199,9 @@ export default function SourceEvidenceMap({
   return (
     <div>
       <div className="map-legend">
-        <span className="k sup"><span className="line" /> supports</span>
-        <span className="k con"><span className="line" /> contradicts</span>
-        <span style={{ marginLeft: 'auto', color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>
-          hover a node to trace its links
-        </span>
+        <span className="k sup"><span className="line" /> Supports</span>
+        <span className="k con"><span className="line" /> Contradicts</span>
+        <span className="rec-hint" style={{ marginLeft: 'auto' }}>Point at a card to trace its links</span>
       </div>
       <div className="map" ref={mapRef}>
         <svg className="edges" viewBox={`0 0 ${dims.w} ${dims.h}`} preserveAspectRatio="none" aria-hidden="true">

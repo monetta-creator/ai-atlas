@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { Icon } from '@/components/ui';
 import { PROP_BY_ID } from '@/lib/traceroute/props';
 import { ARCH_PART_BY_ID, type ArchPartId } from '@/lib/traceroute/architecture';
 import { STOP_BY_ID } from '@/lib/traceroute/stops';
@@ -78,7 +79,7 @@ export default function PropDrawer({
             {prop ? ` · ${stop?.scaleLabel ?? ''}` : part?.role ? ` · ${part.role}` : ''}
           </span>
           <button ref={closeRef} type="button" className="tr-drawer-close" onClick={onClose} aria-label="Close">
-            ✕
+            <Icon name="x" />
           </button>
         </div>
 

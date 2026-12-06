@@ -6,7 +6,7 @@
 - Theses: admin sees the `ThesisStrip` desk (every ACTIVE thesis via `getThesisDesk()`, mapped or not, with gap flags + latest-run splits, each linking `/theses/[id]`). The section head carries `ThesisDraftBox` (statement + Create thesis; creates it unmapped and lands on its workflow page with the mapping form open). Guests get the report-anchored `ThesisTracker` (limit 8, links `/thesis-report/[id]` only).
 - Claims ledger: `TopClaimsPanel` at limit 10 (evidence counts public, confidence word admin-only) beside admin `ConfidenceMovementPanel` (`getCalibration().moves`).
 - The frame: six question cards, Bridges/Concepts chips in the section head, and (admin) the map-wide gap panel `ArgumentGapPanel` with prop-injected actions + `diagnoseArgumentGapsAction`. The page sets `maxDuration = 60`.
-- Both thesis blocks sit in `.bs` wrappers; their styles are `.bs`-scoped in `home.css`.
+- The thesis blocks and the claims ledger use the record grammar (`components/records/RecordParts.tsx`, `.rec-*` in `records.css`); no `.bs` wrappers since the Native redesign.
 - `home.hero.title` / `home.hero.lede` Editable defaults read "Claims & Theses"; code is the truth. `ShareNotice` for guests.
 
 ## Theses workflow
