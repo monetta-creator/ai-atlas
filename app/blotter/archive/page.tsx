@@ -1,3 +1,4 @@
+import { Empty } from '@/components/ui';
 import Link from 'next/link';
 import { isAdmin, isPreview } from '@/lib/auth';
 import { listEditions } from '@/lib/data';
@@ -33,43 +34,38 @@ export default async function BlotterArchive() {
       <section className="wrap" style={{ maxWidth: 780, paddingBottom: 100 }}>
         <PageTop pathname="/blotter/archive" label="Archive" viewer={{ admin, portal: admin }} />
 
-        {months.length === 0 && (
-          <p style={{ color: 'var(--faint-ink)', marginTop: 24 }}>No editions yet.</p>
+        {months.length === 0 ? (
+          <Empty icon="calendar" title="No editions yet">The first edition writes itself at 16:45 UTC on the next weekday.</Empty>
+        ) : (
+          <div className="ed-archive">
+            {months.map((m) => {
+              const rows = [...(byMonth.get(m) ?? [])].sort((a, b) => b.day.localeCompare(a.day));
+              return (
+                <section key={m} aria-labelledby={`m-${m}`}>
+                  <h2 id={`m-${m}`} className="ed-archive-month">{monthLabel(rows[0].day)}</h2>
+                  <ul className="ed-archive-list">
+                    {rows.map((e) => (
+                      <li key={e.id} className="ed-archive-row">
+                        <Link href={`/blotter/${e.day}`} className="ed-archive-link">
+                          <span className="ed-archive-date">{dateLabel(e.day)}</span>
+                          <span className="ed-archive-hed">{e.headline ?? `Edition of ${dateLabel(e.day)}`}</span>
+                          {e.numbers && <span className="ed-archive-n">{e.numbers.itemsRead} items read</span>}
+                        </Link>
+                        <a
+                          className="btn btn--sm"
+                          href={`/blotter/${e.day}/pdf`}
+                          aria-label={`PDF of the ${dateLabel(e.day)} edition`}
+                        >
+                          PDF
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
+          </div>
         )}
-
-        {months.map((m) => {
-          const rows = [...(byMonth.get(m) ?? [])].sort((a, b) => b.day.localeCompare(a.day));
-          return (
-            <div key={m} style={{ marginTop: 32 }}>
-              <div className="section-label">{monthLabel(rows[0].day)}</div>
-              <ul className="bs-list bs-list--archive">
-                {rows.map((e) => (
-                  <li key={e.id}>
-                    <Link href={`/blotter/${e.day}`} className="bs-row">
-                      <span className="bs-wire-date">{dateLabel(e.day)}</span>
-                      <span className="bs-rowbody">
-                        <span className="bs-rowhed">{e.headline ?? `Edition of ${dateLabel(e.day)}`}</span>
-                      </span>
-                      {e.numbers && (
-                        <span className="bs-fig">
-                          <span className="bs-fig-n">{e.numbers.itemsRead}</span>
-                          <span className="text-xs" style={{ color: 'var(--faint-ink)' }}>items read</span>
-                        </span>
-                      )}
-                    </Link>
-                    <a
-                      className="btn btn--ghost btn--sm"
-                      href={`/blotter/${e.day}/pdf`}
-                      aria-label={`PDF of the ${dateLabel(e.day)} edition`}
-                    >
-                      PDF
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
       </section>
     </>
   );

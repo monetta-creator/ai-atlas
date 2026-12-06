@@ -6,14 +6,15 @@ import { layoutFigure, MAP_NOTE, FIG_W, type SavantFigure, type Prim, type Tone 
 // The web painter for Savant's figures: one <figure> per spec. Entity cards
 // are DOM (favicon via EntityLogo, name, note, bullets); every other kind is
 // the layout core's primitive list painted as inline SVG. Tones map to the
-// design tokens so a figure follows the theme. Server component; only the
+// design tokens so a figure follows the theme; 'paper' text only ever sits
+// on a cobalt fill, so it takes the on-accent colour. Server component; only the
 // favicon fallback (EntityLogo) is a client island.
 
 const TONE: Record<Tone, string> = {
-  ink: 'var(--ink)', cobalt: 'var(--accent)', cobaltSoft: 'color-mix(in oklab, var(--accent) 45%, transparent)',
-  dim: 'var(--dim)', faint: 'var(--faint-ink)', line: 'var(--line-strong, rgba(15,23,42,0.18))', paper: 'var(--surface)', none: 'none',
+  ink: 'var(--text-1)', cobalt: 'var(--accent)', cobaltSoft: 'color-mix(in srgb, var(--accent) 45%, transparent)',
+  dim: 'var(--text-2)', faint: 'var(--text-3)', line: 'var(--separator-strong)', paper: 'var(--bg-elevated)', none: 'none',
 };
-const FONT = { body: 'var(--font-body)', mono: 'var(--font-mono)', head: 'var(--font-headline)' };
+const FONT = { body: 'var(--font-ui)', mono: 'var(--font-mono)', head: 'var(--font-display)' };
 
 function isInternal(href: string): boolean {
   return href.startsWith('/') && !href.startsWith('//');
@@ -53,7 +54,7 @@ function paint(p: Prim, i: number): ReactNode {
         <SvgLink key={i} href={p.href}>
           <text
             x={p.x} y={p.y} textAnchor={p.anchor ?? 'start'}
-            style={{ fill: TONE[p.fill], fontSize: p.size, fontFamily: FONT[p.font ?? 'body'], fontWeight: p.bold ? 700 : 400, letterSpacing: p.font === 'mono' ? '0.08em' : undefined }}
+            style={{ fill: p.fill === 'paper' ? 'var(--text-on-accent)' : TONE[p.fill], fontSize: p.size, fontFamily: FONT[p.font ?? 'body'], fontWeight: p.bold || p.font === 'head' ? 600 : 400 }}
           >
             {p.text}
           </text>

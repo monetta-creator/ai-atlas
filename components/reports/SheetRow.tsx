@@ -134,7 +134,7 @@ export default function SheetRow({ meta, admin }: { meta: GeneratedReportMeta; a
         >
           {meta.abstract && (
             <p style={{ margin: 0, fontSize: 14, color: 'var(--dim)', lineHeight: 1.55 }}>
-              <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', letterSpacing: '0.06em', textTransform: 'uppercase', marginRight: 8 }}>
+              <span className="text-xs" style={{ color: 'var(--text-2)', fontWeight: 600, marginRight: 8 }}>
                 Bottom line
               </span>
               {meta.abstract}

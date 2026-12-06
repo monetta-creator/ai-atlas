@@ -1,14 +1,15 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { SavedSavantIssue, SavantDepartment, HypothesisReading } from '@/lib/savant/types';
-import { SAVANT_STRAPLINE } from '@/lib/savant/types';
 import { allowlistForSavant } from '@/lib/savant/allowlist';
 import { interleave, type SavantFigure, type FigureSection } from '@/lib/savant/figures-core';
 import Figure from './Figure';
+import SavantMasthead from './SavantMasthead';
 import { enforceCitations, type CitationAllowlist } from '@/lib/citations';
 import { dateLabel } from '@/lib/format';
 
-// The full issue, for an access-key holder or the admin. Renders one
+// The full issue, for an access-key holder or the admin (Native,
+// 2026-12-06: a Mac document under the imprint's header). Renders one
 // SavedSavantIssue with an anchor per SAVANT_TOC key. Every model-written
 // HTML fragment is re-gated at render (belt and braces, same discipline as
 // EditionView's column): the pack's own allowlist, run through
@@ -34,6 +35,12 @@ function Gated({ html, allow, className }: { html: string | null; allow: Citatio
   return <div className={className} dangerouslySetInnerHTML={{ __html: clean }} />;
 }
 
+// The editor's verdict as a word (publish, revise_light ...): sentence case.
+function verdictLabel(v: string): string {
+  const t = v.replace(/_/g, ' ');
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
 const DIRECTION_LABEL: Record<string, string> = {
   strengthened: 'Strengthened', weakened: 'Weakened', unchanged: 'Unchanged', closed: 'Closed',
 };
@@ -51,7 +58,7 @@ function HypothesisRow({ r, allow }: { r: HypothesisReading; allow: CitationAllo
       </div>
       <Gated html={r.html} allow={allow} className="sv-hypo-note" />
       {r.verdict && <p className="sv-hypo-verdict">Verdict: {r.verdict}</p>}
-      <p className="sv-hypo-posed">Posed week of {dateLabel(r.posedWeek) ?? r.posedWeek}</p>
+      <p className="sv-hypo-posed">Posed the week of {dateLabel(r.posedWeek) ?? r.posedWeek}</p>
     </div>
   );
 }
@@ -133,17 +140,7 @@ export default function SavantView({ saved }: { saved: SavedSavantIssue }) {
 
   return (
     <div className="sv-wrap">
-      <div className="sv-masthead" id="masthead">
-        <div>
-          <p className="sv-wordmark">THE AI ATLAS</p>
-          <p className="sv-signature">Savant</p>
-        </div>
-        <div className="sv-mast-right">
-          <p className="sv-issueline">Issue No. {pack.issueNumber} · Week ending {dateLabel(pack.weekEnd)}</p>
-        </div>
-      </div>
-      <p className="sv-strapline">{SAVANT_STRAPLINE}</p>
-      <div className="sv-rule" />
+      <SavantMasthead issueLine={`Issue No. ${pack.issueNumber}, week ending ${dateLabel(pack.weekEnd)}`} />
 
       <section className="sv-section" id="summary">
         <h2 className="sv-h2">Executive summary</h2>
@@ -153,10 +150,10 @@ export default function SavantView({ saved }: { saved: SavedSavantIssue }) {
       </section>
 
       <section className="sv-section" id="lead">
-        <p className="sv-byline">by Savant</p>
+        <p className="sv-byline">By Savant</p>
         <h2 className="sv-lead-title">{narrative.lead.title}</h2>
         <Illustrated html={narrative.lead.html} allow={allow} className="sv-prose sv-lead-prose" figures={figuresFor('lead')} numberOf={figureNumber} />
-        <p className="sv-wordcount">{narrative.lead.wordCount} words</p>
+        <p className="sv-wordcount">{narrative.lead.wordCount.toLocaleString('en-US')} words</p>
       </section>
 
       <section className="sv-section" id="hypotheses">
@@ -254,15 +251,15 @@ export default function SavantView({ saved }: { saved: SavedSavantIssue }) {
       {narrative.editor && (
         <section className="sv-section" id="editor">
           <h2 className="sv-h2">Editor&rsquo;s note</h2>
-          <p className="sv-editor-verdict" data-verdict={narrative.editor.verdict}>{narrative.editor.verdict.replace(/_/g, ' ')}</p>
+          <p className="sv-editor-verdict" data-verdict={narrative.editor.verdict}>{verdictLabel(narrative.editor.verdict)}</p>
           <p className="sv-editor-note">{narrative.editor.note}</p>
           <p className="sv-editor-sig">Signed, {narrative.editor.name}</p>
         </section>
       )}
 
       <p className="sv-colophon">
-        Issue No. {pack.issueNumber} · researched {dateLabel(pack.windowFrom)}&ndash;{dateLabel(pack.windowTo)} · written by
-        Savant ({narrative.models.writer}) · reviewed by {narrative.editor?.name ?? 'the editor'} ({narrative.models.editor}) ·
+        Issue No. {pack.issueNumber}, researched {dateLabel(pack.windowFrom)} to {dateLabel(pack.windowTo)}. Written by
+        Savant ({narrative.models.writer}) and reviewed by {narrative.editor?.name ?? 'the editor'} ({narrative.models.editor}).
         Produced by The AI Atlas.
       </p>
     </div>

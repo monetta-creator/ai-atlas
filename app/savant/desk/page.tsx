@@ -65,7 +65,7 @@ export default async function SavantDeskPage({
         viewer={{ admin: true, portal: true }}
         counts={counts}
       >
-        Week ending {dateLabel(week) ?? week} · {rows.length} notebook rows · {openCount} open hypotheses · {issues.length} issue{issues.length === 1 ? '' : 's'} published
+        Week ending {dateLabel(week) ?? week}: {rows.length} notebook rows, {openCount} open hypotheses, {issues.length} issue{issues.length === 1 ? '' : 's'} published.
       </PageTop>
 
       <div className="sv-desk">
@@ -83,7 +83,7 @@ export default async function SavantDeskPage({
                   <tr key={i.id}>
                     <td>{i.issueNumber ?? '–'}</td>
                     <td>{dateLabel(i.week_end) ?? i.week_end}</td>
-                    <td><Link href={`/savant/${i.week_end}`}>{i.title}</Link>{!i.is_published && <span className="sv-chip" style={{ marginLeft: 8 }}>draft</span>}</td>
+                    <td><Link href={`/savant/${i.week_end}`}>{i.title}</Link>{!i.is_published && <span className="sv-chip" style={{ marginLeft: 8 }}>Draft</span>}</td>
                     <td style={{ whiteSpace: 'nowrap' }}>
                       <Link href={`/savant/${i.week_end}`} className="btn btn--ghost btn--sm">Read</Link>{' '}
                       <a href={`/savant/${i.week_end}/pdf`} className="btn btn--ghost btn--sm">PDF</a>

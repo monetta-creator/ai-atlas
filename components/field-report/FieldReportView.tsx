@@ -9,11 +9,12 @@ import type { SavantFigure } from '@/lib/savant/figures-core';
 import { collectCitedSources } from '@/lib/savant/sources-core';
 import Figure from '@/components/savant/Figure';
 import { dateLabel } from '@/lib/format';
+import { Badge } from '@/components/ui';
 import FieldReportActions from './FieldReportActions';
 
-// The Field Report read view: a paper-white header carrying the topographic
-// contour motif and a deep-green accent (a different mark from Savant's
-// cobalt cover, on purpose: Field Report is its own imprint), the question
+// The Field Report read view: a sunken header card carrying the topographic
+// contour motif in the supports green (a different mark from Savant's script
+// signature, on purpose: Field Report is its own imprint), the question
 // as the headline, a contents list built from the plan's sub-questions
 // (each paired by position with the section the writer built for it), the
 // provenance bar, the summary, every section with a provenance chip per
@@ -31,6 +32,10 @@ function isInternal(href: string): boolean {
 function GoTo({ href, children }: { href: string; children: ReactNode }) {
   if (isInternal(href)) return <Link href={href}>{children}</Link>;
   return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
+}
+
+function sentence(s: string): string {
+  return s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : s;
 }
 
 function ProvChip({ prov }: { prov: Provenance }) {
@@ -138,13 +143,14 @@ export default function FieldReportView({ saved, admin }: { saved: SavedFieldRep
       <div className="frv-cover" id="masthead">
         <svg className="frv-contour" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           {contours.map((line) => (
-            <path key={line.ring} d={line.d} fill="none" stroke="#1f6f4a" strokeWidth={1.2} strokeOpacity={0.12 + line.ring * 0.04} />
+            <path key={line.ring} d={line.d} fill="none" stroke="currentColor" strokeWidth={1.2} strokeOpacity={0.14 + line.ring * 0.05} />
           ))}
         </svg>
         <div className="frv-cover-body">
-          <p className="frv-wordmark">THE AI ATLAS</p>
           <p className="frv-kicker">
-            FIELD REPORT &middot; {pack.size.toUpperCase()} &middot; {dateStr}
+            <Badge tone="supports" icon="flag">Field report</Badge>
+            <Badge tone="neutral">{pack.size === 'full' ? 'Full' : 'Brief'}</Badge>
+            <time dateTime={pack.generatedAt.slice(0, 10)}>{dateStr}</time>
           </p>
           <h1 className="frv-headline">{pack.question}</h1>
           <p className="frv-objective">{pack.plan.objective}</p>
@@ -179,7 +185,7 @@ export default function FieldReportView({ saved, admin }: { saved: SavedFieldRep
       {narrative.editor && (
         <section className="frv-section frv-editor" id="editor">
           <h2 className="frv-h2">Editor&rsquo;s note</h2>
-          <p className="frv-editor-verdict" data-verdict={narrative.editor.verdict}>{narrative.editor.verdict.replace(/_/g, ' ')}</p>
+          <p className="frv-editor-verdict" data-verdict={narrative.editor.verdict}>{sentence(narrative.editor.verdict.replace(/_/g, ' '))}</p>
           <p className="frv-editor-note">{narrative.editor.note}</p>
           <p className="frv-editor-sig">Signed, {narrative.editor.name}</p>
         </section>
@@ -188,7 +194,7 @@ export default function FieldReportView({ saved, admin }: { saved: SavedFieldRep
       <section className="frv-section" id="appendix-a">
         <h2 className="frv-h2">Appendix A: how this report was researched</h2>
         <p className="frv-appendix-stat">
-          {pack.research.rounds} research round{pack.research.rounds === 1 ? '' : 's'} &middot; {pack.research.webSearches} web search{pack.research.webSearches === 1 ? '' : 'es'}
+          {pack.research.rounds} research round{pack.research.rounds === 1 ? '' : 's'} and {pack.research.webSearches} web search{pack.research.webSearches === 1 ? '' : 'es'}.
         </p>
         {digest.length > 0 && (
           <ul className="frv-digest">
@@ -196,16 +202,20 @@ export default function FieldReportView({ saved, admin }: { saved: SavedFieldRep
               <li key={d.label}>
                 <p className="frv-digest-q">{d.label}</p>
                 <p className="frv-digest-n">
-                  {d.searches} search{d.searches === 1 ? '' : 'es'}{d.reads ? ` · ${d.reads} record${d.reads === 1 ? '' : 's'} read` : ''}
+                  {d.searches} search{d.searches === 1 ? '' : 'es'}{d.reads ? `, ${d.reads} record${d.reads === 1 ? '' : 's'} read` : ''}
                 </p>
-                {d.queries.length > 0 && <p className="frv-digest-queries">{d.queries.join(' · ')}</p>}
+                {d.queries.length > 0 && (
+                  <ul className="frv-queries" aria-label="Queries">
+                    {d.queries.map((q, qi) => <li key={qi} className="badge badge--neutral">{q}</li>)}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
         )}
         {pack.research.log.length > 0 && (
           <details className="frv-log">
-            <summary>Every step ({pack.research.log.length})</summary>
+            <summary>Show every step ({pack.research.log.length})</summary>
             <table className="frv-table">
               <thead><tr><th>Round</th><th>Track</th><th>Tool</th><th>Query</th><th>Results</th></tr></thead>
               <tbody>
@@ -233,7 +243,7 @@ export default function FieldReportView({ saved, admin }: { saved: SavedFieldRep
             {cited.map((src) => (
               <li key={src.href}>
                 <GoTo href={src.href}>{src.label}</GoTo>
-                <span className="frv-source-host"> &middot; {src.host}</span>
+                <span className="frv-source-host">{src.host}</span>
               </li>
             ))}
           </ul>
@@ -241,8 +251,8 @@ export default function FieldReportView({ saved, admin }: { saved: SavedFieldRep
       </section>
 
       <p className="frv-colophon">
-        Researched by {pack.models.research} &middot; written by {pack.models.writer}
-        {narrative.editor ? ` · reviewed by ${narrative.editor.name} (${pack.models.editor})` : ''} &middot; Produced by The AI Atlas.
+        Researched by {pack.models.research} and written by {pack.models.writer}
+        {narrative.editor ? `, reviewed by ${narrative.editor.name} (${pack.models.editor})` : ''}. Produced by The AI Atlas.
       </p>
     </div>
   );

@@ -46,7 +46,7 @@ function ModelSelect({
         <optgroup key={tier} label={TIER_LABEL[tier]}>
           {options.filter((m) => m.tier === tier).map((m) => (
             <option key={m.id} value={m.id}>
-              {m.label}{m.tier !== 'anthropic' ? ` · ${m.vendor}` : ''}{rates[m.id] ? '' : ' (no rate card)'}
+              {m.label}{m.tier !== 'anthropic' ? ` (${m.vendor})` : ''}{rates[m.id] ? '' : ' (no rate card)'}
             </option>
           ))}
         </optgroup>
@@ -140,7 +140,7 @@ export default function FieldReportPrefsForm({ prefs, rates }: { prefs: FieldRep
               </div>
             </div>
             <p className="frd-estimate">
-              About {fmtUsd(est)} · about {minMin === maxMin ? `${minMin}` : `${minMin} to ${maxMin}`} min
+              About {fmtUsd(est)}, about {minMin === maxMin ? `${minMin}` : `${minMin} to ${maxMin}`} min
             </p>
           </div>
         );
@@ -182,7 +182,7 @@ export default function FieldReportPrefsForm({ prefs, rates }: { prefs: FieldRep
           disabled={pending}
           style={pending ? { opacity: 0.6, cursor: 'wait' } : undefined}
         >
-          {pending ? 'Saving…' : 'Save preferences'}
+          {pending ? 'Saving…' : 'Save Preferences'}
         </button>
         <SavedTag status={status} />
       </div>

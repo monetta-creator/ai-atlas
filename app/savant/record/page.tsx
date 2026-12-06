@@ -5,7 +5,7 @@ import { getSelfRecord } from '@/lib/data/self-record';
 import { dateLabel, SELF_RECORD_SOURCE_LABEL } from '@/lib/format';
 import { descriptionFor } from '@/lib/page-info';
 import PageTop from '@/components/PageTop';
-import { SAVANT_STRAPLINE } from '@/lib/savant/types';
+import SavantMasthead from '@/components/savant/SavantMasthead';
 
 // The public record behind Savant's cited profile (mig 0076): every filing,
 // press release, news item, paper, patent and regulatory document the
@@ -20,22 +20,15 @@ export const metadata: Metadata = { title: 'Company record · Savant · The AI A
 function LockPlate() {
   return (
     <div className="sv-wrap">
-      <div className="sv-masthead">
-        <div>
-          <p className="sv-wordmark">THE AI ATLAS</p>
-          <p className="sv-signature">Savant</p>
-        </div>
-      </div>
-      <p className="sv-strapline">{SAVANT_STRAPLINE}</p>
-      <div className="sv-rule" />
-      <div className="plate sv-lockplate">
+      <SavantMasthead />
+      <div className="sv-lockplate">
         <p className="sv-lock-head">Read with an access key</p>
         <p className="sv-lock-body">
           The company record names the reader organization directly, so it needs an access key or the admin
           password. Request one, or see what else the Report Portal has published without a key.
         </p>
         <div className="sv-lock-actions">
-          <Link href="/datasets/request" className="btn btn--primary btn--sm">Request an access key</Link>
+          <Link href="/datasets/request" className="btn btn--primary btn--sm">Request an Access Key</Link>
           <Link href="/reports" className="btn btn--quiet btn--sm">Report Portal</Link>
         </div>
       </div>
@@ -97,7 +90,7 @@ export default async function SavantRecordPage({
             <a className="btn btn--sm" href={`${EXPORT_URL}?format=csv&download=1`}>CSV</a>
             <a className="btn btn--sm" href={`${EXPORT_URL}?format=json&download=1`}>JSON</a>
             <Link className="btn btn--quiet btn--sm" href="/datasets/company-record">Dataset</Link>
-            <Link className="btn btn--quiet btn--sm" href="/datasets/briefcase">Context packs</Link>
+            <Link className="btn btn--quiet btn--sm" href="/datasets/briefcase">Context Packs</Link>
           </div>
         }
       />
@@ -153,16 +146,16 @@ export default async function SavantRecordPage({
       )}
 
       <div className="sv-section sr-records">
-        <h2 className="sv-h2">The record · {data.totalRecords}</h2>
+        <h2 className="sv-h2">The record <small>{data.totalRecords.toLocaleString('en-US')} records</small></h2>
         <div className="sr-filters">
-          <Link href={baseHref({ source: null })} data-active={!source}>All sources</Link>
+          <Link href={baseHref({ source: null })} data-active={!source}>All Sources</Link>
           {data.countsBySource.map((c) => (
             <Link key={c.source} href={baseHref({ source: c.source })} data-active={source === c.source}>
               {SELF_RECORD_SOURCE_LABEL[c.source] ?? c.source} ({c.n})
             </Link>
           ))}
           <span className="sr-filter-sep" />
-          <Link href={baseHref({ ai: !aiOnly })} data-active={aiOnly}>AI-related only</Link>
+          <Link href={baseHref({ ai: !aiOnly })} data-active={aiOnly}>AI-Related Only</Link>
         </div>
         {data.records.length === 0 ? (
           <p className="sv-empty">No records match this filter.</p>

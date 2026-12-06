@@ -1,21 +1,56 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import type { RoundupPack, SavedSheet } from '@/lib/types';
 import { gateSheetNarrative } from '@/lib/tearsheet/generate';
 import { gateRoundupNarrative } from '@/lib/research/roundup';
 import ToolingReadView from './ToolingReadView';
-import {
-  SIGNIFICANCE_LABEL, SHEET_KIND_LABEL, SHEET_SECTION_TITLES, directionColor, directionLabel,
-} from '@/lib/format';
+import { Dir, Icon } from '@/components/ui';
+import { SIGNIFICANCE_LABEL, SHEET_KIND_LABEL, SHEET_SECTION_TITLES } from '@/lib/format';
 
-// The public read view of a generated report (the ThesisReportView idiom):
-// header, coverage note, the subject panel, the gated narrative (re-gated here
-// at the render boundary, belt and braces), then the signal record. The PDF
-// carries the full evidence ledger; this view links into the Atlas instead.
-// The weekly roundup (kind 'roundup') is a distinct pack shape (no node/
-// evidence/signals) and renders through its own RoundupReadView below; the
-// four tooling kinds are likewise a distinct shape and render through
-// ToolingReadView, which additionally needs to know whether the current
-// viewer may see a build-vs-buy brief's internal-context block.
+// The public read view of a generated report (Native, 2026-12-06: a Mac
+// document): header, coverage note, the subject card, the gated narrative
+// (re-gated here at the render boundary, belt and braces), the bottom line,
+// then the signal record. The PDF carries the full evidence ledger; this
+// view links into the Atlas instead. The weekly roundup (kind 'roundup') is
+// a distinct pack shape (no node/evidence/signals) and renders through its
+// own RoundupReadView below; the four tooling kinds are likewise a distinct
+// shape and render through ToolingReadView, which additionally needs to know
+// whether the current viewer may see a build-vs-buy brief's internal-context
+// block.
+
+// The document header shared by the three read views.
+export function SheetHead({ kind, draft, title, meta, pdfHref }: { kind: string; draft: boolean; title: string; meta: ReactNode; pdfHref: string }) {
+  return (
+    <header className="rp-doc-head">
+      <p className="rp-doc-kind"><Icon name="doc" size={14} />{kind}{draft && <span className="badge badge--warning">Draft</span>}</p>
+      <h1 className="rp-doc-title">{title}</h1>
+      <p className="rp-doc-meta">{meta}</p>
+      <a href={pdfHref} className="btn btn--primary btn--sm"><Icon name="download" size={14} />Download PDF</a>
+    </header>
+  );
+}
+
+// A gated narrative section.
+export function ProseSection({ id, title, html }: { id?: string; title: string; html: string | null }) {
+  if (!html) return null;
+  return (
+    <section id={id} className="rp-doc-section">
+      <h2>{title}</h2>
+      <div className="report-prose" dangerouslySetInnerHTML={{ __html: html }} />
+    </section>
+  );
+}
+
+export function BottomLine({ html }: { html: string | null }) {
+  if (!html) return null;
+  return (
+    <div id="bottomLine" className="rp-bottomline">
+      <p className="rp-bottomline-label"><Icon name="flag" size={14} />The bottom line</p>
+      <div className="report-prose" dangerouslySetInnerHTML={{ __html: html }} />
+    </div>
+  );
+}
+
 export default function SheetReadView({
   saved, viewer,
 }: {
@@ -33,103 +68,60 @@ export default function SheetReadView({
   const titles = SHEET_SECTION_TITLES[pack.kind];
   const n = gateSheetNarrative(saved.narrative, pack);
   const scope = saved.scope_from || saved.scope_to
-    ? `Scope: ${saved.scope_from ?? 'start'} to ${saved.scope_to ?? 'now'}`
+    ? `Scope: ${saved.scope_from ?? 'the start'} to ${saved.scope_to ?? 'now'}`
     : 'Scope: the full corpus';
 
-  const corpusNote = pack.stats.corpusNote;
-
   return (
-    <article>
-      <header className="pagehead" style={{ paddingBottom: 24 }}>
-        <div className="section-label">
-          {SHEET_KIND_LABEL[pack.kind]}{saved.is_published ? '' : ' · draft'}
-        </div>
-        <h1 style={{ marginBottom: 12 }}>{saved.title}</h1>
-        <p className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', margin: 0 }}>
-          {scope} · Generated {saved.generated_at.slice(0, 10)}
-        </p>
-        <p style={{ marginTop: 14 }}>
-          <a href={`/reports/sheet/${saved.id}/pdf`} className="btn btn--primary btn--sm">Download the PDF</a>
-        </p>
-      </header>
+    <article className="rp-doc">
+      <SheetHead
+        kind={SHEET_KIND_LABEL[pack.kind]}
+        draft={!saved.is_published}
+        title={saved.title}
+        meta={`${scope}. Generated ${saved.generated_at.slice(0, 10)}.`}
+        pdfHref={`/reports/sheet/${saved.id}/pdf`}
+      />
 
-      <p className="text-sm" style={{ color: 'var(--dim)', lineHeight: 1.6 }}>{corpusNote}</p>
+      <p className="rp-doc-note">{pack.stats.corpusNote}</p>
 
       {(pack.kind === 'claim' || pack.kind === 'bridge') && (
-        <div className="plate" style={{ margin: '14px 0' }}>
-          <div className="lbl" style={{ color: 'var(--accent)', marginBottom: 4 }}>
-            {pack.kind === 'bridge' ? `Bridge-claim ${pack.node.code}` : `Claim ${pack.node.code}`}
-          </div>
-          <p style={{ fontWeight: 600, fontSize: 16, margin: 0 }}>
-            <Link href={pack.node.href} className="hover:underline" style={{ color: 'var(--ink)' }}>
-              {pack.node.statement}
-            </Link>
-          </p>
+        <div className="rp-subject-card">
+          <p className="rp-subject-label">{pack.kind === 'bridge' ? `Bridge-claim ${pack.node.code}` : `Claim ${pack.node.code}`}</p>
+          <p className="rp-subject-statement"><Link href={pack.node.href}>{pack.node.statement}</Link></p>
           {pack.node.test && (
             <>
-              <div className="lbl" style={{ color: 'var(--accent)', margin: '10px 0 4px' }}>Would falsify it</div>
-              <p className="text-sm" style={{ color: 'var(--dim)', margin: 0 }}>{pack.node.test}</p>
+              <p className="rp-subject-label">Would falsify it</p>
+              <p className="rp-subject-test">{pack.node.test}</p>
             </>
           )}
         </div>
       )}
 
-      {n.reading && (
-        <section id="reading" style={{ marginTop: 20 }}>
-          <div className="section-label">{titles.reading}</div>
-          <div className="report-prose" dangerouslySetInnerHTML={{ __html: n.reading }} />
-        </section>
-      )}
-      {n.connections && (
-        <section id="connections" style={{ marginTop: 20 }}>
-          <div className="section-label">{titles.connections}</div>
-          <div className="report-prose" dangerouslySetInnerHTML={{ __html: n.connections }} />
-        </section>
-      )}
-      {n.watch && (
-        <section id="watch" style={{ marginTop: 20 }}>
-          <div className="section-label">{titles.watch}</div>
-          <div className="report-prose" dangerouslySetInnerHTML={{ __html: n.watch }} />
-        </section>
-      )}
-      {n.bottomLine && (
-        <div id="bottomLine" style={{ borderLeft: '3px solid var(--accent)', paddingLeft: 16, margin: '20px 0' }}>
-          <div className="report-prose" dangerouslySetInnerHTML={{ __html: n.bottomLine }} />
-        </div>
-      )}
+      <ProseSection id="reading" title={titles.reading} html={n.reading} />
+      <ProseSection id="connections" title={titles.connections} html={n.connections} />
+      <ProseSection id="watch" title={titles.watch} html={n.watch} />
+      <BottomLine html={n.bottomLine} />
 
       {pack.signals.length > 0 && (
-        <section style={{ marginTop: 24 }}>
-          <div className="section-label">Signal record · {pack.signals.length}</div>
-          <div className="flex flex-col gap-1">
+        <section className="rp-doc-section">
+          <h2>Signal record <small>{pack.signals.length} signals</small></h2>
+          <ul className="rp-rows">
             {pack.signals.map((sig) => (
-              <div key={sig.id} className="flex items-baseline gap-2 text-sm flex-wrap"
-                style={{ borderBottom: '1px solid var(--line)', padding: '7px 0' }}>
-                <span className="text-xs" style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)', minWidth: 74 }}>
-                  {sig.published_at ?? 'undated'}
+              <li key={sig.id} className="rp-row">
+                <span className="rp-row-date">{sig.published_at ?? 'Undated'}</span>
+                <span className="rp-row-main">
+                  <Link href={`/signals/${sig.id}`} className="rp-row-title"><span className="rp-tag">{sig.tag}</span>{sig.title}</Link>
                 </span>
-                <span className="text-xs" style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)', minWidth: 28 }}>
-                  {sig.tag}
+                <span className="rp-row-end">
+                  <span>{SIGNIFICANCE_LABEL[sig.significance]}</span>
+                  {sig.direction && <Dir direction={sig.direction} />}
                 </span>
-                <Link href={`/signals/${sig.id}`} className="hover:underline" style={{ color: 'var(--ink)', flex: 1, minWidth: 220 }}>
-                  {sig.title}
-                </Link>
-                <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>
-                  {SIGNIFICANCE_LABEL[sig.significance]}
-                  {sig.direction && (
-                    <>
-                      {' · '}
-                      <span className={directionColor(sig.direction)}>{directionLabel(sig.direction)}</span>
-                    </>
-                  )}
-                </span>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )}
 
-      <p className="text-xs" style={{ color: 'var(--faint-ink)', marginTop: 28, lineHeight: 1.6 }}>
+      <p className="rp-doc-foot">
         The data half of this report is computed from the Atlas database; the narrative half is
         model-drafted over that frozen pack and passed through a citation gate, so every link
         resolves to a tracked record. The PDF carries the full evidence ledger.
@@ -148,113 +140,78 @@ function RoundupReadView({ saved, pack }: { saved: SavedSheet; pack: RoundupPack
   const st = pack.stats;
 
   return (
-    <article>
-      <header className="pagehead" style={{ paddingBottom: 24 }}>
-        <div className="section-label">
-          {SHEET_KIND_LABEL.roundup}{saved.is_published ? '' : ' · draft'}
-        </div>
-        <h1 style={{ marginBottom: 12 }}>{saved.title}</h1>
-        <p className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', margin: 0 }}>
-          Week of {pack.scopeFrom} to {pack.scopeTo} · Generated {saved.generated_at.slice(0, 10)}
-        </p>
-        <p style={{ marginTop: 14 }}>
-          <a href={`/reports/sheet/${saved.id}/pdf`} className="btn btn--primary btn--sm">Download the PDF</a>
-        </p>
-      </header>
+    <article className="rp-doc">
+      <SheetHead
+        kind={SHEET_KIND_LABEL.roundup}
+        draft={!saved.is_published}
+        title={saved.title}
+        meta={`Week of ${pack.scopeFrom} to ${pack.scopeTo}. Generated ${saved.generated_at.slice(0, 10)}.`}
+        pdfHref={`/reports/sheet/${saved.id}/pdf`}
+      />
 
-      <p className="text-sm" style={{ color: 'var(--dim)', lineHeight: 1.6 }}>
+      <p className="rp-doc-note">
         {st.papersTracked} tracked and {st.papersNoted} noted this week ({st.findings} with an
         extracted finding), {st.threadsUpdated} thread{st.threadsUpdated === 1 ? '' : 's'} refreshed,
         {' '}{st.risingRejects} rising reject{st.risingRejects === 1 ? '' : 's'} on watch.
       </p>
 
-      {n.reading && (
-        <section id="reading" style={{ marginTop: 20 }}>
-          <div className="section-label">{titles.reading}</div>
-          <div className="report-prose" dangerouslySetInnerHTML={{ __html: n.reading }} />
-        </section>
-      )}
-      {n.connections && (
-        <section id="connections" style={{ marginTop: 20 }}>
-          <div className="section-label">{titles.connections}</div>
-          <div className="report-prose" dangerouslySetInnerHTML={{ __html: n.connections }} />
-        </section>
-      )}
-      {n.watch && (
-        <section id="watch" style={{ marginTop: 20 }}>
-          <div className="section-label">{titles.watch}</div>
-          <div className="report-prose" dangerouslySetInnerHTML={{ __html: n.watch }} />
-        </section>
-      )}
-      {n.bottomLine && (
-        <div id="bottomLine" style={{ borderLeft: '3px solid var(--accent)', paddingLeft: 16, margin: '20px 0' }}>
-          <div className="report-prose" dangerouslySetInnerHTML={{ __html: n.bottomLine }} />
-        </div>
-      )}
+      <ProseSection id="reading" title={titles.reading} html={n.reading} />
+      <ProseSection id="connections" title={titles.connections} html={n.connections} />
+      <ProseSection id="watch" title={titles.watch} html={n.watch} />
+      <BottomLine html={n.bottomLine} />
 
       {pack.papers.length > 0 && (
-        <section style={{ marginTop: 24 }}>
-          <div className="section-label">Papers this week · {pack.papers.length}</div>
-          <div className="flex flex-col gap-1">
+        <section className="rp-doc-section">
+          <h2>Papers this week <small>{pack.papers.length} papers</small></h2>
+          <ul className="rp-rows">
             {pack.papers.map((p) => (
-              <div key={p.id} className="flex flex-col gap-1"
-                style={{ borderBottom: '1px solid var(--line)', padding: '7px 0' }}>
-                <div className="flex items-baseline gap-2 text-sm flex-wrap">
-                  <span className="text-xs" style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)', minWidth: 74 }}>
-                    {p.published_on ?? 'undated'}
-                  </span>
-                  <Link href={`/research/${p.id}`} className="hover:underline" style={{ color: 'var(--ink)', flex: 1, minWidth: 220 }}>
-                    {p.title}
-                  </Link>
-                  <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>
-                    {p.review_status}
-                  </span>
-                </div>
-                {p.headline_claim && (
-                  <div className="text-xs" style={{ color: 'var(--dim)' }}>{p.headline_claim}</div>
-                )}
-              </div>
+              <li key={p.id} className="rp-row">
+                <span className="rp-row-date">{p.published_on ?? 'Undated'}</span>
+                <span className="rp-row-main">
+                  <Link href={`/research/${p.id}`} className="rp-row-title">{p.title}</Link>
+                  {p.headline_claim && <span className="rp-row-sub">{p.headline_claim}</span>}
+                </span>
+                <span className="rp-row-end"><span className="badge">{p.review_status}</span></span>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )}
 
       {pack.threads.length > 0 && (
-        <section style={{ marginTop: 24 }}>
-          <div className="section-label">Threads updated · {pack.threads.length}</div>
-          <div className="flex flex-col gap-1">
+        <section className="rp-doc-section">
+          <h2>Threads updated <small>{pack.threads.length} threads</small></h2>
+          <ul className="rp-rows">
             {pack.threads.map((t) => (
-              <div key={t.slug} className="text-sm" style={{ borderBottom: '1px solid var(--line)', padding: '7px 0' }}>
-                <Link href={`/research/threads/${t.slug}`} className="hover:underline" style={{ color: 'var(--ink)' }}>
-                  {t.title}
-                </Link>
-                {t.synthesis_excerpt && (
-                  <div className="text-xs" style={{ color: 'var(--dim)', marginTop: 2 }}>{t.synthesis_excerpt}</div>
-                )}
-              </div>
+              <li key={t.slug} className="rp-row" style={{ gridTemplateColumns: 'minmax(0, 1fr)' }}>
+                <span className="rp-row-main">
+                  <Link href={`/research/threads/${t.slug}`} className="rp-row-title">{t.title}</Link>
+                  {t.synthesis_excerpt && <span className="rp-row-sub">{t.synthesis_excerpt}</span>}
+                </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )}
 
       {pack.risingRejects.length > 0 && (
-        <section style={{ marginTop: 24 }}>
-          <div className="section-label">Rising rejects · {pack.risingRejects.length}</div>
-          <div className="flex flex-col gap-1">
+        <section className="rp-doc-section">
+          <h2>Rising rejects <small>{pack.risingRejects.length} papers</small></h2>
+          <ul className="rp-rows">
             {pack.risingRejects.map((r) => (
-              <div key={r.id} className="flex items-baseline gap-2 text-sm flex-wrap"
-                style={{ borderBottom: '1px solid var(--line)', padding: '5px 0' }}>
-                <span style={{ color: 'var(--ink)', flex: 1, minWidth: 220 }}>{r.title}</span>
-                <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>
-                  {r.citation_count}× · {r.review_status}
+              <li key={r.id} className="rp-row" style={{ gridTemplateColumns: 'minmax(0, 1fr) auto' }}>
+                <span className="rp-row-main"><span className="rp-row-title">{r.title}</span></span>
+                <span className="rp-row-end">
+                  <span>{r.citation_count} citations</span>
+                  <span className="badge">{r.review_status}</span>
                 </span>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )}
 
-      <p className="text-xs" style={{ color: 'var(--faint-ink)', marginTop: 28, lineHeight: 1.6 }}>
+      <p className="rp-doc-foot">
         The data half of this roundup is computed from the Atlas database; the narrative half is
         model-drafted over that frozen weekly pack and passed through a citation gate, so every link
         resolves to a tracked record. The roundup publishes automatically on generation.

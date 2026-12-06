@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { SAVANT_TOC, SAVANT_STRAPLINE } from '@/lib/savant/types';
+import { SAVANT_TOC } from '@/lib/savant/types';
+import SavantMasthead from './SavantMasthead';
 
 // What a guest sees for a real issue: the masthead, the strapline, the
 // issue's own title, and the fixed table of contents as a numbered list.
@@ -10,14 +11,7 @@ import { SAVANT_TOC, SAVANT_STRAPLINE } from '@/lib/savant/types';
 export default function SavantTeaser({ title }: { title: string }) {
   return (
     <div className="sv-wrap">
-      <div className="sv-masthead">
-        <div>
-          <p className="sv-wordmark">THE AI ATLAS</p>
-          <p className="sv-signature">Savant</p>
-        </div>
-      </div>
-      <p className="sv-strapline">{SAVANT_STRAPLINE}</p>
-      <div className="sv-rule" />
+      <SavantMasthead />
 
       <h1 className="sv-teaser-title">{title}</h1>
 
@@ -28,14 +22,14 @@ export default function SavantTeaser({ title }: { title: string }) {
         ))}
       </ol>
 
-      <div className="plate sv-lockplate">
+      <div className="sv-lockplate">
         <p className="sv-lock-head">Read with an access key</p>
         <p className="sv-lock-body">
           Savant names the reader organization and its industry peers, so the full issue needs an access key or the
           admin password. Request one, or see what else the Report Portal has published without a key.
         </p>
         <div className="sv-lock-actions">
-          <Link href="/datasets/request" className="btn btn--primary btn--sm">Request an access key</Link>
+          <Link href="/datasets/request" className="btn btn--primary btn--sm">Request an Access Key</Link>
           <Link href="/reports" className="btn btn--quiet btn--sm">Report Portal</Link>
         </div>
       </div>

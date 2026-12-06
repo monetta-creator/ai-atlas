@@ -52,8 +52,8 @@ export default async function FieldReportDeskPage() {
         viewer={{ admin: true, portal: true }}
         counts={counts}
       >
-        {prefs.enabled ? 'Enabled' : 'Disabled'} &middot; today: {fmtUsd(spend.total)} total, {fmtUsd(spend.allKeys)} across keys
-        (cap {fmtUsd(prefs.allKeysDailyUsd)})
+        {prefs.enabled ? 'Enabled' : 'Disabled'}. Today: {fmtUsd(spend.total)} total, {fmtUsd(spend.allKeys)} across keys
+        (cap {fmtUsd(prefs.allKeysDailyUsd)}).
       </PageTop>
 
       <div className="sv-desk frd-desk">
@@ -65,7 +65,7 @@ export default async function FieldReportDeskPage() {
         <section className="sv-section">
           <h2 className="sv-h2">Recent runs</h2>
           {runs.length === 0 ? (
-            <p className="sv-empty">No runs yet. Start one from /ask with Field Report on.</p>
+            <p className="sv-empty">No runs yet. Start one from the Atlas chat with Field Report on.</p>
           ) : (
             <table className="sv-table">
               <thead>
@@ -90,7 +90,7 @@ export default async function FieldReportDeskPage() {
                     <td>{r.title}</td>
                     <td style={{ whiteSpace: 'nowrap' }}>
                       {r.status === 'done' && r.reportId ? (
-                        <Link href={`/field-reports/${r.reportId}`} className="btn btn--ghost btn--sm">Read</Link>
+                        <Link href={`/field-reports/${r.reportId}`} className="btn btn--sm">Read</Link>
                       ) : '–'}
                     </td>
                   </tr>

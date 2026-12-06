@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -56,19 +57,22 @@ export default async function BlotterDay({ params }: { params: Promise<{ day: st
           viewer={{ admin, portal: admin }}
           action={<EditionPdfButton day={day} />}
         >
-          <span className="flex items-center gap-3 flex-wrap">
+          <nav className="ed-daynav" aria-label="Other editions">
             {prev ? (
-              <Link href={`/blotter/${prev.day}`}>&larr; {dateLabel(prev.day)}</Link>
+              <Link href={`/blotter/${prev.day}`} className="btn btn--sm">
+                <Icon name="chevLeft" size={14} />{dateLabel(prev.day)}
+              </Link>
             ) : (
-              <span style={{ color: 'var(--faint-ink)' }}>&larr; earlier</span>
+              <span className="btn btn--sm is-off" aria-disabled="true"><Icon name="chevLeft" size={14} />Earlier</span>
             )}
-            <span style={{ color: 'var(--faint-ink)' }}>·</span>
             {next ? (
-              <Link href={`/blotter/${next.day}`}>{dateLabel(next.day)} &rarr;</Link>
+              <Link href={`/blotter/${next.day}`} className="btn btn--sm">
+                {dateLabel(next.day)}<Icon name="chevRight" size={14} />
+              </Link>
             ) : (
-              <span style={{ color: 'var(--faint-ink)' }}>later &rarr;</span>
+              <span className="btn btn--sm is-off" aria-disabled="true">Later<Icon name="chevRight" size={14} /></span>
             )}
-          </span>
+          </nav>
         </PageTop>
 
         <EditionView edition={edition} admin={admin} />

@@ -1,379 +1,210 @@
 /* ============================================================
-   REPORT PORTAL (.rp-*) — /reports cover grid.
-   The cover is a CSS miniature of the PDF cover (lib/pdf/shell.tsx
-   PdfCover): paper-white in both themes because it previews a PDF.
+   AI ATLAS · REPORTS (.rp-*, .report-*)  (Native, 2026-12-06)
+   The Report Portal (/reports) as a calm grid of report cards
+   (components/reports/ReportTile.tsx, also /savant/archive), the read
+   views of generated sheets and period reports as Mac documents, the
+   shared report prose, the admin editor, the callouts, and the browser
+   print layout. The legacy cover miniature (.rp-cover*) remains only for
+   the frozen lobby widget and is kept quiet here.
    ============================================================ */
 
-.rp-wrap { max-width: 1360px; }
-
-.rp-console {
-  margin-bottom: 34px;
-  background: var(--surface);
-  border: 1px solid var(--frame);
-  padding: 16px 20px;
-}
+/* ---- portal frame ---- */
+.rp-wrap { max-width: 1240px; }
+.rp-console { margin-bottom: var(--space-6); padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); background: var(--bg-sunken); }
 .rp-console > summary {
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--dim);
-  list-style: none;
+  display: flex; align-items: center; gap: var(--space-2); cursor: pointer; list-style: none;
+  font-family: var(--font-ui); font-size: var(--text-13); font-weight: var(--weight-semibold); color: var(--text-1);
 }
 .rp-console > summary::-webkit-details-marker { display: none; }
-.rp-console > summary::before {
-  content: '▸';
-  display: inline-block;
-  margin-right: 8px;
-  color: var(--faint-ink);
-  transition: transform .15s var(--ease-soft);
-}
+.rp-console > summary::before { content: '›'; display: inline-block; width: 12px; color: var(--text-3); font-size: var(--text-15); transition: transform var(--dur-1) var(--ease-out); }
 .rp-console[open] > summary::before { transform: rotate(90deg); }
-.rp-console[open] > summary { margin-bottom: 16px; }
+.rp-console[open] > summary { margin-bottom: var(--space-4); }
 
-.rp-toolbar {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-  margin-bottom: 18px;
-}
-.rp-toolbar .input { max-width: 320px; }
+.rp-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: var(--space-5); }
+.rp-toolbar .input { max-width: 280px; margin-right: 6px; }
+.rp-count { margin-left: auto; font-family: var(--font-ui); font-size: var(--text-12); color: var(--text-3); font-variant-numeric: tabular-nums; }
 
-.rp-count {
-  font-family: var(--font-mono); font-size: 12px; color: var(--faint-ink);
-  margin-left: auto;
-}
-
-.rp-grid {
-  display: grid;
-  gap: 22px 18px;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-@media (max-width: 1279px) { .rp-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 1023px) { .rp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 767px)  { .rp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 479px)  { .rp-grid { grid-template-columns: 1fr; } }
-
-.rp-card {
-  display: flex; flex-direction: column; gap: 10px;
-}
-
-.rp-cover-link {
-  display: block;
-  transition: transform .2s var(--ease-soft), box-shadow .2s var(--ease-soft);
-}
-.rp-cover-link:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 40px -22px color-mix(in oklab, var(--ink) 60%, transparent);
-}
-
-/* The cover itself: fixed paper-white palette in BOTH themes (it previews a
-   PDF page, not a themed UI surface). Sized with container queries so every
-   card in the grid scales its cover type together as columns reflow. */
-/* .rp-cover is the size container; the cqw units live on .rp-cover-page and
-   its children (an element cannot resolve cqw against itself: on the
-   container they fall back to the viewport and blow the layout). */
-.rp-cover {
-  position: relative;
-  aspect-ratio: 1 / 1.414;
-  container-type: inline-size;
-  background: #fff;
-  color: #0f172a;
-  border: 1px solid var(--frame);
-  overflow: hidden;
-  box-shadow: 0 1px 0 rgba(15, 23, 42, .06);
-}
-.rp-cover-page {
-  position: absolute; inset: 0;
-  padding: 14cqw 9cqw 9cqw;
-  display: flex;
-  flex-direction: column;
-  gap: 2.5cqw;
-}
-.rp-cover-wordmark {
-  font-family: var(--font-headline); font-size: 6cqw; letter-spacing: .18em;
-}
-.rp-cover-rule i { display: block; background: #0f172a; }
-.rp-cover-rule i:first-child { height: 1.2cqw; }
-.rp-cover-rule i:last-child { height: .4cqw; margin-top: .9cqw; }
-.rp-cover-kicker {
-  font-family: var(--font-mono); font-size: 3.6cqw; letter-spacing: .14em;
-  text-transform: uppercase; color: #2d5bff; margin-top: 4cqw;
-}
-.rp-cover-title {
-  font-family: var(--font-headline); font-size: 11cqw; line-height: 1.02; letter-spacing: -.005em;
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden;
-  text-wrap: balance;
-}
-.rp-cover-subject {
-  font-size: 4.4cqw; line-height: 1.35; color: #5b6675;
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
-}
-.rp-cover-meta {
-  font-family: var(--font-mono); font-size: 3.1cqw; color: #677282; line-height: 1.5; margin-top: 2cqw;
-}
-.rp-cover-foot {
-  position: absolute; left: 9cqw; right: 9cqw; bottom: 7cqw;
-  font-size: 2.9cqw; line-height: 1.45; color: #677282;
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
-}
-.rp-cover-ribbon {
-  position: absolute; top: 9cqw; right: -16cqw; transform: rotate(35deg);
-  background: #b23d19; color: #fff;
-  font-family: var(--font-mono); font-size: 3.4cqw; letter-spacing: .18em; text-transform: uppercase;
-  padding: .8cqw 18cqw;
-}
-/* ---- Savant: the cobalt cover of the weekly issue (lib/pdf/savant-doc.tsx) ---- */
-.rp-cover--savant {
-  background: #2d5bff; color: #fff; border-color: #2d5bff;
-  background-image: radial-gradient(rgba(255,255,255,.22) .55cqw, transparent .6cqw);
-  background-size: 4cqw 4cqw; background-position: 38cqw 6cqw;
-}
-.rp-sv { padding: 10cqw 9cqw 0; gap: 0; }
-.rp-sv-arc {
-  position: absolute; border-radius: 50%; border: .25cqw solid rgba(255,255,255,.3); pointer-events: none;
-}
-.rp-sv-arc-1 { width: 108cqw; height: 108cqw; right: -46cqw; top: -34cqw; }
-.rp-sv-arc-2 { width: 82cqw; height: 82cqw; right: -33cqw; top: -21cqw; border-color: rgba(255,255,255,.24); }
-.rp-sv-arc-3 { width: 56cqw; height: 56cqw; right: -20cqw; top: -8cqw; background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.36); }
-.rp-sv-wordmark { position: relative; font-family: var(--font-headline); font-size: 4.2cqw; letter-spacing: .2em; }
-.rp-sv-signature { position: relative; font-size: 18cqw; line-height: 1; margin-top: .5cqw; }
-.rp-sv-strap { position: relative; font-size: 3.2cqw; line-height: 1.45; color: rgba(255,255,255,.78); max-width: 58cqw; margin-top: .5cqw; }
-.rp-sv-issue { position: absolute; left: 9cqw; right: 9cqw; top: 46cqw; display: flex; flex-direction: column; }
-.rp-sv-kicker { font-family: var(--font-mono); font-size: 2.7cqw; letter-spacing: .22em; color: rgba(255,255,255,.8); }
-.rp-sv-kicker::before { content: ""; display: block; width: 6cqw; height: .8cqw; background: #fff; margin-bottom: 1.6cqw; }
-.rp-sv-no { font-family: var(--font-headline); font-size: 24cqw; line-height: 1; letter-spacing: -.01em; margin-top: 1cqw; }
-.rp-sv-week { font-family: var(--font-headline); font-size: 7.4cqw; line-height: 1.15; margin-top: 1.5cqw; }
-.rp-sv-lead { position: absolute; left: 9cqw; right: 9cqw; top: 92cqw; border-top: .25cqw solid rgba(255,255,255,.45); padding-top: 2.4cqw; display: flex; flex-direction: column; }
-.rp-sv-lead .rp-sv-kicker::before { display: none; }
-.rp-sv-title {
-  font-family: var(--font-headline); font-size: 6.2cqw; line-height: 1.16; margin-top: 1.2cqw;
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; text-wrap: balance;
-}
-.rp-sv-band {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 14cqw; background: #1a3fd1;
-  padding: 3cqw 9cqw 0; font-size: 2.7cqw; line-height: 1.5; color: rgba(255,255,255,.78);
-}
-.rp-cover--savant .rp-cover-ribbon { top: 9cqw; }
-
-/* ---- Decks: a landscape 16:9 title slide on a dark stage frame ---- */
-.rp-cover--deck {
-  aspect-ratio: 16 / 9;
-  background: #0b1120;            /* the deck stage's dark chrome */
-  border-color: #0b1120;
-  padding: 12px;                  /* px, never cqw, on the container element itself */
-}
-.rp-deck-slide {
-  position: relative; inset: auto;
-  height: 100%; background: #ffffff; color: #0f172a;
-  padding: 7cqw 7cqw 5.5cqw; gap: 2cqw;
-  display: flex; flex-direction: column; justify-content: center;
-}
-.rp-deck-kicker {
-  font-family: var(--font-mono); font-size: 2.6cqw; letter-spacing: .16em; text-transform: uppercase; color: #2d5bff;
-}
-.rp-deck-title {
-  font-family: var(--font-headline); font-size: 7.2cqw; line-height: 1.04; letter-spacing: -.005em;
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; text-wrap: balance;
-}
-.rp-deck-subtitle {
-  font-size: 2.7cqw; line-height: 1.4; color: #5b6675; max-width: 82%;
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
-}
-.rp-deck-foot {
-  position: absolute; left: 7cqw; right: 7cqw; bottom: 4cqw;
-  display: flex; justify-content: space-between; gap: 2cqw;
-  font-family: var(--font-mono); font-size: 2.2cqw; letter-spacing: .12em; color: #677282;
-}
-.rp-deck-foot span:first-child { font-family: var(--font-headline); letter-spacing: .18em; color: #0f172a; }
-/* The company intel deck: a portrait card like its neighbors, holding the
-   deck's dark 16:9 title slide on a stack, so it reads as a deck without
-   breaking the grid's row rhythm. */
-.rp-cover--intel { background: #0b1120; color: #fff; border-color: #0b1120; }
-.rp-intel { padding: 0; gap: 0; }
-.rp-intel-tag {
-  position: absolute; top: 0; left: 0; background: #2d5bff; color: #fff;
-  font-family: var(--font-mono); font-size: 2.6cqw; letter-spacing: .16em; text-transform: uppercase;
-  padding: 1.2cqw 2.6cqw 1.4cqw;
-}
-.rp-intel-stack { position: absolute; left: 8cqw; right: 11cqw; top: 34cqw; aspect-ratio: 16 / 9; }
-.rp-intel-ghost { position: absolute; inset: 0; border-radius: .6cqw; background: #182238; border: .25cqw solid rgba(255,255,255,.08); }
-.rp-intel-ghost-1 { transform: translate(3.2cqw, 3.2cqw); }
-.rp-intel-ghost-2 { transform: translate(6.4cqw, 6.4cqw); opacity: .55; }
-.rp-intel-slide {
-  position: absolute; inset: 0; border-radius: .6cqw; background: #111a2c; border: .25cqw solid rgba(255,255,255,.14);
-  padding: 4.5cqw 5cqw; display: flex; flex-direction: column; overflow: hidden;
-}
-.rp-intel-kicker { font-family: var(--font-mono); font-size: 2.5cqw; letter-spacing: .16em; text-transform: uppercase; color: #9fb3ff; }
-.rp-intel-date { font-family: var(--font-headline); font-size: 9.5cqw; line-height: 1; letter-spacing: -.01em; margin-top: 1.2cqw; }
-.rp-intel-title {
-  font-size: 3cqw; line-height: 1.4; color: rgba(255,255,255,.8); margin-top: 1.6cqw;
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
-}
-.rp-intel-chips { display: flex; flex-wrap: wrap; gap: 1.2cqw; margin-top: auto; padding-top: 2cqw; }
-.rp-intel-chips span {
-  font-family: var(--font-mono); font-size: 2.1cqw; letter-spacing: .1em; text-transform: uppercase;
-  color: #fff; border: .2cqw solid rgba(255,255,255,.35); border-radius: 999px; padding: .5cqw 1.7cqw; white-space: nowrap;
-}
-.rp-intel-foot {
-  position: absolute; left: 8cqw; right: 8cqw; bottom: 7cqw;
-  display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw;
-  border-top: .25cqw solid rgba(255,255,255,.14); padding-top: 3cqw;
-  font-family: var(--font-mono); font-size: 2.4cqw; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.55);
-  white-space: nowrap;
-}
-.rp-intel-foot span:first-child { font-family: var(--font-headline); font-size: 3.8cqw; letter-spacing: .18em; color: #fff; }
-
-.rp-deck-tag { background: #2d5bff; color: #fff; }
-.rp-deck-tag {
-  position: absolute; top: 0; left: 0;
-  background: #0b1120; color: rgba(255,255,255,.85);
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
-  padding: 4px 8px 5px;
-}
-.rp-card[data-kind="deck"] .rp-kicker { color: var(--accent); }
-
-/* A light per-kind tint on the kicker/rule; cheap, not load-bearing. */
-.rp-cover[data-kind^="tooling_"] .rp-cover-kicker { color: #007164; }
-.rp-cover[data-kind="roundup"] .rp-cover-kicker { color: #9b5100; }
-
-/* ---- Field Report: paper-white like the default card, plus its deep-green
-   topographic watermark (the same deterministic generator the read view and
-   the PDF cover draw from, keyed on the report id). ---- */
-.rp-field-contour { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.rp-cover--field .rp-cover-wordmark,
-.rp-cover--field .rp-cover-title,
-.rp-cover--field .rp-cover-subject,
-.rp-cover--field .rp-cover-meta,
-.rp-cover--field .rp-cover-foot,
-.rp-cover--field .rp-cover-rule,
-.rp-cover--field .rp-cover-kicker { position: relative; z-index: 1; }
-.rp-field-rule { background: #1f6f4a !important; }
-.rp-field-kicker { color: #1f6f4a; }
-
-.rp-info { display: flex; flex-direction: column; gap: 4px; }
-.rp-kicker {
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--faint-ink);
-}
+/* ---- the grid of report cards ---- */
+.rp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-3); }
+.rp-card { min-width: 0; display: flex; flex-direction: column; border-radius: var(--radius-lg); background: var(--bg-sunken); transition: background-color var(--dur-1) var(--ease-out), box-shadow var(--dur-2) var(--ease-out); }
+.rp-card:hover { box-shadow: var(--shadow-2); background: var(--bg-elevated); }
+.rp-card-main { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: var(--space-4) var(--space-4) var(--space-2); color: var(--text-1); text-decoration: none; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.rp-card-main:hover { text-decoration: none; }
+.rp-card-top { display: flex; align-items: center; gap: var(--space-2); margin-bottom: 4px; min-width: 0; }
+.rp-tile { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 9px; background: var(--fill-2); color: var(--text-2); }
+.rp-tile[data-tone="accent"] { background: var(--accent-soft); color: var(--accent-text); }
+.rp-tile[data-tone="green"] { background: color-mix(in srgb, var(--supports) 14%, transparent); color: var(--supports-text); }
+.rp-tile[data-tone="violet"] { background: color-mix(in srgb, var(--siglens-market) 14%, transparent); color: var(--siglens-market-text); }
+.rp-tile[data-tone="teal"] { background: color-mix(in srgb, var(--siglens-capability) 16%, transparent); color: var(--siglens-capability-text); }
+.rp-kind { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-ui); font-size: var(--text-12); font-weight: var(--weight-semibold); color: var(--text-2); }
 .rp-title {
-  font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--ink);
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  font-family: var(--font-display); font-size: var(--text-15); line-height: 21px; font-weight: var(--weight-semibold); letter-spacing: -0.01em; color: var(--text-1);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
 }
-.rp-title:hover { text-decoration: underline; }
-.rp-subject {
-  font-size: 13px; color: var(--dim);
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+.rp-card-main:hover .rp-title { color: var(--accent-text); }
+.rp-subject { font-family: var(--font-ui); font-size: var(--text-12); line-height: var(--lh-12); color: var(--text-3); }
+.rp-body {
+  font-family: var(--font-ui); font-size: var(--text-13); line-height: var(--lh-13); color: var(--text-2);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
 }
-.rp-chips {
-  font-family: var(--font-mono); font-size: 11.5px; color: var(--faint-ink);
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
-}
-/* Footer: date left, actions right. Wraps so the admin's three buttons
-   drop to their own line inside the card instead of overflowing it. */
-.rp-foot {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-top: auto; min-width: 0;
-}
-.rp-date {
-  font-family: var(--font-mono); font-size: 11.5px; color: var(--faint-ink);
-  white-space: nowrap; margin-right: auto;
-}
-.rp-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
-.rp-actions .btn--sm { padding-inline: 8px; }
+.rp-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.rp-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 6px var(--space-2); padding: var(--space-2) var(--space-4) var(--space-3); min-width: 0; }
+.rp-date { margin-right: auto; font-family: var(--font-ui); font-size: var(--text-12); color: var(--text-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rp-actions { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.rp-pager { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: var(--space-6); }
+.rp-pager .chip { min-width: 28px; justify-content: center; font-variant-numeric: tabular-nums; }
+.rp-empty { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-9) var(--space-5); border-radius: var(--radius-lg); background: var(--bg-sunken); text-align: center; font-family: var(--font-ui); font-size: var(--text-15); color: var(--text-2); }
+.rp-empty p { margin: 0; }
 
-.rp-pager { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 26px; }
-
-.rp-empty {
-  background: var(--surface); border: 1px solid var(--frame);
-  color: var(--faint-ink); text-align: center; padding: 40px;
+/* ---- a generated sheet or period report as a document ---- */
+.rp-doc { max-width: 760px; }
+.rp-doc-head { display: grid; gap: var(--space-2); justify-items: start; margin-bottom: var(--space-6); }
+.rp-doc-kind { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-ui); font-size: var(--text-12); font-weight: var(--weight-semibold); color: var(--accent-text); }
+.rp-doc-title { justify-self: stretch; margin: 0; font-family: var(--font-display); font-size: var(--text-28); line-height: var(--lh-28); font-weight: var(--weight-bold); letter-spacing: -0.022em; text-wrap: balance; }
+.rp-doc-meta { margin: 0; font-family: var(--font-ui); font-size: var(--text-12); color: var(--text-3); font-variant-numeric: tabular-nums; }
+.rp-doc-note { margin: 0 0 var(--space-5); font-size: var(--text-15); line-height: var(--lh-15); letter-spacing: -0.01em; color: var(--text-2); }
+.rp-doc-section { margin: 0 0 var(--space-7); }
+.rp-doc-section > h2 {
+  margin: 0 0 var(--space-3); display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3);
+  font-family: var(--font-display); font-size: var(--text-17); line-height: var(--lh-17); font-weight: var(--weight-semibold); letter-spacing: -0.015em;
+}
+.rp-doc-section > h2 small { font-family: var(--font-ui); font-size: var(--text-12); font-weight: var(--weight-regular); letter-spacing: 0; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.rp-subject-card { margin: 0 0 var(--space-6); padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); background: var(--bg-sunken); display: grid; gap: var(--space-2); }
+.rp-subject-label { margin: 0; font-family: var(--font-ui); font-size: var(--text-12); font-weight: var(--weight-semibold); color: var(--accent-text); }
+.rp-subject-statement { margin: 0; font-size: var(--text-17); line-height: var(--lh-17); font-weight: var(--weight-semibold); letter-spacing: -0.015em; }
+.rp-subject-statement a { color: var(--text-1); }
+.rp-subject-statement a:hover { color: var(--accent-text); text-decoration: none; }
+.rp-subject-test { margin: 0; font-size: var(--text-13); line-height: 1.55; color: var(--text-2); }
+.rp-bottomline { margin: 0 0 var(--space-7); padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); background: var(--accent-soft); }
+.rp-bottomline-label { margin: 0 0 4px; display: flex; align-items: center; gap: 6px; font-family: var(--font-ui); font-size: var(--text-12); font-weight: var(--weight-semibold); color: var(--accent-text); }
+.rp-bottomline .report-prose { color: var(--text-1); }
+.rp-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.rp-row {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; align-items: baseline; gap: 4px var(--space-3);
+  padding: 7px 10px; border-radius: var(--radius-md); font-family: var(--font-ui); font-size: var(--text-13); line-height: var(--lh-13);
+  transition: background-color var(--dur-1) var(--ease-out);
+}
+.rp-row:hover { background: var(--fill-1); }
+.rp-row-date { color: var(--text-3); font-size: var(--text-12); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rp-row-main { min-width: 0; display: grid; gap: 2px; }
+.rp-row-title { color: var(--text-1); font-weight: var(--weight-medium); }
+a.rp-row-title:hover { color: var(--accent-text); text-decoration: none; }
+.rp-row-sub { color: var(--text-2); font-size: var(--text-12); line-height: var(--lh-12); }
+.rp-row-end { display: inline-flex; align-items: center; gap: 6px; justify-self: end; white-space: nowrap; color: var(--text-3); font-size: var(--text-12); }
+.rp-tag { font-family: var(--font-mono); font-size: var(--text-12); color: var(--text-3); margin-right: 4px; }
+.rp-doc-foot { margin: var(--space-7) 0 0; max-width: 72ch; font-family: var(--font-ui); font-size: var(--text-12); line-height: 1.6; color: var(--text-3); }
+@media (max-width: 640px) {
+  .rp-row { grid-template-columns: minmax(0, 1fr); }
+  .rp-row-end { justify-self: start; }
 }
 
-/* ============================================================
-   REPORT PROSE, EDITOR, CALLOUTS, PRINT (moved from sitenav.css
-   on 2026-12-06; shared by the report read views)
-   ============================================================ */
-/* Report document — rendered markdown for the generated report sections (ReportDocument).
-   Mirrors .about-prose rhythm; scoped so the model's markdown reads as analyst prose. */
-.report-prose { color: var(--dim); font-size: 14.5px; line-height: 1.65; }
+/* ---- report prose: rendered model markdown in every report read view ---- */
+.report-prose { color: var(--text-1); font-size: var(--text-15); line-height: var(--lh-15); letter-spacing: -0.01em; }
 .report-prose > :first-child { margin-top: 0; }
 .report-prose > :last-child { margin-bottom: 0; }
-.report-prose p { margin: 0 0 10px; }
-.report-prose ul, .report-prose ol { margin: 0 0 10px; padding-left: 20px; }
-.report-prose li { margin: 3px 0; }
-.report-prose li::marker { color: var(--faint-ink); }
-.report-prose strong { color: var(--ink); }
-/* Links must stand out in running prose (base.css resets a to inherit/none):
-   accent color + a soft always-on underline, full-strength on hover. Covers both
-   the period reports and the thesis reports (same class). */
-.report-prose a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, var(--accent) 45%, transparent);
-  text-underline-offset: 2px;
-}
-.report-prose a:hover { text-decoration-color: var(--accent); }
-.report-prose h1, .report-prose h2, .report-prose h3 {
-  font-family: var(--font-display); color: var(--ink); margin: 14px 0 6px; line-height: 1.3;
-}
-.report-prose h1 { font-size: 17px; }
-.report-prose h2 { font-size: 15.5px; }
-.report-prose h3 { font-size: 14.5px; }
-.report-prose blockquote {
-  margin: 0 0 10px; padding-left: 12px; border-left: 2px solid var(--line); color: var(--faint-ink);
-}
-.report-prose code {
-  font-family: var(--font-mono); font-size: 0.92em;
-  background: var(--surface-2, var(--surface)); padding: 1px 4px; border-radius: 4px;
-}
+.report-prose p { margin: 0 0 var(--space-3); }
+.report-prose ul, .report-prose ol { margin: 0 0 var(--space-3); padding-left: 22px; }
+.report-prose li { margin: 4px 0; }
+.report-prose li::marker { color: var(--text-3); }
+.report-prose strong { color: var(--text-1); font-weight: var(--weight-semibold); }
+.report-prose a { color: var(--accent-text); text-decoration: none; }
+.report-prose a:hover { text-decoration: underline; text-underline-offset: 2px; }
+.report-prose h1, .report-prose h2, .report-prose h3 { margin: var(--space-5) 0 var(--space-2); font-family: var(--font-display); color: var(--text-1); line-height: 1.3; letter-spacing: -0.01em; }
+.report-prose h1 { font-size: var(--text-17); }
+.report-prose h2 { font-size: var(--text-15); }
+.report-prose h3 { font-size: var(--text-15); font-weight: var(--weight-semibold); }
+.report-prose blockquote { margin: 0 0 var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--bg-sunken); color: var(--text-2); }
+.report-prose code { font-family: var(--font-mono); font-size: 0.9em; background: var(--fill-1); padding: 1px 4px; border-radius: 4px; }
 
-/* Phase 3 — rich-text editing of the report narrative. .report-editable is a
-   contentEditable field (inherits .report-prose typography); the shared .editor-toolbar
-   drives formatting via execCommand. */
+/* ---- rich-text editing of a report narrative (admin) ---- */
 .report-editable {
-  border: 1px solid var(--line); border-radius: var(--radius);
-  background: var(--surface); padding: 12px 14px; min-height: 64px; outline: none;
+  min-height: 64px; padding: var(--space-3) var(--space-4); outline: none;
+  border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-elevated);
+  transition: border-color var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out);
 }
-.report-editable:focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.report-editable a { color: var(--accent); }
-.editor-toolbar {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-  padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--radius);
-  background: var(--surface);
-}
+.report-editable:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
+.report-editable a { color: var(--accent-text); }
+.editor-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px; border-radius: var(--radius-md); background: var(--fill-1); }
 .editor-link-row { display: inline-flex; align-items: center; gap: 6px; flex: 1 1 240px; }
-.editor-link-row .input { height: 30px; padding: 2px 8px; font-size: 13px; }
+.editor-link-row .input { min-height: var(--control-sm); padding: 2px 8px; font-size: var(--text-12); }
 
-/* Per-section callout editor (Phase 3): the takeaway that becomes a PDF callout box. */
-.callout-edit { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+/* ---- per-section callout editor (the takeaway that becomes a PDF callout) ---- */
+.callout-edit { display: flex; align-items: center; gap: var(--space-2); margin: 6px 0; }
 .callout-edit-tag {
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
-  color: #fff; background: #000099; padding: 2px 7px; border-radius: 4px; white-space: nowrap;
+  display: inline-flex; align-items: center; min-height: 18px; padding: 1px 6px; border-radius: 5px; white-space: nowrap;
+  font-family: var(--font-ui); font-size: var(--text-11); line-height: var(--lh-11); font-weight: var(--weight-semibold);
+  background: var(--accent-soft); color: var(--accent-text);
 }
-.callout-edit .input { height: 30px; padding: 2px 10px; font-size: 13px; flex: 1; }
+.callout-edit .input { flex: 1; min-height: var(--control-sm); padding: 2px 10px; font-size: var(--text-12); }
 
-/* Read-view callout grid (screen): the per-lens callouts as a 3-up grid of #000099 boxes.
-   grid-auto-rows:1fr sizes every box to the tallest; flex centers the text within it. */
-.callout-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 10px; }
-.callout-box {
-  background: #000099; border-radius: var(--radius); padding: 12px;
-  display: flex; flex-direction: column; justify-content: center;
-}
-.callout-box-lens {
-  color: #fff; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
-  opacity: 0.85; text-align: center; margin-bottom: 6px;
-}
-.callout-box-text { color: #fff; font-weight: 700; font-size: 14px; text-align: center; line-height: 1.35; }
-@media (max-width: 720px) { .callout-grid { grid-template-columns: 1fr 1fr; } }
+/* ---- read-view callouts: one takeaway per lens, as quiet cards ---- */
+.callout-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: var(--space-2); }
+.callout-box { display: flex; flex-direction: column; gap: 4px; padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); background: var(--bg-sunken); }
+.callout-box-lens { font-family: var(--font-ui); font-size: var(--text-12); font-weight: var(--weight-semibold); color: var(--accent-text); }
+.callout-box-text { font-size: var(--text-13); line-height: 1.45; font-weight: var(--weight-semibold); color: var(--text-1); }
+@media (max-width: 720px) { .callout-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* ---- Phase 4: PDF export via the browser print engine ----------------------
-   ReportPrint is portaled to <body> and hidden on screen; @media print isolates it and
-   applies the report design system. The print engine preserves <a href> as clickable
-   links in the PDF. */
+/* ---- the frozen lobby's cover miniature (components/reports/ReportCover) ---- */
+.rp-cover { position: relative; aspect-ratio: 1 / 1.414; container-type: inline-size; overflow: hidden; border-radius: var(--radius-md); background: #FFFFFF; color: #1D1D1F; box-shadow: var(--shadow-1); }
+.rp-cover-link { display: block; border-radius: var(--radius-md); }
+.rp-cover-page { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 2.5cqw; padding: 12cqw 9cqw 9cqw; }
+.rp-cover-wordmark { font-family: var(--font-display); font-size: 5cqw; font-weight: var(--weight-semibold); }
+.rp-cover-rule { display: none; }
+.rp-cover-kicker { margin-top: 4cqw; font-family: var(--font-ui); font-size: 4cqw; font-weight: var(--weight-semibold); color: #0066CC; }
+.rp-cover-title { font-family: var(--font-display); font-size: 9cqw; line-height: 1.12; font-weight: var(--weight-bold); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; text-wrap: balance; }
+.rp-cover-subject { font-size: 4.4cqw; line-height: 1.35; color: #424245; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.rp-cover-meta { margin-top: 2cqw; font-family: var(--font-ui); font-size: 3.4cqw; line-height: 1.5; color: #6E6E73; }
+.rp-cover-foot { position: absolute; left: 9cqw; right: 9cqw; bottom: 7cqw; font-size: 3cqw; line-height: 1.45; color: #6E6E73; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.rp-cover-ribbon { position: absolute; top: 6cqw; right: 6cqw; padding: 1cqw 3cqw; border-radius: 2cqw; background: #FFF4E0; color: #975A00; font-family: var(--font-ui); font-size: 3.6cqw; font-weight: var(--weight-semibold); }
+.rp-cover--savant { background: #0071E3; color: #FFFFFF; }
+.rp-sv { padding: 10cqw 9cqw 0; gap: 0; }
+.rp-sv-arc { display: none; }
+.rp-sv-wordmark { font-family: var(--font-display); font-size: 4.4cqw; font-weight: var(--weight-semibold); }
+.rp-sv-signature { font-size: 18cqw; line-height: 1; margin-top: 0.5cqw; }
+.rp-sv-strap { font-size: 3.4cqw; line-height: 1.45; color: rgba(255, 255, 255, 0.85); max-width: 70cqw; margin-top: 0.5cqw; }
+.rp-sv-issue { position: absolute; left: 9cqw; right: 9cqw; top: 46cqw; display: flex; flex-direction: column; }
+.rp-sv-kicker { font-family: var(--font-ui); font-size: 3.2cqw; font-weight: var(--weight-semibold); color: rgba(255, 255, 255, 0.85); }
+.rp-sv-no { font-family: var(--font-display); font-size: 20cqw; line-height: 1; font-weight: var(--weight-bold); margin-top: 1cqw; }
+.rp-sv-week { font-family: var(--font-display); font-size: 6cqw; line-height: 1.15; font-weight: var(--weight-semibold); margin-top: 1.5cqw; }
+.rp-sv-lead { position: absolute; left: 9cqw; right: 9cqw; top: 92cqw; display: flex; flex-direction: column; }
+.rp-sv-title { font-family: var(--font-display); font-size: 5.6cqw; line-height: 1.2; font-weight: var(--weight-semibold); margin-top: 1.2cqw; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.rp-sv-band { position: absolute; left: 0; right: 0; bottom: 0; padding: 3cqw 9cqw; font-size: 3cqw; line-height: 1.5; color: rgba(255, 255, 255, 0.85); }
+.rp-cover--deck { aspect-ratio: 16 / 9; padding: 10px; background: #1D1D1F; }
+.rp-deck-slide { position: relative; inset: auto; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 2cqw; padding: 7cqw; border-radius: 6px; background: #FFFFFF; color: #1D1D1F; }
+.rp-deck-kicker { font-family: var(--font-ui); font-size: 3cqw; font-weight: var(--weight-semibold); color: #0066CC; }
+.rp-deck-title { font-family: var(--font-display); font-size: 6.4cqw; line-height: 1.1; font-weight: var(--weight-bold); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.rp-deck-subtitle { font-size: 2.9cqw; line-height: 1.4; color: #424245; max-width: 82%; }
+.rp-deck-foot { position: absolute; left: 7cqw; right: 7cqw; bottom: 4cqw; display: flex; justify-content: space-between; gap: 2cqw; font-family: var(--font-ui); font-size: 2.4cqw; color: #6E6E73; }
+.rp-deck-tag { position: absolute; top: 0; left: 0; padding: 4px 8px; border-radius: 0 0 6px 0; background: #1D1D1F; color: #FFFFFF; font-family: var(--font-ui); font-size: var(--text-11); font-weight: var(--weight-semibold); }
+.rp-cover--intel { background: #1D1D1F; color: #FFFFFF; }
+.rp-intel { padding: 0; gap: 0; }
+.rp-intel-tag { position: absolute; top: 0; left: 0; padding: 1.2cqw 2.6cqw; border-radius: 0 0 2cqw 0; background: #0071E3; color: #FFFFFF; font-family: var(--font-ui); font-size: 3cqw; font-weight: var(--weight-semibold); }
+.rp-intel-stack { position: absolute; left: 8cqw; right: 11cqw; top: 34cqw; aspect-ratio: 16 / 9; }
+.rp-intel-ghost { position: absolute; inset: 0; border-radius: 1.4cqw; background: #2B2B2D; }
+.rp-intel-ghost-1 { transform: translate(3.2cqw, 3.2cqw); }
+.rp-intel-ghost-2 { transform: translate(6.4cqw, 6.4cqw); opacity: 0.55; }
+.rp-intel-slide { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; padding: 4.5cqw 5cqw; border-radius: 1.4cqw; background: #3A3A3C; }
+.rp-intel-kicker { font-family: var(--font-ui); font-size: 2.8cqw; font-weight: var(--weight-semibold); color: #9FC6FF; }
+.rp-intel-date { margin-top: 1.2cqw; font-family: var(--font-display); font-size: 8cqw; line-height: 1; font-weight: var(--weight-bold); }
+.rp-intel-title { margin-top: 1.6cqw; font-size: 3cqw; line-height: 1.4; color: rgba(255, 255, 255, 0.8); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.rp-intel-chips { display: flex; flex-wrap: wrap; gap: 1.2cqw; margin-top: auto; padding-top: 2cqw; }
+.rp-intel-chips span { padding: 0.5cqw 1.7cqw; border-radius: 999px; background: rgba(255, 255, 255, 0.14); font-family: var(--font-ui); font-size: 2.4cqw; white-space: nowrap; }
+.rp-intel-foot { position: absolute; left: 8cqw; right: 8cqw; bottom: 7cqw; display: flex; justify-content: space-between; gap: 2cqw; font-family: var(--font-ui); font-size: 2.8cqw; color: rgba(255, 255, 255, 0.6); white-space: nowrap; }
+.rp-field-contour { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.rp-cover--field .rp-cover-page > :not(.rp-field-contour) { position: relative; z-index: 1; }
+.rp-field-kicker { color: #1A7A40; }
+.rp-field-rule { display: none; }
+
+/* ---- browser print of a period report: ReportPrint is portaled to <body>
+   and hidden on screen; @media print isolates it and applies the report
+   design system (kept as it was: it is the exported document, like the
+   PDFs). The print engine preserves <a href> as clickable links. ---- */
 .report-print { display: none; }
 
 @media print {
   /* Print ONLY the report layout (a direct child of <body> via portal). */
   body > *:not(.report-print) { display: none !important; }
-  html, body { background: #fff !important; }
+  html, body { background: #fff !important; padding: 0 !important; }
   .report-print { display: block !important; }
 
   /* Clean margins; a tight bottom band holds the fixed footer near the page edge. */
@@ -385,7 +216,7 @@
   .report-print a { color: #000099; text-decoration: underline; }
 
   .print-header { margin-bottom: 10pt; }
-  .print-deco {  /* the only #FFE512 — a small decorative shape */
+  .print-deco {  /* the only #FFE512: a small decorative shape */
     display: inline-block; width: 12pt; height: 12pt; background: #FFE512; margin-right: 8pt; vertical-align: middle;
   }
   .print-title { font-family: Arial; font-weight: bold; color: #000099; font-size: 20pt; vertical-align: middle; }
@@ -412,14 +243,14 @@
   }
   .print-callout a { color: #fff; }
 
-  /* Summary-page grid of per-lens callouts (3 columns → 3×2 for six lenses). */
+  /* Summary-page grid of per-lens callouts (3 columns, 3 by 2 for six lenses). */
   .print-callout-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 8pt; margin: 14pt 0; }
   .print-callout-cell {
     background: #003a6f; border-radius: 2pt; padding: 9pt 8pt; break-inside: avoid;
     display: flex; flex-direction: column; justify-content: center;
   }
   .print-callout-lens {
-    color: #fff; font-family: Arial; font-size: 7.5pt; text-transform: uppercase;
+    color: #fff; font-family: Arial; font-size: 7.5pt;
     letter-spacing: 0.04em; text-align: center; opacity: 0.85; margin-bottom: 4pt;
   }
   .print-callout-text { color: #fff; font-family: Arial; font-weight: bold; font-size: 10.5pt; text-align: center; line-height: 1.3; }

@@ -114,7 +114,7 @@ export default function ReportDocument({
             style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 600 }}
           />
           <p style={{ margin: '6px 0 0', fontSize: 13, color: 'var(--dim)' }}>
-            AI Atlas Report · {formatDateRange(range.from, range.to)} · {lenses.length} lens{lenses.length === 1 ? '' : 'es'} · generated {when}
+            AI Atlas Report for {formatDateRange(range.from, range.to)}, {lenses.length} lens{lenses.length === 1 ? '' : 'es'}, generated {when}.
           </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
@@ -136,7 +136,7 @@ export default function ReportDocument({
       </header>
 
       {/* Shared formatting toolbar for every editable section below */}
-      <div style={{ position: 'sticky', top: 0, zIndex: 5, marginTop: 14 }}>
+      <div style={{ position: 'sticky', top: 'var(--sticky-top, 0px)', zIndex: 5, marginTop: 14 }}>
         <EditorToolbar />
       </div>
 

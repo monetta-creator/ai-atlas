@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { setSheetPublishedAction, deleteSheetAction } from "@/lib/actions";
 import {
@@ -12,7 +11,7 @@ import {
   paginate,
   type ReportCard,
 } from "@/lib/reports/cards";
-import ReportCover from "./ReportCover";
+import ReportTile from "./ReportTile";
 
 // The Report Portal grid: search + kind filter + pagination over the cards
 // the server already assembled (sheets + period reports + thesis reports,
@@ -125,9 +124,10 @@ export default function ReportGrid({
     <div>
       <div className="rp-toolbar">
         <input
-          className="input"
+          type="search"
+          className="input rp-search"
           aria-label="Search reports"
-          placeholder="Search reports…"
+          placeholder="Search reports"
           value={qInput}
           onChange={(e) => setQInput(e.target.value)}
         />
@@ -135,8 +135,8 @@ export default function ReportGrid({
           <button
             key={f.key}
             type="button"
-            className="lenschip"
-            data-on={kind === f.key || undefined}
+            className="chip"
+            aria-pressed={kind === f.key}
             onClick={() => chooseKind(f.key)}
           >
             {f.label}
@@ -145,11 +145,11 @@ export default function ReportGrid({
         {admin && (
           <button
             type="button"
-            className="lenschip"
-            data-on={kind === DRAFTS_FILTER.key || undefined}
+            className="chip"
+            aria-pressed={kind === DRAFTS_FILTER.key}
             onClick={() => chooseKind(DRAFTS_FILTER.key)}
           >
-            {DRAFTS_FILTER.label} · {draftCount}
+            {DRAFTS_FILTER.label} <span className="chip__count">{draftCount}</span>
           </button>
         )}
         <span className="rp-count">
@@ -170,13 +170,13 @@ export default function ReportGrid({
 
       {pageData.items.length === 0 ? (
         <div className="rp-empty">
-          No reports match.{" "}
+          <p>No reports match.</p>
           <button
             type="button"
-            className="btn btn--quiet btn--sm"
+            className="btn btn--sm"
             onClick={clearAll}
           >
-            Clear
+            Clear Filters
           </button>
         </div>
       ) : (
@@ -195,18 +195,18 @@ export default function ReportGrid({
         <div className="rp-pager">
           <button
             type="button"
-            className="lenschip"
+            className="btn btn--sm"
             disabled={pageData.page <= 1}
             onClick={() => goToPage(pageData.page - 1)}
           >
-            Prev
+            Previous
           </button>
           {pageWindow(pageData.page, pageData.pages).map((p) => (
             <button
               key={p}
               type="button"
-              className="lenschip"
-              data-on={p === pageData.page || undefined}
+              className="chip"
+              aria-pressed={p === pageData.page}
               aria-current={p === pageData.page ? "page" : undefined}
               onClick={() => goToPage(p)}
             >
@@ -215,7 +215,7 @@ export default function ReportGrid({
           ))}
           <button
             type="button"
-            className="lenschip"
+            className="btn btn--sm"
             disabled={pageData.page >= pageData.pages}
             onClick={() => goToPage(pageData.page + 1)}
           >
@@ -242,70 +242,41 @@ function ReportCardView({ card, admin }: { card: ReportCard; admin: boolean }) {
   }
 
   return (
-    <article className="rp-card" data-kind={card.kind}>
-      <Link
-        href={card.href}
-        className="rp-cover-link"
-        aria-label={`Read ${card.title}`}
-      >
-        <ReportCover card={card} />
-      </Link>
-      <div className="rp-info">
-        <div className="rp-kicker">
-          {card.kindLabel}
-          {!card.isPublished && admin ? " · draft" : ""}
-        </div>
-        <Link href={card.href} className="rp-title">
-          {card.title}
-        </Link>
-        {card.subject && <div className="rp-subject">{card.subject}</div>}
-        {card.chips.length > 0 && (
-          <div className="rp-chips">{card.chips.join(" · ")}</div>
-        )}
-        <div className="rp-foot">
-          <span className="rp-date">{card.date}</span>
-          <div className="rp-actions">
-            {card.family === 'deck' && (
-              <Link href={card.href} className="btn btn--primary btn--sm">Open</Link>
-            )}
-            <a href={card.pdfHref} className="btn btn--ghost btn--sm">
-              PDF
-            </a>
-            {admin && card.family === "sheet" && (
-              <>
-                <button
-                  type="button"
-                  className="btn btn--quiet btn--sm"
-                  disabled={busy}
-                  onClick={() =>
-                    void act(() =>
-                      setSheetPublishedAction(card.id, !card.isPublished),
-                    )
-                  }
-                >
-                  {card.isPublished ? "Unpublish" : "Publish"}
-                </button>
-                <button
-                  type="button"
-                  className="btn btn--quiet btn--sm"
-                  disabled={busy}
-                  onClick={() => {
-                    if (
-                      window.confirm(
-                        "Delete this report? This cannot be undone.",
-                      )
-                    ) {
-                      void act(() => deleteSheetAction(card.id));
-                    }
-                  }}
-                >
-                  Delete
-                </button>
-              </>
-            )}
-          </div>
-        </div>
-      </div>
-    </article>
+    <ReportTile
+      card={card}
+      admin={admin}
+      actions={admin && card.family === "sheet" ? (
+        <>
+          <button
+            type="button"
+            className="btn btn--quiet btn--sm"
+            disabled={busy}
+            onClick={() =>
+              void act(() =>
+                setSheetPublishedAction(card.id, !card.isPublished),
+              )
+            }
+          >
+            {card.isPublished ? "Unpublish" : "Publish"}
+          </button>
+          <button
+            type="button"
+            className="btn btn--quiet btn--sm"
+            disabled={busy}
+            onClick={() => {
+              if (
+                window.confirm(
+                  "Delete this report? This cannot be undone.",
+                )
+              ) {
+                void act(() => deleteSheetAction(card.id));
+              }
+            }}
+          >
+            Delete
+          </button>
+        </>
+      ) : undefined}
+    />
   );
 }

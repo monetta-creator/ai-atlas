@@ -1,11 +1,14 @@
 import Link from 'next/link';
-import { SIGNAL_LENS_LABEL, signalLensTextColor, formatDateRange } from '@/lib/format';
+import { SIGNAL_LENS_LABEL, formatDateRange } from '@/lib/format';
 import type { Report } from '@/lib/types';
 import ReportDisclaimer from './ReportDisclaimer';
+import { Icon } from '@/components/ui';
 
-// Public, read-only render of a saved report (the /reports/[id] view the home page links to).
-// Server component — no editing, no client JS. HTML is sanitized at the page boundary; we
-// still strip a leading heading so the section title isn't duplicated (mirrors the PDF).
+// Public, read-only render of a saved report (the /reports/[id] view the home
+// page links to), as a Native document (2026-12-06). Server component: no
+// editing, no client JS. HTML is sanitized at the page boundary; we still
+// strip a leading heading so the section title isn't duplicated (mirrors the
+// PDF).
 const stripLeadingHeading = (html: string) => html.replace(/^\s*<h[1-3]\b[^>]*>[\s\S]*?<\/h[1-3]>\s*/i, '');
 
 function Prose({ html }: { html: string }) {
@@ -17,33 +20,32 @@ export default function ReportReadView({ title, report }: { title: string; repor
   const when = generatedAt.slice(0, 10);
   const lensesWithContent = lenses.filter((l) => narrative.perLens[l]);
   // Creative editorial title leads (large); the report name + date + generated go in the
-  // byline beneath. Legacy auto-titles ("AI Atlas — <range>") fall back to the name as the
+  // byline beneath. Legacy auto-titles ("AI Atlas <range>") fall back to the name as the
   // headline so older reports still read cleanly.
   const creative = title && !title.startsWith('AI Atlas') ? title : '';
-  const headline = creative || `AI Atlas Report - ${formatDateRange(range.from, range.to)}`;
+  const headline = creative || `AI Atlas Report, ${formatDateRange(range.from, range.to)}`;
   const byline = creative
-    ? `AI Atlas Report · ${formatDateRange(range.from, range.to)} · generated ${when}`
-    : `Generated ${when}`;
+    ? `AI Atlas Report for ${formatDateRange(range.from, range.to)}, generated ${when}.`
+    : `Generated ${when}.`;
 
   return (
-    <article className="flex flex-col gap-2">
-      <header style={{ marginBottom: 8 }}>
-        <h1 style={{ fontFamily: 'var(--font-headline)', fontWeight: 400, fontSize: 'clamp(30px,5vw,46px)', margin: '0 0 6px', color: 'var(--ink)', lineHeight: 1.05, letterSpacing: '0.005em' }}>
-          {headline}
-        </h1>
-        <p style={{ margin: 0, fontSize: 14, color: 'var(--faint-ink)' }}>{byline}</p>
+    <article className="rp-doc">
+      <header className="rp-doc-head">
+        <p className="rp-doc-kind"><Icon name="chart" size={14} />Period report</p>
+        <h1 className="rp-doc-title">{headline}</h1>
+        <p className="rp-doc-meta">{byline}</p>
       </header>
 
       {narrative.macroSurvey && (
-        <section style={{ marginTop: 12 }}>
-          <div className="section-label">Period summary</div>
+        <section className="rp-doc-section">
+          <h2>Period summary</h2>
           <Prose html={narrative.macroSurvey} />
         </section>
       )}
 
-      {/* The per-lens callouts, gathered as a 3×2 grid (one per lens). */}
+      {/* The per-lens callouts, one card per lens. */}
       {lensesWithContent.length > 0 && (
-        <div className="callout-grid" style={{ marginTop: 16 }}>
+        <div className="callout-grid rp-doc-section">
           {lensesWithContent.map((l) => {
             const c = narrative.callouts[l];
             return (
@@ -57,30 +59,30 @@ export default function ReportReadView({ title, report }: { title: string; repor
       )}
 
       {narrative.claimsRecap && (
-        <section style={{ marginTop: 22 }}>
-          <div className="section-label">Claims recap</div>
+        <section className="rp-doc-section">
+          <h2>Claims recap</h2>
           <Prose html={narrative.claimsRecap} />
         </section>
       )}
 
       {lensesWithContent.map((l) => (
-        <section key={l} style={{ marginTop: 22 }}>
-          <div className="section-label" style={{ color: signalLensTextColor(l) }}>{SIGNAL_LENS_LABEL[l]}</div>
+        <section key={l} className="rp-doc-section">
+          <h2>{SIGNAL_LENS_LABEL[l]}</h2>
           <Prose html={narrative.perLens[l] as string} />
         </section>
       ))}
 
       {touches.length > 0 && (
-        <section style={{ marginTop: 24 }}>
-          <div className="section-label">Claims &amp; bridge-claims touched ({touches.length})</div>
-          <ul style={{ margin: 0, paddingLeft: 18, color: 'var(--dim)', fontSize: 14, lineHeight: 1.6 }}>
+        <section className="rp-doc-section">
+          <h2>Claims and bridge-claims touched <small>{touches.length} records</small></h2>
+          <ul className="rp-rows">
             {touches.map((t) => (
-              <li key={t.code} style={{ margin: '3px 0' }}>
+              <li key={t.code} className="rp-row" style={{ gridTemplateColumns: '56px minmax(0, 1fr) auto' }}>
                 {t.href && t.href !== '#'
-                  ? <Link href={t.href} style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)' }}>{t.code}</Link>
-                  : <span style={{ fontFamily: 'var(--font-mono)' }}>{t.code}</span>}
-                {' · '}<span style={{ color: 'var(--ink)' }}>{t.statement}</span>{' '}
-                ({t.signal_count} signal{t.signal_count === 1 ? '' : 's'})
+                  ? <Link href={t.href} className="rp-tag">{t.code}</Link>
+                  : <span className="rp-tag">{t.code}</span>}
+                <span className="rp-row-title">{t.statement}</span>
+                <span className="rp-row-end">{t.signal_count} signal{t.signal_count === 1 ? '' : 's'}</span>
               </li>
             ))}
           </ul>

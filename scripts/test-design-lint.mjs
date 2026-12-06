@@ -18,6 +18,11 @@ import { join } from 'node:path';
 
 const MIGRATED = new Set([
   'tokens.css', 'base.css', 'components.css', 'kit.css', 'shell.css', 'dialogs.css',
+  'signal-board.css', 'paper-reader.css', 'tooling.css', 'supply-chain.css', // F2 signals and engines
+  'datasets.css', 'briefcase.css', 'accounts.css', 'education.css', 'capabilities.css', 'costs-deck.css', 'showcase.css', 'about.css', 'agent.css', // F4 data, people, about, admin
+  'ask.css', 'feedback.css', 'model-run.css', // main session: chat, dialogs, run panels
+  'edition.css', 'savant.css', 'field-report.css', 'reports.css', // F3 editorial products
+  'records.css', 'concepts.css', 'traceroute.css', // F1 records
 ]);
 const ALLOW_UPPERCASE = new Set([]); // add 'sheet.css:selector' with a reason if ever needed
 

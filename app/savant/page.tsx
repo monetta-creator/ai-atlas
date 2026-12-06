@@ -3,6 +3,7 @@ import { getPortalIdentity } from '@/lib/portal/identity';
 import { getLatestSavantIssue } from '@/lib/data/savant-issues';
 import { dateLabel } from '@/lib/format';
 import PageTop from '@/components/PageTop';
+import { Empty } from '@/components/ui';
 import { descriptionFor } from '@/lib/page-info';
 import SavantView from '@/components/savant/SavantView';
 import SavantTeaser from '@/components/savant/SavantTeaser';
@@ -29,13 +30,12 @@ export default async function SavantLatestPage() {
         viewer={{ admin: identity.tier === 'admin', portal: identity.active }}
         action={saved && allowed ? <SavantPdfButton week={saved.week_end} /> : undefined}
       >
-        {saved ? `Issue No. ${saved.pack.issueNumber} · Week ending ${dateLabel(saved.week_end)}` : null}
+        {/* The full issue carries its own issue line in the masthead; the teaser does not. */}
+        {saved && !allowed ? `Issue No. ${saved.pack.issueNumber} · Week ending ${dateLabel(saved.week_end)}` : null}
       </PageTop>
 
       {!saved ? (
-        <div className="plate">
-          <p style={{ margin: 0 }}>The first issue writes itself Friday 20:00 UTC.</p>
-        </div>
+        <Empty icon="quill" title="No issue yet">The first issue writes itself Friday 20:00 UTC.</Empty>
       ) : allowed ? (
         <SavantView saved={saved} />
       ) : (

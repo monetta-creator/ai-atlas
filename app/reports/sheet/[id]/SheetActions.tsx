@@ -22,33 +22,30 @@ export default function SheetActions({ id, published, admin }: { id: string; pub
     }
   }
 
+  // The PDF link lives in the document head (SheetHead); this row is admin-only.
+  if (!admin) return null;
   return (
     <div className="flex items-center gap-2">
-      <a href={`/reports/sheet/${id}/pdf`} className="btn btn--ghost btn--sm">PDF</a>
-      {admin && (
-        <>
-          <button
-            type="button"
-            className="btn btn--quiet btn--sm"
-            disabled={busy}
-            onClick={() => void act(() => setSheetPublishedAction(id, !published))}
-          >
-            {published ? 'Unpublish' : 'Publish'}
-          </button>
-          <button
-            type="button"
-            className="btn btn--quiet btn--sm"
-            disabled={busy}
-            onClick={() => {
-              if (window.confirm('Delete this report? This cannot be undone.')) {
-                void act(() => deleteSheetAction(id));
-              }
-            }}
-          >
-            Delete
-          </button>
-        </>
-      )}
+      <button
+        type="button"
+        className="btn btn--quiet btn--sm"
+        disabled={busy}
+        onClick={() => void act(() => setSheetPublishedAction(id, !published))}
+      >
+        {published ? 'Unpublish' : 'Publish'}
+      </button>
+      <button
+        type="button"
+        className="btn btn--quiet btn--sm"
+        disabled={busy}
+        onClick={() => {
+          if (window.confirm('Delete this report? This cannot be undone.')) {
+            void act(() => deleteSheetAction(id));
+          }
+        }}
+      >
+        Delete
+      </button>
     </div>
   );
 }

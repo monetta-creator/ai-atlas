@@ -22,7 +22,7 @@ export default function ReportPreview({ report }: { report: Report }) {
   return (
     <section style={{ marginTop: 20 }}>
       <div className="section-label">
-        Appendices · underlying data · {range.from} → {range.to} · {report.lenses.length} lens
+        Appendices: underlying data, {range.from} to {range.to}, {report.lenses.length} lens
         {report.lenses.length === 1 ? '' : 'es'}
       </div>
 
@@ -69,12 +69,12 @@ export default function ReportPreview({ report }: { report: Report }) {
             <span style={{ color: signalLensTextColor(lens), fontWeight: 600, minWidth: 150 }}>
               {SIGNAL_LENS_LABEL[lens]}
             </span>
-            <span>{funnel.counts.candidates} found</span>
-            <span>· {funnel.counts.approved} approved</span>
-            <span>· {funnel.counts.drafted} drafted</span>
-            <span>· {funnel.counts.published} published</span>
+            <span>
+              {funnel.counts.candidates} found, {funnel.counts.approved} approved, {funnel.counts.drafted} drafted,{' '}
+              {funnel.counts.published} published
+            </span>
             <span style={{ marginLeft: 'auto', color: 'var(--faint-ink)' }}>
-              pass {pct(funnel.rates.triagePass)} · conv {pct(funnel.rates.analysisConversion)}
+              Triage pass {pct(funnel.rates.triagePass)}, conversion {pct(funnel.rates.analysisConversion)}
             </span>
           </div>
         ))}

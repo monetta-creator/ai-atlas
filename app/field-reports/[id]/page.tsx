@@ -22,7 +22,7 @@ const UUID_RE = /^[0-9a-f-]{36}$/i;
 function LockPlate() {
   return (
     <div className="frv-wrap">
-      <div className="plate frv-lockplate">
+      <div className="frv-lockplate">
         <p className="frv-lock-head">Read with an access key</p>
         <p className="frv-lock-body">
           Field Reports are drafted for a specific person and published only when the admin decides to share them
@@ -30,7 +30,7 @@ function LockPlate() {
           Report Portal has published without a key.
         </p>
         <div className="frv-lock-actions">
-          <Link href="/datasets/request" className="btn btn--primary btn--sm">Request an access key</Link>
+          <Link href="/datasets/request" className="btn btn--primary btn--sm">Request an Access Key</Link>
           <Link href="/reports" className="btn btn--quiet btn--sm">Report Portal</Link>
         </div>
       </div>

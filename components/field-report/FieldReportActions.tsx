@@ -26,7 +26,7 @@ export default function FieldReportActions({ id, isPublished, admin }: { id: str
 
   return (
     <div className="frv-actions">
-      <a href={`/field-reports/${id}/pdf`} className="btn btn--ghost btn--sm">PDF</a>
+      <a href={`/field-reports/${id}/pdf`} className="btn btn--sm">Download PDF</a>
       {admin && (
         <button type="button" className="btn btn--quiet btn--sm" disabled={busy} onClick={() => void toggle()}>
           {isPublished ? 'Unpublish' : 'Publish'}
@@ -37,7 +37,7 @@ export default function FieldReportActions({ id, isPublished, admin }: { id: str
           {isPublished ? 'Published' : 'Draft, visible to you and the admin'}
         </span>
       )}
-      {error && <span className="frv-status" style={{ color: '#c62828' }}>{error}</span>}
+      {error && <span className="frv-status" data-error role="alert">{error}</span>}
     </div>
   );
 }
