@@ -1,15 +1,26 @@
-# Console design system (app/styles)
+# The design system's stylesheets (app/styles)
 
-The visual language lives in `app/styles/*.css`; the stylesheets are the contract.
+The Atlas's look is the **Native** design system (2026-12-06): the site as a first-party Mac app. How to build a screen is `docs/design-system.md`; the live reference is `/kit`. The stylesheets are the contract.
 
 ## Cascade
-- Imported IN ORDER from `app/globals.css`, which then re-bases the `@theme` color tokens onto the design vars and re-asserts the plotting-grid body background.
-- Order: `tokens`, `base`, `components` (shared controls), then one sheet per surface (`signal-board`, `sitenav`, `concepts`, `supply-chain`, `ask`, `lobby`, `rail`, `showcase`, `feedback`, `paper-reader`), then `home` (the `.bs` broadsheet layer), `traceroute` (scoped to `.tr`), `costs-deck` (`.cdk-*` 16:9 deck stage), `education` (scoped to `.edu`), `tooling` (`.tl-*`), `reports` (`.rp-*`).
-- The import ORDER is the cascade. Register a new surface sheet in `globals.css` at its cascade position.
-- Tailwind v4 is CSS-first (`@import "tailwindcss"` + `@theme`); there is no `tailwind.config`.
+- Imported IN ORDER from `app/globals.css`, which then re-bases Tailwind's `@theme` colours and fonts onto the tokens. The ORDER is the cascade.
+- Order: `tokens`, `base`, `components`, `kit`, `shell`, `dialogs`, `records`, `about`, then one sheet per surface (`signal-board`, `concepts`, `supply-chain`, `ask`, `lobby` (frozen), `showcase`, `feedback`, `paper-reader`, `agent`, `model-run`, `home`, `edition`, `savant`, `traceroute`, `costs-deck`, `education`, `tooling`, `reports`, `datasets`, `briefcase`, `ops` (frozen), `field-report`, `capabilities`, `accounts`).
+- A new sheet registers in `globals.css` at its cascade position, then `next dev` restarts (a long-running dev server serves a CSS bundle without a newly imported sheet; `rm -rf .next/dev` if it persists).
+- Tailwind v4 is CSS-first (`@import "tailwindcss"` + `@theme`); there is no `tailwind.config`. Utilities read the tokens, so utility-styled markup follows the appearance.
 
-## Accessibility floor (WCAG AA, 2026-12-06 audit)
-- **Text never takes a raw hue.** `--heat-*`, `--supports`, `--contradicts`, `--siglens-*` are tuned for dots, stripes, fills and borders; as text they fail (heat-2 is 2.3:1). A `color:` uses the `-text` variant (`--heat-2-text`, `--supports-text`, ...; tokens.css, re-pointed for dark). In TSX use `heatTextVar()`, `significanceTextColor()`, `signalLensTextColor()` / `SIGNAL_LENS_TEXT_COLOR` from `lib/format.ts`; the plain helpers stay for backgrounds.
-- `--faint-ink` is the lightest text tone allowed (4.57:1 on `--bg`); `--ink-faint` is a hairline color, never text. PDFs mirror it as `FAINT = '#677282'` in `lib/pdf/*`.
-- Font-size floor is 11px (decorative glyphs exempt).
-- Skip link: `app/layout.tsx` renders `.skip-link` → `#main`, a zero-size focus target before `{children}`. Not a wrapper: the chat home and others style themselves as direct children of `<body>` (`body:has(> .ask-page)`).
+## Tokens
+- Write every value as a token: colour (`--bg`, `--bg-elevated`, `--bg-sunken`, `--fill-1..3`, `--text-1..3`, `--separator`, `--border`, `--accent*`, evidence and status with `-text`), type (`--font-ui|text|display|mono`, `--text-11..36` with `--lh-*`, weights), space (`--space-1..10`), sizes (`--control-sm|md|lg`, `--sidebar-w`, `--toolbar-h`, `--inspector-w`, `--content-w`), shape (`--radius-xs..xl`, `--shadow-1..4`), motion (`--dur-1..4`, `--ease-out`, `--ease-spring`), materials.
+- Appearance: light in `:root`; dark under `@media (prefers-color-scheme: dark) :root:not([data-theme="light"])` and again under `:root[data-theme="dark"]`. The two dark blocks must stay identical (the token test diffs them).
+- Legacy names (`--ink`, `--dim`, `--faint-ink`, `--line`, `--surface`, `--frame`, `--radius`, `--font-headline`, `--font-body`, `--maxw`, `--card-pad`, ...) are aliases onto the semantic tokens. New rules use the semantic names; an alias goes only when grep shows no use.
+
+## Accessibility floor (WCAG 2.2 AA)
+- **Text never takes a raw hue.** `--heat-*`, `--supports`, `--contradicts`, `--siglens-*`, `--accent` are tuned for marks (dots, bars, rings, stripes); text uses the `-text` variant (`--heat-2-text`, `--supports-text`, `--accent-text`, ...). In TSX use `heatTextVar()`, `significanceTextColor()`, `signalLensTextColor()` / `SIGNAL_LENS_TEXT_COLOR` from `lib/format.ts`; the plain helpers stay for backgrounds. Every text token is at 4.5:1 or better on `--bg`, `--bg-elevated`, `--bg-sunken` and a 12% tint of its own hue, light and dark: `scripts/test-design-tokens.mjs` computes it.
+- `--text-3` (`--faint-ink`) is the lightest text tone allowed; `--separator` and `--separator-strong` (`--line`, `--ink-faint`) are lines, never text. PDFs keep their own palette in `lib/pdf/*` (out of the web redesign).
+- Font-size floor 11px. Colour never carries meaning alone (a number, a word or a glyph beside it). Visible `:focus-visible` ring everywhere (`--focus`). Reduce Motion, Reduce Transparency and Increase Contrast each have an answer in the sheets.
+- Skip link: `app/layout.tsx` renders `.skip-link` → `#main`, a zero-size focus target before `{children}`. Not a wrapper: the chat home styles itself as a direct child of `<body>` (`body:has(> .ask-page)`).
+
+## The look, in rules (docs/design-system.md has the why)
+- No uppercase, no letter-spaced labels, no `--font-headline`, no dot grids, no square framed plates, no hairline under every row, no looping animation except a spinner while loading, no emoji as icons. `node scripts/test-design-lint.mjs` checks the mechanical ones; a restyled sheet joins its `MIGRATED` set and must stay clean.
+- Monospace (`--font-mono`) only for code, record codes and identifiers.
+- Glass (backdrop blur) only on the shell's functional layer and popovers, never on content or on anything that scrolls.
+- Kit names to know before inventing one: `.btn--*`, `.field`, `.input`, `.chip`, `.badge--*`, `.kbd`, `.cite`, `.menu`, `.popover`, `.segmented`, `.switch`, `.stat`, `.tally`, `.dir`, `.meter`, `.spark`, `.chart`, `.table`, `.list`/`.row`, `.record`, `.callout`, `.answer-block`, `.agent-run`, `.document`, `.empty`. Tailwind owns `.block` (hence `.answer-block`) and `.basis.doc` exists (hence `.document`).

@@ -23,7 +23,7 @@ This root holds only cross-cutting rules and the surface index. **Each surface's
 ## Stack & how to run
 - Next.js 16.2.6 (App Router, Turbopack; root pinned via `turbopack.root` in `next.config.ts`) · React 19.2.4 · TypeScript strict · Tailwind v4 (CSS-first, `@theme` in `app/globals.css`, no `tailwind.config`) · Supabase Postgres via the `pg` pool (no Supabase JS client).
 - AI: `@anthropic-ai/sdk` plus OpenRouter for open-weight models. `unpdf` for PDF text (browser-side on upload forms; files are never stored). `three` for `/traceroute` only.
-- Styles: `app/styles/*.css`, imported in cascade order from `app/globals.css`; the import order IS the cascade. See `app/styles/CLAUDE.md`.
+- Look: the **Native** design system (2026-12-06), the site as a first-party Mac app: tokens in `app/styles/tokens.css`, the kit in `app/styles/kit.css` + `components/ui` (import from `@/components/ui`), the window chrome in `components/shell`. Build screens from the kit (`docs/design-system.md`; live reference `/kit`). Styles: `app/styles/*.css`, imported in cascade order from `app/globals.css`; the import order IS the cascade. See `app/styles/CLAUDE.md`.
 - Setup: `npm install` → copy `.env.example` to `.env.local` → `npm run db:migrate` → `npm run db:seed` (resets every confidence to 0.50) → `npm run dev`.
 - Scripts: `dev`, `build`, `start`, `lint`, `db:migrate` (`scripts/migrate.mjs`, tracks `_migrations`), `db:seed`, `db:seed:concepts` (separate because `db:seed` resets confidences), `db:seed:scan|intel|tooling` (overlay untracked `private/*.json` registries), `db:verify`. `scripts/test-*.mjs` run with plain `node`; anything importing `lib/*` (extensionless imports) runs via `npx -y tsx`. `scripts/test-loop.mjs` is a rollback-only smoke test of evidence → confidence → rationale → snapshot. All `.mjs` scripts load `.env.local` and use the direct `SUPABASE_DB_*` connection.
 - The bar is a zero-warning `npm run lint`.
@@ -41,6 +41,7 @@ This root holds only cross-cutting rules and the surface index. **Each surface's
 - **Confidence**: `numeric(3,2)` 0-1, shown as a word via the generated `confidence_label` (`conf_label()`): `<0.40 thin`, `<0.60 contested`, `<0.80 leaning`, else `settled`. `components/ConfidenceEditor.tsx` mirrors the thresholds; words/colors render via `lib/format.ts`.
 - **Rendering & durations**: every page reading cookies/DB sets `export const dynamic = 'force-dynamic'`. A page hosting an AI server action declares `maxDuration` (60 by default; per-surface exceptions are in each rules file); page-level `maxDuration` covers its server actions. Pages must NOT render `<Header>`: the chrome renders once in `app/layout.tsx` (`docs/navigation.md`). Page tops use `PageTop`.
 - **Public copy truth rules**: never name the employer or a person ("the maintainer"); never hard-code portal/dataset/table counts (derive from `NAV_TREE`, `portalGroups()`, `DATASETS`); say "access key", never "team key". When automation changes (a new auto-publishing kind, search leg, or processor), update `/about/data-handling` and the About set in the same commit.
+- **UI copy**: title-style capitalization on buttons, menu items and window titles; sentence case elsewhere (`docs/design-system.md`).
 - **No em dashes in user-facing text** (UI strings, prompts' output, PDFs): use a comma, colon, period, ` · ` for label separators, `–` for null placeholders. Every user-visible prompt carries a "never use an em dash" instruction; keep it when editing prompts. Code comments are exempt.
 - Path alias `@/*` → repo root.
 
@@ -81,8 +82,8 @@ This root holds only cross-cutting rules and the surface index. **Each surface's
 | Traceroute (3D) | `/traceroute` | `lib/traceroute/` | `docs/traceroute.md` |
 | Education | `/education/*` | `lib/education/` | |
 | About + site metadata | `/about/*` | `app/about/` | |
-| Navigation, rail, PageTop, chrome | everywhere | | `docs/navigation.md` |
-| Styles | `app/styles/*.css` | `app/styles/` | |
+| Navigation, sidebar, toolbar, palette, PageTop | everywhere | | `docs/navigation.md` |
+| Design system, kit, styles | `app/styles/*.css`, `components/ui`, `/kit` | `app/styles/` | `docs/design-system.md` |
 | PDFs | `*/pdf` routes | `lib/pdf/` | |
 
 Small surfaces with no rules file:
@@ -91,7 +92,7 @@ Small surfaces with no rules file:
 - Redirect stubs: `/lens` → `/map`, `/landscape` → `/blotter`, `/supply-chain` → `/traceroute` (its `supply_chain_node_meta`/`supply_chain_node_signals` tables remain), `/report` → `/reports/period`.
 - FROZEN 2026-12-06, delete after 2026-12-20 with redirects (hidden nav leaves, reachable by URL): `/calibration`, `/worldview`, `/ops`, `/lobby`; the confidence editor is already off the claim and bridge pages (data kept). List and steps: `private/docs/TODO.md`.
 - Admin consoles: `/calibration` (snapshot slider, trajectories, move log, "Capture snapshot now" = `snapshotAction('manual')`), `/costs` (`ai_cost_log` × `ai_rate_cards`), `/worldview`, `/data` (domain-text editor + `LensTagger`), `/sources`, `/ingest`, `/source/[id]` (dossier, evidence, `TurnIntoSignalButton` routes the source through the pipeline as a pre-approved candidate, `origin='manual'`).
-- Feedback box: `components/feedback/FeedbackButtons.tsx` (rail island; `variant="menu"` rows in the mobile sheet must `stopPropagation` or the sheet's close-on-click unmounts the open dialog) → `FeedbackDialog.tsx` (`.fb-*`) → public `POST /api/tickets` (`createTicket`, the one public write: honeypot, per-IP limiter, caps, email regex, image magic-byte sniff, 2MB). Screenshots live in `ticket_images` (bytea), served by the admin-gated `/api/tickets/image/[id]`. Admin desk `/tickets` (`TicketRow`, badge from `getNavCounts().tickets`).
+- Feedback box: `components/feedback/FeedbackButtons.tsx` (the sidebar's Help rows) → `FeedbackDialog.tsx` (`.fb-*`) → public `POST /api/tickets` (`createTicket`, the one public write: honeypot, per-IP limiter, caps, email regex, image magic-byte sniff, 2MB). Screenshots live in `ticket_images` (bytea), served by the admin-gated `/api/tickets/image/[id]`. Admin desk `/tickets` (`TicketRow`, badge from `getNavCounts().tickets`).
 - `/showcase`: public but unlisted demo deck (`noindex`, chromeless, `.show-*`). Screen grabs live in `public/showcase/*.png`, captured via `scripts/capture-showcase.mjs`; grabs on public pages are captured as a GUEST. The proxy matcher excludes `.png`/`.jpg`/`.svg` so they load sessionless. Runbook: `private/docs/demo-runbook.md`.
 - `/login` (`loginAdmin`, `enterAsGuest`, `logout`), `/share?t=<token>` (sets a guest session).
 
