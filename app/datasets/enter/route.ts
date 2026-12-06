@@ -36,7 +36,7 @@ export async function GET(req: NextRequest) {
       legacyKeyLimiter.reset(clientKey);
       await setPortalSession();
       after(() => logPortalUsage({ keyId: null, identity: 'legacy', kind: 'enter', ua }));
-      return NextResponse.redirect(new URL('/ask', req.url));
+      return NextResponse.redirect(new URL('/', req.url));
     }
     if (allowed) legacyKeyLimiter.fail(clientKey);
   }
@@ -51,12 +51,12 @@ export async function GET(req: NextRequest) {
           logPortalUsage({ keyId, identity: 'key', kind: 'enter', ua }),
           touchKey(keyId),
         ]));
-        return NextResponse.redirect(new URL('/ask', req.url));
+        return NextResponse.redirect(new URL('/', req.url));
       }
       if (identity.state === 'expired') return NextResponse.redirect(new URL('/datasets?key=expired', req.url));
       if (identity.state === 'revoked') return NextResponse.redirect(new URL('/datasets?key=revoked', req.url));
     }
   }
 
-  return NextResponse.redirect(new URL('/ask', req.url));
+  return NextResponse.redirect(new URL('/', req.url));
 }

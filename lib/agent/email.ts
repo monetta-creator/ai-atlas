@@ -5,7 +5,7 @@
 import type { AgentBrief, AgentFinding, AgentPrefs, BriefMemo } from './types';
 import { sendEmail } from '../email/resend.ts';
 
-const DEFAULT_BASE = 'https://ai-atlas-kevin-michel-s-projects.vercel.app';
+const DEFAULT_BASE = 'https://ai-atlas-pi.vercel.app';
 
 export function isEmailConfigured(prefs: AgentPrefs): boolean {
   const to = process.env.AGENT_EMAIL_TO || prefs?.email_to || '';

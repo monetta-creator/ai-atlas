@@ -520,7 +520,7 @@ export default function QueryBuilder({
         ) : (
           <>
             <Link className="btn btn--ghost btn--sm" href="/datasets/request">Request access</Link>
-            <Link className="btn btn--primary btn--sm" href="/ask">Unlock with an access key</Link>
+            <Link className="btn btn--primary btn--sm" href="/">Unlock with an access key</Link>
           </>
         )}
         <button type="button" className="btn btn--quiet btn--sm" onClick={resetAll}>Reset</button>

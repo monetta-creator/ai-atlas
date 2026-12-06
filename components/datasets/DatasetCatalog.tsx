@@ -181,7 +181,7 @@ function DatasetCardView({ card, unlocked, kicker }: { card: DatasetCard; unlock
             {/* The builder itself explains the gate and offers Unlock/Request
                 access inline, so a locked card can link straight into it. */}
             <Link className="btn btn--quiet btn--sm" href={`${card.href}#query`} prefetch={false}>Query</Link>
-            <Link className="btn btn--quiet btn--sm" href="/ask">Unlock</Link>
+            <Link className="btn btn--quiet btn--sm" href="/">Unlock</Link>
             <Link className="btn btn--ghost btn--sm" href="/datasets/request">Request access</Link>
           </>
         )}

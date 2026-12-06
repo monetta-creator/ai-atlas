@@ -78,7 +78,7 @@ export const PAGE_INFO_A: Record<string, PageInfoContent> = {
       },
       {
         heading: 'The human gate',
-        body: 'A confidence can never move without a rationale. Every move is a separate, logged action, visible on the calibration and claim pages.',
+        body: 'A confidence can never move without a rationale, and no model ever moves one. The page editor for confidences was retired in December 2026; the recorded confidences and their reasons stay in the database and still shape the chat\'s answers.',
       },
       {
         heading: 'Gap diagnosis',
@@ -139,7 +139,7 @@ export const PAGE_INFO_A: Record<string, PageInfoContent> = {
     sections: [
       {
         heading: 'The human gate',
-        body: 'A confidence can never move without its why. Every move writes a rationale and, optionally, cites a specific piece of evidence.',
+        body: 'A confidence never moved without its why: every move wrote a rationale and could cite a specific piece of evidence. The page editor was retired in December 2026; the recorded confidences and rationales stay and still shape the chat\'s answers.',
       },
       {
         heading: 'Evidence',
@@ -176,7 +176,7 @@ export const PAGE_INFO_A: Record<string, PageInfoContent> = {
       },
       {
         heading: 'The human gate',
-        body: 'Confidence moves here the same way it does on a claim: a rationale every time, and a snapshot of every confidence in the Atlas written automatically.',
+        body: 'A bridge-claim\'s confidence follows the same rule as a claim\'s: it never moved without a rationale and a snapshot of every confidence in the Atlas. The page editor was retired in December 2026; the recorded values stay.',
       },
     ],
   },
@@ -272,7 +272,7 @@ export const PAGE_INFO_A: Record<string, PageInfoContent> = {
   '/data': {
     title: 'The domain-text editor',
     summary:
-      'Edit the text of the records directly. Saves write straight to the database and show across the site. Confidence keeps its own editor on the detail pages, and codes stay fixed.',
+      'Edit the text of the records directly. Saves write straight to the database and show across the site. Confidences are not edited here, and codes stay fixed.',
     sections: [
       {
         heading: "What's editable",

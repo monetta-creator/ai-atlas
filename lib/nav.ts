@@ -30,8 +30,15 @@ export interface NavGroup {
   detailPrefixes?: string[]; // paths that belong to the group without being a leaf (/claim/, /q/ ...)
 }
 
+// The FREEZE (2026-12-06, until 2026-12-20): pages the chat home replaces are
+// `hidden` leaves, reachable by URL and listed nowhere, then deleted with
+// redirects: Operations (/ops, folded into /status in the chat), Worldview and
+// Calibration (retired with the confidence editor; their data stays). The old
+// lobby lives unlisted at /lobby for the same two weeks.
 export const NAV_TREE: NavGroup[] = [
-  { key: 'home', href: '/', label: 'Home', icon: 'home', access: 'public', children: [] },
+  // The home page IS the chat, named Atlas (2026-12-06); the separate "Ask the
+  // Atlas" entry folded into it.
+  { key: 'home', href: '/', label: 'Atlas', icon: 'ask', access: 'public', children: [] },
   // The portals directory (2026-09-26): the rail shows ONE "Portals" entry
   // whose accordion lists every portal hub; each portal's sub-pages appear as
   // the page's own tabs (PageTop), not in the rail. /portals is the page form
@@ -81,9 +88,9 @@ export const NAV_TREE: NavGroup[] = [
       { href: '/concepts', label: 'Concepts', access: 'public' },
       { href: '/traceroute', label: 'Traceroute', access: 'public' },
       { href: '/theses', label: 'Theses', access: 'admin' },
-      { href: '/worldview', label: 'Worldview', access: 'admin' },
+      { href: '/worldview', label: 'Worldview', access: 'admin', hidden: true },
       { href: '/data', label: 'Data', access: 'admin' },
-      { href: '/calibration', label: 'Calibration', access: 'admin' },
+      { href: '/calibration', label: 'Calibration', access: 'admin', hidden: true },
       { href: '/sources', label: 'Sources', access: 'admin', also: ['/ingest', '/source/'] },
     ],
   },
@@ -140,7 +147,6 @@ export const NAV_TREE: NavGroup[] = [
     detailPrefixes: ['/education/'],
     children: [{ href: '/education', label: 'Guides', access: 'public' }],
   },
-  { key: 'ask', href: '/ask', label: 'Ask the Atlas', icon: 'ask', access: 'public', detailPrefixes: ['/capabilities'], children: [] },
 ];
 
 // The bottom island: About (with its section tabs), then the admin desk items
@@ -161,9 +167,9 @@ export const NAV_ISLAND: NavGroup[] = [
     ],
   },
   {
-    key: 'desk', href: '/ops', label: 'Admin desk', icon: 'desk', access: 'admin',
+    key: 'desk', href: '/access', label: 'Admin desk', icon: 'desk', access: 'admin',
     children: [
-      { href: '/ops', label: 'Operations', access: 'admin' },
+      { href: '/ops', label: 'Operations', access: 'admin', hidden: true },
       { href: '/agent', label: 'Atlas Agent', access: 'admin', badge: 'agent' },
       { href: '/tickets', label: 'Tickets', access: 'admin', badge: 'tickets' },
       { href: '/access', label: 'Access', access: 'admin', badge: 'access' },
@@ -188,8 +194,8 @@ export function isPortalGroupKey(key: string | null | undefined): boolean {
   return !!key && (PORTAL_GROUP_KEYS as readonly string[]).includes(key);
 }
 
-// What the rail and the mobile sheet render, top to bottom: Home, the
-// Portals folder (every portal hub in one accordion), Education, Ask. A
+// What the rail and the mobile sheet render, top to bottom: Atlas (the chat
+// home), the Portals folder (every portal hub in one accordion), Education. A
 // portal's own leaves never appear in the rail; the page's tabs carry them.
 export type RailEntry =
   | { kind: 'group'; group: NavGroup }
@@ -197,12 +203,11 @@ export type RailEntry =
 
 export function railEntries(): RailEntry[] {
   const g = (key: string) => NAV_TREE.find((x) => x.key === key);
-  const home = g('home'); const portals = g('portals'); const education = g('education'); const ask = g('ask');
+  const home = g('home'); const portals = g('portals'); const education = g('education');
   const out: RailEntry[] = [];
   if (home) out.push({ kind: 'group', group: home });
   if (portals) out.push({ kind: 'folder', key: 'portals', label: portals.label, icon: portals.icon, href: portals.href, groups: portalGroups() });
   if (education) out.push({ kind: 'group', group: education });
-  if (ask) out.push({ kind: 'group', group: ask });
   return out;
 }
 

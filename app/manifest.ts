@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-// Installable web app: opens straight into the Ask bar. Colors are the light
+// Installable web app: opens straight into the chat (the home page since 2026-12-06). Colors are the light
 // tokens in app/styles/tokens.css (--bg #f5f7fb, --accent #2d5bff). The icons
 // are the header's Brand mark, white on the accent, full-bleed and opaque (the
 // platform rounds the corners). No service worker and no push yet.
@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'The AI Atlas',
     short_name: 'Atlas',
     description: 'An intelligence system for the AI economy, built on a map of the argument.',
-    start_url: '/ask',
+    start_url: '/',
     scope: '/',
     display: 'standalone',
     background_color: '#f5f7fb',

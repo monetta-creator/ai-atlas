@@ -141,7 +141,7 @@ export default function AskForData({
         <div className="section-label">Ask for data in words</div>
         <p className="dp-ask-locked">
           Asking for data runs a model call, so it needs an access key.{' '}
-          <Link href="/ask">Unlock</Link> or <Link href="/datasets/request">request access</Link>.
+          <Link href="/">Unlock</Link> or <Link href="/datasets/request">request access</Link>.
         </p>
       </div>
     );

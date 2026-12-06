@@ -12,7 +12,7 @@ Full write-up: docs/data-portal.md
 - `lib/portal/nl-query.ts` + pure `lib/portal/nl-core.ts`: ask-for-data in words.
 - `components/portal/RenewalNotice.tsx`: rendered by pages on a lapsed key.
 - `/access` console (admin, `adminGate`): `components/access/*`, `lib/actions/portal.ts`, `lib/data/portal.ts`, `lib/mutations/portal.ts`.
-- `datasets/request/page.tsx` (public request form), `datasets/enter/route.ts` (`?k=<key>` sets the portal cookie, lands on `/ask`; a lapsed key bounces to `/datasets?key=expired|revoked`), `app/api/portal/ask/route.ts`.
+- `datasets/request/page.tsx` (public request form), `datasets/enter/route.ts` (`?k=<key>` sets the portal cookie, lands on `/`, the chat; a lapsed key bounces to `/datasets?key=expired|revoked`), `app/api/portal/ask/route.ts`.
 
 ## Keys and identity
 - Key format `atlas_<prefix8>_<secret32>`, HMAC-SHA256 under `AUTH_SECRET`, prefix lookup + `timingSafeEqual`. Shown ONCE at issuance.
@@ -39,7 +39,7 @@ Full write-up: docs/data-portal.md
 - `PORTAL_DAILY_BUDGET_USD` (1.00) and `PORTAL_DAILY_MAX_CALLS` (200): cap the SHARED portal spend, reset at midnight UTC. Raise the shared cap once more than four keys are live.
 - `INTEL_DECK_DAILY_BUDGET_USD` (0.10) caps the company intel deck's sentence leg.
 - Per-key Ask spend = one indexed `ai_cost_log` sum over `metadata.portal_key_id`. Every portal `recordApiCall` stamps it, the lane classifier via `classifyMetadata`.
-- `/api/portal/ask`: `maxDuration = 60`, Haiku, shared daily budget then the per-key one, guest-safe retrieval mode, feature slug `portal_ask`.
+- `/api/portal/ask` (FROZEN 2026-12-06: keyholders chat through `/api/ask/v2` now; this route answers only `?v=1` turns until 2026-12-20): `maxDuration = 60`, Haiku, shared daily budget then the per-key one, guest-safe retrieval mode, feature slug `portal_ask`.
 
 ## Saved views
 - Table `portal_views` (mig `0064`): owner key|legacy|admin, `spec` = the URL-param record, `is_shared` = Team views.

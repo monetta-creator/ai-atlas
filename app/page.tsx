@@ -1,65 +1,47 @@
-import { isAdmin, isPreview } from '@/lib/auth';
-import { getBoardWidgets } from '@/lib/data/home';
-import LobbyAsk from '@/components/lobby/LobbyAsk';
-import WidgetBoard from '@/components/lobby/WidgetBoard';
-import CustomizeWidgets from '@/components/lobby/CustomizeWidgets';
+import { getPortalIdentity } from '@/lib/portal/identity';
+import { getSession } from '@/lib/accounts/server';
+import { getAskClientData } from '@/lib/ask/retrieve';
+import { getAskTrending } from '@/lib/ask/trending';
+import { easternHour, greetingFor } from '@/lib/ask/home';
+import { DATASETS } from '@/lib/datasets/registry';
+import AskWorkspace from '@/components/ask/AskWorkspace';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'The AI Atlas' };
 
-// The lobby (2026-08-30 widget-board rework; public-leaning since
-// 2026-09-27): a greeting, the chat launcher, then the 'home' board, an
-// ordered, admin-customizable set of widgets (lib/widgets/catalog.ts, the
-// lobby registry in components/lobby/widgets/registry.tsx). The operations
-// widgets moved to their own board at /ops. Guests see the same order minus
-// any admin-only widget, filtered server-side in WidgetBoard before its data
-// is ever fetched.
-
-// Server-rendered time-of-day. Pinned to Eastern (a single-user tool with US
-// colleagues) so the serverless region's clock never decides the greeting.
-function greetingET(): string {
-  const hour = Number(
-    new Date().toLocaleString('en-US', { hour: 'numeric', hour12: false, timeZone: 'America/New_York' })
-  );
-  return hour < 5 ? 'Good evening' : hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
-}
-
-// One greeting per landing, drawn at render time (the page is force-dynamic,
-// so every visit rolls again): the time-of-day classic plus a few welcoming,
-// Atlas-flavored lines.
-function greeting(): string {
-  const pool = [
-    `${greetingET()}.`,
-    'Welcome back.',
-    'Hello, human.',
-    'Signal over noise.',
-    'The debate, mapped.',
-    'What did AI do today?',
-  ];
-  return pool[Math.floor(Math.random() * pool.length)];
-}
-
-export default async function Lobby() {
-  const admin = await isAdmin();
-  const preview = await isPreview();
-  const personal = admin && !preview;
-
-  const widgets = await getBoardWidgets('home');
+// The home page IS the chat, named Atlas (2026-12-06; was the lobby, now
+// frozen at /lobby until 2026-12-20). One page for everyone, depth by auth:
+// admins and keyholders (a member account or an access key) chat through
+// /api/ask/v2; a signed-out visitor sees the same page with a sign-in panel
+// where the composer sits, plus the guest-safe "what is moving" tabs. Never a
+// /login redirect (corporate networks flag that page): the panel links to it.
+// ?q= seeds a first turn; the workspace fires it once and strips the param.
+// /ask redirects here with its query string (next.config.ts).
+export default async function Home({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
+  const [identity, session, sp] = await Promise.all([getPortalIdentity(), getSession(), searchParams]);
+  const mode = identity.tier === 'admin' ? 'admin' : identity.active ? 'portal' : 'locked';
+  // A lapsed key (expired or revoked) lands in locked mode; the unlock panel
+  // renders the renewal notice from these two fields.
+  const keyState = identity.state === 'expired' || identity.state === 'revoked'
+    ? { state: identity.state, expiresAt: identity.expiresAt }
+    : null;
+  const [validIds, trending] = await Promise.all([getAskClientData(), getAskTrending()]);
+  const datasets = DATASETS.map((d) => ({ slug: d.slug, title: d.title, description: d.description }));
+  const rawQ = typeof sp.q === 'string' ? sp.q : undefined;
+  const initialQuestion = rawQ?.trim().slice(0, 2000) || undefined;
+  const greeting = greetingFor(easternHour(new Date()), mode === 'locked' ? null : session?.name);
 
   return (
-    <div className="lobby-page">
-      <section className="wrap lobby-wrap" style={{ maxWidth: 1080 }}>
-        <div className="lobby-hero">
-          <h1 className="lobby-greeting">{greeting()}</h1>
-          <p className="lobby-sub">Start with a question, or explore the Atlas below.</p>
-          <LobbyAsk />
-        </div>
-
-        {personal && (
-          <div className="lobby-customize-row"><CustomizeWidgets board="home" active={widgets} /></div>
-        )}
-        <WidgetBoard board="home" widgets={widgets} personal={personal} />
-      </section>
+    <div className="ask-page">
+      <AskWorkspace
+        mode={mode}
+        validIds={validIds}
+        datasets={datasets}
+        initialQuestion={initialQuestion}
+        keyState={keyState}
+        trending={trending}
+        greeting={greeting}
+      />
     </div>
   );
 }

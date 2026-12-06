@@ -1,10 +1,10 @@
-# Ask workspace
+# Ask workspace (the chat home, named Atlas)
 
-Ask is the chat surface over the whole corpus, with citations. Public page in the main nav; the app's ONE viewport-height layout (`.ask-*` CSS block). Retrieval internals (embeddings, fusion, sim bars) live in `lib/embed/CLAUDE.md`.
+The chat over the whole corpus, with citations. Since 2026-12-06 it IS the home page (`app/page.tsx`); `/ask` redirects to `/` with its query (`next.config.ts`), and the box is named Atlas in the UI (rail entry, rail brand, placeholder). The app's ONE viewport-height layout (`.ask-*` CSS block). Retrieval internals (embeddings, fusion, sim bars) live in `lib/embed/CLAUDE.md`.
 
 ## Surface and modes
-- `ask/page.tsx`, `AskWorkspace` + `components/ask/*`.
-- Mode by auth: `admin` uses the research loop at `/api/ask/deep` on EVERY turn; `portal` uses `/api/portal/ask` (the quick path, budget reasons); `locked` gets an inline unlock.
+- `app/page.tsx`, `AskWorkspace` + `components/ask/*`. The empty-state headline is a server-built greeting (`greetingFor` in `lib/ask/home.ts`: US Eastern time of day plus the account's first name; never a name for a signed-out visitor, never `Math.random`, which would mismatch on hydration).
+- Mode by auth: `admin` and `portal` (a member account or an access key) both chat through v2 (`/api/ask/v2`) on every turn since 2026-12-06; `pickEngine` in `lib/ask/home.ts` decides, tested by `scripts/test-home-chat.mjs`. FROZEN until 2026-12-20: `?v=1` reaches the old engines (admin: `/api/ask/deep`; portal: `/api/portal/ask`), except that a `/skill`, `@agent`, enhanced turn or a picked model always takes v2. Keyholders get the skill autocomplete (`chatAudience`). `locked` gets `SignInPanel` where the composer sits: a link to `/login?next=/` (never a redirect: corporate networks flag those) plus the inline access-key unlock.
 - Quick `/api/ask` stays for the per-signal widget (`AskAtlas` on `/signals/[id]`, shared renderer `components/ask/answer.tsx`, `/api/signals/[id]/ask`).
 - Empty state (2026-11-12): title, composer mid-page, then "what is moving" tabs (`components/ask/AskTrending.tsx`, data from `getAskTrending()` in `lib/ask/trending.ts`, no model call): Debates in motion (map questions by evidence added in 14 days, direction split, "Rising" vs the prior 14), Signals (published, 21 days), Research (triage-kept papers, 14 days, ranked by public "Bears on" claim count). Card = peek, "Ask" = seeded first turn. Every tab is guest-safe by column choice (no touch_details, confidences, triage or agent output). Company news was tried and dropped: intel significance is about the company, not AI, and names tracked companies. Human paper review has been idle since 2026-09-14, so tracked/noted cannot carry a tab.
 - Phone layout (<=760px, 2026-11-17, chat-app pattern): slim header (history sheet, the admin's model picker as a pill via `ModelSelect variant="pill"`, new chat), a rounded composer pinned to the bottom with "+" (`AskToolsSheet`, a portaled bottom sheet of the desktop's chip-row switches) and active-mode chips, and one round send button. With "Enhance before sending" on (`enhance-pref.ts`, localStorage, default on) that button and the keyboard's send key run Enhance & send. The phone start screen is the mark and title only (the trending tabs are hidden by CSS). The desktop's chip row and three buttons stay in the DOM and hide by CSS (`.ask-desk` / `.ask-mob`), so both layouts share one state; desktop is unchanged.
@@ -13,7 +13,7 @@ Ask is the chat surface over the whole corpus, with citations. Public page in th
 
 ## Access
 - `/api/ask`, `POST /api/ask/deep` (`maxDuration = 300`, NDJSON), `POST /api/ask/verify`: admin-gated, OFF the proxy allow-list.
-- `/ask`, `/api/ask/peek`, `/api/ask/doc`: ON the allow-list.
+- `/` (the chat page), `/api/ask/v2`, `/api/ask/peek`, `/api/ask/doc`: ON the allow-list (pages are open anyway; `/api/ask/v2` gates itself: admin, else `identityFromRequest`, else 401).
 - `GET /api/ask/peek` is public, guest-safe payloads from `lib/ask/search.ts`. Citation chips open `AskPeek`.
 - `GET /api/ask/doc` (`AskDoc`, the document viewer on signal peeks) is allow-listed but `isPortal()`-gated in-route. Retained text with question-term highlights, admin/portal only.
 - `/api/ask/verify` backs the "Check this answer" button on quick-Ask answers.
@@ -63,6 +63,7 @@ Ask is the chat surface over the whole corpus, with citations. Public page in th
 - Stream accumulator (resolved 2026-11-11): the old pinned SDK (0.100.1) collapsed `finalMessage().content` to bare text on a `messages.stream` call with `web_search`. On `@anthropic-ai/sdk` 1.8.0 `finalMessage()` keeps `server_tool_use` and `web_search_tool_result` blocks (`scripts/check-sdk-stream.mts`, one live call). The deep route still reads web sources from the RAW `streamEvent`s, which works on both. SDK 1.x sends API version `2026-10-21`: `temperature`/`top_p`/`top_k` now 400 on every model; nothing in the Ask paths sends them.
 
 ## Tests
+- `scripts/test-home-chat.mjs` (engine choice, greeting, the chat-home move, the freeze)
 - `scripts/test-ask-lanes.mjs`
 - `scripts/test-md-blocks.mts` (the Markdown block grammar)
 - v2 (redo): `scripts/test-ask-v2.mts`, `test-ask-loop.mts`, `test-ask-chips.mts`, `test-ask-budget.mts`, `test-conversations.mts`; live smokes `smoke-ask-loop.mts`, `smoke-skills.mts`, `probe-v2-timing.mts`

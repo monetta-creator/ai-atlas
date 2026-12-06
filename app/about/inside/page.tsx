@@ -131,7 +131,7 @@ export default async function InsidePage() {
               <Editable as="p" multiline k="about.inside.sec.ask.body" editing={editing} className="tour-body" value={txt('about.inside.sec.ask.body',
                 'Ask answers questions over the whole corpus: the map, the signals, the research, the company intelligence, and the Atlas’s own reports, which it prefers when one already covers the question, citing the records the report rests on. Every citation opens its record, a verification pass flags figures the records do not support, and a marked line separates what the Atlas holds from anything drawn from the web or general knowledge. Asking needs an access key.')} />
             </div>
-            <Link href="/ask" className="tour-grab" aria-label="Open Ask">
+            <Link href="/" className="tour-grab" aria-label="Open the chat">
               <Image src="/showcase/ask.png" alt="Ask, as it looks today" width={1440} height={900} sizes="(max-width: 900px) 100vw, 520px" loading="lazy" />
             </Link>
           </section>

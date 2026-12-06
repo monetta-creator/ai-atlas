@@ -72,7 +72,7 @@ export default function StartHere({
   function askStarter(q: string) {
     close();
     if (onPick) onPick(q);
-    else router.push(`/ask?q=${encodeURIComponent(q)}`);
+    else router.push(`/?q=${encodeURIComponent(q)}`);
   }
 
   return (

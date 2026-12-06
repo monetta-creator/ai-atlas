@@ -26,8 +26,9 @@ import AskPeek from '@/components/ask/AskPeek';
 import AskTrending from '@/components/ask/AskTrending';
 import StartHere from '@/components/lobby/StartHere';
 import { buildHighlight, type DocHighlight } from '@/components/ask/AskDoc';
-import PortalUnlock from '@/components/datasets/PortalUnlock';
+import SignInPanel from '@/components/ask/SignInPanel';
 import type { RenewalState } from '@/components/portal/RenewalNotice';
+import { chatAudience, ENGINE_ENDPOINT, needsV2, pickEngine, wantsLegacy } from '@/lib/ask/home';
 
 export type AskMode = 'admin' | 'portal' | 'locked';
 
@@ -53,7 +54,7 @@ function reportIdsIn(messages: AskMessage[]): string[] {
 }
 
 export default function AskWorkspace({
-  mode, validIds, datasets, initialQuestion, keyState, trending = [],
+  mode, validIds, datasets, initialQuestion, keyState, trending = [], greeting,
 }: {
   mode: AskMode;
   validIds: ValidIdsPlain;
@@ -63,6 +64,8 @@ export default function AskWorkspace({
   keyState?: RenewalState | null;
   // The empty state's "what is moving" tabs (lib/ask/trending.ts).
   trending?: TrendingTab[];
+  // The empty state's headline, built on the server (lib/ask/home.ts).
+  greeting?: string;
 }) {
   const convos = useAskConvos();
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -73,7 +76,6 @@ export default function AskWorkspace({
   const [draftLane, setDraftLane] = useState<Lane | undefined>(undefined);
   const [webOn, setWebOn] = useState(false);
   const [fieldReportOn, setFieldReportOn] = useState(false);
-  const [v2On, setV2On] = useState(false);
   // Selector pick for a conversation that does not exist yet; once it does the pick lives on the convo.
   const [pendingModel, setPendingModel] = useState('auto');
   const [frPlanning, setFrPlanning] = useState(false);
@@ -89,10 +91,9 @@ export default function AskWorkspace({
   const abortRef = useRef<AbortController | null>(null);
   const seededRef = useRef(false);
 
-  const endpoint = mode === 'admin' ? '/api/ask' : '/api/portal/ask';
-  // The admin chat always researches (the deep loop is the default engine
-  // since 2026-08-21); the portal stays on the quick route for budget reasons.
-  const researchMode = mode === 'admin';
+  // Every signed-in turn runs v2 since 2026-12-06 (lib/ask/home.ts pickEngine);
+  // ?v=1 reaches the frozen engines until 2026-12-20.
+  const researchMode = mode !== 'locked';
   const webAvailable = mode !== 'locked'; // admin + portal key; each search is budget-metered
   const fieldReportAvailable = mode !== 'locked'; // admin + portal key; the run itself is budget-metered per key
   const locked = mode === 'locked';
@@ -114,7 +115,7 @@ export default function AskWorkspace({
     const t = setTimeout(() => {
       if (seededRef.current) return;
       seededRef.current = true;
-      window.history.replaceState(null, '', '/ask');
+      window.history.replaceState(null, '', wantsLegacy(window.location.search) ? '/?v=1' : '/');
       send(initialQuestion);
     }, 0);
     return () => clearTimeout(t);
@@ -185,8 +186,15 @@ export default function AskWorkspace({
   }
 
   async function run(convoId: string) {
-    if (researchMode) return runDeep(convoId);
-    return runPlain(convoId);
+    const convo = getConvo(convoId);
+    const lastUser = convo?.messages[convo.messages.length - 1];
+    const engine = pickEngine(mode, {
+      legacy: wantsLegacy(window.location.search),
+      needsV2: lastUser?.role === 'user' && needsV2(lastUser.content, !!lastUser.enhanced, (convo?.model ?? 'auto') !== 'auto'),
+    });
+    if (!engine) return;
+    if (engine === 'quick') return runPlain(convoId);
+    return runDeep(convoId, engine);
   }
 
   // Field Report's first leg (2026-09-28): the user turn is already appended
@@ -263,7 +271,7 @@ export default function AskWorkspace({
     let mergedMap: SignalMap = priorMap;
     let lane: Lane | undefined;
     try {
-      const res = await fetch(endpoint, {
+      const res = await fetch(ENGINE_ENDPOINT.quick, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: wire, signalOffset: maxSignalSuffix(convo), web: webAvailable && webOn, fieldReportIds }),
@@ -347,7 +355,7 @@ export default function AskWorkspace({
   // research trail (persisted on the message as `steps`), delta lines build
   // the answer, web_sources / verify / cost lines attach their payloads, and
   // the terminal done line carries the full signal tag map.
-  async function runDeep(convoId: string) {
+  async function runDeep(convoId: string, engine: 'v2' | 'deep') {
     const convo = getConvo(convoId);
     if (!convo || streaming) return;
     const wire = convo.messages.map(wireMessage);
@@ -374,13 +382,10 @@ export default function AskWorkspace({
     let skill: AskMessage['skill'];
     let chips: AskChip[] | undefined;
     let views: AtlasView[] = [];
-    // Admin turns take the v2 path when picked by ?v=2, a manual model, or the toggle;
-    // a /skill or @agent turn, or an enhanced one, always does (skills only exist there).
+    // run() picked the engine (lib/ask/home.ts): v2 unless ?v=1 asked for the frozen deep loop.
     const lastUser = convo.messages[convo.messages.length - 1];
-    const lastText = lastUser?.role === 'user' ? lastUser.content.trimStart() : '';
     const enhanced = lastUser?.role === 'user' ? lastUser.enhanced : undefined;
-    const useV2 = mode === 'admin' && (new URLSearchParams(window.location.search).get('v') === '2' || (convo.model ?? 'auto') !== 'auto' || v2On
-      || lastText.startsWith('/') || lastText.startsWith('@') || !!enhanced);
+    const useV2 = engine === 'v2';
     const webForTurn = webAvailable && (webOn || !!enhanced?.decision.web);
     const handleLine = (line: string) => {
       if (!line.trim()) return;
@@ -452,7 +457,7 @@ export default function AskWorkspace({
     };
 
     try {
-      const res = await fetch(useV2 ? '/api/ask/v2' : '/api/ask/deep', {
+      const res = await fetch(ENGINE_ENDPOINT[engine], {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -626,7 +631,7 @@ export default function AskWorkspace({
 
   function pickStarter(question: string) {
     if (locked) {
-      document.querySelector<HTMLInputElement>('input[name="key"]')?.focus();
+      document.getElementById('ask-signin')?.focus();
       return;
     }
     send(question);
@@ -730,6 +735,7 @@ export default function AskWorkspace({
           validIds={validIds}
           datasets={datasets}
           locked={locked}
+          greeting={greeting}
           admin={mode === 'admin'}
           canVerify={mode === 'admin'}
           verifyingIndex={verifyingIndex}
@@ -745,7 +751,7 @@ export default function AskWorkspace({
         {locked ? (
           <div className="ask-composer ask-composer--locked">
             <div className="ask-composer-inner" style={{ display: 'block' }}>
-              <PortalUnlock keyState={keyState} />
+              <SignInPanel keyState={keyState} />
             </div>
           </div>
         ) : (
@@ -753,7 +759,7 @@ export default function AskWorkspace({
             above={pendingEnhance ? <EnhanceCard card={pendingEnhance} onEdit={editQuestion} /> : null}
             streaming={streaming || frPlanning}
             onSend={(t) => send(t)}
-            audience={mode === 'admin' ? 'admin' : null /* the portal path runs no skills yet */}
+            audience={chatAudience(mode)}
             enhanceAvailable={mode === 'admin'}
             enhancing={enhancing}
             onEnhance={(t, andSend) => { void enhance(t, andSend); }}
@@ -769,8 +775,6 @@ export default function AskWorkspace({
             showModel={showModel}
             model={model}
             onModel={pickModel}
-            v2On={v2On}
-            onToggleV2={() => setV2On((v) => !v)}
           />
         )}
 

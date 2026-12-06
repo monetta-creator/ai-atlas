@@ -221,9 +221,9 @@ check("Savant is its own group: /savant/<week> belongs to it, tabs are Latest is
   assert.ok(!tabsFor('/blotter', admin).some((l) => l.href === '/savant/desk'), 'the News Blotter no longer carries the desk');
 });
 
-check('the rail is Home, one Portals folder holding every portal, Education, Ask; /portals is its own page', () => {
+check('the rail is Atlas (the chat home), one Portals folder holding every portal, Education; /portals is its own page', () => {
   const entries = railEntries();
-  assert.deepEqual(entries.map((e) => (e.kind === 'folder' ? 'folder:' + e.key : e.group.key)), ['home', 'folder:portals', 'education', 'ask']);
+  assert.deepEqual(entries.map((e) => (e.kind === 'folder' ? 'folder:' + e.key : e.group.key)), ['home', 'folder:portals', 'education']);
   const folder = entries.find((e) => e.kind === 'folder');
   assert.deepEqual(folder.groups.map((g) => g.key), [...PORTAL_GROUP_KEYS]);
   assert.equal(portalGroups().length, PORTAL_GROUP_KEYS.length, 'every portal key resolves to a group');
@@ -251,6 +251,61 @@ check("pathwayFor('/datasets/schema', 'Schema map') = Data Portal(link), Schema 
     { label: 'Data Portal', href: '/datasets' },
     { label: 'Schema map', href: null },
   ]);
+});
+
+// The chat home and the freeze (2026-12-06).
+const ALL = [...(await import('../lib/nav.ts')).ALL_GROUPS];
+
+check('the home group is the chat, labelled Atlas, at /', () => {
+  const home = groupFor('/');
+  assert.equal(home?.key, 'home');
+  assert.equal(home?.href, '/');
+  assert.equal(home?.label, 'Atlas');
+  assert.equal(home?.icon, 'ask');
+});
+
+check('no group is keyed ask or links to /ask any more', () => {
+  assert.ok(!ALL.some((g) => g.key === 'ask'));
+  assert.ok(!ALL.some((g) => g.href === '/ask' || g.children.some((l) => l.href === '/ask')));
+});
+
+for (const href of ['/worldview', '/calibration', '/ops']) {
+  check(`${href} is frozen: a hidden leaf, still resolving to its group`, () => {
+    const leaf = ALL.flatMap((g) => g.children).find((l) => l.href === href);
+    assert.ok(leaf, 'the leaf still exists (reachable by URL)');
+    assert.equal(leaf.hidden, true);
+    assert.ok(groupFor(href), 'it still has a group for its page top');
+  });
+  check(`${href} is in no admin tab row`, () => {
+    for (const g of ALL) {
+      assert.ok(!tabsFor(g.href, admin).some((l) => l.href === href), `${g.key} tabs list ${href}`);
+    }
+  });
+}
+
+check('the Map tabs for admin no longer list Worldview or Calibration but keep Data and Sources', () => {
+  const labels = tabsFor('/map', admin).map((l) => l.label);
+  assert.ok(!labels.includes('Worldview') && !labels.includes('Calibration'));
+  assert.ok(labels.includes('Data') && labels.includes('Sources'));
+});
+
+check('the Admin desk hub is /access now that Operations is frozen', () => {
+  const desk = ALL.find((g) => g.key === 'desk');
+  assert.equal(desk?.href, '/access');
+  assert.ok(tabsFor('/access', admin).some((l) => l.href === '/access'));
+  assert.ok(!tabsFor('/access', admin).some((l) => l.href === '/ops'));
+});
+
+check('/lobby (frozen) belongs to no group and gets a Home parent', () => {
+  assert.equal(groupFor('/lobby'), null);
+  assert.equal(publicParentFor('/lobby').href, '/');
+});
+
+check('isActiveGroup marks the Atlas entry only on / itself', () => {
+  const home = groupFor('/');
+  assert.equal(isActiveGroup('/', home), true);
+  assert.equal(isActiveGroup('/lobby', home), false);
+  assert.equal(isActiveGroup('/capabilities', home), false);
 });
 
 console.log(`\n${pass} passed · ${fail} failed`);

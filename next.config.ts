@@ -26,6 +26,13 @@ const nextConfig: NextConfig = {
       { source: "/account/:path*", headers: noReferrer },
     ];
   },
+  // The chat moved to the home page on 2026-12-06: /ask (bookmarks, the old
+  // installed app, shared ?q= links) lands there. Next carries the query
+  // string across, so /ask?q=... still seeds a first turn. 307, not 308, so
+  // browsers do not cache it forever while the home settles.
+  async redirects() {
+    return [{ source: "/ask", destination: "/", permanent: false }];
+  },
   // The PDF routes read the embedded font binaries at runtime (Font.register with
   // fs paths); the tracer can't see through that, so include them explicitly.
   outputFileTracingIncludes: {

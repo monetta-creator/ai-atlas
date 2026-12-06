@@ -57,7 +57,7 @@ const MAP_KINDS = new Set<CitationKind>(['signal', 'paper', 'item', 'fact', 'rep
 // the ref is only read inside the effect, per the React Compiler rules).
 export default function AskThread({
   convo, streaming, frPlanning, draft, draftMap, draftSteps, draftLane, validIds, datasets,
-  admin, canVerify, verifyingIndex,
+  admin, canVerify, verifyingIndex, greeting,
   onPickStarter, onRegenerate, onGenerate, onCite, onVerify, onFieldReportUpdate, onEditQuestion,
 }: {
   convo: AskConvo | null;
@@ -73,6 +73,7 @@ export default function AskThread({
   admin: boolean;
   canVerify: boolean;
   verifyingIndex: number | null;
+  greeting?: string; // the empty state's headline (lib/ask/home.ts greetingFor)
   onPickStarter: (q: string) => void;
   onRegenerate: () => void;
   onGenerate: () => void;
@@ -114,7 +115,7 @@ export default function AskThread({
     >
       {!convo ? (
         <div className="ask-thread-inner">
-          <AskStarters />
+          <AskStarters greeting={greeting} />
         </div>
       ) : (
         <div className="ask-thread-inner">

@@ -566,7 +566,7 @@ export async function buildSignalsExport(q: Q, opts: DatasetOpts = {}): Promise<
   // editorial reason): the dataset is key-gated, and the portal key is that
   // boundary. full_text is a composed document, writeup first then the retained
   // article text, so even a scan-fields-only intake captures the editorial work.
-  const host = (opts.host ?? '').replace(/\/+$/, '') || 'https://ai-atlas-kevin-michel-s-projects.vercel.app';
+  const host = (opts.host ?? '').replace(/\/+$/, '') || 'https://ai-atlas-pi.vercel.app';
   const signalParams: unknown[] = [];
   let signalLimitClause = '';
   if (isPositiveInt(opts.limit)) {

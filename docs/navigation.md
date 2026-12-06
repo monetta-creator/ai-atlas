@@ -4,12 +4,12 @@ Spans `lib/nav.ts`, `components/*` and `app/layout.tsx`, so it lives here instea
 
 ## The tree
 - `lib/nav.ts` is the ONE navigation tree: `NAV_TREE` (portals) + `NAV_ISLAND` (About / Admin desk).
-- Leaves carry `access` (public / portal / admin), badges, and `also` prefixes.
+- Leaves carry `access` (public / portal / admin), badges, and `also` prefixes. A `hidden` leaf is reachable and listed nowhere (print pages, decks, and the 2026-12-06 freeze: Worldview, Calibration, Operations).
 - Helpers: `groupFor`, `leafFor`, `tabsFor`, `pathwayFor`, `publicParentFor`.
 - Three surfaces read it: the rail, the mobile sheet, the page top.
 
 ## Rail and sheet
-- Rail: `PortalRail`, 56px icons, expands to 264px on hover/focus/pin. It renders `railEntries()`: Home, ONE `Portals` folder, then Education and Ask.
+- Rail: `PortalRail`, 56px icons, expands to 264px on hover/focus/pin. It renders `railEntries()`: Atlas (the chat home at `/`; the separate Ask entry folded into it on 2026-12-06), ONE `Portals` folder, then Education.
 - The `Portals` accordion lists every portal hub from `PORTAL_GROUP_KEYS` (signals, blotter, savant, map, reports, datasets, research, scout, tooling). A portal's sub-pages are the page's tabs, never rail rows.
 - An "All portals" row opens `/portals`, the directory page over the same list.
 - The island's About and Admin desk stay leaf accordions. Admin leaves are hidden from guests.
@@ -25,7 +25,7 @@ Spans `lib/nav.ts`, `components/*` and `app/layout.tsx`, so it lives here instea
   - `ViewerSync` asks the public `GET /api/nav/viewer` (on the proxy allow-list; returns only the caller's own flags from `getChromeViewer()` in `lib/chrome-viewer.ts`) on tab focus and `router.refresh()`es when the session changed in another tab. A 401 or redirected response from the counts or agent-pulse polls does the same through ONE path: `sessionLost` + `refreshChromeOnce` in `lib/chrome-session-client.ts` (once-per-pathname guard, `claimChromeRefresh`).
 - The rail opens the new group's accordion when the active group changes and drops hover expansion on navigation unless the pointer is still over it.
 - The mobile sheet and agent drawer close on navigation. Reset-on-navigation blocks use `useValueChange` / `usePathnameChange` from `lib/use-route-change.ts`, never a stored previous-path copy.
-- The `/ask` and lobby 100dvh shells are `body:has(> .ask-page)` / `body:has(> .lobby-page)` flex columns.
+- The chat home (`/`) and the frozen lobby (`/lobby`) 100dvh shells are `body:has(> .ask-page)` / `body:has(> .lobby-page)` flex columns.
 
 ## PageTop (`components/PageTop.tsx`)
 - The one page-top grammar: pathway row (mono, linked segments, a round "i" at the right edge opening `PageInfo` with the entry from `lib/page-info.ts`), title row (an Editable h1 or a string, optional right-aligned action), the group's tabs when the viewer sees 2+ sibling leaves (badges from `getNavCounts`), an optional mono status line, then a hairline.

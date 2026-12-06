@@ -57,7 +57,8 @@ This root holds only cross-cutting rules and the surface index. **Each surface's
 ## Surface index
 | Surface | Routes | Rules | Long doc |
 |---|---|---|---|
-| Lobby + widget boards | `/`, `/ops` | `lib/widgets/`, `lib/ops/` | |
+| Chat home (the box is named Atlas; was Ask) | `/` (`/ask` redirects) | `lib/ask/`, `lib/embed/` (retrieval) | |
+| Widget boards, FROZEN until 2026-12-20 then deleted | `/lobby`, `/ops` | `lib/widgets/`, `lib/ops/` | |
 | Signal Board + drafts desk + promotion | `/signals/*` | `app/signals/` | |
 | Claims & Theses (map page, theses workflow) | `/map`, `/theses/*`, `/thesis-report/*` | `lib/thesis/` | |
 | Concepts | `/concepts/*` | `app/concepts/` | |
@@ -65,7 +66,6 @@ This root holds only cross-cutting rules and the surface index. **Each surface's
 | Savant (weekly report) | `/savant/*` | `lib/savant/` | `docs/savant.md` |
 | Field Report | `/field-reports/*`, Ask toggle | `lib/field-report/` | `docs/field-report.md` |
 | Reports | `/reports/*` | `lib/reports/` | |
-| Ask | `/ask` | `lib/ask/`, `lib/embed/` (retrieval) | |
 | Data Portal + access keys | `/datasets/*`, `/access` | `lib/datasets/`, `lib/portal/` | `docs/data-portal.md` |
 | Briefcase (context packs) | `/datasets/briefcase` | `lib/context-pack/` | `docs/context-pack.md` |
 | Research | `/research/*` | `lib/research/` | `docs/research-section.md` (original design) |
@@ -89,6 +89,7 @@ Small surfaces with no rules file:
 - `/q/[slug]` (question: stances, `QuestionMap`, claims, bridges; admin "Summarize state"), `/q/[slug]/summary` (admin question-state summaries, `lib/summary.ts`: metrics in code, the model only narrates), `/claim/[code]` (frames render a distinct organize-only view), `/bridge/[code]`, `/bridges`.
 - **Add-node authoring** (admin, `q/[slug]/claim/new` + `bridge/new`, `maxDuration = 60`): `ClaimForm` shows a live ghost preview on the real `QuestionMap` (dashed `[data-proposed]` node + edges), `BridgeForm` a proposed-styled card. The submit (`createClaimAction`/`createBridgeAction` → `createClaimWithEdges`/`createBridgeWithEdges`) is the only writer; it resolves codes in one transaction and refuse a dangling edge; a claim must bear on ≥ 1 stance; new nodes start at 0.50. "✦ AI suggest" (`recommendClaimEdgesAction`/`recommendBridgeFeedersAction`) is recommend-only. `?gap=<code>` prefills server-side from the persisted `argument_gap_scan` (only the code travels in the URL). The proposer (`lib/argument-gaps.ts`) is report-grounded and restraint-biased: every rec cites its grounding or is dropped, cap 3, nothing is a normal outcome.
 - Redirect stubs: `/lens` → `/map`, `/landscape` → `/blotter`, `/supply-chain` → `/traceroute` (its `supply_chain_node_meta`/`supply_chain_node_signals` tables remain), `/report` → `/reports/period`.
+- FROZEN 2026-12-06, delete after 2026-12-20 with redirects (hidden nav leaves, reachable by URL): `/calibration`, `/worldview`, `/ops`, `/lobby`; the confidence editor is already off the claim and bridge pages (data kept). List and steps: `private/docs/TODO.md`.
 - Admin consoles: `/calibration` (snapshot slider, trajectories, move log, "Capture snapshot now" = `snapshotAction('manual')`), `/costs` (`ai_cost_log` × `ai_rate_cards`), `/worldview`, `/data` (domain-text editor + `LensTagger`), `/sources`, `/ingest`, `/source/[id]` (dossier, evidence, `TurnIntoSignalButton` routes the source through the pipeline as a pre-approved candidate, `origin='manual'`).
 - Feedback box: `components/feedback/FeedbackButtons.tsx` (rail island; `variant="menu"` rows in the mobile sheet must `stopPropagation` or the sheet's close-on-click unmounts the open dialog) → `FeedbackDialog.tsx` (`.fb-*`) → public `POST /api/tickets` (`createTicket`, the one public write: honeypot, per-IP limiter, caps, email regex, image magic-byte sniff, 2MB). Screenshots live in `ticket_images` (bytea), served by the admin-gated `/api/tickets/image/[id]`. Admin desk `/tickets` (`TicketRow`, badge from `getNavCounts().tickets`).
 - `/showcase`: public but unlisted demo deck (`noindex`, chromeless, `.show-*`). Screen grabs live in `public/showcase/*.png`, captured via `scripts/capture-showcase.mjs`; grabs on public pages are captured as a GUEST. The proxy matcher excludes `.png`/`.jpg`/`.svg` so they load sessionless. Runbook: `private/docs/demo-runbook.md`.

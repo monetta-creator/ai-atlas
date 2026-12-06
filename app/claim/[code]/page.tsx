@@ -2,10 +2,9 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { isAdmin, isPreview } from '@/lib/auth';
 import { getClaim, getAsOf, getSignalsTouchingClaim, getPapersForTarget, getThesesForTarget } from '@/lib/data';
-import { DOMAIN_LABEL, RESOLVABILITY_LABEL, LENS_LABEL, relationColor, dateLabel, directionLabel } from '@/lib/format';
+import { DOMAIN_LABEL, RESOLVABILITY_LABEL, LENS_LABEL, relationColor, dateLabel } from '@/lib/format';
 import PageTop from '@/components/PageTop';
 import ConfidenceBadge from '@/components/ConfidenceBadge';
-import ConfidenceEditor from '@/components/ConfidenceEditor';
 import EvidenceList from '@/components/EvidenceList';
 import ShareNotice from '@/components/ShareNotice';
 
@@ -35,13 +34,6 @@ export default async function ClaimPage({
   const relatedSignals = claim.is_frame ? [] : touching;
   // Reviewed research whose advisory touches name this claim (never evidence).
   const relatedPapers = claim.is_frame ? [] : touchingPapers;
-  // Evidence the author can cite when moving this claim's confidence (admin only).
-  const evidenceOptions = evidence.map((ev) => ({
-    id: ev.id,
-    label: `${directionLabel(ev.direction)} · ${ev.source_title ?? ev.signal_title ?? 'evidence'}${
-      ev.excerpt ? ` · ${ev.excerpt.slice(0, 60)}` : ''
-    }`,
-  }));
 
   // ---- frame view (organizing belief; quarantined from evidence) ----
   if (claim.is_frame) {
@@ -146,18 +138,9 @@ export default async function ClaimPage({
           </p>
         )}
 
-        {personal && (
-          <section>
-            <div className="section-label">Confidence</div>
-            <ConfidenceEditor
-              targetType="claim"
-              targetId={claim.id}
-              current={claim.confidence}
-              redirectTo={`/claim/${encodeURIComponent(claim.code)}`}
-              evidenceOptions={evidenceOptions}
-            />
-          </section>
-        )}
+        {/* The confidence editor was retired on 2026-12-06 (the maintainer's call: the
+            human-commit pages went unused). Confidences and rationales stay in
+            the database and still shape answers. */}
 
         {/* evidence */}
         <section>

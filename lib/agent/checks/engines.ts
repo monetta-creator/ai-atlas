@@ -324,7 +324,7 @@ const embeddingsMissing: AgentCheck = {
       key: 'embeddings.missing', checkKey: 'embeddings.missing', severity,
       title: `${total} record(s) missing embeddings`,
       detail: `${total} embeddable record(s) have no ${model} embedding yet: ${byKind}. The incremental hooks are fire-and-forget and can miss a record; the backfill remedy catches up.`,
-      metric: { total, ...missing }, href: '/ask',
+      metric: { total, ...missing }, href: '/',
       remedy: remedyRef('embeddings.backfill', 'Backfill missing embeddings'),
     }];
   },

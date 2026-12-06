@@ -18,7 +18,7 @@ function Examples({ items }: { items: string[] }) {
     <ul className="cap-examples">
       {items.map((ex) => (
         <li key={ex}>
-          <Link href={`/ask?q=${encodeURIComponent(ex)}`} className="cap-example">
+          <Link href={`/?q=${encodeURIComponent(ex)}`} className="cap-example">
             <code>{ex}</code>
           </Link>
         </li>

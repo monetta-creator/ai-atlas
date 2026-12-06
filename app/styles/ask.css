@@ -740,3 +740,15 @@ ol.ask-md-list { list-style: decimal; }
 .ask-sheet-row[aria-checked="true"] .ask-switch > span { transform: translateX(18px); }
 .ask-sheet-tip { margin: 12px 4px 0; font-size: 13px; line-height: 1.5; color: var(--dim); }
 .ask-sheet-hint { margin: 8px 4px 0; font-family: var(--font-mono); font-size: 11px; line-height: 1.6; color: var(--faint-ink); }
+
+/* The signed-out panel where the composer sits (components/ask/SignInPanel.tsx,
+   2026-12-06: the chat is the home page). A card the width of the composer. */
+.ask-signin { max-width: 640px; margin: 0 auto; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-align: left; }
+.ask-signin-lede { margin: 0 0 14px; font-size: 14.5px; line-height: 1.6; color: var(--dim); }
+.ask-signin-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.ask-signin-key { background: none; border: 0; padding: 0; font: inherit; font-size: 13.5px; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.ask-signin-unlock { margin-top: 16px; }
+.ask-signin-note { margin: 14px 0 0; font-size: 12.5px; color: var(--faint-ink); }
+/* The signed-out composer slot carries the panel's own card: drop the
+   composer frame at every width (the phone rule above did it below 760px). */
+.ask-composer--locked .ask-composer-inner { border: none; box-shadow: none; padding: 0; background: none; max-width: 640px; }

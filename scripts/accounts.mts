@@ -35,7 +35,7 @@ function die(msg: string): never {
   console.error(msg);
   process.exit(1);
 }
-const base = (arg('base') ?? process.env.APP_BASE_URL ?? 'https://ai-atlas-kevin-michel-s-projects.vercel.app').replace(/\/+$/, '');
+const base = (arg('base') ?? process.env.APP_BASE_URL ?? 'https://ai-atlas-pi.vercel.app').replace(/\/+$/, '');
 const setupHours = 72;
 
 async function accountByEmail(raw: string | undefined) {

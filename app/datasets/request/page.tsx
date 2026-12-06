@@ -35,7 +35,7 @@ export default async function RequestAccessPage() {
         <div style={{ maxWidth: 640, marginBottom: 26 }}>
           <div className="section-label">What a key unlocks</div>
           <ul style={{ marginTop: 10, paddingLeft: 18, fontSize: 14, lineHeight: 1.7, color: 'var(--dim)' }}>
-            <li>The <Link href="/ask">Ask</Link> workspace: questions answered from the Atlas records with citations, a live model call per turn.</li>
+            <li>The <Link href="/">chat</Link> on the home page: questions answered from the Atlas records with citations, a live model call per turn.</li>
             <li>The key-gated exports on the <Link href="/datasets">Data Portal</Link>: retained article text and machine-extracted records, as CSV or JSON, in the browser or from a script.</li>
             <li>Generating <Link href="/tooling/reports">tooling reports</Link> and the Scout research tools.</li>
           </ul>
@@ -66,7 +66,7 @@ export default async function RequestAccessPage() {
         )}
 
         <p style={{ fontSize: 12.5, color: 'var(--faint-ink)', lineHeight: 1.7, maxWidth: 640, marginTop: 20 }}>
-          Already have a key? Paste it on the <Link href="/ask">Ask</Link> page to unlock this browser.
+          Already have a key? Paste it on the <Link href="/">home page</Link> to unlock this browser.
         </p>
       </section>
     </>

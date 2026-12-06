@@ -50,7 +50,7 @@ export default function AskComposer({
   streaming, onSend, onStop, researchMode,
   webAvailable, web, onToggleWeb,
   fieldReportAvailable, fieldReport, onToggleFieldReport,
-  showModel, model, onModel, v2On, onToggleV2,
+  showModel, model, onModel,
   audience, enhanceAvailable, enhancing, onEnhance, seed, above,
 }: {
   streaming: boolean;
@@ -64,12 +64,10 @@ export default function AskComposer({
   fieldReportAvailable: boolean;
   fieldReport: boolean;
   onToggleFieldReport: () => void;
-  // Admin only: the model selector and the v2 chat toggle.
+  // Admin only: the model selector (every turn runs v2 since 2026-12-06).
   showModel: boolean;
   model: string;
   onModel: (id: string) => void;
-  v2On: boolean;
-  onToggleV2: () => void;
   // Smart bar: who the autocomplete lists for (null = none), Enhance (admin), a text to load, a node shown above the box.
   audience: Audience | null;
   enhanceAvailable: boolean;
@@ -173,13 +171,6 @@ export default function AskComposer({
   if (fieldReportAvailable) {
     toolRows.push({ key: 'field-report', label: 'Field Report', note: 'An editable research plan first, then a longer cited report with a PDF', on: fieldReport, disabled: streaming, onToggle: onToggleFieldReport });
   }
-  if (showModel && !fieldReport) {
-    toolRows.push({
-      key: 'v2', label: 'v2 chat',
-      note: model === 'auto' ? 'The tool-calling chat with model choice' : 'Always on while a model is picked',
-      on: v2On || model !== 'auto', disabled: streaming || model !== 'auto', onToggle: onToggleV2,
-    });
-  }
 
   return (
     <div className="ask-composer">
@@ -216,7 +207,7 @@ export default function AskComposer({
           aria-activedescendant={popOpen ? `ask-ac-${activeIdx}` : undefined}
           aria-autocomplete="list"
           enterKeyHint="send"
-          placeholder={fieldReport ? 'Ask for a Field Report: the Atlas drafts a research plan first' : 'Ask the Atlas anything it tracks'}
+          placeholder={fieldReport ? 'Ask for a Field Report: the Atlas drafts a research plan first' : 'Ask Atlas anything it tracks'}
           value={text}
           onChange={(e) => {
             setText(e.target.value);
@@ -270,11 +261,6 @@ export default function AskComposer({
           {webAvailable && web && !fieldReport && (
             <button type="button" className="ask-mode-chip" onClick={onToggleWeb} disabled={streaming} aria-label="Turn off Web search">
               Web <span className="ask-mode-x" aria-hidden="true">×</span>
-            </button>
-          )}
-          {showModel && v2On && model === 'auto' && !fieldReport && (
-            <button type="button" className="ask-mode-chip" onClick={onToggleV2} disabled={streaming} aria-label="Turn off v2 chat">
-              v2 <span className="ask-mode-x" aria-hidden="true">×</span>
             </button>
           )}
         </div>
@@ -345,19 +331,7 @@ export default function AskComposer({
           </button>
         )}
         {showModel && !fieldReport && (
-          <>
-            <ModelSelect model={model} onModel={onModel} disabled={streaming} />
-            <button
-              type="button"
-              className="ask-deep-toggle"
-              aria-pressed={v2On || model !== 'auto'}
-              onClick={onToggleV2}
-              disabled={streaming || model !== 'auto'}
-              title="Use the v2 chat path (tool-calling loop with model choice). Always on when a model is picked"
-            >
-              v2
-            </button>
-          </>
+          <ModelSelect model={model} onModel={onModel} disabled={streaming} />
         )}
         {webAvailable && !fieldReport && (
           <button

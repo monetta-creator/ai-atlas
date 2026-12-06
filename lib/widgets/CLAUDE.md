@@ -1,12 +1,14 @@
 # Widget boards (lobby and /ops)
 
+FROZEN 2026-12-06: the chat became the home page; the lobby moved to `/lobby` (unlisted, noindex) and `/ops` is a hidden nav leaf. Delete both boards after 2026-12-20 (steps in `private/docs/TODO.md`). `/status` in the chat replaces `/ops`.
+
 Two admin-customizable widget boards: the lobby (`board = 'home'`, leans public) and `/ops` (`board = 'ops'`, admin). Layout is global, not per viewer.
 
 ## Files
 - `lib/widgets/catalog.ts`: widget metadata (key, name, desc, `access`, `span`, `boards`), `DEFAULT_BOARD_WIDGETS`, `catalogFor(board)`, `isWidgetOnBoard`. `DEFAULT_WIDGETS` is the fallback when the row is empty or missing.
 - `components/lobby/WidgetBoard.tsx` and `components/lobby/CustomizeWidgets.tsx` (client; drag, up/down, add, remove). Both take `board` and pass it to each widget.
 - Component maps: `HOME_WIDGET_COMPONENTS` in `components/lobby/widgets/registry.tsx`, `OPS_WIDGET_COMPONENTS` in `components/ops/widgets/registry.tsx`, joined in `components/widgets/all.tsx`. Ops widgets live in `components/ops/widgets/*`.
-- Lobby page `app/page.tsx` (`force-dynamic`, no `maxDuration`): greeting, `LobbyAsk` launcher (client; routes `?q=` into `/ask`; `ExamplePill` typewriter), then the board.
+- Lobby page `app/lobby/page.tsx` (`force-dynamic`, no `maxDuration`): greeting, `LobbyAsk` launcher (client; routes `?q=` into `/`; `ExamplePill` typewriter), then the board.
 - Styles: `.lw-*` / `.lwc-*` block in `app/styles/lobby.css`.
 
 ## Data

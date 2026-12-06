@@ -16,7 +16,7 @@ export default function LobbyAsk() {
 
   function go(text: string) {
     const t = text.trim().slice(0, 2000);
-    router.push(t ? `/ask?q=${encodeURIComponent(t)}` : '/ask');
+    router.push(t ? `/?q=${encodeURIComponent(t)}` : '/');
   }
 
   return (

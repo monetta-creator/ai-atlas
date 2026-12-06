@@ -15,7 +15,7 @@ export default function AskRail({
 }) {
   return (
     <>
-      <div className="ask-rail-brand">Ask the Atlas</div>
+      <div className="ask-rail-brand">Atlas</div>
       <button type="button" className="btn btn--ghost btn--sm" onClick={onNew} style={{ marginBottom: 10 }}>
         + New chat
       </button>
