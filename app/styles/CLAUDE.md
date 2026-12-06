@@ -4,7 +4,7 @@ The Atlas's look is the **Native** design system (2026-12-06): the site as a fir
 
 ## Cascade
 - Imported IN ORDER from `app/globals.css`, which then re-bases Tailwind's `@theme` colours and fonts onto the tokens. The ORDER is the cascade.
-- Order: `tokens`, `base`, `components`, `kit`, `shell`, `dialogs`, `records`, `about`, then one sheet per surface (`signal-board`, `concepts`, `supply-chain`, `ask`, `lobby` (frozen), `showcase`, `feedback`, `paper-reader`, `agent`, `model-run`, `home`, `edition`, `savant`, `traceroute`, `costs-deck`, `education`, `tooling`, `reports`, `datasets`, `briefcase`, `ops` (frozen), `field-report`, `capabilities`, `accounts`).
+- Order: `tokens`, `base`, `components`, `kit`, `shell`, `dialogs`, `records`, `about`, then one sheet per surface (`signal-board`, `concepts`, `supply-chain`, `ask`, `lobby` (frozen), `showcase`, `feedback`, `paper-reader`, `agent`, `model-run`, `edition`, `savant`, `traceroute`, `costs-deck`, `education`, `tooling`, `reports`, `datasets`, `briefcase`, `ops` (frozen), `field-report`, `capabilities`, `accounts`).
 - A new sheet registers in `globals.css` at its cascade position, then `next dev` restarts (a long-running dev server serves a CSS bundle without a newly imported sheet; `rm -rf .next/dev` if it persists).
 - Tailwind v4 is CSS-first (`@import "tailwindcss"` + `@theme`); there is no `tailwind.config`. Utilities read the tokens, so utility-styled markup follows the appearance.
 

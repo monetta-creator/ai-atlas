@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Maintainer-only material (untracked): design prototypes, notes.
+    "private/**",
   ]),
 ]);
 
