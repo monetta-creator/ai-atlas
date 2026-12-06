@@ -18,6 +18,11 @@ body:has(> .sidebar) { padding-left: var(--sidebar-w); transition: padding var(-
   body:has(> .sidebar):has(.inspector[data-open]) { padding-right: var(--inspector-w); }
 }
 
+/* Sticky elements in the page flow sit under the toolbar: they use
+   top: var(--sticky-top). Inside their own scroll container it is 0. */
+body:has(> .toolbar) { --sticky-top: var(--toolbar-h); }
+.answer-block, .modal-scroll, .inspector__body, .ask-thread, .ask-peek, .table-wrap, .palette__list, .menu { --sticky-top: 0px; }
+
 /* ---- Sidebar ---- */
 .sidebar {
   position: fixed; z-index: 40; inset: 0 auto 0 0; width: var(--sidebar-w);

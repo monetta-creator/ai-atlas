@@ -2,12 +2,16 @@
 // Server-renders each primitive to static HTML and checks the classes, roles
 // and ARIA it promises (docs/design-system.md). No DOM, no browser.
 // Run: npx -y tsx scripts/test-ui-kit.mts
-import { createElement as h, type ReactElement } from 'react';
+import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import {
   Badge, Button, ButtonLink, Checkbox, Chip, Dir, Empty, Field, Icon, ICON_NAMES, IconButton, InlineTally, Input,
   Inspector, Kbd, MenuButton, Meter, Progress, Segmented, Spark, Spinner, Stat, Switch, Tally,
-} from '../components/ui/index.ts';
+} from '../components/ui';
+
+// Loosely typed on purpose: the checks below are about the rendered markup, and
+// passing children positionally keeps each case on one line.
+const h = createElement as unknown as (type: unknown, props?: Record<string, unknown> | null, ...children: unknown[]) => ReactElement;
 
 let checks = 0;
 let failures = 0;

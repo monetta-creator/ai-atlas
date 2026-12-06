@@ -241,7 +241,7 @@ svg.spinner line { stroke: currentColor; stroke-width: 1.6; stroke-linecap: roun
 /* -- Table (Mac table: selection fill, no zebra, no rule on every row) */
 .table-wrap { border-radius: var(--radius-lg); background: var(--bg); }
 .table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--text-13); }
-.table th { position: sticky; top: 0; z-index: 1; height: 28px; padding: 0; text-align: left; font-weight: var(--weight-medium); color: var(--text-2); background: var(--bg); box-shadow: inset 0 -1px 0 var(--separator); }
+.table th { position: sticky; top: var(--sticky-top, 0px); z-index: 1; height: 28px; padding: 0; text-align: left; font-weight: var(--weight-medium); color: var(--text-2); background: var(--bg); box-shadow: inset 0 -1px 0 var(--separator); }
 .table th button { display: inline-flex; align-items: center; gap: 4px; width: 100%; height: 28px; padding: 0 10px; border: 0; background: transparent; font-size: var(--text-12); font-weight: var(--weight-medium); color: inherit; text-align: left; }
 .table th button:hover { color: var(--text-1); }
 .table th button .icon { width: 10px; height: 10px; stroke-width: 2; opacity: 0; color: var(--text-3); transition: transform var(--dur-1) var(--ease-out); }
