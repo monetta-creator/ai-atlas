@@ -25,9 +25,12 @@ export const DEFAULT_CAPS: LoopCaps = { maxRounds: 6, maxCallsPerRound: 6, resul
 
 export type LoopEvent =
   | { type: 'delta'; text: string }
+  | { type: 'thinking'; text: string }
   | { type: 'retract' }
   | { type: 'status'; text: string }
-  | { type: 'tool_call'; name: string; input: unknown; isError: boolean }
+  // A tool call is about to run (the chat shows it in progress).
+  | { type: 'tool_start'; id: string; name: string; input: unknown }
+  | { type: 'tool_call'; id: string; name: string; input: unknown; isError: boolean }
   | { type: 'web_sources'; sources: WebSource[] };
 
 export interface LoopOpts {
@@ -119,6 +122,8 @@ export async function runLoop(o: LoopOpts): Promise<LoopResult> {
       if (ev.type === 'text') {
         roundText += ev.text;
         o.emit({ type: 'delta', text: ev.text });
+      } else if (ev.type === 'thinking') {
+        o.emit({ type: 'thinking', text: ev.text });
       } else if (ev.type === 'narration_end') {
         if (roundText) o.emit({ type: 'retract' });
         roundText = '';
@@ -148,6 +153,7 @@ export async function runLoop(o: LoopOpts): Promise<LoopResult> {
     if (stop === 'tool_use' && !final && assistant.toolCalls.length) {
       const calls = assistant.toolCalls;
       const results = [];
+      for (const c of calls.slice(0, caps.maxCallsPerRound)) o.emit({ type: 'tool_start', id: c.id, name: c.name, input: c.input });
       // A round's calls run in parallel (the model issues them together
       // because they are independent); results keep the call order.
       const settled = await Promise.all(
@@ -167,7 +173,7 @@ export async function runLoop(o: LoopOpts): Promise<LoopResult> {
         toolCalls++;
         const text = clip(r.text, caps.resultCap);
         if (!r.isError) corpus.push(text);
-        o.emit({ type: 'tool_call', name: c.name, input: c.input, isError: Boolean(r.isError) });
+        o.emit({ type: 'tool_call', id: c.id, name: c.name, input: c.input, isError: Boolean(r.isError) });
         results.push({ id: c.id, name: c.name, text, isError: r.isError });
       }
       messages.push({ role: 'tool', results });

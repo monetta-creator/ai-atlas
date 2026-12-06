@@ -1,11 +1,15 @@
 // The v2 chat's NDJSON protocol (one JSON object per line). Type-only imports, so the
 // order test and the client can load it. Order of a turn:
-//   lane -> (decline -> done) | decision -> status* -> (tool_call | status |
-//   delta | retract | view | sources)* -> sources? -> verify? -> cost -> error? -> done
+//   lane -> (decline -> done) | decision -> status* -> (thinking | tool_call |
+//   status | found | delta | retract | view | sources)* -> sources? -> verify? ->
+//   cost -> error? -> done
+// The activity fields (thinking, status kind/id/done, tool_call id, found) feed
+// the chat's live activity view; lib/ask/activity.ts folds them.
 // `retract` tells the client to drop the answer text streamed so far in this
 // call (it was narration before a tool call or search).
 
 import type { AtlasView } from '../tools/types';
+import type { FoundRecord, StepKind } from './activity';
 
 export interface V2Decision {
   model: string;
@@ -42,8 +46,14 @@ export type V2Event =
   | { type: 'decision'; decision: V2Decision }
   // A /skill or @agent invocation was recognized (before the decision).
   | { type: 'skill'; slug: string; title: string; kind: 'skill' | 'agent' | 'unknown' }
-  | { type: 'status'; text: string }
-  | { type: 'tool_call'; name: string; ok: boolean }
+  // A progress line. `kind` picks its icon; a tool call's lines carry its `id`
+  // (one when it starts, `done` when it reports back).
+  | { type: 'status'; text: string; kind?: StepKind; id?: string; done?: boolean }
+  // The model's reasoning summary as it streams (never part of the answer).
+  | { type: 'thinking'; text: string }
+  | { type: 'tool_call'; name: string; ok: boolean; id?: string }
+  // Records a search surfaced (titles only, already scoped to the viewer).
+  | { type: 'found'; sources: FoundRecord[]; id?: string } // id: the tool call that found them
   | { type: 'delta'; text: string }
   | { type: 'retract' }
   | { type: 'sources'; sources: { url: string; title: string }[] }

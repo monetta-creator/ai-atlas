@@ -20,7 +20,7 @@ The Atlas's look is the **Native** design system (2026-12-06): the site as a fir
 - Skip link: `app/layout.tsx` renders `.skip-link` → `#main`, a zero-size focus target before `{children}`. Not a wrapper: the chat home styles itself as a direct child of `<body>` (`body:has(> .ask-page)`).
 
 ## The look, in rules (docs/design-system.md has the why)
-- No uppercase, no letter-spaced labels, no `--font-headline`, no dot grids, no square framed plates, no hairline under every row, no looping animation except a spinner while loading, no emoji as icons. `node scripts/test-design-lint.mjs` checks the mechanical ones; a restyled sheet joins its `MIGRATED` set and must stay clean.
+- No uppercase, no letter-spaced labels, no `--font-headline`, no dot grids, no square framed plates, no hairline under every row, no looping animation except a loading indicator (a spinner, or the chat's shimmering status line, `.ask-act__label`), no emoji as icons. `node scripts/test-design-lint.mjs` checks the mechanical ones; a restyled sheet joins its `MIGRATED` set and must stay clean.
 - Monospace (`--font-mono`) only for code, record codes and identifiers.
 - Glass (backdrop blur) only on the shell's functional layer and popovers, never on content or on anything that scrolls.
 - Kit names to know before inventing one: `.btn--*`, `.field`, `.input`, `.chip`, `.badge--*`, `.kbd`, `.cite`, `.menu`, `.popover`, `.segmented`, `.switch`, `.stat`, `.tally`, `.dir`, `.meter`, `.spark`, `.chart`, `.table`, `.list`/`.row`, `.record`, `.callout`, `.answer-block`, `.agent-run`, `.document`, `.empty`, `.disclosure` (on a `<summary>`). Tailwind owns `.block` (hence `.answer-block`) and `.basis.doc` exists (hence `.document`).

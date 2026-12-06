@@ -15,6 +15,7 @@ import {
   statusSearch,
 } from '../ask/deep';
 import { fetchRecord, searchArticles, searchAtlas } from '../ask/search';
+import { titleFromSnippet } from '../ask/activity';
 import type { AtlasTool, ToolContext } from './types';
 
 const SEARCH_KINDS = ['claim', 'bridge', 'stance', 'concept', 'signal', 'paper', 'thread', 'item', 'fact', 'report', 'history'];
@@ -74,6 +75,7 @@ export const searchAtlasTool: AtlasTool<SearchIn> = {
       factTagFor: t.factTagFor, reportTagFor: t.reportTagFor, historyTagFor: t.historyTagFor,
     });
     ctx.status?.(statusSearch(p.query, hits.length));
+    if (hits.length) ctx.found?.(hits.map((h) => ({ kind: h.kind, id: h.id, title: titleFromSnippet(h.snippet, h.kind) })));
     return { text: renderAtlasHits(hits) };
   },
 };
@@ -115,6 +117,7 @@ export const fetchRecordTool: AtlasTool<FetchIn> = {
     const payload = await fetchRecord(q, p.kind, dbId, flags(ctx));
     if (!payload) return { text: `No ${p.kind} found with id ${p.id}.`, isError: true };
     ctx.status?.(statusRead(citeToken(p.kind, p.id)));
+    ctx.found?.([{ kind: p.kind, id: p.id, title: titleFromSnippet(payload.title ?? '', p.kind) }]);
     return { text: renderRecord(payload, p.id, t.tagFor) };
   },
 };

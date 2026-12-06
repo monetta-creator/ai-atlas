@@ -7,6 +7,7 @@ import { resolveLane } from '@/lib/ask/resolve-lane';
 import { clampHistory, clampSignalOffset, parseAskBody } from '@/lib/ask/history';
 import { fieldReportContextBlock } from '@/lib/field-report/followup';
 import { createTagger, parseSignalMap, runDeterministicChecks, STATUS_START, STATUS_VERIFYING, type VerifyReport } from '@/lib/ask/deep';
+import { kindForTool, readableStatus, statusKindOf, toolLabel, type FoundRecord } from '@/lib/ask/activity';
 import { runLoop, toApiUsage } from '@/lib/ask/loop';
 import { v2FinalInstruction, v2Messages, v2System, type V2PromptOpts } from '@/lib/ask/prompt-v2';
 import { verifyV2 } from '@/lib/ask/verify-v2';
@@ -163,7 +164,7 @@ export async function POST(req: Request): Promise<Response> {
           latencyMs: Date.now() - dt,
         };
         emit({ type: 'decision', decision });
-        if (verdict.message) emit({ type: 'status', text: verdict.message });
+        if (verdict.message) emit({ type: 'status', text: verdict.message, kind: 'note' });
 
         // 2. The loop.
         const promptOpts: V2PromptOpts = { web, lane, fresh: cls.fresh, depth, shape, clarify: clarify && !skill, reportBlock, roster: rosterForPrompt(audience) };
@@ -175,8 +176,10 @@ export async function POST(req: Request): Promise<Response> {
         const addSources = (s: WebSource[]) => {
           const fresh = s.filter((x) => !sources.has(x.url));
           for (const x of fresh) sources.set(x.url, x);
+          // Cumulative, so the client shows pages as they arrive.
+          if (fresh.length) emit({ type: 'sources', sources: [...sources.values()].slice(0, 8) });
         };
-        emit({ type: 'status', text: STATUS_START });
+        emit({ type: 'status', text: STATUS_START, kind: 'plan' });
         const result = await runLoop({
           adapter,
           model: model.id,
@@ -186,7 +189,14 @@ export async function POST(req: Request): Promise<Response> {
           serverWebSearch: web && model.provider === 'anthropic',
           separateFinal: web && (lane === 'thin' || lane === 'adjacent'),
           exec: async (c) => {
-            const ctxT = { identity, tagger, status: (s: string) => emit({ type: 'status', text: deDash(s) }), webSources: addSources, view: (v: AtlasView) => emit({ type: 'view', view: v }) };
+            const ctxT = {
+              identity, tagger,
+              // The tool's own report (counts) closes the line its start opened.
+              status: (s: string) => emit({ type: 'status', text: deDash(readableStatus(s)), kind: kindForTool(c.name), id: c.id, done: true }),
+              webSources: addSources,
+              view: (v: AtlasView) => emit({ type: 'view', view: v }),
+              found: (records: FoundRecord[]) => emit({ type: 'found', sources: records.slice(0, 12), id: c.id }),
+            };
             if (c.name === 'web_search' && ownWeb) {
               const p = webSearchTool.parse(c.input);
               if (typeof p === 'string') return { text: p, isError: true };
@@ -198,9 +208,11 @@ export async function POST(req: Request): Promise<Response> {
             if (e.type === 'delta') {
               streamedAny = true;
               emit({ type: 'delta', text: deDash(e.text) });
-            } else if (e.type === 'retract') emit({ type: 'retract' });
-            else if (e.type === 'status') emit({ type: 'status', text: deDash(e.text) });
-            else if (e.type === 'tool_call') emit({ type: 'tool_call', name: e.name, ok: !e.isError });
+            } else if (e.type === 'thinking') emit({ type: 'thinking', text: deDash(e.text) });
+            else if (e.type === 'retract') emit({ type: 'retract' });
+            else if (e.type === 'status') emit({ type: 'status', text: deDash(e.text), kind: statusKindOf(e.text) });
+            else if (e.type === 'tool_start') emit({ type: 'status', text: deDash(toolLabel(e.name, e.input)), kind: kindForTool(e.name), id: e.id });
+            else if (e.type === 'tool_call') emit({ type: 'tool_call', name: e.name, ok: !e.isError, id: e.id });
             else if (e.type === 'web_sources') addSources(e.sources);
           },
           finalInstruction: v2FinalInstruction(promptOpts),
@@ -223,7 +235,7 @@ export async function POST(req: Request): Promise<Response> {
           let report: VerifyReport = { flags: [], beyondPresent: beyond !== null, ...runDeterministicChecks(atlas, [ns.skeleton, ...result.corpus]) };
           if (web && (result.usage.webSearches > 0 || sources.size > 0)) report.webSearched = true;
           if (Date.now() < t0 + DEADLINE_MS - 25_000 && result.corpus.length > 0) {
-            emit({ type: 'status', text: STATUS_VERIFYING });
+            emit({ type: 'status', text: STATUS_VERIFYING, kind: 'verify' });
             try {
               const v = await verifyV2({ corpus: result.corpus, question: latest, answer: atlas, feature: admin ? 'ask_verify2' : PORTAL_FEATURE, metadata });
               if (v) report = { ...report, ...v };

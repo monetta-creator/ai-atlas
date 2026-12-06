@@ -61,7 +61,7 @@ export function renderAnswer(
   text: string,
   ids: ValidIdsPlain,
   sig: SignalMap,
-  opts: { onCite?: (c: ParsedCode) => void; webSourced?: boolean } = {}
+  opts: { onCite?: (c: ParsedCode) => void; webSourced?: boolean; webSources?: { url: string; title: string }[] } = {}
 ): RenderedAnswer {
   const { atlas, beyond } = splitBeyond(text);
   const nodes: ReactNode[] = [];
@@ -103,6 +103,31 @@ export function renderAnswer(
     );
   };
 
+  // "[web: cnbc.com]": the model's citation of a web page becomes a chip that
+  // opens the matching source (by host) from this turn's web sources.
+  const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+  const textNodes = (text: string, kb: string): ReactNode[] => {
+    const out: ReactNode[] = [];
+    const re = /\[web:\s*([^\]\s]+)\s*\]/gi;
+    let last = 0;
+    let k = 0;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(text))) {
+      if (m.index > last) out.push(...boldNodes(text.slice(last, m.index), `${kb}w${k}`));
+      const host = m[1].replace(/^www\./, '').toLowerCase();
+      const src = opts.webSources?.find((w) => { const h = hostOf(w.url); return h === host || h.endsWith(`.${host}`) || host.endsWith(`.${h}`); });
+      out.push(src ? (
+        <a key={`${kb}web${k}`} href={src.url} target="_blank" rel="noopener noreferrer" className="ask-cite" data-kind="web" title={src.title}>{host}</a>
+      ) : (
+        <span key={`${kb}web${k}`} className="ask-cite" data-kind="web">{host}</span>
+      ));
+      k++;
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) out.push(...boldNodes(text.slice(last), `${kb}w${k}`));
+    return out;
+  };
+
   // Inline pass over one text segment: citations become chips, **span**
   // becomes <strong>, the rest stays literal.
   const inline = (text: string, kb: string): ReactNode[] => {
@@ -110,7 +135,7 @@ export function renderAnswer(
     const spans = parseCitations(text, ids, sig);
     let cursor = 0;
     spans.forEach((sp, i) => {
-      if (sp.start > cursor) out.push(...boldNodes(text.slice(cursor, sp.start), `${kb}t${i}`));
+      if (sp.start > cursor) out.push(...textNodes(text.slice(cursor, sp.start), `${kb}t${i}`));
       if (sp.codes.length === 1) {
         out.push(chip(`${kb}c${i}`, sp.codes[0], sp.raw));
       } else {
@@ -124,7 +149,7 @@ export function renderAnswer(
       }
       cursor = sp.end;
     });
-    if (cursor < text.length) out.push(...boldNodes(text.slice(cursor), `${kb}tail`));
+    if (cursor < text.length) out.push(...textNodes(text.slice(cursor), `${kb}tail`));
     return out;
   };
 

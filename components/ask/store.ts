@@ -6,6 +6,7 @@ import type { VerifyReport } from '@/lib/ask/deep';
 import type { AskCostReport, AskWebSource } from '@/lib/ask/history';
 import type { DeclinePayload, Lane } from '@/lib/ask/lanes';
 import type { V2Decision } from '@/lib/ask/v2-events';
+import type { Activity } from '@/lib/ask/activity';
 import type { AtlasView } from '@/lib/tools/types';
 import type { FieldReportCard, FieldReportPlan, FieldReportPlanResponse, FieldReportSize } from '@/lib/field-report/core';
 
@@ -66,6 +67,7 @@ export interface AskMessage {
   signalMap?: SignalMap;   // assistant only: FROZEN merged tag -> uuid map at completion time
   datasets?: string[];     // assistant only: verified [dataset <slug>] suggestions
   steps?: string[];        // assistant only: the deep-research trail (status lines)
+  activity?: Activity;     // assistant only: what the turn did (thinking, searches, records found, timing)
   verify?: VerifyReport;   // assistant only: faithfulness check (deep always-on, quick on-demand)
   webSources?: AskWebSource[]; // assistant only: cited web sources (the web toggle)
   cost?: AskCostStored;    // assistant only: what this turn cost (tokens, searches, USD)

@@ -71,8 +71,9 @@ export function openrouterAdapter(apiKey = process.env.OPENROUTER_API_KEY): Adap
           usage: { include: true },
           messages: toOpenAiMessages(req.system, req.messages),
           ...(tools.length ? { tools, tool_choice: req.noTools ? 'none' : 'auto' } : {}),
-          // Bounded reasoning: answers, not essays of thought.
-          reasoning: { effort: req.effort ?? 'low', exclude: true },
+          // Bounded reasoning: answers, not essays of thought. Returned (not
+          // excluded) so the chat can show it; the model reasons either way.
+          reasoning: { effort: req.effort ?? 'low', exclude: false },
           provider: { require_parameters: true },
         }),
       });
@@ -87,7 +88,8 @@ export function openrouterAdapter(apiKey = process.env.OPENROUTER_API_KEY): Adap
         const err = (chunk.error as { message?: string } | undefined)?.message;
         if (err) throw new Error(`OpenRouter: ${err.slice(0, 200)}`);
         const choice = (chunk.choices as Record<string, unknown>[] | undefined)?.[0];
-        const delta = (choice?.delta ?? {}) as { content?: string | null; tool_calls?: { index: number; id?: string; function?: { name?: string; arguments?: string } }[] };
+        const delta = (choice?.delta ?? {}) as { content?: string | null; reasoning?: string | null; tool_calls?: { index: number; id?: string; function?: { name?: string; arguments?: string } }[] };
+        if (delta.reasoning) yield { type: 'thinking', text: delta.reasoning };
         if (delta.content) {
           text += delta.content;
           yield { type: 'text', text: delta.content };

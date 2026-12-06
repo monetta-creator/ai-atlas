@@ -61,7 +61,7 @@ export default async function Page() {
 - **Colour**: grounds, fills, separators and text tokens for everything; the accent (Mac blue) for action and selection only; evidence green, red and grey only in data, always beside a number, a word or a glyph. Text that takes a hue uses its `-text` token.
 - **Shape**: controls 6px, cards and wells 12px, no borders on content cards (a tinted ground instead), hairline separators only between groups, never under every row.
 - **Glass** only on the functional layer (sidebar, toolbar, inspector, menus, palette), never on content; Reduce Transparency and Increase Contrast swap to opaque.
-- **Motion**: 120 to 480ms, ease-out or the spring; nothing loops except a spinner while something is loading; Reduce Motion stops it all.
+- **Motion**: 120 to 480ms, ease-out or the spring; nothing loops except a loading indicator (a spinner, or the chat's shimmering status line); Reduce Motion stops everything but the spinner, which keeps turning because it is the only sign that work is under way.
 - **Copy**: title-style capitalization on buttons, menu items and window titles (Save Changes, Ask About This); sentence case elsewhere; labels say what happens; no em dashes; dry, specific microcopy built from real data.
 - **Keyboard**: ⌘K palette, ⌘\ sidebar, ⇧⌘O new chat (⌘N belongs to the browser), `/` and `@` in the composer, Esc closes, arrows move in menus and lists.
 

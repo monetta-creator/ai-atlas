@@ -53,6 +53,9 @@ export function toAnthropicMessages(msgs: LlmMessage[]): Record<string, unknown>
 const stopOf = (r: string | null | undefined): StopReason =>
   r === 'tool_use' ? 'tool_use' : r === 'max_tokens' ? 'max_tokens' : r === 'pause_turn' ? 'pause' : r === 'refusal' ? 'refusal' : 'end';
 
+// Claude models that take adaptive thinking with a display mode (4.6 and 5.x).
+export const SUMMARIZED_THINKING = /^claude-(haiku-5|sonnet-5|opus-5|fable-5|mythos-5|sonnet-4-6|opus-4-[678])/;
+
 export function anthropicAdapter(apiKey = process.env.ANTHROPIC_API_KEY): Adapter {
   if (!apiKey) throw new Error('ANTHROPIC_API_KEY is not set.');
   const client = new Anthropic({ apiKey, timeout: 120_000, maxRetries: 1 });
@@ -70,6 +73,10 @@ export function anthropicAdapter(apiKey = process.env.ANTHROPIC_API_KEY): Adapte
         ...(tools.length ? { tools } : {}),
         ...(tools.length && req.noTools ? { tool_choice: { type: 'none' } } : {}),
         ...(req.effort ? { output_config: { effort: req.effort } } : {}),
+        // Claude 5.x thinks by default with the text omitted; ask for the
+        // readable summary so the chat can show it. Display changes what comes
+        // back, not what is billed.
+        ...(SUMMARIZED_THINKING.test(req.model) ? { thinking: { type: 'adaptive', display: 'summarized' } } : {}),
       };
       const stream = (await client.messages.create(params as unknown as Anthropic.MessageCreateParamsStreaming, { signal: req.signal })) as AsyncIterable<Record<string, unknown>>;
 
@@ -116,7 +123,10 @@ export async function* fromAnthropicEvents(stream: AsyncIterable<Record<string, 
         b.text = (b.text as string) + (d.text as string);
         text += d.text as string;
         yield { type: 'text', text: d.text as string };
-      } else if (d.type === 'thinking_delta') b.thinking = (b.thinking as string) + (d.thinking as string);
+      } else if (d.type === 'thinking_delta') {
+        b.thinking = (b.thinking as string) + (d.thinking as string);
+        if (d.thinking) yield { type: 'thinking', text: d.thinking as string };
+      }
       else if (d.type === 'signature_delta') b.signature = (b.signature as string) + (d.signature as string);
       else if (d.type === 'input_json_delta') jsonBuf[idx] += d.partial_json as string;
       else if (d.type === 'citations_delta') {

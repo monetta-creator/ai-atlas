@@ -77,6 +77,10 @@ ol.ask-md-list { list-style: decimal; }
 .ask-cite[data-kind="concept"] { --cite-tint: var(--siglens-society); }
 .ask-cite[data-kind="report"] { --cite-tint: var(--siglens-labor); }
 .ask-cite[data-kind="history"] { --cite-tint: var(--siglens-market); }
+/* a web page: round mark, the host as the label, no mono */
+.ask-cite[data-kind="web"] { font-family: var(--font-ui); }
+.ask-cite[data-kind="web"]::before { border-radius: 50%; background: var(--text-3); }
+span.ask-cite[data-kind="web"] { cursor: default; }
 
 /* ---- Above an answer: lane, skill, the model decision ---- */
 .ask-lane, .ask-skill, .ask-decision {
@@ -95,6 +99,86 @@ ol.ask-md-list { list-style: decimal; }
 .ask-steps summary:hover { color: var(--text-2); }
 .ask-steps ol { margin: 6px 0 0; padding-left: 18px; list-style: decimal; display: grid; gap: 2px; }
 .ask-steps--live li:last-child { color: var(--text-2); }
+
+/* ---- Activity (components/ask/AskActivity.tsx): what the answer is doing.
+   Live: one line naming the current step (a shimmer runs across it while it
+   works), the newest reasoning in a short rolling window, records as they are
+   found. Done: a disclosure over the timeline. ---- */
+.ask-act { margin: 0 0 12px; font-family: var(--font-ui); }
+.ask-act > summary { margin-bottom: 0; color: var(--text-3); }
+.ask-act[open] > summary { margin-bottom: 8px; }
+.ask-act__head {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-height: 26px; padding: 2px 8px 2px 4px;
+  border: 0; border-radius: var(--radius-sm); background: none; cursor: pointer;
+  font: inherit; font-size: var(--text-13); line-height: var(--lh-13); color: var(--text-2); text-align: left;
+}
+.ask-act__head:hover { background: var(--fill-1); }
+.ask-act__label {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--weight-medium);
+  /* The working shimmer: a lighter band sweeping across the text. */
+  background: linear-gradient(90deg, var(--text-2) 0%, var(--text-2) 40%, var(--text-1) 50%, var(--text-2) 60%, var(--text-2) 100%);
+  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: ask-shimmer 1.8s linear infinite;
+}
+@keyframes ask-shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+.ask-act__meta { flex: none; font-size: var(--text-12); color: var(--text-3); font-variant-numeric: tabular-nums; }
+.ask-act__chev { flex: none; color: var(--text-3); }
+.ask-act__icon { flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px; color: var(--text-3); }
+.ask-act__icon .spinner { width: 12px; height: 12px; border-width: 1.5px; }
+
+.ask-act__peek {
+  position: relative; max-height: 66px; overflow: hidden; margin: 4px 0 0 30px; max-width: 62ch;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 40%); mask-image: linear-gradient(to bottom, transparent 0, #000 40%);
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.ask-act__thought { display: grid; gap: 6px; font-size: var(--text-13); line-height: var(--lh-13); color: var(--text-3); }
+.ask-act__thought p { margin: 0; white-space: pre-wrap; }
+.ask-act__thought strong { color: var(--text-2); font-weight: var(--weight-semibold); }
+
+.ask-act__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; position: relative; }
+.ask-act__step { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; padding: 3px 0; }
+.ask-act__step .ask-act__icon { margin-top: 1px; }
+.ask-act__step[data-kind="think"] .ask-act__icon, .ask-act__step[data-kind="plan"] .ask-act__icon { color: var(--accent-text); }
+.ask-act__step[data-kind="verify"] .ask-act__icon { color: var(--positive-text); }
+.ask-act__step[data-state="failed"] .ask-act__text { color: var(--critical-text); }
+.ask-act__body { min-width: 0; display: grid; gap: 6px; }
+.ask-act__text { margin: 0; font-size: var(--text-13); line-height: var(--lh-13); color: var(--text-2); overflow-wrap: anywhere; }
+.ask-act__step[data-state="running"] .ask-act__text { color: var(--text-1); }
+.ask-act__body .ask-act__thought { padding: 2px 0 2px 12px; box-shadow: inset 2px 0 0 var(--separator); max-width: 70ch; }
+
+.ask-act__found { display: flex; flex-wrap: wrap; gap: 6px; }
+.ask-act__found--live { margin: 8px 0 0 30px; }
+.ask-found {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 280px; height: 24px; padding: 0 9px;
+  border: 0; border-radius: 999px; background: var(--fill-1); color: var(--text-2);
+  font: inherit; font-size: var(--text-12); line-height: 1; white-space: nowrap; text-decoration: none;
+  animation: cite-in var(--dur-2) var(--ease-out);
+}
+button.ask-found { cursor: pointer; transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out); }
+button.ask-found:hover { background: var(--accent-soft); color: var(--accent-text); }
+.ask-found .icon { flex: none; color: var(--text-3); }
+.ask-found__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ask-act__more { align-self: center; font-size: var(--text-12); color: var(--text-3); }
+
+/* Web sources under an answer: chips, the site first. */
+.ask-sources { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 0; font-family: var(--font-ui); }
+.ask-sources__label { font-size: var(--text-12); font-weight: var(--weight-medium); color: var(--text-3); margin-right: 2px; }
+.ask-source {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 300px; height: 26px; padding: 0 10px;
+  border-radius: 999px; background: var(--fill-1); color: var(--text-2); text-decoration: none;
+  font-size: var(--text-12); white-space: nowrap; transition: background-color var(--dur-1) var(--ease-out);
+}
+.ask-source:hover { background: var(--fill-2); color: var(--text-1); text-decoration: none; }
+.ask-source .icon { flex: none; color: var(--text-3); }
+.ask-source__host { flex: none; font-weight: var(--weight-medium); color: var(--text-1); }
+.ask-source__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-3); }
+
+/* The streaming caret: a soft block at the end of the text. */
+.ask-caret { display: inline-block; width: 0.5em; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; border-radius: 2px; background: var(--text-3); opacity: 0.55; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-act__label { animation: none; background: none; color: var(--text-2); }
+}
 
 /* Under an answer: the verification check and the cost line (the meta row). */
 .ask-verify { margin: 10px 0 0; display: grid; gap: 3px; font-family: var(--font-ui); font-size: var(--text-12); line-height: var(--lh-12); color: var(--text-3); }

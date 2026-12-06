@@ -154,6 +154,21 @@ check('parseCitations: stale S1 and fresh S7 both resolve through a merged map',
   assert.equal(codes[0].href, '/signals/uuid-one');
   assert.equal(codes[1].href, '/signals/uuid-seven');
 });
+check('parseCitations: several citations in one bracket (semicolons, commas, repeated kind words)', () => {
+  const sig = { S16: 'uuid-16', I13: 'scan:uuid-13', I44: 'scan:uuid-44', I43: 'intel:uuid-43' };
+  const ids = { ...IDS, claims: ['2.3', '3.5'] };
+  const spans = parseCitations('A [signal S16; item I13] B [item I44; item I43] C [claim 2.3, claim 3.5] D [S16, I13].', ids, sig);
+  assert.equal(spans.length, 4);
+  assert.deepEqual(spans.map((sp) => sp.codes.map((c) => `${c.kind}:${c.id}:${c.valid}`)), [
+    ['signal:S16:true', 'item:I13:true'],
+    ['item:I44:true', 'item:I43:true'],
+    ['claim:2.3:true', 'claim:3.5:true'],
+    ['signal:S16:true', 'item:I13:true'],
+  ]);
+});
+check('parseCitations: prose in brackets stays prose', () => {
+  assert.equal(parseCitations('Use [note; see below] and [this one].', IDS, {}).length, 0);
+});
 check('parseCitations: unknown tag flags invalid', () => {
   const spans = parseCitations('See [signal S9].', IDS, { S1: 'u' });
   assert.equal(spans[0].codes[0].valid, false);

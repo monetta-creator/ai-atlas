@@ -13,6 +13,7 @@ import {
 import { extractCostReport, extractWebSources, parseCostReport, type AskWebSource } from '@/lib/ask/history';
 import type { AtlasView } from '@/lib/tools/types';
 import type { V2Decision } from '@/lib/ask/v2-events';
+import { applyActivity, newActivity, type Activity, type ActivityEvent, type FoundRecord, type StepKind } from '@/lib/ask/activity';
 import type { TrendingTab } from '@/lib/ask/trending';
 import { extractDecline, parseLane, type DeclinePayload, type Lane } from '@/lib/ask/lanes';
 import { fieldReportContext } from '@/components/ask/field-report-context';
@@ -79,6 +80,7 @@ export default function AskWorkspace({
   const [draft, setDraft] = useState('');
   const [draftMap, setDraftMap] = useState<SignalMap>({});
   const [draftSteps, setDraftSteps] = useState<string[]>([]);
+  const [draftActivity, setDraftActivity] = useState<Activity | null>(null);
   const [draftLane, setDraftLane] = useState<Lane | undefined>(undefined);
   const [webOn, setWebOn] = useState(false);
   const [fieldReportOn, setFieldReportOn] = useState(false);
@@ -384,6 +386,16 @@ export default function AskWorkspace({
     setDraftMap(priorMap);
     setDraftSteps([]);
     setDraftLane(undefined);
+    let act = newActivity(Date.now());
+    setDraftActivity(act);
+    const fold = (e: ActivityEvent) => {
+      act = applyActivity(act, e, Date.now());
+      setDraftActivity(act);
+    };
+    const finalActivity = (): Activity | undefined => {
+      fold({ type: 'end' });
+      return act.steps.length || act.thinking ? act : undefined;
+    };
 
     let acc = '';
     let mergedMap: SignalMap = priorMap;
@@ -405,7 +417,7 @@ export default function AskWorkspace({
     const webForTurn = webAvailable && (webOn || !!enhanced?.decision.web);
     const handleLine = (line: string) => {
       if (!line.trim()) return;
-      let ev: { type?: string; text?: unknown; signals?: unknown; report?: unknown; sources?: unknown; lane?: unknown; payload?: unknown; decision?: unknown; slug?: unknown; title?: unknown; kind?: unknown; chips?: unknown; view?: unknown };
+      let ev: { type?: string; text?: unknown; signals?: unknown; report?: unknown; sources?: unknown; lane?: unknown; payload?: unknown; decision?: unknown; slug?: unknown; title?: unknown; kind?: unknown; chips?: unknown; view?: unknown; id?: unknown; done?: unknown; ok?: unknown };
       try {
         ev = JSON.parse(line) as typeof ev;
       } catch {
@@ -414,7 +426,21 @@ export default function AskWorkspace({
       if (ev.type === 'status' && typeof ev.text === 'string') {
         steps = [...steps, ev.text];
         setDraftSteps(steps);
+        fold({
+          type: 'status', text: ev.text.slice(0, 200),
+          kind: typeof ev.kind === 'string' ? (ev.kind as StepKind) : undefined,
+          id: typeof ev.id === 'string' ? ev.id : undefined,
+          done: ev.done === true,
+        });
+      } else if (ev.type === 'thinking' && typeof ev.text === 'string') {
+        fold({ type: 'thinking', text: ev.text });
+      } else if (ev.type === 'found' && Array.isArray(ev.sources)) {
+        const list = (ev.sources as FoundRecord[])
+          .filter((f) => !!f && typeof f.id === 'string' && typeof f.kind === 'string')
+          .map((f) => ({ kind: f.kind.slice(0, 20), id: f.id.slice(0, 80), title: String(f.title ?? '').slice(0, 120) }));
+        if (list.length) fold({ type: 'found', sources: list, id: typeof ev.id === 'string' ? ev.id : undefined });
       } else if (ev.type === 'delta' && typeof ev.text === 'string') {
+        if (!acc && ev.text.trim()) fold({ type: 'answer' });
         acc += ev.text;
         setDraft(acc);
       } else if (ev.type === 'lane' && typeof ev.lane === 'string') {
@@ -460,13 +486,14 @@ export default function AskWorkspace({
         acc = '';
         setDraft('');
       } else if (ev.type === 'tool_call') {
-        // v2: tool progress already arrives as status lines; nothing to render.
+        if (typeof ev.id === 'string') fold({ type: 'tool_call', id: ev.id, ok: ev.ok !== false });
       } else if ((ev.type === 'web_sources' || ev.type === 'sources') && Array.isArray(ev.sources)) {
         const list = (ev.sources as AskWebSource[])
           .filter((s) => !!s && typeof s.url === 'string' && /^https?:\/\//i.test(s.url))
           .map((s) => ({ url: s.url.slice(0, 600), title: String(s.title ?? '').slice(0, 200) || s.url }))
           .slice(0, 8);
         webSources = list.length ? list : undefined;
+        if (list.length) fold({ type: 'sources', count: list.length });
       } else if (ev.type === 'error' && typeof ev.text === 'string') {
         errText = ev.text;
       }
@@ -520,6 +547,7 @@ export default function AskWorkspace({
           content: errText || 'The answer came back empty. Please try again.',
           error: true,
           steps: steps.length ? steps : undefined,
+          activity: finalActivity(),
         });
         return;
       }
@@ -529,6 +557,7 @@ export default function AskWorkspace({
         signalMap: mergedMap,
         datasets: slugs.length ? slugs : undefined,
         steps: steps.length ? steps : undefined,
+        activity: finalActivity(),
         verify: verifyReport,
         cost: costReport,
         decision,
@@ -548,6 +577,7 @@ export default function AskWorkspace({
             datasets: slugs.length ? slugs : undefined, stopped: true,
             lane,
             steps: steps.length ? steps : undefined,
+            activity: finalActivity(),
             verify: verifyReport,
             cost: costReport,
             decision,
@@ -565,6 +595,7 @@ export default function AskWorkspace({
       setStreaming(false);
       setDraft('');
       setDraftSteps([]);
+      setDraftActivity(null);
       setDraftLane(undefined);
     }
   }
@@ -720,6 +751,7 @@ export default function AskWorkspace({
           draft={draft}
           draftMap={draftMap}
           draftSteps={draftSteps}
+          draftActivity={draftActivity}
           draftLane={draftLane}
           validIds={validIds}
           datasets={datasets}

@@ -34,6 +34,8 @@ export interface ToolContext {
   status?: (text: string) => void;
   // Hands a resolved view to the client (the v2 route emits a `view` event).
   view?: (v: AtlasView) => void;
+  // Records a search surfaced, for the chat's live "found" list (titles only).
+  found?: (records: { kind: string; id: string; title: string }[]) => void;
 }
 
 export interface ToolResult {

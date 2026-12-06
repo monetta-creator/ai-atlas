@@ -12,6 +12,9 @@ import AskStarters from '@/components/ask/AskStarters';
 import AskVerify from '@/components/ask/AskVerify';
 import AskCost from '@/components/ask/AskCost';
 import AskViews from '@/components/ask/AskViews';
+import AskActivity, { type Opener } from '@/components/ask/AskActivity';
+import type { Activity } from '@/lib/ask/activity';
+import { Icon } from '@/components/ui/icons';
 import type { V2Decision } from '@/lib/ask/v2-events';
 import { formatTurnCost } from '@/lib/llm/models';
 import AskDatasetCard, { type DatasetSuggestionMeta } from '@/components/datasets/AskDatasetCard';
@@ -56,7 +59,7 @@ const MAP_KINDS = new Set<CitationKind>(['signal', 'paper', 'item', 'fact', 'rep
 // unless the reader scrolled up (tracked in a ref from the scroll handler;
 // the ref is only read inside the effect, per the React Compiler rules).
 export default function AskThread({
-  convo, streaming, frPlanning, draft, draftMap, draftSteps, draftLane, validIds, datasets,
+  convo, streaming, frPlanning, draft, draftMap, draftSteps, draftActivity, draftLane, validIds, datasets,
   admin, canVerify, verifyingIndex, greeting,
   onPickStarter, onRegenerate, onGenerate, onCite, onVerify, onFieldReportUpdate, onEditQuestion,
 }: {
@@ -66,6 +69,7 @@ export default function AskThread({
   draft: string;
   draftMap: SignalMap;
   draftSteps: string[];
+  draftActivity?: Activity | null; // the live turn's activity (lib/ask/activity.ts)
   draftLane?: Lane;
   validIds: ValidIdsPlain;
   datasets: DatasetSuggestionMeta[];
@@ -87,10 +91,11 @@ export default function AskThread({
 
   const messageCount = convo?.messages.length ?? 0;
   const stepCount = draftSteps.length;
+  const actTick = draftActivity ? draftActivity.thinking.length + draftActivity.steps.length + draftActivity.found.length : 0;
   useEffect(() => {
     const el = scrollRef.current;
     if (el && pinnedRef.current) el.scrollTop = el.scrollHeight;
-  }, [messageCount, draft, streaming, stepCount]);
+  }, [messageCount, draft, streaming, stepCount, actTick]);
 
   // Strip verified dataset tokens from the live draft so they never flash as
   // raw text; unknown slugs stay visible (they read as prose and get flagged).
@@ -98,6 +103,21 @@ export default function AskThread({
   const liveDraft = draft.replace(DATASET_TOKEN, (m, slug: string) =>
     datasets.some((d) => d.slug === slug) ? '' : m
   );
+
+  // A found record opens in the inspector once it resolves: codes and slugs
+  // at once, S/P/I/X/R/H tags through the turn's tag map.
+  const openerFor = (map: SignalMap, msgIndex?: number): Opener | undefined =>
+    onCite
+      ? (f) => {
+          const ck = (f.kind === 'question' ? 'Q' : f.kind) as CitationKind;
+          if (!(ck in KIND_TO_PEEK)) return null;
+          if (MAP_KINDS.has(ck)) {
+            const raw = map[f.id];
+            return raw ? () => onCite(KIND_TO_PEEK[ck], toPeekId(ck, raw), msgIndex) : null;
+          }
+          return () => onCite(KIND_TO_PEEK[ck], f.id, msgIndex);
+        }
+      : undefined;
 
   const last = convo?.messages[convo.messages.length - 1];
   const showGenerate = !!convo && !streaming && last?.role === 'user';
@@ -239,13 +259,16 @@ export default function AskThread({
                   }
                 : {}),
               webSourced: !!m.webSources?.length,
+              webSources: m.webSources,
             };
             const { nodes, unverified } = renderAnswer(m.content, validIds, map, citeOpts);
             return (
               <div key={i}>
                 {lane}
                 {m.decision && <DecisionChip d={m.decision} />}
-                {m.steps && m.steps.length > 0 && (
+                {m.activity ? (
+                  <AskActivity activity={m.activity} live={false} opener={openerFor(map, i)} />
+                ) : m.steps && m.steps.length > 0 && (
                   <details className="ask-steps">
                     <summary>Research · {m.steps.length} step{m.steps.length === 1 ? '' : 's'}</summary>
                     <ol>
@@ -265,22 +288,16 @@ export default function AskThread({
                   </p>
                 )}
                 {m.webSources && m.webSources.length > 0 && (
-                  <p style={{ marginTop: 6, fontSize: 11.5, color: 'var(--faint-ink)' }}>
-                    From the web:{' '}
+                  <div className="ask-sources" role="group" aria-label="Web sources">
+                    <span className="ask-sources__label">Sources</span>
                     {m.webSources.map((s, j) => (
-                      <a
-                        key={j}
-                        href={s.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:underline"
-                        title={s.title}
-                        style={{ color: 'var(--accent)', marginRight: 10 }}
-                      >
-                        {hostOf(s.url)} ↗
+                      <a key={j} href={s.url} target="_blank" rel="noopener noreferrer" className="ask-source" title={s.title}>
+                        <Icon name="globe" size={12} />
+                        <span className="ask-source__host">{hostOf(s.url)}</span>
+                        <span className="ask-source__title">{s.title}</span>
                       </a>
                     ))}
-                  </p>
+                  </div>
                 )}
                 {m.verify && <AskVerify report={m.verify} />}
                 {m.cost && <AskCost cost={m.cost} />}
@@ -333,7 +350,9 @@ export default function AskThread({
           {streaming && (
             <div>
               {draftLane && <span className="ask-lane" data-lane={draftLane}>{LANE_LABEL[draftLane]}</span>}
-              {draftSteps.length > 0 && (
+              {draftActivity ? (
+                <AskActivity activity={draftActivity} live answering={!!liveDraft.trim()} opener={openerFor(draftMap)} />
+              ) : draftSteps.length > 0 && (
                 <div className="ask-steps ask-steps--live">
                   <ol>
                     {draftSteps.map((s, j) => <li key={j}>{s}</li>)}
@@ -351,7 +370,7 @@ export default function AskThread({
                     onCite(KIND_TO_PEEK[c.kind], c.id);
                   },
                 } : {}).nodes}
-                <span aria-hidden="true" style={{ color: 'var(--faint-ink)' }}>▍</span>
+                {liveDraft.trim() && <span className="ask-caret" aria-hidden="true" />}
               </div>
             </div>
           )}

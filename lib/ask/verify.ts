@@ -210,22 +210,35 @@ export function parseCitations(text: string, ids: ValidIdsPlain, sig: SignalMap)
     const inner = m[1].trim();
     const start = m.index ?? 0;
 
-    // Strip an optional leading kind word; the tokens are still verified by
-    // membership, so the word is only a hint about how to read a bare bracket.
-    const words = inner.split(/\s+/);
-    const hasKind = words.length > 0 && words[0].toLowerCase() in KIND_WORDS;
-    const rest = hasKind ? words.slice(1).join(' ') : inner;
-
-    const tokens = rest.split(/[,\s]+/).filter(Boolean);
-    if (!tokens.length) continue;
-    // No kind word: only a citation if every token is strongly code-shaped.
-    if (!hasKind && !tokens.every((t) => STRONG.test(t))) continue;
+    // One bracket can hold several citations: "[signal S16; item I13]",
+    // "[claim 3.5, claim 3.6]". Each semicolon group may open with a kind word;
+    // the tokens are still verified by membership, so a kind word is only a
+    // hint about how to read a bare bracket, and a stray one inside a comma
+    // list is dropped (never read as a concept slug).
+    const codes: ParsedCode[] = [];
+    let citation = true;
+    for (const group of inner.split(/\s*;\s*/).filter(Boolean)) {
+      const words = group.split(/\s+/);
+      const hasKind = words.length > 0 && words[0].toLowerCase() in KIND_WORDS;
+      const tokens = (hasKind ? words.slice(1) : words)
+        .join(' ')
+        .split(/[,\s]+/)
+        .map((t) => t.replace(/[.;:]+$/, ''))
+        .filter((t) => t && !(t.toLowerCase() in KIND_WORDS));
+      // No kind word: only a citation if every token is strongly code-shaped.
+      if (!tokens.length || (!hasKind && !tokens.every((t) => STRONG.test(t)))) {
+        citation = false;
+        break;
+      }
+      codes.push(...tokens.map((t) => classify(t, ids, sig)));
+    }
+    if (!citation || !codes.length) continue;
 
     spans.push({
       start,
       end: start + m[0].length,
       raw: m[0],
-      codes: tokens.map((t) => classify(t, ids, sig)),
+      codes,
     });
   }
   return spans;

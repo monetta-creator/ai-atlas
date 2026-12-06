@@ -66,6 +66,9 @@ export type StopReason = 'end' | 'tool_use' | 'max_tokens' | 'pause' | 'refusal'
 
 export type LlmEvent =
   | { type: 'text'; text: string }
+  // The model's reasoning as it streams: Claude's summarized thinking, an
+  // open-weight model's reasoning text. Shown, never part of the answer.
+  | { type: 'thinking'; text: string }
   // The model started a tool call or a server-side search: any text already
   // streamed this call was narration, not the answer.
   | { type: 'narration_end' }
