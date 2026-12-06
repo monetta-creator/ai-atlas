@@ -164,6 +164,9 @@ export const NAV_ISLAND: NavGroup[] = [
       { href: '/about/glossary', label: 'Glossary', access: 'public' },
       { href: '/about/why-bespoke', label: 'Why bespoke', access: 'public' },
       { href: '/about/architecture', label: 'Architecture', access: 'public', hidden: true },
+      // The design kit (2026-12-06): every token and primitive in every state.
+      // Public so a reviewer can open it; the admin sidebar links it.
+      { href: '/kit', label: 'Design kit', access: 'public', hidden: true },
     ],
   },
   {
@@ -175,9 +178,6 @@ export const NAV_ISLAND: NavGroup[] = [
       { href: '/access', label: 'Access', access: 'admin', badge: 'access' },
       { href: '/costs', label: 'Costs', access: 'admin', also: ['/costs/'] },
       { href: '/showcase', label: 'Showcase', access: 'admin', hidden: true },
-      // The design kit (2026-12-06): every primitive in every state. Public so
-      // a reviewer can open it, listed only in the admin sidebar.
-      { href: '/kit', label: 'Design kit', access: 'public', hidden: true },
     ],
   },
 ];

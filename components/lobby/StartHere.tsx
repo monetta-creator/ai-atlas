@@ -1,5 +1,6 @@
 'use client';
 
+import { Icon } from '@/components/ui/icons';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -105,12 +106,13 @@ export default function StartHere({
           >
             <button
               type="button"
-              className="btn btn--quiet btn--sm fb-close"
+              className="btn btn--icon fb-close"
               onClick={close}
               autoFocus
               aria-label="Close"
+              title="Close (Esc)"
             >
-              ✕
+              <Icon name="x" />
             </button>
             <p className="fb-kicker">{START_HERE.kicker}</p>
             <h2 id="sh-title" className="fb-title">{START_HERE.title}</h2>
@@ -162,7 +164,7 @@ export default function StartHere({
             <p className="sh-what">{START_HERE.askLine}</p>
             <div className="sh-starters">
               {EXAMPLE_QUESTIONS.slice(0, 3).map((q) => (
-                <button key={q} type="button" className="lenschip" onClick={() => askStarter(q)}>
+                <button key={q} type="button" className="chip" onClick={() => askStarter(q)}>
                   {q}
                 </button>
               ))}

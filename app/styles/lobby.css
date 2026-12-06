@@ -280,53 +280,35 @@ body:has(> .lobby-page) { min-height: 100dvh; display: flex; flex-direction: col
    .fb-card shell (app/styles/feedback.css) at a wider stage.
    ============================================================ */
 .lobby-start-btn {
-  flex: none; display: inline-flex; align-items: center; justify-content: center;
-  width: 34px; height: 34px; margin: 3px 3px 3px 0; border-radius: 50%;
-  border: 1px solid var(--line); background: var(--surface); color: var(--accent);
-  font-family: var(--font-mono); font-weight: 600; font-size: 14px; cursor: pointer;
-  transition: border-color .15s, background .15s;
+  flex: none; display: inline-grid; place-items: center; width: var(--control-md); height: var(--control-md); margin: 3px 3px 3px 0;
+  border: 0; border-radius: 50%; background: var(--fill-1); color: var(--accent-text);
+  font-family: var(--font-ui); font-weight: var(--weight-semibold); font-size: var(--text-13); cursor: pointer;
 }
-.lobby-start-btn:hover {
-  border-color: color-mix(in oklab, var(--accent) 45%, var(--line));
-  background: color-mix(in oklab, var(--accent) 8%, var(--surface));
-}
+.lobby-start-btn:hover { background: var(--fill-2); }
 
+/* "Where do I start?" (components/lobby/StartHere.tsx, opened from the chat's
+   empty state): the shared dialog card at a wider stage. Native 2026-12-06. */
 .fb-card.sh-card { width: min(720px, 100%); }
-.sh-h {
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--faint-ink); margin: 18px 0 6px;
-}
-.sh-what { font-size: 15px; line-height: 1.6; color: var(--dim); margin: 0 0 8px; }
-.sh-why {
-  margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.6;
-  color: var(--dim); display: grid; gap: 4px;
-}
-
-.sh-table-wrap { overflow-x: auto; }
-.sh-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.sh-table th, .sh-table td { padding: 6px 10px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
-.sh-table thead th {
-  border-top: none; font-family: var(--font-mono); font-size: 10.5px;
-  text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint-ink); font-weight: 600;
-}
-.sh-table tbody th { font-weight: 600; color: var(--ink); white-space: nowrap; }
-.sh-table td { color: var(--dim); }
-.sh-table-atlas { color: var(--ink); font-weight: 600; }
-
-.sh-portals { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 0; }
+.sh-h { margin: var(--space-5) 0 var(--space-2); font-family: var(--font-ui); font-size: var(--text-13); font-weight: var(--weight-semibold); color: var(--text-1); }
+.sh-what { margin: 0 0 var(--space-2); font-size: var(--text-15); line-height: var(--lh-15); color: var(--text-2); }
+.sh-why { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: var(--text-13); line-height: 1.55; color: var(--text-2); }
+.sh-table-wrap { overflow-x: auto; border-radius: var(--radius-lg); background: var(--bg-sunken); padding: 4px 6px; }
+.sh-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--text-13); }
+.sh-table th, .sh-table td { padding: 8px 10px; text-align: left; vertical-align: top; }
+.sh-table thead th { font-size: var(--text-12); font-weight: var(--weight-medium); color: var(--text-2); box-shadow: inset 0 -1px 0 var(--separator); }
+.sh-table tbody th { font-weight: var(--weight-semibold); color: var(--text-1); white-space: nowrap; }
+.sh-table td { color: var(--text-2); }
+.sh-table-atlas { color: var(--text-1); font-weight: var(--weight-semibold); }
+.sh-portals { display: grid; grid-template-columns: 1fr 1fr; gap: 2px var(--space-2); margin: 4px -8px 0; }
 @media (max-width: 520px) { .sh-portals { grid-template-columns: 1fr; } }
-.sh-portal {
-  display: flex; flex-direction: column; gap: 2px; padding: 10px 12px;
-  border: 1px solid var(--line); border-radius: 2px; color: var(--ink);
-  transition: border-color .15s;
-}
-.sh-portal:hover { border-color: var(--accent); text-decoration: none; }
-.sh-portal-icon svg { width: 18px; height: 18px; color: var(--accent); }
-.sh-portal-name { font-family: var(--font-display); font-weight: 600; font-size: 13.5px; }
-.sh-portal-line { font-size: 12.5px; color: var(--dim); line-height: 1.4; }
-
-.sh-starters { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
-.sh-foot { margin: 4px 0 0; font-size: 12.5px; }
+.sh-portal { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 10px; padding: 8px; border-radius: var(--radius-md); color: var(--text-1); transition: background-color var(--dur-1) var(--ease-out); }
+.sh-portal:hover { background: var(--fill-1); text-decoration: none; }
+.sh-portal-icon { grid-row: span 2; color: var(--accent-text); }
+.sh-portal-icon svg { width: 18px; height: 18px; }
+.sh-portal-name { font-size: var(--text-13); font-weight: var(--weight-semibold); }
+.sh-portal-line { font-size: var(--text-12); line-height: 1.4; color: var(--text-2); }
+.sh-starters { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 var(--space-3); }
+.sh-foot { margin: 4px 0 0; font-size: var(--text-12); color: var(--text-3); }
 
 /* ============================================================
    EDITION FRONT — components/lobby/widgets/EditionFront.tsx

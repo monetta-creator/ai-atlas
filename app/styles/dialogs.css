@@ -68,3 +68,8 @@
   .modal-actions { justify-content: stretch; }
   .modal-actions .btn { flex: 1; }
 }
+
+/* The admin-only notice (components/AdminOnly.tsx): an empty state with the
+   way back to the page's public parent. */
+.admin-only { padding-top: 12vh; padding-bottom: var(--space-10); font-family: var(--font-ui); }
+.admin-only__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }

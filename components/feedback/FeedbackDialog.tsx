@@ -1,5 +1,6 @@
 'use client';
 
+import { Icon } from '@/components/ui/icons';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import type { TicketKind } from '@/lib/types';
@@ -32,69 +33,29 @@ async function downscale(file: File): Promise<Blob> {
   return blob ?? file;
 }
 
-function BugMascot() {
-  return (
-    <div className="fb-mascot-track" aria-hidden="true">
-      <div className="fb-bug">
-        <svg viewBox="0 0 26 20" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round">
-          <g className="fb-legs-a">
-            <path d="M9 7.6 L6.5 3.8" />
-            <path d="M12 14.4 L12 18.4" />
-            <path d="M15 7.6 L17.5 3.8" />
-          </g>
-          <g className="fb-legs-b">
-            <path d="M9 14.4 L6.5 18.2" />
-            <path d="M12 7.6 L12 3.6" />
-            <path d="M15 14.4 L17.5 18.2" />
-          </g>
-          <ellipse cx="12" cy="11" rx="5.2" ry="4.1" fill="var(--surface)" />
-          <ellipse cx="12" cy="11" rx="5.2" ry="4.1" />
-          <path d="M12 6.9 v8.2" opacity="0.45" />
-          <circle cx="18.7" cy="11" r="2" fill="var(--surface)" />
-          <circle cx="18.7" cy="11" r="2" />
-          <path d="M20.2 9.7 L23 7.4" />
-          <path d="M20.2 12.3 L23 14.6" />
-        </svg>
-      </div>
-    </div>
-  );
-}
-
-function SparkMascot() {
-  return (
-    <div className="fb-mascot-track" aria-hidden="true">
-      <span className="fb-spark">✦</span>
-    </div>
-  );
-}
-
 const COPY: Record<TicketKind, {
-  kicker: string; title: string; sub: string; nameLabel: string; namePh: string;
-  bodyLabel: string; bodyPh: string; cta: string; doneGlyph: string; doneHead: string; doneSub: string;
+  title: string; sub: string; nameLabel: string; namePh: string;
+  bodyLabel: string; bodyPh: string; cta: string; doneHead: string; doneSub: string;
 }> = {
   bug: {
-    kicker: 'Oh no! You found a bug!',
     title: 'What happened?',
     sub: 'Tell us what broke and what you expected instead. Screenshots help the hunt.',
     nameLabel: 'Name the bug',
     namePh: 'e.g. The signal filters forget my lens',
     bodyLabel: 'What happened?',
     bodyPh: 'What did you do, what broke, and what did you expect instead?',
-    cta: 'File the bug',
-    doneGlyph: '🫙',
+    cta: 'File the Bug',
     doneHead: 'Caught. The bug is in the jar.',
     doneSub: 'It joins the queue on the admin desk. If we need more, we will write to your email.',
   },
   feature: {
-    kicker: 'Ooh! An idea!',
     title: 'What should the Atlas do next?',
     sub: 'Describe the feature and what it would help you do. Sketches welcome.',
     nameLabel: 'Name the idea',
     namePh: 'e.g. Weekly digest email of new signals',
     bodyLabel: 'The idea',
     bodyPh: 'What would it do, and what would it help you do?',
-    cta: 'Send the idea ✦',
-    doneGlyph: '✦',
+    cta: 'Send the Idea',
     doneHead: 'Logged. Good ideas get built here.',
     doneSub: 'It joins the queue on the admin desk. If it ships, your email hears it first.',
   },
@@ -199,19 +160,17 @@ export default function FeedbackDialog({
         aria-label={kind === 'bug' ? 'Report a bug' : 'Request a feature'}
         onClick={(e) => e.stopPropagation()}
       >
-        {kind === 'bug' ? <BugMascot /> : <SparkMascot />}
-        <button type="button" className="btn btn--quiet btn--sm fb-close" onClick={resetAndClose} aria-label="Close">✕</button>
+        <button type="button" className="btn btn--icon fb-close" onClick={resetAndClose} aria-label="Close" title="Close (Esc)"><Icon name="x" /></button>
 
         {done ? (
           <div className="fb-done">
-            <div className="fb-done-glyph" aria-hidden="true">{c.doneGlyph}</div>
+            <div className="fb-done-glyph" aria-hidden="true"><Icon name="checkCircle" size={20} /></div>
             <p className="fb-title" style={{ marginBottom: 6 }}>{c.doneHead}</p>
             <p className="fb-sub">{c.doneSub}</p>
-            <button type="button" className="btn btn--primary btn--sm" onClick={resetAndClose}>Back to the Atlas</button>
+            <button type="button" className="btn btn--primary btn--sm" onClick={resetAndClose}>Done</button>
           </div>
         ) : (
           <>
-            <p className="fb-kicker">{c.kicker}</p>
             <h2 className="fb-title">{c.title}</h2>
             <p className="fb-sub">{c.sub}</p>
 
