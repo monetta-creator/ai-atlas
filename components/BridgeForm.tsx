@@ -211,12 +211,13 @@ export default function BridgeForm({
           {claims.map((c) => {
             const on = feeders.has(c.code);
             return (
-              <div key={c.id} className="touch-option" onClick={() => toggle(c.code)} style={{ cursor: 'pointer' }}>
-                <input type="checkbox" checked={on} readOnly tabIndex={-1} aria-label={`Feeder claim ${c.code}`} />
+              <label key={c.id} className="touch-option">
+                <input type="checkbox" checked={on} onChange={() => toggle(c.code)} />
                 <span className="touch-code">{c.code}</span>
                 <span className="touch-stmt">{truncate(c.statement)}</span>
                 {on && (
                   <select
+                    aria-label={`Relation to ${c.code}`}
                     value={feeders.get(c.code)} style={relSelectStyle}
                     onClick={(e) => e.stopPropagation()}
                     onChange={(e) => setRel(c.code, e.target.value as Relation)}
@@ -224,7 +225,7 @@ export default function BridgeForm({
                     {REL_OPTS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
                   </select>
                 )}
-              </div>
+              </label>
             );
           })}
         </div>

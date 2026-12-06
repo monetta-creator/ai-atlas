@@ -244,12 +244,13 @@ export default function ClaimForm({
           {stances.map((s) => {
             const on = stanceEdges.has(s.code);
             return (
-              <div key={s.id} className="touch-option" onClick={() => toggle(stanceEdges, setStanceEdges, s.code)} style={{ cursor: 'pointer' }}>
-                <input type="checkbox" checked={on} readOnly tabIndex={-1} aria-label={`Stance ${s.code}`} />
+              <label key={s.id} className="touch-option">
+                <input type="checkbox" checked={on} onChange={() => toggle(stanceEdges, setStanceEdges, s.code)} />
                 <span className="touch-code">{s.code}</span>
                 <span className="touch-stmt">{truncate(s.title, 60)}</span>
                 {on && (
                   <select
+                    aria-label={`Relation to ${s.code}`}
                     value={stanceEdges.get(s.code)} style={relSelectStyle}
                     onClick={(e) => e.stopPropagation()}
                     onChange={(e) => setRel(stanceEdges, setStanceEdges, s.code, e.target.value as Relation)}
@@ -257,19 +258,20 @@ export default function ClaimForm({
                     {REL_OPTS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
                   </select>
                 )}
-              </div>
+              </label>
             );
           })}
           {bridges.length > 0 && <div className="touch-group-label">Bridge-claims (feeds)</div>}
           {bridges.map((b) => {
             const on = bridgeEdges.has(b.code);
             return (
-              <div key={b.id} className="touch-option" onClick={() => toggle(bridgeEdges, setBridgeEdges, b.code)} style={{ cursor: 'pointer' }}>
-                <input type="checkbox" checked={on} readOnly tabIndex={-1} aria-label={`Bridge-claim ${b.code}`} />
+              <label key={b.id} className="touch-option">
+                <input type="checkbox" checked={on} onChange={() => toggle(bridgeEdges, setBridgeEdges, b.code)} />
                 <span className="touch-code">{b.code}</span>
                 <span className="touch-stmt">{truncate(b.statement)}</span>
                 {on && (
                   <select
+                    aria-label={`Relation to ${b.code}`}
                     value={bridgeEdges.get(b.code)} style={relSelectStyle}
                     onClick={(e) => e.stopPropagation()}
                     onChange={(e) => setRel(bridgeEdges, setBridgeEdges, b.code, e.target.value as Relation)}
@@ -277,7 +279,7 @@ export default function ClaimForm({
                     {REL_OPTS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
                   </select>
                 )}
-              </div>
+              </label>
             );
           })}
         </div>
