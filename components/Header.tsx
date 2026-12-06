@@ -2,48 +2,41 @@ import { shareToken } from '@/lib/auth';
 import { getChromeViewer } from '@/lib/chrome-viewer';
 import ViewerSync from './ViewerSync';
 import { getAgentPulse, getNavCounts } from '@/lib/data';
-import SiteNav from './SiteNav';
-import PortalRail from './PortalRail';
-import Brand from './Brand';
+import Sidebar from './shell/Sidebar';
+import Toolbar from './shell/Toolbar';
+import Palette from './shell/Palette';
 import JobToasts from './jobs/JobToasts';
 
-// Rendered ONCE by the root layout (inside ChromeGate) since 2026-09-23, so the
-// rail and bar persist across client navigation; pages no longer render it.
-// The layout does not re-render on a client navigation, only on a full load or
-// after a server action that sets a cookie or revalidates (login, logout,
-// preview/edit toggles, every admin mutation's revalidatePath('/', 'layout')),
-// which is when admin/portal/preview can change. The badge counts refresh on
-// every navigation client-side (lib/nav-counts-client.ts).
-// When an admin previews as a guest, the admin controls collapse to a single
-// "Exit" pill. ViewerSync refreshes the chrome when the session changes
-// outside this tab (the layout would otherwise keep the old viewer).
+// The window chrome (Native, 2026-12-06): sidebar, toolbar, ⌘K palette, run
+// toasts. Rendered ONCE by the root layout (inside ChromeGate), so it survives
+// client navigation; pages never render it. The layout re-renders only on a
+// full load or after a server action that sets a cookie or revalidates
+// (sign-in, sign-out, preview / edit toggles, every admin mutation), which is
+// when the viewer can change. Badge counts refresh client-side on navigation
+// (lib/nav-counts-client.ts); ViewerSync refreshes the chrome when the session
+// changes in another tab.
 export default async function Header() {
-  const { preview, showAdmin, editing, portal, key } = await getChromeViewer();
-  // Live queue counts for the admin nav badges (one cheap query; guests never pay).
-  // Non-fatal: a failed read renders the nav without badges rather than 500ing the page.
-  // The agent orb's first-paint badge: a server-fetched pulse so it renders
-  // without a flash, then polls client-side from there. Non-fatal like counts.
-  // Both reads run in parallel (they were two serial waves on every admin page).
+  const { admin, preview, showAdmin, editing, portal, key } = await getChromeViewer();
+  // Admin-only reads, in parallel; a failed read renders the chrome without
+  // badges rather than failing the page. Guests never pay for these.
   const [counts, agentPulse] = showAdmin
     ? await Promise.all([getNavCounts().catch(() => null), getAgentPulse().catch(() => null)])
     : [null, null];
 
   return (
     <>
-    {/* The rail must be a SIBLING of .nav, never a child: .nav's backdrop-filter
-        makes it the containing block for fixed descendants, which pinned the
-        rail to the header box instead of the viewport. */}
-    <ViewerSync viewer={key} />
-    <PortalRail admin={showAdmin} portal={portal} agentPulse={agentPulse} counts={counts} />
-    {/* Completion notes for long model runs; outside the rail so phones get them too. */}
-    <JobToasts enabled={showAdmin || portal} />
-    <nav className="nav">
-      <Brand />
-
-      {/* Only emit the share token when the admin nav will actually use it — otherwise it
-          would be serialized into every guest's client payload (harmless but needless). */}
-      <SiteNav showAdmin={showAdmin} portal={portal} previewing={preview} editing={editing} shareToken={showAdmin ? shareToken() : ''} counts={counts} agentPulse={agentPulse} />
-    </nav>
+      <ViewerSync viewer={key} />
+      {/* Only an admin's chrome carries the share token; a guest's client
+          payload never does. */}
+      <Sidebar
+        viewer={{ admin, showAdmin, preview, editing, portal }}
+        counts={counts}
+        agentPulse={agentPulse}
+        shareToken={showAdmin ? shareToken() : ''}
+      />
+      <Toolbar signedIn={showAdmin || portal} />
+      <Palette viewer={{ admin: showAdmin, portal }} />
+      <JobToasts enabled={showAdmin || portal} />
     </>
   );
 }

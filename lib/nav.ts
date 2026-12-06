@@ -175,6 +175,9 @@ export const NAV_ISLAND: NavGroup[] = [
       { href: '/access', label: 'Access', access: 'admin', badge: 'access' },
       { href: '/costs', label: 'Costs', access: 'admin', also: ['/costs/'] },
       { href: '/showcase', label: 'Showcase', access: 'admin', hidden: true },
+      // The design kit (2026-12-06): every primitive in every state. Public so
+      // a reviewer can open it, listed only in the admin sidebar.
+      { href: '/kit', label: 'Design kit', access: 'public', hidden: true },
     ],
   },
 ];

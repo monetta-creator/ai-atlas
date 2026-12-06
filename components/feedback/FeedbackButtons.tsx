@@ -1,5 +1,6 @@
 'use client';
 
+import { Icon } from '@/components/ui/icons';
 import { useState } from 'react';
 import type { TicketKind } from '@/lib/types';
 import FeedbackDialog from '@/components/feedback/FeedbackDialog';
@@ -28,7 +29,7 @@ const IDEA_ICON = (
   </svg>
 );
 
-export default function FeedbackButtons({ variant }: { variant: 'rail' | 'menu' }) {
+export default function FeedbackButtons({ variant }: { variant: 'rail' | 'menu' | 'sidebar' }) {
   const [open, setOpen] = useState<TicketKind | null>(null);
 
   const dialogs = (
@@ -37,6 +38,20 @@ export default function FeedbackButtons({ variant }: { variant: 'rail' | 'menu' 
       <FeedbackDialog kind="feature" open={open === 'feature'} onClose={() => setOpen(null)} />
     </>
   );
+
+  if (variant === 'sidebar') {
+    return (
+      <>
+        <button type="button" className="row--nav" onClick={() => setOpen('bug')}>
+          <Icon name="warning" /><span className="row__title">Report a Bug</span>
+        </button>
+        <button type="button" className="row--nav" onClick={() => setOpen('feature')}>
+          <Icon name="bulb" /><span className="row__title">Request a Feature</span>
+        </button>
+        {dialogs}
+      </>
+    );
+  }
 
   if (variant === 'menu') {
     // stopPropagation: the mobile sheet closes (and would unmount this

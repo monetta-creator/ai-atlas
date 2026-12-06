@@ -1,127 +1,233 @@
 /* ============================================================
-   AI ATLAS · TOKENS  (Console theme — canonical)
-   Palette, type, density, motion easings. Light + dark.
-   Load order:  tokens.css → base.css → components.css
+   AI ATLAS · TOKENS  (Native, 2026-12-06; canonical)
+   The design language: the Atlas as a first-party Mac app.
+   Prototype and rules: private/design/atlas-a-native.html,
+   docs/design-system.md. Contract test: scripts/test-design-tokens.mjs.
+
+   Appearance: light in :root; dark follows the Mac unless the viewer forced
+   Light ([data-theme="light"]); forced Dark is [data-theme="dark"]. The two
+   dark blocks below MUST stay identical (the test diffs them).
+
+   Layers, in order:
+     1 semantic tokens (light)     every new rule uses these
+     2 domain hues                 confidence heat, evidence, signal lenses
+     3 legacy aliases              old names re-pointed so un-migrated sheets
+                                   move with the new language; remove a name
+                                   only when grep shows no use
+     4 dark                        system and forced
+     5 accessibility preferences   increased contrast
    ============================================================ */
 
 :root {
-  /* ---- type ----
-     --font-schibsted / --font-jetbrains are injected by next/font (see app/layout.tsx);
-     the named families are the no-JS / fallback path. */
-  --font-display: var(--font-schibsted), "Schibsted Grotesk", system-ui, sans-serif;
-  --font-body:    var(--font-schibsted), "Schibsted Grotesk", system-ui, sans-serif;
-  --font-mono:    var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
-  /* Broadsheet headline voice (home + editorial surfaces): single weight, never bolded. */
-  --font-headline: var(--font-anton), "Anton", "Arial Narrow", sans-serif;
+  color-scheme: light dark;
 
-  /* ---- surface palette (light) ---- */
-  --bg:        #f5f7fb;   /* app background (carries the plotting-grid dots) */
-  --surface:   #ffffff;   /* cards, nodes, panels                           */
-  --ink:       #0f172a;   /* primary text                                   */
-  --dim:       #5b6675;   /* secondary text                                 */
-  --faint-ink: #677282;   /* tertiary text / mono codes (4.57:1 on --bg)    */
-  --line:      rgba(15,23,42,0.10);  /* hairline borders + dividers         */
-  --ink-faint: rgba(15,23,42,0.22);  /* strong hairline / empty heat chip   */
-  --accent:    #2d5bff;   /* signature cobalt — links, active, bridge       */
+  /* ---- 1 · grounds and materials ---- */
+  --bg: #FFFFFF;                        /* content ground                       */
+  --bg-elevated: #FFFFFF;               /* popovers, sheets, cards on --bg-sunken */
+  --bg-sunken: #F5F5F7;                 /* wells, blocks, inputs, quiet cards   */
+  --window: #ECECEF;                    /* behind the sidebar material          */
+  --sidebar: rgba(246, 246, 248, 0.80); /* sidebar + inspector material         */
+  --sidebar-solid: #F4F4F6;             /* opaque fallback (reduced transparency) */
+  --toolbar-fill: rgba(255, 255, 255, 0.78);
+  --material-blur: 30px;
+  --material-saturate: 1.6;
+  --material-fill: rgba(255, 255, 255, 0.80); /* menus, palette, tooltips    */
+  --material-solid: #FFFFFF;
 
-  /* ---- confidence heat scale (cool = open → warm = committed) ----
-     Theme-neutral on purpose: tuned to read on both light and dark. */
-  --heat-0: #5286c4;  /* open      */
-  --heat-1: #4fae9f;  /* leaning   */
-  --heat-2: #c2a24f;  /* moderate  */
-  --heat-3: #d8893a;  /* likely    */
-  --heat-4: #c8512f;  /* committed */
-  --heat-against: #8a8f98;          /* resolved-against / dormant */
+  /* control fills: rest, hover, pressed/selected */
+  --fill-1: rgba(0, 0, 0, 0.045);
+  --fill-2: rgba(0, 0, 0, 0.075);
+  --fill-3: rgba(0, 0, 0, 0.11);
+  --segment-on: #FFFFFF;
 
-  /* ---- relation colors (claims↔stances edges) ---- */
-  --supports:    #3f9b6e;
-  --contradicts: #c0573f;
+  /* text (every one >= 4.5:1 on --bg, --bg-elevated, --bg-sunken, sidebar) */
+  --text-1: #1D1D1F;
+  --text-2: #424245;
+  --text-3: #6E6E73;
+  --text-on-accent: #FFFFFF;
 
-  /* ---- Signal Board lens identity colors (theme-neutral, like the heat scale) ----
-     One stable hue per Signal Board lens. Used only as a calm accent (a left stripe
-     or a small dot / tinted badge), never as a fill — the cards stay neutral. */
-  --siglens-market:      #2d5bff;  /* cobalt — Market & Valuation     */
-  --siglens-labor:       #3f9b6e;  /* green  — Labor & Knowledge Work  */
-  --siglens-geopolitics: #c0573f;  /* clay   — Geopolitics & Security  */
-  --siglens-regulatory:  #9b59b6;  /* violet — Regulatory & Legal      */
-  --siglens-capability:  #4fae9f;  /* teal   — Technical Capability    */
-  --siglens-society:     #d8893a;  /* amber  — Societal & Cultural     */
+  /* lines */
+  --separator: rgba(0, 0, 0, 0.09);
+  --separator-strong: rgba(0, 0, 0, 0.14);
+  --border: #86868B;                    /* the only edge of a control: >= 3:1   */
 
-  /* ---- text-safe variants of the hues above ----
-     The hues are tuned for dots, stripes, fills and borders, where 3:1 is
-     enough. As TEXT they fail WCAG AA (heat-2 is 2.3:1 on --bg). Any `color:`
-     that takes a hue uses its -text variant: same hue, darkened in OKLab to
-     >= 4.5:1 on --bg, --surface and a 12% tint of itself (chips). Dark theme
-     re-points them below. */
-  --heat-0-text:       #3467a2;
-  --heat-1-text:       #007164;
-  --heat-2-text:       #7f6100;
-  --heat-3-text:       #9b5100;
-  --heat-4-text:       #b23d19;
-  --heat-against-text: #61666e;
-  --supports-text:     #037449;
-  --contradicts-text:  #aa432c;
-  --siglens-market-text:      #2650f4;
-  --siglens-labor-text:       var(--supports-text);
-  --siglens-geopolitics-text: var(--contradicts-text);
-  --siglens-regulatory-text:  #8b49a5;
-  --siglens-capability-text:  var(--heat-1-text);
-  --siglens-society-text:     var(--heat-3-text);
+  /* accent: the Mac's default blue family, for action and selection only */
+  --accent: #0071E3;
+  --accent-hover: #0062C4;
+  --accent-soft: rgba(0, 113, 227, 0.12);
+  --accent-text: #0066CC;
+  --focus: rgba(0, 113, 227, 0.50);
 
-  /* ---- density (override per-host via Tweaks) ---- */
-  --maxw:     1180px;
-  --gap:      20px;
-  --card-pad: 24px;
-  /* Broadsheet: square corners everywhere — cards are framed plates, not pills. */
-  --radius:   0px;
-  /* The plate frame: the crisp ink hairline that replaced the soft grey card border. */
-  --frame: color-mix(in oklab, var(--ink) 55%, transparent);
+  /* evidence (data only) and status */
+  --supports: #2A9254;
+  --contradicts: #E0473C;
+  --neutral: #86868B;
+  --supports-text: #1A7A40;
+  --contradicts-text: #C2302A;
+  --neutral-text: #6E6E73;
+  --positive: #2A9254;
+  --warning: #C77C02;
+  --critical: #E0473C;
+  --positive-text: #1A7A40;
+  --warning-text: #975A00;
+  --critical-text: #C2302A;
+
+  /* ---- type: system faces; mono for code, record codes and identifiers only ---- */
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  /* the macOS text styles: 13 is the UI default, 15 the reading size */
+  --text-11: 11px;  --lh-11: 14px;
+  --text-12: 12px;  --lh-12: 16px;
+  --text-13: 13px;  --lh-13: 18px;
+  --text-15: 15px;  --lh-15: 24px;
+  --text-17: 17px;  --lh-17: 22px;
+  --text-22: 22px;  --lh-22: 28px;
+  --text-28: 28px;  --lh-28: 34px;
+  --text-36: 36px;  --lh-36: 42px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --measure: 68ch;                      /* reading column, set in a 15px context */
+
+  /* ---- space and size: a 4px grid ---- */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px; --space-5: 20px;
+  --space-6: 24px; --space-7: 32px; --space-8: 40px; --space-9: 56px; --space-10: 72px;
+  --control-sm: 22px;
+  --control-md: 28px;                   /* the Mac default control height        */
+  --control-lg: 36px;
+  --sidebar-w: 248px;
+  --inspector-w: 340px;
+  --toolbar-h: 52px;
+  --content-w: 1120px;                  /* widest page content inside the column */
+
+  /* ---- shape and depth ---- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;                     /* controls */
+  --radius-md: 8px;
+  --radius-lg: 12px;                    /* cards, blocks, popovers */
+  --radius-xl: 18px;
+  --radius-full: 999px;
+  --shadow-1: 0 1px 1px rgba(0, 0, 0, 0.05), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-3: 0 10px 30px rgba(0, 0, 0, 0.13), 0 2px 6px rgba(0, 0, 0, 0.07), 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+  --shadow-4: 0 24px 64px rgba(0, 0, 0, 0.20), 0 4px 14px rgba(0, 0, 0, 0.09), 0 0 0 0.5px rgba(0, 0, 0, 0.12);
 
   /* ---- motion ---- */
-  --ease:      cubic-bezier(.7,0,.2,1);   /* decisive — zoom / view-swap */
-  --ease-soft: cubic-bezier(.2,.7,.2,1);  /* gentle — entrances / hover  */
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+  --dur-4: 480ms;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: linear(0, 0.007 0.8%, 0.03 1.7%, 0.115 3.5%, 0.237 5.6%, 0.512 10.1%, 0.639 12.6%, 0.75 15.1%, 0.84 17.7%, 0.912 20.5%, 0.966 23.6%, 1.002 26.8%, 1.025 30.3%, 1.036 34.4%, 1.036 39.4%, 1.016 50.5%, 1.004 62.6%, 0.999 77.6%, 1);
+
+  /* ---- 2 · domain hues: marks (dots, bars, rings, stripes); text uses -text ---- */
+  /* confidence heat, cool = open to warm = committed */
+  --heat-0: #5286C4;
+  --heat-1: #4FAE9F;
+  --heat-2: #C2A24F;
+  --heat-3: #D8893A;
+  --heat-4: #C8512F;
+  --heat-against: #8A8F98;
+  --heat-0-text: #436EA1;
+  --heat-1-text: #37786E;
+  --heat-2-text: #806B34;
+  --heat-3-text: #976029;
+  --heat-4-text: #B2482A;
+  --heat-against-text: #696D74;
+  /* Signal Board lenses: Mac system hues, as marks only */
+  --siglens-market: #5856D6;
+  --siglens-labor: var(--supports);
+  --siglens-geopolitics: var(--contradicts);
+  --siglens-regulatory: #AF52DE;
+  --siglens-capability: #30B0C7;
+  --siglens-society: #FF9500;
+  --siglens-market-text: #5856D6;
+  --siglens-labor-text: var(--supports-text);
+  --siglens-geopolitics-text: var(--contradicts-text);
+  --siglens-regulatory-text: #9546BD;
+  --siglens-capability-text: #217887;
+  --siglens-society-text: #A15E00;
+
+  /* ---- 3 · legacy aliases (pre-2026-12-06 names) ---- */
+  --ink: var(--text-1);
+  --dim: var(--text-2);
+  --faint-ink: var(--text-3);
+  --line: var(--separator);
+  --ink-faint: var(--separator-strong);
+  --line-strong: var(--separator-strong);
+  --surface: var(--bg-elevated);
+  --surface-2: var(--bg-sunken);
+  --frame: var(--separator-strong);
+  --danger: var(--critical);
+  --radius: var(--radius-md);
+  --font-body: var(--font-text);
+  --font-headline: var(--font-display);
+  --maxw: 1180px;
+  --gap: 20px;
+  --card-pad: 20px;
+  --ease: var(--ease-in-out);
+  --ease-soft: var(--ease-out);
+
+  /* the bottom safe area (the iPhone home bar): layout.tsx marks the
+     installed web app [data-standalone], which reports 0 here */
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
-
-[data-theme="dark"] {
-  --bg:        #0a1120;
-  --surface:   #111a2c;
-  --ink:       #e7edf7;
-  --dim:       rgba(231,237,247,0.58);
-  --faint-ink: rgba(231,237,247,0.50);   /* 4.68:1 on --bg, 4.59:1 on --surface */
-  --line:      rgba(231,237,247,0.11);
-  --ink-faint: rgba(231,237,247,0.26);
-  --accent:    #5b82ff;
-
-  /* Text-safe hues on the dark ground: the warm and cool ends lighten (raw
-     heat-4/contradicts are 3.9:1 here), the middle already passes. */
-  --heat-0-text:       #5e93d2;
-  --heat-1-text:       var(--heat-1);
-  --heat-2-text:       var(--heat-2);
-  --heat-3-text:       var(--heat-3);
-  --heat-4-text:       #e36a48;
-  --heat-against-text: #8b9099;
-  --supports-text:     #45a173;
-  --contradicts-text:  #db7057;
-  --siglens-market-text:      #538cff;
-  --siglens-regulatory-text:  #b875d4;
-}
-
-/* ---- Console surface treatment: faint plotting-grid field ---- */
-body {
-  background-image: radial-gradient(var(--ink-faint) 0.9px, transparent 0.9px);
-  background-size: 26px 26px;
-  background-position: -13px -13px;
-  background-attachment: fixed;
-}
-
-/* sticky nav gains a shadow once the page is scrolled (JS adds .scrolled) */
-.nav { background: color-mix(in oklab, var(--bg) 80%, transparent); transition: box-shadow .3s ease, background .35s ease; }
-.nav.scrolled { box-shadow: 0 1px 0 var(--line), 0 8px 24px rgba(15,23,42,.06); }
-
-/* The bottom safe area (the iPhone home bar). Browsers report it through
-   env(); the installed iPhone web app draws to the bottom edge but reports 0
-   there (no viewport-fit=cover, which has height bugs in installed apps), so
-   layout.tsx's boot script marks it [data-standalone] and this reserves the
-   strip. Every bottom-anchored element pads with --safe-bottom. */
-:root { --safe-bottom: env(safe-area-inset-bottom, 0px); }
 html[data-standalone] { --safe-bottom: max(28px, env(safe-area-inset-bottom, 0px)); }
+:root[data-theme="light"] { color-scheme: light; }
+
+/* ---- 4 · dark: the system setting, unless the viewer forced Light ---- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1E1E1E; --bg-elevated: #2B2B2D; --bg-sunken: #171718; --window: #101011;
+    --sidebar: rgba(30, 30, 32, 0.82); --sidebar-solid: #1B1B1D; --toolbar-fill: rgba(30, 30, 30, 0.78);
+    --material-fill: rgba(44, 44, 46, 0.82); --material-solid: #2B2B2D;
+    --fill-1: rgba(255, 255, 255, 0.06); --fill-2: rgba(255, 255, 255, 0.10); --fill-3: rgba(255, 255, 255, 0.15); --segment-on: #636366;
+    --text-1: #F5F5F7; --text-2: #C7C7CC; --text-3: #9A9AA0; --text-on-accent: #FFFFFF;
+    --separator: rgba(255, 255, 255, 0.10); --separator-strong: rgba(255, 255, 255, 0.16); --border: #7C7C82;
+    --accent: #0A72E8; --accent-hover: #1F80F0; --accent-soft: rgba(10, 132, 255, 0.22); --accent-text: #4DA3FF; --focus: rgba(10, 132, 255, 0.60);
+    --supports: #3FB46E; --contradicts: #F0624F; --neutral: #8E8E93;
+    --supports-text: #4CC17A; --contradicts-text: #FF7A6E; --neutral-text: #9A9AA0;
+    --positive: #3FB46E; --warning: #E3A12F; --critical: #F0624F;
+    --positive-text: #4CC17A; --warning-text: #F2B33D; --critical-text: #FF7A6E;
+    --heat-0-text: #6A97CC; --heat-1-text: #4FAE9F; --heat-2-text: #C2A24F; --heat-3-text: #D8893A; --heat-4-text: #D67D63; --heat-against-text: #90959D;
+    --siglens-market-text: #8C8AE3; --siglens-regulatory-text: #BF75E5; --siglens-capability-text: #30B0C7; --siglens-society-text: #FF9500;
+    --shadow-1: 0 1px 1px rgba(0, 0, 0, 0.3), 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+    --shadow-2: 0 2px 10px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+    --shadow-3: 0 12px 34px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+    --shadow-4: 0 28px 70px rgba(0, 0, 0, 0.6), 0 4px 16px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1E1E1E; --bg-elevated: #2B2B2D; --bg-sunken: #171718; --window: #101011;
+  --sidebar: rgba(30, 30, 32, 0.82); --sidebar-solid: #1B1B1D; --toolbar-fill: rgba(30, 30, 30, 0.78);
+  --material-fill: rgba(44, 44, 46, 0.82); --material-solid: #2B2B2D;
+  --fill-1: rgba(255, 255, 255, 0.06); --fill-2: rgba(255, 255, 255, 0.10); --fill-3: rgba(255, 255, 255, 0.15); --segment-on: #636366;
+  --text-1: #F5F5F7; --text-2: #C7C7CC; --text-3: #9A9AA0; --text-on-accent: #FFFFFF;
+  --separator: rgba(255, 255, 255, 0.10); --separator-strong: rgba(255, 255, 255, 0.16); --border: #7C7C82;
+  --accent: #0A72E8; --accent-hover: #1F80F0; --accent-soft: rgba(10, 132, 255, 0.22); --accent-text: #4DA3FF; --focus: rgba(10, 132, 255, 0.60);
+  --supports: #3FB46E; --contradicts: #F0624F; --neutral: #8E8E93;
+  --supports-text: #4CC17A; --contradicts-text: #FF7A6E; --neutral-text: #9A9AA0;
+  --positive: #3FB46E; --warning: #E3A12F; --critical: #F0624F;
+  --positive-text: #4CC17A; --warning-text: #F2B33D; --critical-text: #FF7A6E;
+  --heat-0-text: #6A97CC; --heat-1-text: #4FAE9F; --heat-2-text: #C2A24F; --heat-3-text: #D8893A; --heat-4-text: #D67D63; --heat-against-text: #90959D;
+  --siglens-market-text: #8C8AE3; --siglens-regulatory-text: #BF75E5; --siglens-capability-text: #30B0C7; --siglens-society-text: #FF9500;
+  --shadow-1: 0 1px 1px rgba(0, 0, 0, 0.3), 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+  --shadow-2: 0 2px 10px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+  --shadow-3: 0 12px 34px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+  --shadow-4: 0 28px 70px rgba(0, 0, 0, 0.6), 0 4px 16px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+}
+
+/* ---- 5 · Increase Contrast: stronger lines and fills ---- */
+@media (prefers-contrast: more) {
+  :root { --separator: rgba(0, 0, 0, 0.28); --separator-strong: rgba(0, 0, 0, 0.36); --fill-1: rgba(0, 0, 0, 0.08); }
+  :root[data-theme="dark"] { --separator: rgba(255, 255, 255, 0.30); --separator-strong: rgba(255, 255, 255, 0.38); --fill-1: rgba(255, 255, 255, 0.12); }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --separator: rgba(255, 255, 255, 0.30); --separator-strong: rgba(255, 255, 255, 0.38); --fill-1: rgba(255, 255, 255, 0.12); }
+}

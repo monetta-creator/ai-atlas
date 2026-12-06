@@ -1,33 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Schibsted_Grotesk, JetBrains_Mono, Anton } from "next/font/google";
 import "./globals.css";
 import ChromeGate from "@/components/ChromeGate";
 import Header from "@/components/Header";
 import { Analytics } from "@vercel/analytics/next";
 import { ATLAS_ONE_LINER } from "@/lib/brand";
 
-// Variable fonts: the design system uses non-standard display weights (620/640/660/680),
-// which only render correctly from a variable axis — so load these as variable, no fixed weight.
-const schibsted = Schibsted_Grotesk({
-  variable: "--font-schibsted",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-// The broadsheet headline voice (Console Broadsheet redesign): one weight, used only
-// for editorial headlines and big numerals via --font-headline. Never bolded.
-const anton = Anton({
-  variable: "--font-anton",
-  weight: "400",
-  subsets: ["latin"],
-  display: "swap",
-});
+// Type is the system face (SF Pro on a Mac, the platform UI face elsewhere):
+// tokens.css --font-ui / --font-text / --font-display / --font-mono. No web
+// fonts load for the app chrome; the Savant and report covers load their own
+// script face in their subtrees.
 
 export const metadata: Metadata = {
   title: "The AI Atlas",
@@ -59,17 +40,19 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-// Set the saved theme before first paint to avoid a light→dark flash. Also
-// marks the installed iPhone web app (navigator.standalone, iOS only): it
-// draws to the bottom edge under the home bar while reporting a zero safe
-// area, so --safe-bottom (tokens.css) reserves that strip itself.
-const themeInit = `(function(){try{var s=JSON.parse(localStorage.getItem("atlas-console")||"{}");if(s&&s.theme==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}try{if(window.navigator.standalone===true)document.documentElement.setAttribute("data-standalone","");}catch(e){}})();`;
+// Appearance before first paint: Auto (follow the Mac) unless the viewer chose
+// Light or Dark in the account menu (stored as {theme: "light" | "dark"} under
+// atlas-console; the pre-2026-12-06 toggle wrote only "dark", which still
+// applies). Also marks the installed iPhone web app (navigator.standalone):
+// it draws under the home bar while reporting a zero safe area, so
+// --safe-bottom (tokens.css) reserves that strip itself.
+const themeInit = `(function(){try{var s=JSON.parse(localStorage.getItem("atlas-console")||"{}");if(s&&(s.theme==="dark"||s.theme==="light"))document.documentElement.setAttribute("data-theme",s.theme);}catch(e){}try{if(window.navigator.standalone===true)document.documentElement.setAttribute("data-standalone","");}catch(e){}})();`;
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${schibsted.variable} ${jetbrains.variable} ${anton.variable} h-full`}>
+    <html lang="en" className="h-full" suppressHydrationWarning>
       <body className="dir-console app min-h-full" data-dir="console">
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         {/* First tab stop: keyboard users skip the rail and header bar. The

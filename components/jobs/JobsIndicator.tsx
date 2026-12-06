@@ -22,7 +22,7 @@ function elapsed(job: UiJob, nowMs: number): string {
   return Number.isFinite(t) ? clockLabel(nowMs - t) : '';
 }
 
-export default function JobsIndicator({ enabled }: { enabled: boolean }) {
+export default function JobsIndicator({ enabled, variant = 'rail' }: { enabled: boolean; variant?: 'rail' | 'sidebar' }) {
   const { active } = useJobs(enabled);
   const [open, setOpen] = useState(false);
   const [openedAt, setOpenedAt] = useState(0);
@@ -32,10 +32,10 @@ export default function JobsIndicator({ enabled }: { enabled: boolean }) {
   const running = active.filter((j) => j.status === 'running');
 
   return (
-    <div className="portal-rail-item">
+    <div className={variant === 'sidebar' ? 'jobs-sidebar' : 'portal-rail-item'}>
       <button
         type="button"
-        className="portal-rail-link"
+        className={variant === 'sidebar' ? 'row--nav' : 'portal-rail-link'}
         data-tip={`${active.length} run${active.length === 1 ? '' : 's'} in progress`}
         aria-label={`${active.length} run${active.length === 1 ? '' : 's'} in progress`}
         aria-expanded={open}

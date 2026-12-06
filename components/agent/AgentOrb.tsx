@@ -1,5 +1,6 @@
 'use client';
 
+import { Icon } from '@/components/ui/icons';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { NAV_ICONS } from '@/components/portal-icons';
@@ -19,7 +20,7 @@ const POLL_MS = 60_000;
 // setState runs synchronously in an effect body.
 export default function AgentOrb({
   variant, initialPulse,
-}: { variant: 'rail' | 'menu'; initialPulse: AgentPulse | null }) {
+}: { variant: 'rail' | 'menu' | 'sidebar'; initialPulse: AgentPulse | null }) {
   const [open, setOpen] = useState(false);
   // Close the drawer when the page changes (lib/use-route-change.ts).
   usePathnameChange(() => setOpen(false));
@@ -75,7 +76,15 @@ export default function AgentOrb({
 
   return (
     <>
-      {variant === 'rail' ? (
+      {variant === 'sidebar' ? (
+        <button type="button" className="row--nav" aria-label={label} onClick={openDrawer}>
+          <Icon name="agent" />
+          <span className="row__title">Atlas Agent</span>
+          {unread > 0 && (
+            <span className={high > 0 ? 'badge badge--critical' : 'badge badge--accent'}>{unread > 99 ? '99+' : unread}</span>
+          )}
+        </button>
+      ) : variant === 'rail' ? (
         <button
           type="button"
           className="portal-rail-link"
@@ -99,7 +108,7 @@ export default function AgentOrb({
         </button>
       )}
 
-      {variant === 'rail' && pulse && (
+      {(variant === 'rail' || variant === 'sidebar') && pulse && (
         <AgentToasts pulse={pulse} onOpen={openDrawer} />
       )}
 
