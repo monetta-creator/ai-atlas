@@ -7,7 +7,7 @@ This version (16.2.6) has breaking changes — APIs, conventions, and file struc
 # Maintainer note
 
 - Session journal: `private/SESSION-LOG.md` (untracked; `private/` holds all maintainer-only material). Read it at session start and append each session's summary there, never here. Backlog: `private/docs/TODO.md`, top item = next step.
-- **Cheap-execution mode**: Fable/Opus plans and reviews in the main session; well-specified implementation tasks go to the untracked `.claude/agents/executor.md` subagent (pinned `model: sonnet`). Keep gnarly debugging in the main session. There is no native `fableplan` split; re-check on CLI upgrades.
+- **Model**: Opus 5.5 does all the work (planning, building, review), in the main session or in forks. Never hand work to a cheaper-model subagent; the old Sonnet `executor` workflow was removed 2026-12-06.
 - **Operational rule**: never smoke-test `/api/cron/*` between 00:00 and 09:00 UTC (20:00-05:00 ET). Day-keyed engines (scan, intel, research) treat that hit as the next day's run. Use each console's manual run instead.
 
 # How this file is organized
