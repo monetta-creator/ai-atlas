@@ -120,7 +120,7 @@ export default async function ToolingConsolePage() {
 
         <section id="config" style={{ marginTop: 24, scrollMarginTop: 80 }}>
           <div className="section-label">Schedule &amp; config</div>
-          <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
+          <div className="eng-card p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
             <div className="text-xs" style={{ color: 'var(--dim)' }}>
               {crons.map((c) => `${cronLabel(c.schedule)} (${c.path})`).join(' · ')}
             </div>
@@ -150,7 +150,7 @@ export default async function ToolingConsolePage() {
             </div>
           </div>
 
-          <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
+          <div className="eng-card p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
             <div className="flex items-center gap-3 flex-wrap">
               <span style={{ fontSize: 22, fontWeight: 600, color: quotaWarn ? 'var(--heat-4-text)' : 'var(--ink)' }}>
                 {quota.used.toLocaleString()} / {quota.cap.toLocaleString()}
@@ -196,7 +196,7 @@ export default async function ToolingConsolePage() {
             {DATASET_SLUGS.map((slug) => {
               const def = defs.find((d) => d.slug === slug);
               return (
-                <div key={slug} className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={panel}>
+                <div key={slug} className="eng-card p-[var(--card-pad)]" style={panel}>
                   <div className="flex items-center gap-3 flex-wrap">
                     <a className="btn btn--primary" href={`/api/datasets/${slug}?format=json&download=1`}>
                       Download {slug} JSON{def?.keyGated ? ' 🔒' : ''}
@@ -222,7 +222,7 @@ export default async function ToolingConsolePage() {
             needs no key.
           </p>
           {handoff && (
-            <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
+            <div className="eng-card p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
               <div className="text-xs" style={{ color: 'var(--faint-ink)', marginBottom: 10 }}>
                 Rendered from the live dataset registry and category roster, so this never drifts from what the
                 downloads actually serve.
@@ -235,7 +235,7 @@ export default async function ToolingConsolePage() {
         <section id="history" style={{ marginTop: 24, scrollMarginTop: 80 }}>
           <div className="section-label">History &amp; health</div>
 
-          <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
+          <div className="eng-card p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
             <ToolingWeekStrip weeks={weekCells} />
           </div>
 
@@ -277,7 +277,7 @@ export default async function ToolingConsolePage() {
                 warn: false,
               },
             ].map((t) => (
-              <div key={t.label} className="rounded-[var(--radius)] border p-3" style={panel}>
+              <div key={t.label} className="eng-card p-3" style={panel}>
                 <div className="text-xs" style={{ color: 'var(--faint-ink)' }}>{t.label}</div>
                 <div style={{ fontSize: 22, fontWeight: 600, color: t.warn ? 'var(--heat-4-text)' : 'var(--ink)', marginTop: 2 }}>
                   {t.value}
@@ -295,7 +295,7 @@ export default async function ToolingConsolePage() {
               <div className="text-xs" style={{ color: 'var(--dim)', marginTop: 10, display: 'grid', gap: 3 }}>
                 {health.issues.map((iss, i) => (
                   <div key={i}>
-                    <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>{iss.day}</span>
+                    <span style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--faint-ink)' }}>{iss.day}</span>
                     {' '}{iss.note}
                   </div>
                 ))}

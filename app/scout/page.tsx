@@ -1,11 +1,12 @@
 import Link from 'next/link';
+import { Icon } from '@/components/ui';
 import { isAdmin, isPortal } from '@/lib/auth';
 import {
   getScoutVerticals, getTrackedCompanies, getRecentCompanyEvents, getScoutQueue,
   getQueuedCompaniesPublic,
 } from '@/lib/data';
 import { getEditContext } from '@/lib/content';
-import { COMPANY_STAGE_LABEL, COMPANY_EVENT_LABEL, timeAgo } from '@/lib/format';
+import { COMPANY_STAGE_LABEL, COMPANY_EVENT_LABEL, timeAgo, dateLabel } from '@/lib/format';
 import Editable from '@/components/Editable';
 import { descriptionFor } from '@/lib/page-info';
 import PageTop from '@/components/PageTop';
@@ -88,14 +89,13 @@ export default async function ScoutPage({
               {pendingQueue.map((c) => (
                 <div
                   key={c.id}
-                  className="flex items-baseline flex-wrap gap-2 text-sm rounded-[var(--radius)] border p-2.5"
-                  style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+                  className="eng-row flex items-baseline flex-wrap gap-2 text-sm p-2.5"
                 >
                   <Link href={`/scout/${c.id}`} className="hover:underline" style={{ color: 'var(--ink)' }}>
                     {c.name}
                   </Link>
                   {c.one_liner && <span style={{ color: 'var(--dim)', flex: 1, minWidth: 200 }}>{c.one_liner}</span>}
-                  <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', marginLeft: 'auto' }}>
+                  <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums', marginLeft: 'auto' }}>
                     {COMPANY_STAGE_LABEL[c.stage]}
                   </span>
                 </div>
@@ -114,20 +114,19 @@ export default async function ScoutPage({
               {events.map((e) => (
                 <div
                   key={e.id}
-                  className="flex items-baseline flex-wrap gap-2 text-sm rounded-[var(--radius)] border p-2.5"
-                  style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+                  className="eng-row flex items-baseline flex-wrap gap-2 text-sm p-2.5"
                 >
-                  <span className="text-xs" style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>
-                    {e.event_date}
+                  <span className="text-xs" style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--faint-ink)' }}>
+                    {dateLabel(e.event_date) ?? e.event_date}
                   </span>
-                  <span className="text-xs" style={{ color: 'var(--accent)' }}>{COMPANY_EVENT_LABEL[e.kind]}</span>
+                  <span className="text-xs" style={{ color: 'var(--accent-text)' }}>{COMPANY_EVENT_LABEL[e.kind]}</span>
                   <Link href={`/scout/${e.company_id}`} className="hover:underline" style={{ color: 'var(--ink)' }}>
                     {e.company_name}
                   </Link>
                   <span style={{ color: 'var(--dim)', flex: 1, minWidth: 200 }}>{e.title}</span>
                   {e.url && (
                     <a href={e.url} target="_blank" rel="noopener noreferrer" className="text-xs hover:underline" style={{ color: 'var(--faint-ink)' }}>
-                      ↗
+                      <Icon name="open" size={12} />
                     </a>
                   )}
                 </div>
@@ -158,13 +157,13 @@ export default async function ScoutPage({
                     <Link
                       key={c.id}
                       href={`/scout/${c.id}`}
-                      className="rounded-[var(--radius)] border p-[var(--card-pad)] flex flex-col gap-2"
-                      style={{ background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--ink)', textDecoration: 'none' }}
+                      className="eng-card p-[var(--card-pad)] flex flex-col gap-2"
+                      style={{ color: 'var(--ink)', textDecoration: 'none' }}
                     >
                       <span className="flex items-baseline gap-2">
                         <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 15.5 }}>{c.name}</span>
                         {c.domain && (
-                          <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>{c.domain}</span>
+                          <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>{c.domain}</span>
                         )}
                       </span>
                       {c.one_liner && <span className="text-sm" style={{ color: 'var(--dim)' }}>{c.one_liner}</span>}
@@ -174,7 +173,7 @@ export default async function ScoutPage({
                           {c.ai_tech.length > 160 ? `${c.ai_tech.slice(0, 160)} …` : c.ai_tech}
                         </span>
                       )}
-                      <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>
+                      <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>
                         {COMPANY_STAGE_LABEL[c.stage]}
                         {c.founded_year ? ` · founded ${c.founded_year}` : ''}
                         {c.hq ? ` · ${c.hq}` : ''}

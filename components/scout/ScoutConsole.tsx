@@ -74,8 +74,7 @@ export default function ScoutConsole({ activeVerticals }: { activeVerticals: num
 
   return (
     <div
-      className="rounded-[var(--radius)] border p-[var(--card-pad)]"
-      style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+      className="eng-card p-[var(--card-pad)]"
     >
       <div className="flex items-center gap-3 flex-wrap">
         <button className="btn btn--primary" onClick={() => void run.start()} disabled={busy}>

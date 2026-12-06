@@ -52,8 +52,8 @@ export default async function ThreadPage({ params }: { params: Promise<{ slug: s
         </PageTop>
 
         {personal && (
-          <div className="rounded-[var(--radius)] border p-[var(--card-pad)]"
-            style={{ background: 'var(--surface)', borderColor: 'var(--line)', marginBottom: 8 }}>
+          <div className="eng-card p-[var(--card-pad)]"
+            style={{ marginBottom: 8 }}>
             <ThreadSynthesisButton slug={thread.slug} status={thread.status} paperCount={papers.length} />
           </div>
         )}
@@ -62,8 +62,7 @@ export default async function ThreadPage({ params }: { params: Promise<{ slug: s
           <div className="section-label">
             Living synthesis{thread.synthesis ? ` · updated ${timeAgo(thread.updated_at)}` : ''}
           </div>
-          <div className="rounded-[var(--radius)] border p-[var(--card-pad)]"
-            style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}>
+          <div className="eng-card p-[var(--card-pad)]">
             {thread.synthesis ? (
               <div
                 className="prose-thread text-sm"
@@ -90,15 +89,14 @@ export default async function ThreadPage({ params }: { params: Promise<{ slug: s
               {RELATION_ORDER.filter((rel) => papers.some((p) => p.relation === rel)).map((rel) => (
                 <div key={rel}>
                   <div className="text-xs" style={{
-                    color: RELATION_COLOR[rel], fontFamily: 'var(--font-mono)',
-                    textTransform: 'uppercase', letterSpacing: '0.08em', margin: '8px 0 6px',
+                    color: RELATION_COLOR[rel], fontVariantNumeric: 'tabular-nums',
+                    fontWeight: 600, margin: '8px 0 6px',
                   }}>
                     {rel}
                   </div>
                   <div className="flex flex-col gap-1.5">
                     {papers.filter((p) => p.relation === rel).map((p) => (
-                      <div key={p.id} className="rounded-[var(--radius)] border p-3"
-                        style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}>
+                      <div key={p.id} className="eng-card p-3">
                         <div className="flex items-baseline gap-2 flex-wrap">
                           <Link href={`/research/${p.id}`} className="text-sm hover:underline" style={{ color: 'var(--ink)' }}>
                             {p.title}
@@ -132,8 +130,8 @@ export default async function ThreadPage({ params }: { params: Promise<{ slug: s
             <div className="section-label">Revision history · {revisions.length}</div>
             <div className="flex flex-col gap-1">
               {revisions.map((r, i) => (
-                <details key={r.id} className="rounded-[var(--radius)] border p-2.5 text-xs"
-                  style={{ background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--dim)' }}>
+                <details key={r.id} className="eng-card p-2.5 text-xs"
+                  style={{ color: 'var(--dim)' }}>
                   <summary style={{ cursor: 'pointer' }}>
                     {i === 0 ? 'current' : timeAgo(r.created_at)}
                     {r.trigger_note ? ` · ${r.trigger_note}` : ''}

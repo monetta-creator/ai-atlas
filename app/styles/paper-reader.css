@@ -1,38 +1,27 @@
 /* ============================================================
-   PAPER READER (.pv-*) — the arXiv PDF in a right-side drawer on
-   /research/[id] (the ask-panel pattern on the original document;
-   arXiv PDFs carry no frame-ancestors, unlike its abs pages).
-   Reuses the sc drawer keyframes.
+   PAPER READER (.pv-*)  (Native, 2026-12-06; owner F2)
+   The arXiv PDF in a right-hand panel on /research/[id], styled like
+   the inspector; the tooling quick-read reuses the head and title.
+   Keyframes from supply-chain.css.
    ============================================================ */
-.pv-backdrop {
-  position: fixed; inset: 0; z-index: 88;
-  background: color-mix(in oklab, var(--ink) 40%, transparent);
-  animation: scBackdropIn .2s var(--ease);
-}
+.pv-backdrop { position: fixed; inset: 0; z-index: 88; background: rgba(0, 0, 0, 0.16); animation: scBackdropIn var(--dur-2) var(--ease-out); }
 .pv-drawer {
-  position: fixed; top: 0; right: 0; height: 100dvh; width: min(800px, 94vw);
-  z-index: 89; background: var(--surface); border-left: 1px solid var(--line);
+  position: fixed; top: 0; right: 0; z-index: 89; height: 100dvh; width: min(800px, 94vw);
   display: flex; flex-direction: column;
-  animation: scDrawerIn .3s var(--ease);
+  background: var(--sidebar-solid); box-shadow: var(--shadow-4);
+  font-family: var(--font-ui);
+  animation: scDrawerIn var(--dur-3) var(--ease-spring);
 }
-.pv-head {
-  display: flex; align-items: center; gap: 8px;
-  padding: 10px 14px; border-bottom: 1px solid var(--line);
+.pv-head { height: var(--toolbar-h); flex: none; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 16px; box-shadow: inset 0 -1px 0 var(--separator); }
+.pv-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-13); font-weight: var(--weight-semibold); color: var(--text-1); }
+.pv-frame { flex: 1; width: 100%; border: none; background: var(--bg-sunken); }
+.pv-toggle { display: inline-flex; padding: 2px; gap: 2px; border-radius: 7px; background: var(--fill-1); }
+.pv-toggle button {
+  height: 22px; padding: 0 10px; border: 0; border-radius: 5px; background: transparent; cursor: pointer;
+  font: inherit; font-size: var(--text-12); font-weight: var(--weight-medium); color: var(--text-2);
 }
-.pv-title {
-  flex: 1; min-width: 0; font-size: 13px; font-weight: 600;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-.pv-frame { flex: 1; width: 100%; border: none; background: #3c4048; }
+.pv-toggle button:hover { color: var(--text-1); }
+.pv-toggle button[data-on] { background: var(--segment-on); color: var(--text-1); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.06); }
 @media (prefers-reduced-motion: reduce) {
   .pv-backdrop, .pv-drawer { animation: none; }
-}
-.pv-toggle { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-.pv-toggle button {
-  font: inherit; font-size: 11.5px; padding: 4px 11px; cursor: pointer;
-  border: none; background: var(--surface); color: var(--dim);
-}
-.pv-toggle button[data-on] {
-  background: color-mix(in oklab, var(--accent) 10%, var(--surface));
-  color: var(--accent);
 }

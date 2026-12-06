@@ -14,8 +14,8 @@ export default function CompanyFactsForm({ company }: { company: Company }) {
       </summary>
       <form
         action={updateCompanyFactsAction}
-        className="rounded-[var(--radius)] border p-[var(--card-pad)] flex flex-col gap-3"
-        style={{ background: 'var(--surface)', borderColor: 'var(--line)', marginTop: 8, maxWidth: 560 }}
+        className="eng-card p-[var(--card-pad)] flex flex-col gap-3"
+        style={{ marginTop: 8, maxWidth: 560 }}
       >
         <input type="hidden" name="id" value={company.id} />
         <div className="field">

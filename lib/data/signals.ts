@@ -25,7 +25,12 @@ export const SIGNAL_COLUMNS = `
   s.id, s.title, s.summary, s.significance, s.evidence_type,
   s.lenses::text[] as lenses, s.claim_touches,
   s.source_id, s.published_at, s.is_published, s.archived_at, s.origin, s.created_at, s.updated_at,
-  src.title as source_title, src.url as source_url`;
+  src.title as source_title, src.url as source_url,
+  (select jsonb_object_agg(t.k, t.v->>'direction')
+     from jsonb_each(coalesce(s.touch_details, '{}'::jsonb)) as t(k, v)) as touch_dirs`;
+// touch_dirs: each touched code's direction only (supports / contradicts /
+// neutral). A touch's direction is public; the model's per-touch reason in
+// touch_details is admin-only and never leaves through this column.
 
 export async function getSignals(opts: SignalQuery = {}): Promise<Signal[]> {
   const where: string[] = [];

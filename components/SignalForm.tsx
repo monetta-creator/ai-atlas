@@ -160,8 +160,7 @@ export default function SignalForm({
   return (
     <form
       action={action}
-      className="rounded-[var(--radius)] border p-[var(--card-pad)] flex flex-col gap-4"
-      style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+      className="eng-card p-[var(--card-pad)] flex flex-col gap-4"
     >
       {mode === 'edit' && signalId && <input type="hidden" name="id" value={signalId} />}
       <input type="hidden" name="lenses" value={lensesJson} />

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Icon } from '@/components/ui';
 import { notFound } from 'next/navigation';
 import { isAdmin } from '@/lib/auth';
 import {
@@ -94,7 +95,7 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
           action={<PaperReader arxivId={paper.arxiv_id} url={paper.url} title={paper.title} />}
         >
           <a href={paper.url} target="_blank" rel="noopener noreferrer" className="hover:underline">
-            {paper.arxiv_id ?? paper.url} ↗
+            {paper.arxiv_id ?? paper.url} <Icon name="open" size={12} />
           </a>
           {paper.published_at && ` · ${paper.published_at}`}
           {paper.categories.length > 0 && ` · ${paper.categories.join(', ')}`}
@@ -114,22 +115,21 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
         {paper.signal_id && (
           <p className="text-xs" style={{ marginBottom: 12 }}>
             <Link href={`/signals/${paper.signal_id}`} className="hover:underline" style={{ color: 'var(--supports-text)' }}>
-              signal →
+              Promoted to a signal
             </Link>
           </p>
         )}
 
         {personal && (
-          <div className="rounded-[var(--radius)] border p-[var(--card-pad)]"
-            style={{ background: 'var(--surface)', borderColor: 'var(--line)', marginBottom: 8 }}>
+          <div className="eng-card p-[var(--card-pad)]"
+            style={{ marginBottom: 8 }}>
             <PaperReviewControls paperId={paper.id} current={paper.review_status} note={paper.review_note} />
           </div>
         )}
 
         <section style={{ marginTop: 8 }}>
           <div className="section-label">The finding</div>
-          <div className="rounded-[var(--radius)] border p-[var(--card-pad)]"
-            style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}>
+          <div className="eng-card p-[var(--card-pad)]">
             {personal && <PaperAnalysisButton paperId={paper.id} hasExtraction={!!x} />}
             {!x && !personal && !(paper.triage_summary || paper.triage_reason) && (
               <p className="text-sm" style={{ color: 'var(--faint-ink)', margin: 0 }}>
@@ -161,7 +161,7 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
                     <div className="lbl" style={{ marginBottom: 2 }}>Who this matters for</div>
                     {x!.who_cares.map((w) => (
                       <p key={w.lens} className="text-sm" style={{ color: 'var(--ink)', margin: '2px 0' }}>
-                        <span style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>
+                        <span style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>
                           {SIGNAL_LENS_LABEL[w.lens as SignalLens] ?? w.lens}:
                         </span>{' '}
                         {w.note}
@@ -186,10 +186,9 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
               {paper.claim_touches.map((code) => {
                 const href = hrefByCode.get(code);
                 return (
-                  <div key={code} className="text-sm rounded-[var(--radius)] border p-2.5"
-                    style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}>
+                  <div key={code} className="eng-card text-sm p-2.5">
                     {href ? (
-                      <Link href={href} className="hover:underline" style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)' }}>
+                      <Link href={href} className="hover:underline" style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent-text)' }}>
                         [{code}]
                       </Link>
                     ) : (
@@ -206,8 +205,7 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
         {personal ? (
           <section style={{ marginTop: 8 }}>
             <div className="section-label">Links (model proposes · you commit)</div>
-            <div className="rounded-[var(--radius)] border p-[var(--card-pad)]"
-              style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}>
+            <div className="eng-card p-[var(--card-pad)]">
               <PaperLinksPanel
                 paperId={paper.id}
                 suggestedConcepts={suggestedConcepts}
@@ -224,17 +222,17 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
             <div className="flex flex-col gap-1">
               {threads.map((t) => (
                 <Link key={t.slug} href={`/research/threads/${t.slug}`}
-                  className="text-sm rounded-[var(--radius)] border p-2.5 hover:underline"
-                  style={{ background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--ink)' }}>
-                  <span style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', fontSize: 11 }}>thread</span>{' '}
+                  className="eng-card text-sm p-2.5 hover:underline"
+                  style={{ color: 'var(--ink)' }}>
+                  <span style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums', fontSize: 11 }}>thread</span>{' '}
                   {t.title}
                 </Link>
               ))}
               {concepts.filter((c) => c.name).map((c) => (
                 <Link key={c.slug} href={`/concepts/${c.slug}`}
-                  className="text-sm rounded-[var(--radius)] border p-2.5 hover:underline"
-                  style={{ background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--ink)' }}>
-                  <span style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', fontSize: 11 }}>concept</span>{' '}
+                  className="eng-card text-sm p-2.5 hover:underline"
+                  style={{ color: 'var(--ink)' }}>
+                  <span style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums', fontSize: 11 }}>concept</span>{' '}
                   {c.name}
                 </Link>
               ))}
@@ -245,8 +243,7 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
         {personal && (
         <section style={{ marginTop: 8 }}>
           <div className="section-label">Rigor prior · Signal Board</div>
-          <div className="rounded-[var(--radius)] border p-[var(--card-pad)] flex flex-col gap-4"
-            style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}>
+          <div className="eng-card p-[var(--card-pad)] flex flex-col gap-4">
             <form action={setPaperRigorAction} className="flex items-end gap-3 flex-wrap">
               <input type="hidden" name="paper_id" value={paper.id} />
               <div className="field" style={{ maxWidth: 140 }}>
@@ -267,8 +264,8 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
         {paper.abstract && (
           <section style={{ marginTop: 8 }}>
             <div className="section-label">Abstract</div>
-            <div className="rounded-[var(--radius)] border p-[var(--card-pad)] text-sm"
-              style={{ background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--dim)' }}>
+            <div className="eng-card p-[var(--card-pad)] text-sm"
+              style={{ color: 'var(--dim)' }}>
               {paper.abstract}
               {personal && paper.raw_content && (
                 <p className="text-xs" style={{ color: 'var(--faint-ink)', marginTop: 10, marginBottom: 0 }}>

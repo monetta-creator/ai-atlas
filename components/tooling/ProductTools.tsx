@@ -22,8 +22,7 @@ export default function ProductTools({ id }: { id: string }) {
 
   return (
     <div
-      className="rounded-[var(--radius)] border p-[var(--card-pad)] flex flex-col gap-3"
-      style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+      className="eng-card p-[var(--card-pad)] flex flex-col gap-3"
     >
       <div className="field">
         <label htmlFor="pt-steering">Deep dive steering (optional)</label>

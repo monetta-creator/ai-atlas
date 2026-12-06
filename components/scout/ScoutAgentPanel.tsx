@@ -114,8 +114,7 @@ export default function ScoutAgentPanel({
   const busy = scoreRun.status === 'running' || !!acceptBusy;
 
   return (
-    <div className="rounded-[var(--radius)] border p-[var(--card-pad)] flex flex-col gap-3"
-      style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}>
+    <div className="eng-card p-[var(--card-pad)] flex flex-col gap-3">
       <div className="field">
         <label htmlFor="scout-steering">Steering note (the agent reads this every run)</label>
         <textarea
@@ -168,7 +167,7 @@ export default function ScoutAgentPanel({
 
       {scored > 0 && (
         <div className="flex items-center gap-2 flex-wrap text-sm" style={{ color: 'var(--dim)' }}>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>
+          <span style={{ fontVariantNumeric: 'tabular-nums', fontSize: 12 }}>
             Agent: {summary.pursue} pursue · {summary.watch} watch · {summary.pass} pass
             {summary.none > 0 ? ` · ${summary.none} unscored` : ''}
           </span>

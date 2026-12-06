@@ -69,7 +69,7 @@ function Group({
         {products.map((p) => {
           const band = fitBand(p.agent_fit ?? null);
           return (
-            <div key={p.id} className="rounded-[var(--radius)] border p-2.5" style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}>
+            <div key={p.id} className="eng-card p-2.5">
               <div className="flex items-center flex-wrap gap-2 text-xs" style={{ color: 'var(--dim)' }}>
                 <input type="checkbox" aria-label={`Select ${p.name}`} checked={selected.has(p.id)} onChange={() => onToggle(p.id)} />
                 <Link href={`/tooling/${p.slug}`} className="hover:underline" style={{ color: 'var(--ink)', fontWeight: 600 }}>
@@ -83,7 +83,7 @@ function Group({
                     ✦ {band} {p.agent_fit != null ? `(${p.agent_fit})` : ''}
                   </span>
                 )}
-                <span style={{ marginLeft: 'auto', fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>
+                <span style={{ marginLeft: 'auto', fontVariantNumeric: 'tabular-nums', color: 'var(--faint-ink)' }}>
                   first seen {p.first_seen}
                 </span>
               </div>

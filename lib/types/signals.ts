@@ -15,6 +15,8 @@ export interface Signal {
   // Per-touch {direction, reason} keyed by code — the draft-stage detail the admin
   // reviews and that becomes evidence on publish (migration 0006). Admin-only read.
   touch_details?: Record<string, { direction: Direction; reason: string }>;
+  // Direction per touched code, without the reason (public; SIGNAL_COLUMNS).
+  touch_dirs?: Record<string, Direction> | null;
   source_id: string | null;
   published_at: string | null;      // editorial date (also drives ordering + digest range)
   is_published: boolean;

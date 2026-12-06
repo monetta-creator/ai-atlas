@@ -1,16 +1,16 @@
 import type { SignalBrief, SignalCounterpoint } from '@/lib/types';
 
-// Presentational. Renders the cached AI analysis a signal carries: the deep-dive briefing
-// and the counterpoint. Reuses the signal page's existing type styles (section-label, test,
-// touch-detail) so it sits in the design system without new CSS. Each block renders only
-// when its artifact exists, so a signal with just a briefing shows just the briefing.
+// Presentational. The cached AI analysis a signal carries: the briefing and the
+// counterpoint, each a titled section with labelled parts in a quiet well
+// (Native, 2026-12-06; styles in signal-board.css `.sig-brief`). Each block
+// renders only when its artifact exists.
 
 function Para({ label, children }: { label: string; children: React.ReactNode }) {
   if (!children) return null;
   return (
-    <div style={{ marginBottom: 14 }}>
-      <span className="lbl" style={{ fontSize: 11 }}>{label}</span>
-      <p style={{ margin: '5px 0 0', fontSize: 15, lineHeight: 1.6, color: 'var(--ink)' }}>{children}</p>
+    <div className="sig-brief__part">
+      <h3 className="sig-brief__label">{label}</h3>
+      <p>{children}</p>
     </div>
   );
 }
@@ -18,50 +18,35 @@ function Para({ label, children }: { label: string; children: React.ReactNode })
 function Bullets({ label, items }: { label: string; items: string[] }) {
   if (!items.length) return null;
   return (
-    <div style={{ marginBottom: 14 }}>
-      <span className="lbl" style={{ fontSize: 11 }}>{label}</span>
-      <ul style={{ margin: '6px 0 0', paddingLeft: 18, listStyle: 'disc' }}>
-        {items.map((t, i) => (
-          <li key={i} style={{ fontSize: 14, lineHeight: 1.55, color: 'var(--dim)', marginBottom: 4 }}>{t}</li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function Panel({ children }: { children: React.ReactNode }) {
-  return (
-    <div
-      className="rounded-[var(--radius)] border"
-      style={{ background: 'var(--surface)', borderColor: 'var(--line)', padding: '16px 18px', marginTop: 10 }}
-    >
-      {children}
+    <div className="sig-brief__part">
+      <h3 className="sig-brief__label">{label}</h3>
+      <ul>{items.map((t, i) => <li key={i}>{t}</li>)}</ul>
     </div>
   );
 }
 
 export function SignalBriefSection({ brief }: { brief: SignalBrief }) {
   return (
-    <section style={{ marginTop: 30 }}>
-      <div className="section-label">The briefing</div>
-      <Panel>
+    <section className="document__section">
+      <h2 className="t-17">The briefing</h2>
+      <div className="sig-brief">
         <Para label="What happened">{brief.what_happened}</Para>
         <Para label="Why it matters">{brief.why_it_matters}</Para>
-        <Para label="What's contested">{brief.whats_contested}</Para>
+        <Para label="What is contested">{brief.whats_contested}</Para>
         <Bullets label="What to watch next" items={brief.what_to_watch} />
-      </Panel>
+      </div>
     </section>
   );
 }
 
 export function SignalCounterpointSection({ counterpoint }: { counterpoint: SignalCounterpoint }) {
   return (
-    <section style={{ marginTop: 30 }}>
-      <div className="section-label">The other read</div>
-      <Panel>
+    <section className="document__section">
+      <h2 className="t-17">The other read</h2>
+      <div className="sig-brief">
         <Para label="The contrary interpretation">{counterpoint.the_other_read}</Para>
         <Bullets label="What would deflate this signal" items={counterpoint.what_would_deflate} />
-      </Panel>
+      </div>
     </section>
   );
 }

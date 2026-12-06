@@ -12,8 +12,7 @@ export default function AddPaperForm() {
   return (
     <form
       action={addPaperAction}
-      className="rounded-[var(--radius)] border p-[var(--card-pad)]"
-      style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+      className="eng-card p-[var(--card-pad)]"
     >
       <div className="flex items-center gap-2" style={{ marginBottom: 12 }}>
         <button

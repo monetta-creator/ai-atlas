@@ -132,23 +132,22 @@ export default function PipelineCandidates({
           {shown.map((c) => (
             <div
               key={c.id}
-              className="rounded-[var(--radius)] border p-3"
-              style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+              className="eng-card p-3"
             >
               <div className="flex items-center flex-wrap gap-2 text-xs" style={{ marginBottom: 4 }}>
-                <span style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>
+                <span style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>
                   {SIGNAL_LENS_LABEL[c.lens as SignalLens]}
                 </span>
-                <span style={{ color: STATUS_COLOR[c.triage_status], fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                <span style={{ color: STATUS_COLOR[c.triage_status], fontVariantNumeric: 'tabular-nums', fontWeight: 600 }}>
                   · {c.triage_status}
                 </span>
                 {isUnanalyzable(c) && (
-                  <span style={{ color: 'var(--heat-2-text)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                  <span style={{ color: 'var(--heat-2-text)', fontVariantNumeric: 'tabular-nums', fontWeight: 600 }}>
                     · needs manual
                   </span>
                 )}
                 {c.archived_at && (
-                  <span style={{ color: 'var(--heat-against-text)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                  <span style={{ color: 'var(--heat-against-text)', fontVariantNumeric: 'tabular-nums', fontWeight: 600 }}>
                     · archived
                   </span>
                 )}
@@ -172,7 +171,7 @@ export default function PipelineCandidates({
                       <button type="submit" className="btn btn--quiet btn--sm">Unarchive</button>
                     </form>
                   ) : c.signal_id ? (
-                    <Link href={`/signals/${c.signal_id}`} className="btn btn--quiet btn--sm">draft →</Link>
+                    <Link href={`/signals/${c.signal_id}`} className="btn btn--quiet btn--sm">Draft</Link>
                   ) : (
                     <>
                       {c.triage_status === 'approved' ? (
@@ -209,11 +208,11 @@ export default function PipelineCandidates({
           <button className="btn btn--ghost btn--sm" disabled={safePage <= 1} onClick={() => setPage(safePage - 1)}>
             ← Prev
           </button>
-          <span className="text-xs" style={{ color: 'var(--dim)', fontFamily: 'var(--font-mono)' }}>
+          <span className="text-xs" style={{ color: 'var(--dim)', fontVariantNumeric: 'tabular-nums' }}>
             Page {safePage} of {totalPages}
           </span>
           <button className="btn btn--ghost btn--sm" disabled={safePage >= totalPages} onClick={() => setPage(safePage + 1)}>
-            Next →
+            Next
           </button>
         </div>
       )}

@@ -63,8 +63,8 @@ export default async function PipelinePage() {
         <section style={{ marginBottom: 18 }}>
           <div className="section-label">Daily cron &amp; models</div>
           <div
-            className="rounded-[var(--radius)] border p-[var(--card-pad)]"
-            style={{ background: 'var(--surface)', borderColor: 'var(--line)', marginTop: 10 }}
+            className="eng-card p-[var(--card-pad)]"
+            style={{ marginTop: 10 }}
           >
             <div className="flex items-center gap-3 flex-wrap">
               <PipelineEnabledToggle enabled={prefs.enabled} />
@@ -87,30 +87,30 @@ export default async function PipelinePage() {
             </div>
             {modelStats.length > 0 && (
               <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--line)', overflowX: 'auto' }}>
-                <table className="text-xs" style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <table className="eng-table">
                   <thead>
                     <tr style={{ textAlign: 'left', color: 'var(--faint-ink)' }}>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>model</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>drafts</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>published</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>archived</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>avg touches</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>avg ms</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>$/draft</th>
+                      <th>Model</th>
+                      <th style={{ textAlign: 'right' }}>Drafts</th>
+                      <th style={{ textAlign: 'right' }}>Published</th>
+                      <th style={{ textAlign: 'right' }}>Archived</th>
+                      <th style={{ textAlign: 'right' }}>Avg touches</th>
+                      <th style={{ textAlign: 'right' }}>Avg ms</th>
+                      <th style={{ textAlign: 'right' }}>$/draft</th>
                     </tr>
                   </thead>
                   <tbody>
                     {modelStats.map((s) => (
                       <tr key={s.model} style={{ color: 'var(--dim)' }}>
-                        <td style={{ padding: '4px 10px', fontFamily: 'var(--font-mono)', whiteSpace: 'nowrap', borderBottom: '1px solid var(--line)' }}>
+                        <td style={{ fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
                           {modelLabel.get(s.model) ?? s.model}
                         </td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{s.drafts}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{s.published}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{s.archived}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{s.avgTouches ?? '–'}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{s.avgWallMs ?? '–'}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{s.costPerDraft === null ? '–' : `$${s.costPerDraft.toFixed(4)}`}</td>
+                        <td style={{ textAlign: 'right' }}>{s.drafts}</td>
+                        <td style={{ textAlign: 'right' }}>{s.published}</td>
+                        <td style={{ textAlign: 'right' }}>{s.archived}</td>
+                        <td style={{ textAlign: 'right' }}>{s.avgTouches ?? '–'}</td>
+                        <td style={{ textAlign: 'right' }}>{s.avgWallMs ?? '–'}</td>
+                        <td style={{ textAlign: 'right' }}>{s.costPerDraft === null ? '–' : `$${s.costPerDraft.toFixed(4)}`}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -139,10 +139,10 @@ export default async function PipelinePage() {
               {latest.coverage.developments.map((d, i) => (
                 <div
                   key={i}
-                  className="flex items-baseline flex-wrap gap-2 text-xs rounded-[var(--radius)] border p-2.5"
-                  style={{ background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--dim)' }}
+                  className="eng-row flex items-baseline flex-wrap gap-2 text-xs p-2.5"
+                  style={{ color: 'var(--dim)' }}
                 >
-                  <span style={{ color: d.covered ? 'var(--supports-text)' : 'var(--heat-4-text)', fontFamily: 'var(--font-mono)' }}>
+                  <span style={{ color: d.covered ? 'var(--supports-text)' : 'var(--heat-4-text)', fontVariantNumeric: 'tabular-nums' }}>
                     {d.covered ? '✓ covered' : '⚠ possible miss'}
                   </span>
                   {d.url ? (
@@ -180,10 +180,10 @@ export default async function PipelinePage() {
               {runs.map((r) => (
                 <div
                   key={r.id}
-                  className="flex items-center flex-wrap gap-3 text-xs rounded-[var(--radius)] border p-2.5"
-                  style={{ background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--dim)' }}
+                  className="eng-row flex items-center flex-wrap gap-3 text-xs p-2.5"
+                  style={{ color: 'var(--dim)' }}
                 >
-                  <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>{timeAgo(r.triggered_at)}</span>
+                  <span style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--faint-ink)' }}>{timeAgo(r.triggered_at)}</span>
                   <span>· {r.cadence}</span>
                   <span style={{ color: r.status === 'failed' ? 'var(--heat-4-text)' : r.status === 'completed' ? 'var(--supports-text)' : 'var(--dim)' }}>
                     · {r.status} ({r.step})

@@ -1,152 +1,117 @@
 /* ============================================================
-   AI TOOLING MONITOR (.tl-*) — /tooling hub + product pages.
-   Filter bar, new-this-week strip, cadence line, info button,
-   portal review plates. Cards keep their token-based inline
-   styles; this sheet holds only the shared chrome.
+   AI TOOLING MONITOR (.tl-*)  (Native, 2026-12-06; owner F2)
+   /tooling hub and product pages: the filter bar, the new-this-week
+   strip, card meta, review plates, vendor marks; /tooling/table: the
+   sortable Mac table, compare strip and the quick-read drawer.
    ============================================================ */
 
+/* Cadence line under the title */
+.tl-cadence { margin: 0 0 var(--space-4); font-family: var(--font-ui); font-size: var(--text-12); color: var(--text-3); font-variant-numeric: tabular-nums; }
 
-/* Cadence line under the lede */
-.tl-cadence {
-  font-family: var(--font-mono); font-size: 12px; color: var(--faint-ink);
-  margin: 0 0 16px;
-}
-
-/* Filter plate: search form + facet chips */
-.tl-filters {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 14px 16px; margin-bottom: 22px;
-}
-.tl-filters .touch-chip[data-on] {
-  background: color-mix(in oklab, var(--accent) 12%, var(--surface));
-  border-color: color-mix(in oklab, var(--accent) 45%, var(--line));
-  color: var(--accent);
-}
-.tl-clear {
-  font-size: 12px; color: var(--faint-ink); text-decoration: none;
-}
-.tl-clear:hover { color: var(--accent); text-decoration: underline; }
+/* Filter bar: search + a pop-up per facet, in a quiet well */
+.tl-filters { margin-bottom: var(--space-6); padding: var(--space-3) var(--space-4); border: 0; border-radius: var(--radius-lg); background: var(--bg-sunken); font-family: var(--font-ui); }
+.tl-filters .touch-chip[data-on] { background: var(--accent-soft); color: var(--accent-text); }
+.tl-clear { font-family: var(--font-ui); font-size: var(--text-12); color: var(--accent-text); text-decoration: none; }
+.tl-clear:hover { text-decoration: underline; }
 
 /* New-this-week strip */
-.tl-strip-head {
-  display: flex; align-items: center; gap: 12px; margin: 44px 0 18px;
-}
+.tl-strip-head { display: flex; align-items: baseline; gap: var(--space-3); margin: var(--space-8) 0 var(--space-3); }
 .tl-strip-head .section-label { margin: 0; flex: 1; }
-.tl-strip-report {
-  font-size: 12.5px; color: var(--accent); text-decoration: none; white-space: nowrap;
-}
+.tl-strip-report { font-family: var(--font-ui); font-size: var(--text-12); color: var(--accent-text); text-decoration: none; white-space: nowrap; }
 .tl-strip-report:hover { text-decoration: underline; }
-
 .tl-strip {
-  display: flex; gap: 10px;
-  overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 6px;
+  display: flex; gap: var(--space-3); overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 6px;
   mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
 }
 .tl-strip-card {
-  flex: 0 0 260px; scroll-snap-align: start;
-  border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface);
-  color: var(--ink); text-decoration: none; padding: 10px;
+  flex: 0 0 260px; scroll-snap-align: start; padding: var(--space-3);
+  border: 0; border-radius: var(--radius-lg); background: var(--bg-sunken);
+  color: var(--text-1); text-decoration: none; transition: background-color var(--dur-1) var(--ease-out);
 }
-.tl-strip-oneliner {
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
-}
-.tl-empty { font-size: 13.5px; color: var(--faint-ink); margin: 0; }
+a.tl-strip-card:hover { background: color-mix(in srgb, var(--bg-sunken) 100%, var(--text-1) 4%); text-decoration: none; }
+.tl-strip-oneliner { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.tl-empty { margin: 0; font-family: var(--font-ui); font-size: var(--text-13); color: var(--text-3); }
 
-/* Card meta line + fit chip */
-.tl-meta { font-family: var(--font-mono); font-size: 12px; color: var(--faint-ink); }
-.tl-fit { color: var(--accent); }
+/* Card meta line + fit word */
+.tl-meta { font-family: var(--font-ui); font-size: var(--text-12); color: var(--text-3); font-variant-numeric: tabular-nums; }
+.tl-fit { color: var(--accent-text); font-weight: var(--weight-semibold); }
 
-/* Portal review plates */
-.tl-details {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 12px 16px;
-}
-.tl-details summary {
-  cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px;
-  color: var(--dim); font-size: 13.5px;
-}
+/* Review plates (disclosure panels) */
+.tl-details { padding: var(--space-3) var(--space-4); border: 0; border-radius: var(--radius-lg); background: var(--bg-sunken); font-family: var(--font-ui); }
+.tl-details summary { display: flex; align-items: center; gap: 8px; list-style: none; cursor: pointer; font-size: var(--text-13); font-weight: var(--weight-medium); color: var(--text-2); }
 .tl-details summary::-webkit-details-marker { display: none; }
-.tl-details summary::before { content: '▸'; font-size: 11px; color: var(--faint-ink); }
+.tl-details summary::before { content: '▸'; font-size: var(--text-11); color: var(--text-3); }
 .tl-details[open] > summary::before { content: '▾'; }
-.tl-note { font-size: 12.5px; color: var(--faint-ink); margin: 4px 0 10px; }
+.tl-note { margin: 4px 0 10px; font-size: var(--text-12); color: var(--text-3); }
 
-/* One-row toolbar: search + a dropdown per facet */
-.tl-toolbar { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 10px 14px; }
-.tl-toolbar .tl-search { flex: 1 1 220px; min-width: 200px; max-width: 360px; padding: 9px 12px; font-size: 14px; }
+/* One-row toolbar: search + a pop-up per facet */
+.tl-toolbar { display: flex; align-items: flex-end; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.tl-toolbar .tl-search { flex: 1 1 220px; min-width: 200px; max-width: 360px; }
 .tl-select { display: flex; flex-direction: column; gap: 4px; flex: 0 1 auto; min-width: 0; }
-.tl-select > span { font-size: 11px; color: var(--faint-ink); font-family: var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.tl-select > span { font-family: var(--font-ui); font-size: var(--text-12); font-weight: var(--weight-semibold); color: var(--text-2); }
 .tl-select select {
-  font: inherit; font-size: 13.5px; color: var(--ink);
-  background: var(--surface); border: 1px solid var(--line); border-radius: 2px;
-  padding: 8px 30px 8px 10px; max-width: 260px;
-  appearance: none;
-  background-image: linear-gradient(45deg, transparent 50%, var(--faint-ink) 50%), linear-gradient(135deg, var(--faint-ink) 50%, transparent 50%);
-  background-position: calc(100% - 15px) 55%, calc(100% - 10px) 55%;
-  background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
-  cursor: pointer;
+  max-width: 260px; height: var(--control-md); padding: 0 28px 0 9px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background-color: var(--bg-elevated);
+  color: var(--text-1); font-family: var(--font-ui); font-size: var(--text-13);
+  appearance: none; -webkit-appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%236E6E73' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 4.75 6 2.5l2.5 2.25M3.5 7.25 6 9.5l2.5-2.25'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 8px center;
 }
-.tl-select select:hover { border-color: color-mix(in oklab, var(--accent) 40%, var(--line)); }
+.tl-select select:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
 .tl-toolbar .tl-clear { align-self: center; padding-bottom: 2px; }
 .tl-cat-link { color: inherit; text-decoration: none; }
-.tl-cat-link:hover { color: var(--accent); }
+.tl-cat-link:hover { color: var(--accent-text); }
 
 /* Vendor marks */
-.tl-logo { border-radius: 6px; flex: none; object-fit: contain; background: var(--surface); border: 1px solid var(--line); }
-.tl-logo--mono {
-  display: inline-flex; align-items: center; justify-content: center;
-  font-family: var(--font-mono); font-weight: 600; letter-spacing: .02em; border: none;
-}
+.tl-logo { flex: none; object-fit: contain; border-radius: 6px; background: var(--bg-elevated); box-shadow: inset 0 0 0 0.5px var(--separator-strong); }
+.tl-logo--mono { display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-ui); font-weight: var(--weight-semibold); box-shadow: none; }
 
 /* ============================================================
-   TOOLING TABLE (/tooling/table) — sortable spreadsheet view,
-   quick-read drawer, compare strip. See app/tooling/table/page.tsx,
-   components/tooling/ProductTable.tsx, ProductQuickRead.tsx.
+   TOOLING TABLE (/tooling/table): sortable Mac table, quick-read
+   drawer, compare strip (components/tooling/ProductTable.tsx,
+   ProductQuickRead.tsx)
    ============================================================ */
-.tl-tbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin-bottom: 14px; }
-.tl-tbar .tl-details { padding: 8px 14px; }
+.tl-tbar { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-3); }
+.tl-tbar .tl-details { padding: var(--space-2) var(--space-3); }
 
-.tl-tablewrap { overflow-x: auto; border: 1px solid var(--line); margin-bottom: 14px; }
-.tl-table { min-width: 960px; }
+.tl-tablewrap { overflow-x: auto; margin: 0 calc(-1 * var(--space-2)) var(--space-4); border: 0; }
+.tl-table { min-width: 960px; font-family: var(--font-ui); font-size: var(--text-13); }
+.tl-table thead th { height: 28px; text-align: left; font-size: var(--text-12); font-weight: var(--weight-medium); color: var(--text-2); }
 .tl-table th button {
-  font: inherit; font-size: inherit; font-weight: inherit; color: inherit; letter-spacing: inherit;
-  text-transform: inherit; background: none; border: none; cursor: pointer; padding: 0;
-  display: inline-flex; align-items: center; gap: 3px;
+  display: inline-flex; align-items: center; gap: 3px; padding: 0; border: none; background: none; cursor: pointer;
+  font: inherit; font-size: inherit; font-weight: inherit; color: inherit; letter-spacing: inherit; text-transform: none;
 }
-.tl-table th[aria-sort="ascending"] button,
-.tl-table th[aria-sort="descending"] button { color: var(--accent); }
-.tl-table td { vertical-align: top; }
+.tl-table th button:hover { color: var(--text-1); }
+.tl-table th[aria-sort="ascending"] button, .tl-table th[aria-sort="descending"] button { color: var(--text-1); font-weight: var(--weight-semibold); }
+.tl-table td { height: 36px; vertical-align: middle; }
 .tl-table td.tl-name-cell, .tl-table th:nth-child(2) { white-space: normal; min-width: 220px; }
-.tl-table td.vd-num, .tl-table th.vd-num { text-align: right; font-family: var(--font-mono); }
+.tl-table td.vd-num, .tl-table th.vd-num { text-align: right; font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
 .tl-table td:first-child, .tl-table th:first-child { width: 28px; text-align: center; }
-.tl-table tbody tr:hover td { background: color-mix(in oklab, var(--accent) 4%, transparent); }
-.tl-table tbody tr[data-selected] td { background: color-mix(in oklab, var(--accent) 8%, transparent); }
+.tl-table tbody td:first-child { border-radius: 7px 0 0 7px; }
+.tl-table tbody td:last-child { border-radius: 0 7px 7px 0; }
+.tl-table tbody tr:hover td { background: var(--fill-1); }
+.tl-table tbody tr[data-selected] td { background: var(--accent-soft); }
 
-.tl-pager { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 22px; }
-.tl-pager button[aria-current="page"] { color: var(--accent); border-color: var(--accent); }
+.tl-pager { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: var(--space-6); }
+.tl-pager button[aria-current="page"] { background: var(--accent-soft); color: var(--accent-text); box-shadow: none; }
 
-.tl-compare { margin-bottom: 22px; }
-.tl-compare-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 480px; }
-.tl-compare-table th, .tl-compare-table td { padding: 6px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-.tl-compare-table thead th {
-  text-align: left; font-weight: 500; color: var(--faint-ink); font-family: var(--font-mono);
-  font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
-}
+.tl-compare { margin-bottom: var(--space-6); }
+.tl-compare-table { width: 100%; min-width: 480px; border-collapse: separate; border-spacing: 0; font-family: var(--font-ui); font-size: var(--text-12); }
+.tl-compare-table th, .tl-compare-table td { height: 30px; padding: 0 12px; white-space: nowrap; }
+.tl-compare-table thead th { text-align: left; font-weight: var(--weight-medium); color: var(--text-2); box-shadow: inset 0 -1px 0 var(--separator); }
 .tl-compare-table thead th:first-child { min-width: 160px; }
-.tl-compare-table tbody td:first-child { color: var(--ink); white-space: normal; min-width: 160px; }
-.tl-compare-table tbody tr:last-child td { border-bottom: none; }
+.tl-compare-table tbody td:first-child { min-width: 160px; white-space: normal; color: var(--text-1); font-weight: var(--weight-medium); }
+.tl-compare-table tbody tr:hover td { background: var(--fill-1); }
 
-/* Quick-read drawer, cloned from the .pv-* paper-reader shell
-   (app/styles/paper-reader.css; scDrawerIn/scBackdropIn from supply-chain.css). */
-.tl-drawer-backdrop {
-  position: fixed; inset: 0; z-index: 88;
-  background: color-mix(in oklab, var(--ink) 40%, transparent);
-  animation: scBackdropIn .2s var(--ease);
-}
+/* Quick-read drawer: an inspector-style panel over the table
+   (scDrawerIn/scBackdropIn keyframes from supply-chain.css). */
+.tl-drawer-backdrop { position: fixed; inset: 0; z-index: 88; background: rgba(0, 0, 0, 0.16); animation: scBackdropIn var(--dur-2) var(--ease-out); }
 .tl-drawer {
-  position: fixed; top: 0; right: 0; height: 100dvh; width: min(520px, 94vw);
-  z-index: 89; background: var(--surface); border-left: 1px solid var(--line);
+  position: fixed; top: 0; right: 0; z-index: 89; height: 100dvh; width: min(520px, 94vw);
   display: flex; flex-direction: column;
-  animation: scDrawerIn .3s var(--ease);
+  background: var(--sidebar-solid); box-shadow: var(--shadow-4);
+  font-family: var(--font-ui);
+  animation: scDrawerIn var(--dur-3) var(--ease-spring);
 }
 @media (prefers-reduced-motion: reduce) {
   .tl-drawer-backdrop, .tl-drawer { animation: none; }

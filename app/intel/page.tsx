@@ -162,7 +162,7 @@ export default async function IntelPage() {
             {DATASET_SLUGS.map((slug) => {
               const def = defs.find((d) => d.slug === slug);
               return (
-                <div key={slug} className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={panel}>
+                <div key={slug} className="eng-card p-[var(--card-pad)]" style={panel}>
                   <div className="flex items-center gap-3 flex-wrap">
                     <a className="btn btn--primary" href={`/api/datasets/${slug}?format=json&download=1`}>
                       Download {slug} JSON{slug === 'intel-items' && latestDay ? ` · ${latestDay}` : ''}
@@ -198,7 +198,7 @@ export default async function IntelPage() {
             <code>{host}/datasets/enter?k=&lt;PORTAL_KEY&gt;</code>, then download the same URLs.
           </p>
           {handoff && (
-            <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
+            <div className="eng-card p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
               <div className="text-xs" style={{ color: 'var(--faint-ink)', marginBottom: 10 }}>
                 Rendered from the live dataset registry, so this never drifts from what the
                 downloads actually serve: system overview, the formal contract for all four
@@ -211,7 +211,7 @@ export default async function IntelPage() {
 
         <section id="config" style={{ marginTop: 24, scrollMarginTop: 80 }}>
           <div className="section-label">Schedule &amp; config</div>
-          <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
+          <div className="eng-card p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
             <div className="flex items-center gap-3 flex-wrap">
               <IntelEnabledToggle enabled={prefs.enabled} />
               <span className="text-xs" style={{ color: 'var(--dim)' }}>
@@ -258,7 +258,7 @@ export default async function IntelPage() {
 
         <section id="quota" style={{ marginTop: 24, scrollMarginTop: 80 }}>
           <div className="section-label">Tavily quota · this month</div>
-          <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
+          <div className="eng-card p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
             <div className="flex items-center gap-3 flex-wrap">
               <span style={{ fontSize: 22, fontWeight: 600, color: quotaWarn ? 'var(--heat-4-text)' : 'var(--ink)' }}>
                 {quota.used.toLocaleString()} / {quota.cap.toLocaleString()}
@@ -317,7 +317,7 @@ export default async function IntelPage() {
             )}
             {TIER_ORDER.filter((t) => (byTier.get(t) ?? []).length > 0).map((tier) => (
               <div key={tier}>
-                <div className="text-xs" style={{ color: 'var(--faint-ink)', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <div className="text-xs" style={{ color: 'var(--faint-ink)', marginBottom: 6, fontWeight: 600 }}>
                   {TIER_LABEL[tier]} · {(byTier.get(tier) ?? []).length}
                 </div>
                 <div className="flex flex-col gap-1">
@@ -329,7 +329,7 @@ export default async function IntelPage() {
                     return (
                       <div
                         key={c.slug}
-                        className="rounded-[var(--radius)] border p-2.5"
+                        className="eng-card p-2.5"
                         style={{ ...panel, opacity: c.active ? 1 : 0.55 }}
                       >
                         <div className="flex items-center flex-wrap gap-3 text-xs" style={{ color: 'var(--dim)' }}>
@@ -366,7 +366,7 @@ export default async function IntelPage() {
         <section id="history" style={{ marginTop: 24, scrollMarginTop: 80 }}>
           <div className="section-label">History &amp; health</div>
 
-          <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
+          <div className="eng-card p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
             <IntelCalendar days={calDays} />
           </div>
 
@@ -420,7 +420,7 @@ export default async function IntelPage() {
                 warn: false,
               },
             ].map((t) => (
-              <div key={t.label} className="rounded-[var(--radius)] border p-3" style={panel}>
+              <div key={t.label} className="eng-card p-3" style={panel}>
                 <div className="text-xs" style={{ color: 'var(--faint-ink)' }}>{t.label}</div>
                 <div style={{ fontSize: 22, fontWeight: 600, color: t.warn ? 'var(--heat-4-text)' : 'var(--ink)', marginTop: 2 }}>
                   {t.value}
@@ -433,33 +433,33 @@ export default async function IntelPage() {
           <SourceReliabilityPanel stats={tierStats} recent={recentTiers} days={health.days} />
 
           {metricsCoverage.length > 0 && (
-            <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
+            <div className="eng-card p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
               <div className="text-xs" style={{ color: 'var(--faint-ink)', marginBottom: 8 }}>
                 Metrics coverage
               </div>
               <div style={{ overflowX: 'auto' }}>
-                <table className="text-xs" style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <table className="eng-table">
                   <thead>
                     <tr style={{ textAlign: 'left', color: 'var(--faint-ink)' }}>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>source</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>rows</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>companies</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>oldest → newest</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}></th>
+                      <th>Source</th>
+                      <th style={{ textAlign: 'right' }}>Rows</th>
+                      <th style={{ textAlign: 'right' }}>Companies</th>
+                      <th>Oldest → newest</th>
+                      <th></th>
                     </tr>
                   </thead>
                   <tbody>
                     {metricsCoverage.map((m) => (
                       <tr key={m.source} style={{ color: 'var(--dim)' }}>
-                        <td style={{ padding: '4px 10px', fontFamily: 'var(--font-mono)', whiteSpace: 'nowrap', borderBottom: '1px solid var(--line)' }}>
+                        <td style={{ fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
                           {m.source}
                         </td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.rows.toLocaleString()}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.companies.toLocaleString()}</td>
-                        <td style={{ padding: '4px 10px', fontFamily: 'var(--font-mono)', borderBottom: '1px solid var(--line)' }}>
+                        <td style={{ textAlign: 'right' }}>{m.rows.toLocaleString()}</td>
+                        <td style={{ textAlign: 'right' }}>{m.companies.toLocaleString()}</td>
+                        <td style={{ fontVariantNumeric: 'tabular-nums' }}>
                           {m.oldest ?? '–'} → {m.newest ?? '–'}
                         </td>
-                        <td style={{ padding: '4px 10px', borderBottom: '1px solid var(--line)', color: 'var(--heat-4-text)' }}>
+                        <td style={{ color: 'var(--heat-4-text)' }}>
                           {m.stale ? 'stale: update needed' : ''}
                         </td>
                       </tr>
@@ -482,30 +482,30 @@ export default async function IntelPage() {
                 summaries; these are the measurable halves
               </div>
               <div style={{ overflowX: 'auto' }}>
-                <table className="text-xs" style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <table className="eng-table">
                   <thead>
                     <tr style={{ textAlign: 'left', color: 'var(--faint-ink)' }}>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>model</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>items</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>errors</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>avg significance</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>avg ms</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>$/item</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>total $</th>
+                      <th>Model</th>
+                      <th style={{ textAlign: 'right' }}>Items</th>
+                      <th style={{ textAlign: 'right' }}>Errors</th>
+                      <th style={{ textAlign: 'right' }}>Avg significance</th>
+                      <th style={{ textAlign: 'right' }}>Avg ms</th>
+                      <th style={{ textAlign: 'right' }}>$/item</th>
+                      <th style={{ textAlign: 'right' }}>Total $</th>
                     </tr>
                   </thead>
                   <tbody>
                     {modelStats.map((m) => (
                       <tr key={m.model} style={{ color: 'var(--dim)' }}>
-                        <td style={{ padding: '4px 10px', fontFamily: 'var(--font-mono)', whiteSpace: 'nowrap', borderBottom: '1px solid var(--line)' }}>
+                        <td style={{ fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
                           {modelLabel.get(m.model) ?? m.model}
                         </td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.items}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)', color: m.errors > 0 ? 'var(--heat-4-text)' : undefined }}>{m.errors}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.avgSignificance === null ? '–' : m.avgSignificance.toFixed(2)}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.avgWallMs ?? '–'}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.costPerItem === null ? '–' : `$${m.costPerItem.toFixed(4)}`}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>${m.costUsd.toFixed(2)}</td>
+                        <td style={{ textAlign: 'right' }}>{m.items}</td>
+                        <td style={{ textAlign: 'right', color: m.errors > 0 ? 'var(--heat-4-text)' : undefined }}>{m.errors}</td>
+                        <td style={{ textAlign: 'right' }}>{m.avgSignificance === null ? '–' : m.avgSignificance.toFixed(2)}</td>
+                        <td style={{ textAlign: 'right' }}>{m.avgWallMs ?? '–'}</td>
+                        <td style={{ textAlign: 'right' }}>{m.costPerItem === null ? '–' : `$${m.costPerItem.toFixed(4)}`}</td>
+                        <td style={{ textAlign: 'right' }}>${m.costUsd.toFixed(2)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -523,35 +523,35 @@ export default async function IntelPage() {
               })()}
             </summary>
             <div style={{ marginTop: 10, overflowX: 'auto' }}>
-              <table className="text-xs" style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <table className="eng-table">
                 <thead>
                   <tr style={{ textAlign: 'left', color: 'var(--faint-ink)' }}>
-                    <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>company</th>
-                    <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>tier</th>
-                    <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>feed</th>
-                    <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>search</th>
-                    <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>edgar</th>
-                    <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>facts</th>
-                    <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>last item</th>
+                    <th>Company</th>
+                    <th>Tier</th>
+                    <th style={{ textAlign: 'right' }}>Feed</th>
+                    <th style={{ textAlign: 'right' }}>Search</th>
+                    <th style={{ textAlign: 'right' }}>Edgar</th>
+                    <th style={{ textAlign: 'right' }}>Facts</th>
+                    <th>Last item</th>
                   </tr>
                 </thead>
                 <tbody>
                   {companyYield.map((c) => (
                     <tr key={c.slug} style={{ color: 'var(--dim)', opacity: c.active ? 1 : 0.5 }}>
-                      <td style={{ padding: '4px 10px', borderBottom: '1px solid var(--line)' }}>
+                      <td>
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
                           <EntityLogo name={c.name} domain={c.domain} size={16} />
                           {c.name}
                         </span>
                       </td>
-                      <td style={{ padding: '4px 10px', borderBottom: '1px solid var(--line)' }}>{TIER_LABEL[c.tier]}</td>
-                      <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{c.itemsByFeed}</td>
-                      <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{c.itemsBySearch}</td>
-                      <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{c.itemsByFiling}</td>
-                      <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)', color: c.active && c.dry ? 'var(--heat-4-text)' : undefined }}>
+                      <td>{TIER_LABEL[c.tier]}</td>
+                      <td style={{ textAlign: 'right' }}>{c.itemsByFeed}</td>
+                      <td style={{ textAlign: 'right' }}>{c.itemsBySearch}</td>
+                      <td style={{ textAlign: 'right' }}>{c.itemsByFiling}</td>
+                      <td style={{ textAlign: 'right', color: c.active && c.dry ? 'var(--heat-4-text)' : undefined }}>
                         {c.facts}{c.active && c.dry ? ' · dry' : ''}
                       </td>
-                      <td style={{ padding: '4px 10px', fontFamily: 'var(--font-mono)', borderBottom: '1px solid var(--line)' }}>{c.lastItem ?? '–'}</td>
+                      <td style={{ fontVariantNumeric: 'tabular-nums' }}>{c.lastItem ?? '–'}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -567,7 +567,7 @@ export default async function IntelPage() {
               <div className="text-xs" style={{ color: 'var(--dim)', marginTop: 10, display: 'grid', gap: 3 }}>
                 {health.issues.map((iss, i) => (
                   <div key={i}>
-                    <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>{iss.day}</span>
+                    <span style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--faint-ink)' }}>{iss.day}</span>
                     {' '}{iss.note}
                   </div>
                 ))}
@@ -580,10 +580,10 @@ export default async function IntelPage() {
               {runs.slice(0, 14).map((r) => (
                 <div
                   key={r.id}
-                  className="flex items-center flex-wrap gap-3 text-xs rounded-[var(--radius)] border p-2.5"
+                  className="eng-row flex items-center flex-wrap gap-3 text-xs p-2.5"
                   style={{ ...panel, color: 'var(--dim)' }}
                 >
-                  <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>{r.day}</span>
+                  <span style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--faint-ink)' }}>{r.day}</span>
                   <span
                     style={{
                       color:

@@ -17,13 +17,15 @@ function formatCell(row: TableRow, key: string): React.ReactNode {
     if (row.fit == null) return '–';
     return (
       <span className="flex items-center gap-1.5">
-        <span style={{ fontFamily: 'var(--font-mono)' }}>{row.fit}</span>
+        <span style={{ fontVariantNumeric: 'tabular-nums' }}>{row.fit}</span>
         {row.fitBand && (
           <span className="tl-fit" style={{ fontSize: 11 }}>{FIT_BAND_LABEL[row.fitBand]}</span>
         )}
       </span>
     );
   }
+  // Deployment sorts and filters on its slugs; it reads as its labels.
+  if (key === 'deployment') return row.deploymentLabel || '–';
   const v = cellValue(row, key);
   if (v == null || v === '') return '–';
   if (Array.isArray(v)) return v.length ? v.join(' · ') : '–';

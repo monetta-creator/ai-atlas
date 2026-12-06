@@ -15,11 +15,11 @@ export default function ToolingRunsTable({ runs }: { runs: ToolingRun[] }) {
       {runs.map((r) => (
         <div
           key={r.id}
-          className="flex items-center flex-wrap gap-3 text-xs rounded-[var(--radius)] border p-2.5"
-          style={{ background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--dim)' }}
+          className="eng-row flex items-center flex-wrap gap-3 text-xs p-2.5"
+          style={{ color: 'var(--dim)' }}
         >
           <span className="touch-chip" style={{ fontSize: 11, padding: '2px 8px' }}>{r.kind}</span>
-          <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>{r.day}</span>
+          <span style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--faint-ink)' }}>{r.day}</span>
           <span
             style={{
               color:

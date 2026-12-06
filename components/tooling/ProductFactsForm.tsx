@@ -69,8 +69,8 @@ export default function ProductFactsForm({
       </summary>
       <form
         onSubmit={onSubmit}
-        className="rounded-[var(--radius)] border p-[var(--card-pad)] flex flex-col gap-3"
-        style={{ background: 'var(--surface)', borderColor: 'var(--line)', marginTop: 8, maxWidth: 640 }}
+        className="eng-card p-[var(--card-pad)] flex flex-col gap-3"
+        style={{ marginTop: 8, maxWidth: 640 }}
       >
         <input type="hidden" name="id" value={product.id} />
 

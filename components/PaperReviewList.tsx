@@ -59,8 +59,7 @@ export default function PaperReviewList({ papers }: { papers: Paper[] }) {
       {shown.map((p) => (
         <div
           key={p.id}
-          className="rounded-[var(--radius)] border p-3"
-          style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+          className="eng-card p-3"
         >
           <div className="flex items-center flex-wrap gap-2 text-xs" style={{ marginBottom: 4 }}>
             <span style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>
@@ -72,7 +71,7 @@ export default function PaperReviewList({ papers }: { papers: Paper[] }) {
             )}
             {p.author_hindex != null && (
               <span
-                style={{ color: p.author_hindex >= 20 ? 'var(--supports-text)' : 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}
+                style={{ color: p.author_hindex >= 20 ? 'var(--supports-text)' : 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}
                 title="Highest author h-index (Semantic Scholar). A track-record prior, not a verdict: fresh papers may show low until S2 links the authors."
               >
                 · h-max {p.author_hindex}
@@ -116,7 +115,7 @@ export default function PaperReviewList({ papers }: { papers: Paper[] }) {
             <div className="text-xs" style={{ marginTop: 6 }}>
               <span
                 style={{
-                  fontFamily: 'var(--font-mono)',
+                  fontVariantNumeric: 'tabular-nums',
                   color: p.agent_recommendation === 'tracked' ? 'var(--supports-text)'
                     : p.agent_recommendation === 'dismissed' ? 'var(--faint-ink)' : 'var(--accent)',
                 }}
@@ -130,7 +129,7 @@ export default function PaperReviewList({ papers }: { papers: Paper[] }) {
           )}
 
           {(p.claim_touches.length > 0 || p.suggested_threads.length > 0 || p.suggested_concepts.length > 0) && (
-            <div className="flex items-center flex-wrap gap-2 text-xs" style={{ marginTop: 6, color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>
+            <div className="flex items-center flex-wrap gap-2 text-xs" style={{ marginTop: 6, color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>
               {p.claim_touches.map((c) => <span key={`c-${c}`}>[{c}]</span>)}
               {p.suggested_threads.map((t) => <span key={`t-${t}`}>thread:{t}</span>)}
               {p.suggested_concepts.map((s) => <span key={`s-${s}`}>concept:{s}</span>)}
@@ -189,11 +188,11 @@ export default function PaperReviewList({ papers }: { papers: Paper[] }) {
           <button className="btn btn--ghost btn--sm" disabled={safePage <= 1} onClick={() => setPage(safePage - 1)}>
             ← Prev
           </button>
-          <span className="text-xs" style={{ color: 'var(--dim)', fontFamily: 'var(--font-mono)' }}>
+          <span className="text-xs" style={{ color: 'var(--dim)', fontVariantNumeric: 'tabular-nums' }}>
             Page {safePage} of {totalPages}
           </span>
           <button className="btn btn--ghost btn--sm" disabled={safePage >= totalPages} onClick={() => setPage(safePage + 1)}>
-            Next →
+            Next
           </button>
         </div>
       )}

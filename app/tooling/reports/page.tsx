@@ -53,7 +53,7 @@ export default async function ToolingReportsPage() {
                     <div className="flex items-baseline gap-3 flex-wrap">
                       <div style={{ flex: 1, minWidth: 240 }}>
                         <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--ink)' }}>{r.title}</span>
-                        <div className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', marginTop: 4 }}>
+                        <div className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums', marginTop: 4 }}>
                           {SHEET_KIND_LABEL[r.kind as keyof typeof SHEET_KIND_LABEL] ?? r.kind}
                           {r.subject ? ` · ${r.subject}` : ''}
                           {dateLabel(r.generated_at) ? ` · ${dateLabel(r.generated_at)}` : ''}

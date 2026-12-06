@@ -25,7 +25,7 @@ export default async function NewEntrantsStrip({
       <div className="tl-strip-head">
         <div className="section-label">New this week · {entrants.length}</div>
         {reportHref && (
-          <Link href={reportHref} className="tl-strip-report">This week&apos;s new-entrants report →</Link>
+          <Link href={reportHref} className="tl-strip-report">This week&apos;s new-entrants report</Link>
         )}
       </div>
       {entrants.length === 0 ? (
@@ -41,7 +41,7 @@ export default async function NewEntrantsStrip({
               {p.one_liner && (
                 <div className="tl-strip-oneliner text-xs" style={{ color: 'var(--dim)', marginTop: 4 }}>{p.one_liner}</div>
               )}
-              <div className="text-xs" style={{ color: 'var(--faint-ink)', marginTop: 6, fontFamily: 'var(--font-mono)' }}>
+              <div className="text-xs" style={{ color: 'var(--faint-ink)', marginTop: 6, fontVariantNumeric: 'tabular-nums' }}>
                 {p.maturity !== 'unknown' ? `${TOOLING_MATURITY_LABEL[p.maturity]} · ` : ''}first seen {dateLabel(p.first_seen)}
               </div>
             </Link>

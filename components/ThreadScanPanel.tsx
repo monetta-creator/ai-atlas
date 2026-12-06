@@ -59,8 +59,7 @@ export default function ThreadScanPanel({ scan }: { scan: ResearchThreadScan | n
       {scan && scan.recommendations.length > 0 && (
         <div className="flex flex-col gap-1.5" style={{ marginTop: 10 }}>
           {scan.recommendations.map((r) => (
-            <div key={r.slug} className="rounded-[var(--radius)] border p-3"
-              style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}>
+            <div key={r.slug} className="eng-card p-3">
               <div className="text-sm" style={{ color: 'var(--ink)' }}>
                 ✦ {r.title}
                 <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', marginLeft: 8 }}>

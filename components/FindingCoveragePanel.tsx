@@ -72,8 +72,7 @@ export default function FindingCoveragePanel({
   const busy = run.status === 'running';
 
   return (
-    <div className="rounded-[var(--radius)] border p-[var(--card-pad)] flex flex-col gap-3"
-      style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}>
+    <div className="eng-card p-[var(--card-pad)] flex flex-col gap-3">
       <div className="flex items-center gap-3 flex-wrap text-sm">
         <span style={{ color: 'var(--dim)' }}>
           {withFinding}/{reviewed} reviewed papers have a structured finding.

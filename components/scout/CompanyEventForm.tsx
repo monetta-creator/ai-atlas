@@ -14,8 +14,8 @@ export default function CompanyEventForm({ companyId }: { companyId: string }) {
       </summary>
       <form
         action={addCompanyEventAction}
-        className="rounded-[var(--radius)] border p-[var(--card-pad)] flex flex-col gap-3"
-        style={{ background: 'var(--surface)', borderColor: 'var(--line)', marginTop: 8, maxWidth: 560 }}
+        className="eng-card p-[var(--card-pad)] flex flex-col gap-3"
+        style={{ marginTop: 8, maxWidth: 560 }}
       >
         <input type="hidden" name="company_id" value={companyId} />
         <div className="flex items-center gap-3 flex-wrap">

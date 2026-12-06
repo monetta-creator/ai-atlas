@@ -34,16 +34,16 @@ export default function TextGuardPanel({ initial }: { initial: TextCoverage }) {
         Retained text · {cov.with_text} of {cov.total} published signals
       </div>
       <div
-        className="flex items-baseline flex-wrap gap-3 text-xs rounded-[var(--radius)] border p-2.5"
-        style={{ background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--dim)' }}
+        className="eng-row flex items-baseline flex-wrap gap-3 text-xs p-2.5"
+        style={{ color: 'var(--dim)' }}
       >
         {missing === 0 ? (
-          <span style={{ color: 'var(--supports-text)', fontFamily: 'var(--font-mono)' }}>
+          <span style={{ color: 'var(--supports-text)', fontVariantNumeric: 'tabular-nums' }}>
             ✓ every published signal holds retained article text
           </span>
         ) : (
           <>
-            <span style={{ color: 'var(--heat-4-text)', fontFamily: 'var(--font-mono)' }}>
+            <span style={{ color: 'var(--heat-4-text)', fontVariantNumeric: 'tabular-nums' }}>
               ⚠ {missing} missing
             </span>
             <button type="button" className="btn btn--ghost btn--sm" onClick={() => void refetch()} disabled={busy}>
@@ -52,7 +52,7 @@ export default function TextGuardPanel({ initial }: { initial: TextCoverage }) {
           </>
         )}
         {result && (
-          <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>
+          <span style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--faint-ink)' }}>
             last pass: {result.retained} retained of {result.attempted} attempted
           </span>
         )}

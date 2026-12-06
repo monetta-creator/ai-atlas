@@ -23,10 +23,10 @@ export default function AgentReadPanel({
   const band = fitBand(fit ?? null);
   if (!band) return null;
   return (
-    <div className="rounded-[var(--radius)] border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}>
+    <div className="eng-card p-3">
       <div className="flex items-center flex-wrap gap-2">
-        <span style={{ color: 'var(--accent)', fontWeight: 600 }}>✦ {FIT_BAND_LABEL[band]}</span>
-        <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>{fit}/100</span>
+        <span style={{ color: 'var(--accent-text)', fontWeight: 600 }}>✦ {FIT_BAND_LABEL[band]}</span>
+        <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>{fit}/100</span>
       </div>
       {scores && (
         <div className="flex flex-col gap-1.5" style={{ marginTop: 10 }}>
@@ -41,7 +41,7 @@ export default function AgentReadPanel({
                   }}
                 />
               </span>
-              <span style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', width: 26, textAlign: 'right' }}>
+              <span style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums', width: 26, textAlign: 'right' }}>
                 {scores[d]}/5
               </span>
             </div>

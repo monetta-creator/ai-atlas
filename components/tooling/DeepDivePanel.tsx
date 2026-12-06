@@ -20,8 +20,7 @@ export default function DeepDivePanel({ id }: { id: string }) {
 
   return (
     <div
-      className="rounded-[var(--radius)] border p-[var(--card-pad)] flex flex-col gap-3"
-      style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+      className="eng-card p-[var(--card-pad)] flex flex-col gap-3"
     >
       <div className="field">
         <label htmlFor="dd-steering">Steer the research (optional, this run only)</label>

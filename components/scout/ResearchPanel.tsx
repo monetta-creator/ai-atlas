@@ -108,8 +108,7 @@ export default function ResearchPanel({
 
   return (
     <div
-      className="rounded-[var(--radius)] border p-[var(--card-pad)] flex flex-col gap-3"
-      style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+      className="eng-card p-[var(--card-pad)] flex flex-col gap-3"
     >
       <div className="field">
         <label htmlFor="rp-steering">Steering (optional, applies to the next run only)</label>
@@ -215,10 +214,9 @@ export default function ResearchPanel({
           {documents.map((d) => (
             <div
               key={d.id}
-              className="flex items-baseline flex-wrap gap-2 text-xs rounded-[var(--radius)] border p-2"
-              style={{ borderColor: 'var(--line)' }}
+              className="eng-row flex items-baseline flex-wrap gap-2 text-xs p-2"
             >
-              <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--ink)' }}>{d.filename}</span>
+              <span style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--ink)' }}>{d.filename}</span>
               <span style={{ color: 'var(--faint-ink)' }}>
                 {d.created_at} · {d.char_count.toLocaleString()} chars · {d.origin}
               </span>

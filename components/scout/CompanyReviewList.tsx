@@ -28,8 +28,7 @@ export default function CompanyReviewList({
       {companies.map((c) => (
         <div
           key={c.id}
-          className="rounded-[var(--radius)] border p-3"
-          style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+          className="eng-card p-3"
         >
           <div className="flex items-baseline flex-wrap gap-2">
             <Link href={`/scout/${c.id}`} className="hover:underline" style={{ color: 'var(--ink)', fontWeight: 600 }}>
@@ -46,7 +45,7 @@ export default function CompanyReviewList({
                 {c.agent_confidence != null ? ` ${c.agent_confidence}%` : ''}
               </span>
             )}
-            <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', marginLeft: 'auto' }}>
+            <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums', marginLeft: 'auto' }}>
               {verticalName.get(c.vertical) ?? c.vertical} · {COMPANY_STAGE_LABEL[c.stage]}
               {c.founded_year ? ` · ${c.founded_year}` : ''}
             </span>

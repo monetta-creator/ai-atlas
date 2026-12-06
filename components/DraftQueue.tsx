@@ -162,19 +162,19 @@ export default function DraftQueue({
               {groups.map((g) => (
                 <div
                   key={g.canonical.signal_id}
-                  className="rounded-[var(--radius)] border p-3"
-                  style={{ background: 'var(--bg)', borderColor: 'var(--line)' }}
+                  className="eng-card p-3"
+                  style={{ background: 'var(--bg)' }}
                 >
                   <div style={{ fontSize: 12.5, color: 'var(--faint-ink)', marginBottom: 8 }}>“{g.reason}”</div>
 
                   {/* keep */}
                   <div className="flex items-center gap-2 flex-wrap" style={{ fontSize: 13.5, marginBottom: 4 }}>
-                    <span className="badge badge--accent" style={{ fontSize: 11, padding: '2px 8px', flexShrink: 0 }}>KEEP</span>
+                    <span className="badge badge--accent" style={{ flexShrink: 0 }}>Keep</span>
                     <Link href={`/signals/${g.canonical.signal_id}`} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ink)', fontWeight: 500 }}>
                       {g.canonical.title}
                     </Link>
                     {g.canonical.source_domain && (
-                      <span style={{ fontSize: 11, color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>· {g.canonical.source_domain}</span>
+                      <span style={{ fontSize: 11, color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>· {g.canonical.source_domain}</span>
                     )}
                   </div>
 
@@ -186,7 +186,7 @@ export default function DraftQueue({
                         {m.title}
                       </Link>
                       {m.source_domain && (
-                        <span style={{ fontSize: 11, color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>{m.source_domain}</span>
+                        <span style={{ fontSize: 11, color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>{m.source_domain}</span>
                       )}
                       <button type="button" className="btn btn--quiet btn--sm" disabled={acting} onClick={() => onDiscard(g, m)} style={{ color: 'var(--heat-4-text)' }}>
                         Discard

@@ -9,26 +9,26 @@ export default function ToolingModelAb({ stats }: { stats: ToolingModelStat[] })
   const modelLabel = new Map(SCAN_ENRICH_MODELS.map((m) => [m.id, m.label]));
   return (
     <div style={{ overflowX: 'auto' }}>
-      <table className="text-xs" style={{ width: '100%', borderCollapse: 'collapse' }}>
+      <table className="eng-table">
         <thead>
           <tr style={{ textAlign: 'left', color: 'var(--faint-ink)' }}>
-            <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>model</th>
-            <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>products</th>
-            <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>avg fit</th>
-            <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>avg features</th>
-            <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>avg ms</th>
+            <th>Model</th>
+            <th style={{ textAlign: 'right' }}>Products</th>
+            <th style={{ textAlign: 'right' }}>Avg fit</th>
+            <th style={{ textAlign: 'right' }}>Avg features</th>
+            <th style={{ textAlign: 'right' }}>Avg ms</th>
           </tr>
         </thead>
         <tbody>
           {stats.map((m) => (
             <tr key={m.model} style={{ color: 'var(--dim)' }}>
-              <td style={{ padding: '4px 10px', fontFamily: 'var(--font-mono)', whiteSpace: 'nowrap', borderBottom: '1px solid var(--line)' }}>
+              <td style={{ fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
                 {modelLabel.get(m.model) ?? m.model}
               </td>
-              <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.count}</td>
-              <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.avgFit ?? '–'}</td>
-              <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.avgFeatureCount ?? '–'}</td>
-              <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.avgWallMs ?? '–'}</td>
+              <td style={{ textAlign: 'right' }}>{m.count}</td>
+              <td style={{ textAlign: 'right' }}>{m.avgFit ?? '–'}</td>
+              <td style={{ textAlign: 'right' }}>{m.avgFeatureCount ?? '–'}</td>
+              <td style={{ textAlign: 'right' }}>{m.avgWallMs ?? '–'}</td>
             </tr>
           ))}
         </tbody>

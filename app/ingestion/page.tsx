@@ -23,7 +23,7 @@ function tileGrid(tiles: { label: string; value: string; sub: string }[]) {
       }}
     >
       {tiles.map((t) => (
-        <div key={t.label} className="rounded-[var(--radius)] border p-3" style={panel}>
+        <div key={t.label} className="eng-card p-3" style={panel}>
           <div className="text-xs" style={{ color: 'var(--faint-ink)' }}>{t.label}</div>
           <div style={{ fontSize: 22, fontWeight: 600, color: 'var(--ink)', marginTop: 2 }}>{t.value}</div>
           <div className="text-xs" style={{ color: 'var(--faint-ink)', marginTop: 2 }}>{t.sub}</div>
@@ -89,21 +89,21 @@ export default async function IngestionPage() {
 
         <section id="engines" style={{ marginTop: 24, scrollMarginTop: 80 }}>
           <div className="section-label">The engines</div>
-          <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14, overflowX: 'auto' }}>
-            <table className="text-xs" style={{ width: '100%', borderCollapse: 'collapse' }}>
+          <div className="eng-card p-[var(--card-pad)]" style={{ ...panel, marginTop: 14, overflowX: 'auto' }}>
+            <table className="eng-table">
               <thead>
                 <tr style={{ textAlign: 'left', color: 'var(--faint-ink)' }}>
-                  <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>engine</th>
-                  <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>items · 14 days</th>
-                  <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>items · all time</th>
+                  <th>Engine</th>
+                  <th style={{ textAlign: 'right' }}>Items · 14 days</th>
+                  <th style={{ textAlign: 'right' }}>Items · all time</th>
                 </tr>
               </thead>
               <tbody>
                 {ledger.perEngine.map((e) => (
                   <tr key={e.label} style={{ color: 'var(--dim)' }}>
-                    <td style={{ padding: '4px 10px', borderBottom: '1px solid var(--line)' }}>{e.label}</td>
-                    <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{e.items14.toLocaleString()}</td>
-                    <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{e.itemsTotal.toLocaleString()}</td>
+                    <td>{e.label}</td>
+                    <td style={{ textAlign: 'right' }}>{e.items14.toLocaleString()}</td>
+                    <td style={{ textAlign: 'right' }}>{e.itemsTotal.toLocaleString()}</td>
                   </tr>
                 ))}
               </tbody>
@@ -117,7 +117,7 @@ export default async function IngestionPage() {
 
         <section id="story" style={{ marginTop: 24, scrollMarginTop: 80 }}>
           <div className="section-label">The 1000x question</div>
-          <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
+          <div className="eng-card p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
             <p className="text-sm" style={{ color: 'var(--dim)', lineHeight: 1.6, maxWidth: 720 }}>
               A VP-level thought experiment: what if this intake ran a thousand times bigger?
               The step change is already done, collection here is continuous, structured, and

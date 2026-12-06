@@ -219,7 +219,7 @@ export default function ToolingReportConsole({
           >
             <span className="lobby-tile-name">{c.name}</span>
             <span className="lobby-tile-desc">{c.desc}</span>
-            <span className="lobby-tile-stat" style={kind === c.kind ? { color: 'var(--accent)' } : undefined}>
+            <span className="lobby-tile-stat" style={kind === c.kind ? { color: 'var(--accent-text)' } : undefined}>
               {kind === c.kind ? 'Selected' : 'Select'}
             </span>
           </button>
@@ -360,7 +360,7 @@ export default function ToolingReportConsole({
             <div className="flex items-baseline gap-3 flex-wrap">
               <div style={{ flex: 1, minWidth: 240 }}>
                 <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--ink)' }}>{r.title}</span>
-                <div className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', marginTop: 4 }}>
+                <div className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums', marginTop: 4 }}>
                   {SHEET_KIND_LABEL[r.kind as keyof typeof SHEET_KIND_LABEL] ?? r.kind}
                   {r.subject ? ` · ${r.subject}` : ''}
                   {r.scope_from || r.scope_to ? ` · ${r.scope_from ?? 'start'} to ${r.scope_to ?? 'now'}` : ''}

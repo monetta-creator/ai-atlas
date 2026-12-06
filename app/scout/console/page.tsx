@@ -104,10 +104,10 @@ export default async function ScoutConsolePage() {
               {runs.map((r) => (
                 <div
                   key={r.id}
-                  className="flex items-center flex-wrap gap-3 text-xs rounded-[var(--radius)] border p-2.5"
-                  style={{ background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--dim)' }}
+                  className="eng-row flex items-center flex-wrap gap-3 text-xs p-2.5"
+                  style={{ color: 'var(--dim)' }}
                 >
-                  <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>{timeAgo(r.triggered_at)}</span>
+                  <span style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--faint-ink)' }}>{timeAgo(r.triggered_at)}</span>
                   <span style={{ color: r.status === 'failed' ? 'var(--heat-4-text)' : r.status === 'completed' ? 'var(--supports-text)' : 'var(--dim)' }}>
                     · {r.status} ({r.step})
                   </span>

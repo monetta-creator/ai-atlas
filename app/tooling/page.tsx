@@ -140,15 +140,14 @@ export default async function ToolingPage({
                   parked.map((p) => (
                     <div
                       key={p.id}
-                      className="flex items-baseline flex-wrap gap-2 text-sm rounded-[var(--radius)] border p-2.5"
-                      style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+                      className="eng-row flex items-baseline flex-wrap gap-2 text-sm p-2.5"
                     >
                       <ProductLogo name={p.name} domain={p.vendor_domain} url={p.url} size={20} />
                       <Link href={`/tooling/${p.slug}`} className="hover:underline" style={{ color: 'var(--ink)' }}>
                         {p.name}
                       </Link>
                       {p.one_liner && <span style={{ color: 'var(--dim)', flex: 1, minWidth: 200 }}>{p.one_liner}</span>}
-                      <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', marginLeft: 'auto' }}>
+                      <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums', marginLeft: 'auto' }}>
                         {categoryName.get(p.category) ?? p.category}
                       </span>
                     </div>
@@ -181,7 +180,7 @@ export default async function ToolingPage({
           <p className="text-sm" style={{ color: 'var(--faint-ink)' }}>
             {q ? `No products match “${q}”.` : 'No cataloged products in this selection yet.'}
             {' '}
-            <Link href="/tooling" style={{ color: 'var(--accent)' }}>Clear filters</Link>
+            <Link href="/tooling" style={{ color: 'var(--accent-text)' }}>Clear filters</Link>
           </p>
         ) : (
           [...orderedCategories.map((c) => c.slug), ...uncategorized].map((slug) => {

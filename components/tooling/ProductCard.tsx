@@ -22,12 +22,12 @@ export default function ProductCard({ product }: { product: ToolingProduct }) {
   return (
     <Link
       href={`/tooling/${product.slug}`}
-      className="rounded-[var(--radius)] border p-[var(--card-pad)] flex flex-col gap-2"
-      style={{ background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--ink)', textDecoration: 'none' }}
+      className="eng-card p-[var(--card-pad)] flex flex-col gap-2"
+      style={{ color: 'var(--ink)', textDecoration: 'none' }}
     >
       <span className="flex items-center gap-2 flex-wrap">
         <ProductLogo name={product.name} domain={product.vendor_domain} url={product.url} size={28} />
-        {product.pinned && <span role="img" aria-label="Pinned by an editor" style={{ color: 'var(--accent)' }}>★</span>}
+        {product.pinned && <span role="img" aria-label="Pinned by an editor" style={{ color: 'var(--accent-text)' }}>★</span>}
         <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 15.5 }}>{product.name}</span>
         {product.vendor && (
           <span className="text-xs" style={{ color: 'var(--faint-ink)' }}>{product.vendor}</span>

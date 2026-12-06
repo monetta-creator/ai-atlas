@@ -107,11 +107,11 @@ export default async function ResearchConsolePage() {
 
         <section id="engine" style={{ scrollMarginTop: 80 }}>
           <div className="section-label">Engine · today&apos;s run</div>
-          <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
+          <div className="eng-card p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
             {todayRun ? (
               <div className="text-xs" style={{ color: 'var(--dim)', display: 'grid', gap: 4 }}>
                 <span>
-                  <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>{todayRun.day}</span>
+                  <span style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--faint-ink)' }}>{todayRun.day}</span>
                   {' '}·{' '}
                   <span
                     style={{
@@ -145,7 +145,7 @@ export default async function ResearchConsolePage() {
 
         <section id="config" style={{ marginTop: 24, scrollMarginTop: 80 }}>
           <div className="section-label">Schedule &amp; config</div>
-          <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
+          <div className="eng-card p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
             <div className="flex items-center gap-3 flex-wrap">
               <ResearchEnabledToggle enabled={prefs.enabled} />
               <span className="text-xs" style={{ color: 'var(--dim)' }}>
@@ -210,7 +210,7 @@ export default async function ResearchConsolePage() {
                 warn: false,
               },
             ].map((t) => (
-              <div key={t.label} className="rounded-[var(--radius)] border p-3" style={panel}>
+              <div key={t.label} className="eng-card p-3" style={panel}>
                 <div className="text-xs" style={{ color: 'var(--faint-ink)' }}>{t.label}</div>
                 <div style={{ fontSize: 22, fontWeight: 600, color: t.warn ? 'var(--heat-4-text)' : 'var(--ink)', marginTop: 2 }}>
                   {t.value}
@@ -226,34 +226,34 @@ export default async function ResearchConsolePage() {
                 Model A/B · analyzing model · what the human did with the paper is the real signal
               </div>
               <div style={{ overflowX: 'auto' }}>
-                <table className="text-xs" style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <table className="eng-table">
                   <thead>
                     <tr style={{ textAlign: 'left', color: 'var(--faint-ink)' }}>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>model</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>analyzed</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>tracked</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>noted</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>dismissed</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>avg agent conf.</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>avg ms</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>$/paper</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>total $</th>
+                      <th>Model</th>
+                      <th style={{ textAlign: 'right' }}>Analyzed</th>
+                      <th style={{ textAlign: 'right' }}>Tracked</th>
+                      <th style={{ textAlign: 'right' }}>Noted</th>
+                      <th style={{ textAlign: 'right' }}>Dismissed</th>
+                      <th style={{ textAlign: 'right' }}>Avg agent conf.</th>
+                      <th style={{ textAlign: 'right' }}>Avg ms</th>
+                      <th style={{ textAlign: 'right' }}>$/paper</th>
+                      <th style={{ textAlign: 'right' }}>Total $</th>
                     </tr>
                   </thead>
                   <tbody>
                     {modelStats.map((m) => (
                       <tr key={m.model} style={{ color: 'var(--dim)' }}>
-                        <td style={{ padding: '4px 10px', fontFamily: 'var(--font-mono)', whiteSpace: 'nowrap', borderBottom: '1px solid var(--line)' }}>
+                        <td style={{ fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
                           {m.model}
                         </td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.analyzed}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.tracked}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.noted}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.dismissed}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.avgAgentConfidence === null ? '–' : m.avgAgentConfidence.toFixed(1)}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.avgWallMs ?? '–'}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.costPerPaper === null ? '–' : `$${m.costPerPaper.toFixed(4)}`}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>${m.costUsd.toFixed(2)}</td>
+                        <td style={{ textAlign: 'right' }}>{m.analyzed}</td>
+                        <td style={{ textAlign: 'right' }}>{m.tracked}</td>
+                        <td style={{ textAlign: 'right' }}>{m.noted}</td>
+                        <td style={{ textAlign: 'right' }}>{m.dismissed}</td>
+                        <td style={{ textAlign: 'right' }}>{m.avgAgentConfidence === null ? '–' : m.avgAgentConfidence.toFixed(1)}</td>
+                        <td style={{ textAlign: 'right' }}>{m.avgWallMs ?? '–'}</td>
+                        <td style={{ textAlign: 'right' }}>{m.costPerPaper === null ? '–' : `$${m.costPerPaper.toFixed(4)}`}</td>
+                        <td style={{ textAlign: 'right' }}>${m.costUsd.toFixed(2)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -270,7 +270,7 @@ export default async function ResearchConsolePage() {
               <div className="text-xs" style={{ color: 'var(--dim)', marginTop: 10, display: 'grid', gap: 3 }}>
                 {health.issues.map((iss, i) => (
                   <div key={i}>
-                    <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>{iss.day}</span>
+                    <span style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--faint-ink)' }}>{iss.day}</span>
                     {' '}{iss.note}
                   </div>
                 ))}
@@ -281,7 +281,7 @@ export default async function ResearchConsolePage() {
 
         <section id="exports" style={{ marginTop: 24, scrollMarginTop: 80 }}>
           <div className="section-label">Firewall export</div>
-          <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
+          <div className="eng-card p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
             <div className="flex items-center gap-3 flex-wrap">
               <a className="btn btn--primary" href={`/api/datasets/research-export?format=json&download=1`}>
                 Download JSON
@@ -329,7 +329,7 @@ export default async function ResearchConsolePage() {
 
         <section id="queue" style={{ marginTop: 8, scrollMarginTop: 80 }}>
           <div className="section-label">Review queue · {queueSize} paper{queueSize === 1 ? '' : 's'}</div>
-          <div className="rounded-[var(--radius)] border p-[var(--card-pad)] flex items-center gap-3 flex-wrap" style={panel}>
+          <div className="eng-card p-[var(--card-pad)] flex items-center gap-3 flex-wrap" style={panel}>
             <span className="text-sm" style={{ color: 'var(--dim)' }}>
               Agent: {agentSummary.tracked} track · {agentSummary.noted} note · {agentSummary.dismissed} dismiss
               {agentSummary.none > 0 ? ` · ${agentSummary.none} unread` : ''}
@@ -353,8 +353,8 @@ export default async function ResearchConsolePage() {
             </summary>
             <form
               action={createThreadFormAction}
-              className="rounded-[var(--radius)] border p-[var(--card-pad)] flex flex-col gap-3"
-              style={{ background: 'var(--surface)', borderColor: 'var(--line)', marginTop: 8, maxWidth: 560 }}
+              className="eng-card p-[var(--card-pad)] flex flex-col gap-3"
+              style={{ marginTop: 8, maxWidth: 560 }}
             >
               <div className="field">
                 <label htmlFor="thread-slug">Slug (kebab-case)</label>
@@ -392,10 +392,10 @@ export default async function ResearchConsolePage() {
               {runs.map((r) => (
                 <div
                   key={r.id}
-                  className="flex items-center flex-wrap gap-3 text-xs rounded-[var(--radius)] border p-2.5"
-                  style={{ background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--dim)' }}
+                  className="eng-row flex items-center flex-wrap gap-3 text-xs p-2.5"
+                  style={{ color: 'var(--dim)' }}
                 >
-                  <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>{timeAgo(r.triggered_at)}</span>
+                  <span style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--faint-ink)' }}>{timeAgo(r.triggered_at)}</span>
                   <span>· since {r.since_date}</span>
                   <span style={{ color: r.status === 'failed' ? 'var(--heat-4-text)' : r.status === 'completed' ? 'var(--supports-text)' : 'var(--dim)' }}>
                     · {r.status} ({r.step})

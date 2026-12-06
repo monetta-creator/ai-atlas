@@ -76,7 +76,7 @@ export default function ProductQuickRead({
             <ProductLogo name={row.name} domain={row.vendorDomain} url={row.url} size={40} />
             <div>
               <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 16 }}>
-                {row.pinned && <span role="img" aria-label="Pinned by an editor" style={{ color: 'var(--accent)', marginRight: 6 }}>★</span>}
+                {row.pinned && <span role="img" aria-label="Pinned by an editor" style={{ color: 'var(--accent-text)', marginRight: 6 }}>★</span>}
                 {row.name}
               </div>
               <div className="text-xs" style={{ color: 'var(--faint-ink)' }}>
@@ -90,8 +90,7 @@ export default function ProductQuickRead({
           <div>
             <div className="section-label" style={{ marginBottom: 8 }}>Facts</div>
             <div
-              className="flex flex-col gap-2 rounded-[var(--radius)] border p-3"
-              style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+              className="eng-card flex flex-col gap-2 p-3"
             >
               {fieldRow('Maturity', row.maturityLabel)}
               {fieldRow('Deployment', row.deployment.map((d) => DEPLOYMENT_LABEL[d] ?? d).join(', ') || null)}
@@ -130,7 +129,7 @@ export default function ProductQuickRead({
               <div className="flex flex-col gap-2">
                 {rowEvents.map((e) => (
                   <div key={e.id} className="text-sm" style={{ display: 'flex', gap: 8, alignItems: 'baseline' }}>
-                    <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', flexShrink: 0 }}>
+                    <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums', flexShrink: 0 }}>
                       {dateLabel(e.event_date)}
                     </span>
                     {e.url ? (
@@ -147,7 +146,7 @@ export default function ProductQuickRead({
           </div>
 
           <Link href={`/tooling/${row.slug}`} className="btn btn--primary btn--sm" style={{ alignSelf: 'flex-start' }}>
-            Open product page →
+            Open Product Page
           </Link>
         </div>
       </div>

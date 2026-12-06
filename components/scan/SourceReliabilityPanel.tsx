@@ -28,7 +28,7 @@ export default function SourceReliabilityPanel({
   const ratedTotal = stats.modelRated + stats.ruleRated;
 
   return (
-    <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
+    <div className="eng-card p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
       <div className="text-xs" style={{ color: 'var(--faint-ink)', marginBottom: 4 }}>
         Source reliability · last {days} days
       </div>
@@ -43,14 +43,14 @@ export default function SourceReliabilityPanel({
         }}
       >
         {([1, 2, 3, 4] as const).map((t) => (
-          <div key={t} className="rounded-[var(--radius)] border p-3" style={panel}>
+          <div key={t} className="eng-card p-3" style={panel}>
             <div className="text-xs" style={{ color: 'var(--faint-ink)' }}>{TIER_LABEL[t]}</div>
             <div style={{ fontSize: 20, fontWeight: 600, color: 'var(--ink)', marginTop: 2 }}>
               {(tierCounts.get(t) ?? 0).toLocaleString()}
             </div>
           </div>
         ))}
-        <div className="rounded-[var(--radius)] border p-3" style={panel}>
+        <div className="eng-card p-3" style={panel}>
           <div className="text-xs" style={{ color: 'var(--faint-ink)' }}>Unrated</div>
           <div style={{ fontSize: 20, fontWeight: 600, color: 'var(--ink)', marginTop: 2 }}>
             {unrated.toLocaleString()}
@@ -76,26 +76,26 @@ export default function SourceReliabilityPanel({
             Recently model-rated domains · {recent.length}
           </summary>
           <div style={{ marginTop: 10, overflowX: 'auto' }}>
-            <table className="text-xs" style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <table className="eng-table">
               <thead>
                 <tr style={{ textAlign: 'left', color: 'var(--faint-ink)' }}>
-                  <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>domain</th>
-                  <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>tier</th>
-                  <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>kind</th>
-                  <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>reason</th>
-                  <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>date</th>
+                  <th>Domain</th>
+                  <th>Tier</th>
+                  <th>Kind</th>
+                  <th>Reason</th>
+                  <th>Date</th>
                 </tr>
               </thead>
               <tbody>
                 {recent.map((r) => (
                   <tr key={r.domain} style={{ color: 'var(--dim)' }}>
-                    <td style={{ padding: '4px 10px', fontFamily: 'var(--font-mono)', whiteSpace: 'nowrap', borderBottom: '1px solid var(--line)' }}>
+                    <td style={{ fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
                       {r.domain}
                     </td>
-                    <td style={{ padding: '4px 10px', borderBottom: '1px solid var(--line)' }}>{r.tier}</td>
-                    <td style={{ padding: '4px 10px', borderBottom: '1px solid var(--line)' }}>{r.kind}</td>
-                    <td style={{ padding: '4px 10px', borderBottom: '1px solid var(--line)' }}>{r.reason ?? '–'}</td>
-                    <td style={{ padding: '4px 10px', fontFamily: 'var(--font-mono)', borderBottom: '1px solid var(--line)' }}>
+                    <td>{r.tier}</td>
+                    <td>{r.kind}</td>
+                    <td>{r.reason ?? '–'}</td>
+                    <td style={{ fontVariantNumeric: 'tabular-nums' }}>
                       {r.created_at}
                     </td>
                   </tr>

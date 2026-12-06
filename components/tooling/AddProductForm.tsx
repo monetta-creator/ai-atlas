@@ -9,8 +9,8 @@ export default function AddProductForm({ categories }: { categories: { slug: str
   return (
     <form
       action={addProductAction}
-      className="rounded-[var(--radius)] border p-[var(--card-pad)] flex flex-col gap-3"
-      style={{ background: 'var(--surface)', borderColor: 'var(--line)', maxWidth: 560 }}
+      className="eng-card p-[var(--card-pad)] flex flex-col gap-3"
+      style={{ maxWidth: 560 }}
     >
       <div className="field">
         <label htmlFor="ap-name">Product name</label>

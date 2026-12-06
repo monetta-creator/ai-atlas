@@ -127,7 +127,7 @@ export default async function ScanPage() {
 
         <section id="json" style={{ scrollMarginTop: 80 }}>
           <div className="section-label">The daily JSON</div>
-          <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
+          <div className="eng-card p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
             <div className="flex items-center gap-3 flex-wrap">
               <a className="btn btn--primary" href={`/api/datasets/${DATASET_SLUG}?format=json&download=1`}>
                 Download JSON{latestDay ? ` · ${latestDay}` : ''}
@@ -151,7 +151,7 @@ export default async function ScanPage() {
         {signalsDef && (
           <section id="signals" style={{ marginTop: 24, scrollMarginTop: 80 }}>
             <div className="section-label">Firewall export · published signals</div>
-            <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
+            <div className="eng-card p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
               <div className="flex items-center gap-3 flex-wrap">
                 <a className="btn btn--primary" href={`/api/datasets/signals-export?format=json&download=1`}>
                   Download JSON · {signalCount} signal{signalCount === 1 ? '' : 's'}
@@ -177,7 +177,7 @@ export default async function ScanPage() {
 
         <section id="config" style={{ marginTop: 24, scrollMarginTop: 80 }}>
           <div className="section-label">Schedule &amp; config</div>
-          <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
+          <div className="eng-card p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
             <div className="flex items-center gap-3 flex-wrap">
               <ScanEnabledToggle enabled={prefs.enabled} />
               <span className="text-xs" style={{ color: 'var(--dim)' }}>
@@ -243,7 +243,7 @@ export default async function ScanPage() {
             {topics.map((t) => (
               <details
                 key={t.slug}
-                className="rounded-[var(--radius)] border"
+                className="eng-card"
                 style={{ ...panel, opacity: t.active ? 1 : 0.55 }}
               >
                 <summary
@@ -263,12 +263,12 @@ export default async function ScanPage() {
                 <div className="text-xs p-2.5 pt-0" style={{ color: 'var(--faint-ink)' }}>
                   {t.description && <p style={{ marginBottom: 6 }}>{t.description}</p>}
                   {t.search_queries.length > 0 && (
-                    <div style={{ fontFamily: 'var(--font-mono)', display: 'grid', gap: 2 }}>
+                    <div style={{ fontVariantNumeric: 'tabular-nums', display: 'grid', gap: 2 }}>
                       {t.search_queries.map((q) => <span key={q}>search: {q}</span>)}
                     </div>
                   )}
                   {t.feed_urls.length > 0 && (
-                    <div style={{ fontFamily: 'var(--font-mono)', display: 'grid', gap: 2, marginTop: 4 }}>
+                    <div style={{ fontVariantNumeric: 'tabular-nums', display: 'grid', gap: 2, marginTop: 4 }}>
                       {t.feed_urls.map((u) => <span key={u}>feed: {u}</span>)}
                     </div>
                   )}
@@ -287,24 +287,24 @@ export default async function ScanPage() {
               status semantics, taxonomy codes, and an example row) as one markdown handoff for
               the importer-side assistant.
             </p>
-            <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
+            <div className="eng-card p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
               <CopyHandoff text={handoff} />
             </div>
             <div style={{ marginTop: 14, overflowX: 'auto' }}>
-              <table className="text-xs" style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <table className="eng-table">
                 <thead>
                   <tr style={{ textAlign: 'left', color: 'var(--faint-ink)' }}>
-                    <th style={{ padding: '6px 10px', borderBottom: '1px solid var(--line)' }}>key</th>
-                    <th style={{ padding: '6px 10px', borderBottom: '1px solid var(--line)' }}>type</th>
-                    <th style={{ padding: '6px 10px', borderBottom: '1px solid var(--line)' }}>definition</th>
+                    <th style={{ padding: '6px 10px' }}>Key</th>
+                    <th style={{ padding: '6px 10px' }}>Type</th>
+                    <th style={{ padding: '6px 10px' }}>Definition</th>
                   </tr>
                 </thead>
                 <tbody>
                   {def.columns.map((c) => (
                     <tr key={c.key} style={{ color: 'var(--dim)' }}>
-                      <td style={{ padding: '5px 10px', fontFamily: 'var(--font-mono)', whiteSpace: 'nowrap', borderBottom: '1px solid var(--line)' }}>{c.key}</td>
-                      <td style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>{c.type}</td>
-                      <td style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>{c.def}</td>
+                      <td style={{ fontFamily: 'var(--font-mono)', whiteSpace: 'nowrap' }}>{c.key}</td>
+                      <td>{c.type}</td>
+                      <td>{c.def}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -321,7 +321,7 @@ export default async function ScanPage() {
         <section id="history" style={{ marginTop: 24, scrollMarginTop: 80 }}>
           <div className="section-label">History &amp; health</div>
 
-          <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
+          <div className="eng-card p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
             <ScanCalendar days={calDays} />
           </div>
 
@@ -369,7 +369,7 @@ export default async function ScanPage() {
                 warn: false,
               },
             ].map((t) => (
-              <div key={t.label} className="rounded-[var(--radius)] border p-3" style={panel}>
+              <div key={t.label} className="eng-card p-3" style={panel}>
                 <div className="text-xs" style={{ color: 'var(--faint-ink)' }}>{t.label}</div>
                 <div style={{ fontSize: 22, fontWeight: 600, color: t.warn ? 'var(--heat-4-text)' : 'var(--ink)', marginTop: 2 }}>
                   {t.value}
@@ -387,42 +387,39 @@ export default async function ScanPage() {
                 Model A/B · last {health.days} days · quality is yours to judge from the summaries; these are the measurable halves
               </div>
               <div style={{ overflowX: 'auto' }}>
-                <table className="text-xs" style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <table className="eng-table">
                   <thead>
                     <tr style={{ textAlign: 'left', color: 'var(--faint-ink)' }}>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>model</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>items</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>errors</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>avg relevance</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>avg tags</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>summary chars</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>avg ms</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>$/item</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>total $</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>avg vote</th>
-                      <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>bias vs median</th>
+                      <th>Model</th>
+                      <th style={{ textAlign: 'right' }}>Items</th>
+                      <th style={{ textAlign: 'right' }}>Errors</th>
+                      <th style={{ textAlign: 'right' }}>Avg relevance</th>
+                      <th style={{ textAlign: 'right' }}>Avg tags</th>
+                      <th style={{ textAlign: 'right' }}>Summary chars</th>
+                      <th style={{ textAlign: 'right' }}>Avg ms</th>
+                      <th style={{ textAlign: 'right' }}>$/item</th>
+                      <th style={{ textAlign: 'right' }}>Total $</th>
+                      <th style={{ textAlign: 'right' }}>Avg vote</th>
+                      <th style={{ textAlign: 'right' }}>Bias vs median</th>
                     </tr>
                   </thead>
                   <tbody>
                     {modelStats.map((m) => (
                       <tr key={m.model} style={{ color: 'var(--dim)' }}>
-                        <td style={{ padding: '4px 10px', fontFamily: 'var(--font-mono)', whiteSpace: 'nowrap', borderBottom: '1px solid var(--line)' }}>
+                        <td style={{ fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
                           {modelLabel.get(m.model) ?? m.model}
                         </td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.items}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)', color: m.errors > 0 ? 'var(--heat-4-text)' : undefined }}>{m.errors}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.avgRelevance === null ? '–' : m.avgRelevance.toFixed(2)}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.avgTags === null ? '–' : m.avgTags.toFixed(1)}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.avgSummaryChars === null ? '–' : m.avgSummaryChars}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.avgWallMs ?? '–'}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.costPerItem === null ? '–' : `$${m.costPerItem.toFixed(4)}`}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>${m.costUsd.toFixed(2)}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.avgVote === null ? '–' : m.avgVote.toFixed(2)}</td>
+                        <td style={{ textAlign: 'right' }}>{m.items}</td>
+                        <td style={{ textAlign: 'right', color: m.errors > 0 ? 'var(--heat-4-text)' : undefined }}>{m.errors}</td>
+                        <td style={{ textAlign: 'right' }}>{m.avgRelevance === null ? '–' : m.avgRelevance.toFixed(2)}</td>
+                        <td style={{ textAlign: 'right' }}>{m.avgTags === null ? '–' : m.avgTags.toFixed(1)}</td>
+                        <td style={{ textAlign: 'right' }}>{m.avgSummaryChars === null ? '–' : m.avgSummaryChars}</td>
+                        <td style={{ textAlign: 'right' }}>{m.avgWallMs ?? '–'}</td>
+                        <td style={{ textAlign: 'right' }}>{m.costPerItem === null ? '–' : `$${m.costPerItem.toFixed(4)}`}</td>
+                        <td style={{ textAlign: 'right' }}>${m.costUsd.toFixed(2)}</td>
+                        <td style={{ textAlign: 'right' }}>{m.avgVote === null ? '–' : m.avgVote.toFixed(2)}</td>
                         <td
-                          style={{
-                            padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)',
-                            color: m.avgBias !== null && Math.abs(m.avgBias) >= 0.1 ? 'var(--heat-4-text)' : undefined,
-                          }}
+                          style={{ textAlign: 'right', color: m.avgBias !== null && Math.abs(m.avgBias) >= 0.1 ? 'var(--heat-4-text)' : undefined }}
                         >
                           {m.avgBias === null ? '–' : `${m.avgBias > 0 ? '+' : ''}${m.avgBias.toFixed(2)}`}
                         </td>
@@ -446,7 +443,7 @@ export default async function ScanPage() {
                 gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
               }}
             >
-              <div className="rounded-[var(--radius)] border p-3" style={panel}>
+              <div className="eng-card p-3" style={panel}>
                 <div className="text-xs" style={{ color: 'var(--faint-ink)' }}>Votes coverage</div>
                 <div style={{ fontSize: 22, fontWeight: 600, color: 'var(--ink)', marginTop: 2 }}>
                   {pct(ensemble.fullyVoted, ensemble.enriched)}
@@ -455,7 +452,7 @@ export default async function ScanPage() {
                   {ensemble.fullyVoted} of {ensemble.enriched} fully voted
                 </div>
               </div>
-              <div className="rounded-[var(--radius)] border p-3" style={panel}>
+              <div className="eng-card p-3" style={panel}>
                 <div className="text-xs" style={{ color: 'var(--faint-ink)' }}>Avg spread</div>
                 <div style={{ fontSize: 22, fontWeight: 600, color: 'var(--ink)', marginTop: 2 }}>
                   {ensemble.avgSpread === null ? '–' : ensemble.avgSpread.toFixed(2)}
@@ -464,7 +461,7 @@ export default async function ScanPage() {
                   max vote minus min vote
                 </div>
               </div>
-              <div className="rounded-[var(--radius)] border p-3" style={panel}>
+              <div className="eng-card p-3" style={panel}>
                 <div className="text-xs" style={{ color: 'var(--faint-ink)' }}>Panel size</div>
                 <div style={{ fontSize: 22, fontWeight: 600, color: 'var(--ink)', marginTop: 2 }}>
                   {panelSize}
@@ -479,7 +476,7 @@ export default async function ScanPage() {
               <div className="text-xs" style={{ color: 'var(--dim)', marginTop: 12, display: 'grid', gap: 4 }}>
                 {ensemble.perModel.map((m) => (
                   <div key={m.model} className="flex items-center gap-3 flex-wrap">
-                    <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)', minWidth: 160 }}>
+                    <span style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--faint-ink)', minWidth: 160 }}>
                       {modelLabel.get(m.model) ?? m.model}
                     </span>
                     <span>{m.votes} vote{m.votes === 1 ? '' : 's'}</span>
@@ -498,26 +495,26 @@ export default async function ScanPage() {
                   Most disagreed items · {ensemble.topDisagreements.length}
                 </summary>
                 <div style={{ marginTop: 10, overflowX: 'auto' }}>
-                  <table className="text-xs" style={{ width: '100%', borderCollapse: 'collapse' }}>
+                  <table className="eng-table">
                     <thead>
                       <tr style={{ textAlign: 'left', color: 'var(--faint-ink)' }}>
-                        <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>headline</th>
-                        <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>domain</th>
-                        <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>votes</th>
-                        <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>spread</th>
+                        <th>Headline</th>
+                        <th>Domain</th>
+                        <th>Votes</th>
+                        <th style={{ textAlign: 'right' }}>Spread</th>
                       </tr>
                     </thead>
                     <tbody>
                       {ensemble.topDisagreements.map((d) => (
                         <tr key={d.id} style={{ color: 'var(--dim)' }}>
-                          <td style={{ padding: '4px 10px', borderBottom: '1px solid var(--line)' }}><a href={d.url} target="_blank" rel="noreferrer">{d.headline ?? d.url}</a></td>
-                          <td style={{ padding: '4px 10px', borderBottom: '1px solid var(--line)', color: 'var(--faint-ink)' }}>{d.source_domain ?? '–'}</td>
-                          <td style={{ padding: '4px 10px', borderBottom: '1px solid var(--line)', fontFamily: 'var(--font-mono)' }}>
+                          <td><a href={d.url} target="_blank" rel="noreferrer">{d.headline ?? d.url}</a></td>
+                          <td style={{ color: 'var(--faint-ink)' }}>{d.source_domain ?? '–'}</td>
+                          <td style={{ fontVariantNumeric: 'tabular-nums' }}>
                             {Object.entries(d.votes)
                               .map(([model, vote]) => `${modelLabel.get(model) ?? model}: ${vote.toFixed(2)}`)
                               .join(' · ')}
                           </td>
-                          <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)', color: 'var(--heat-4-text)' }}>
+                          <td style={{ textAlign: 'right', color: 'var(--heat-4-text)' }}>
                             {d.spread.toFixed(2)}
                           </td>
                         </tr>
@@ -538,14 +535,14 @@ export default async function ScanPage() {
               })()}
             </summary>
             <div style={{ marginTop: 10, overflowX: 'auto' }}>
-              <table className="text-xs" style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <table className="eng-table">
                 <thead>
                   <tr style={{ textAlign: 'left', color: 'var(--faint-ink)' }}>
-                    <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>code</th>
-                    <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>topic</th>
-                    <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>mode</th>
-                    <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>items</th>
-                    <th style={{ padding: '5px 10px', borderBottom: '1px solid var(--line)' }}>last item</th>
+                    <th>Code</th>
+                    <th>Topic</th>
+                    <th>Mode</th>
+                    <th style={{ textAlign: 'right' }}>Items</th>
+                    <th>Last item</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -553,19 +550,19 @@ export default async function ScanPage() {
                     const dry = t.searchable && t.items === 0;
                     return (
                       <tr key={t.slug} style={{ color: 'var(--dim)', opacity: t.active ? 1 : 0.5 }}>
-                        <td style={{ padding: '4px 10px', fontFamily: 'var(--font-mono)', borderBottom: '1px solid var(--line)' }}>{t.taxonomy_code}</td>
-                        <td style={{ padding: '4px 10px', borderBottom: '1px solid var(--line)' }}>{t.name}</td>
-                        <td style={{ padding: '4px 10px', borderBottom: '1px solid var(--line)' }}>
+                        <td style={{ fontFamily: 'var(--font-mono)' }}>{t.taxonomy_code}</td>
+                        <td>{t.name}</td>
+                        <td>
                           {!t.active ? 'inactive'
                             : t.searchable && t.hasFeeds ? 'searched + feeds'
                             : t.searchable ? 'searched'
                             : t.hasFeeds ? 'feeds only'
                             : 'dormant (tag only)'}
                         </td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)', color: dry ? 'var(--heat-4-text)' : undefined }}>
+                        <td style={{ textAlign: 'right', color: dry ? 'var(--heat-4-text)' : undefined }}>
                           {t.items}{dry ? ' · dry' : ''}
                         </td>
-                        <td style={{ padding: '4px 10px', fontFamily: 'var(--font-mono)', borderBottom: '1px solid var(--line)' }}>{t.lastItem ?? '–'}</td>
+                        <td style={{ fontVariantNumeric: 'tabular-nums' }}>{t.lastItem ?? '–'}</td>
                       </tr>
                     );
                   })}
@@ -582,7 +579,7 @@ export default async function ScanPage() {
               <div className="text-xs" style={{ color: 'var(--dim)', marginTop: 10, display: 'grid', gap: 3 }}>
                 {health.issues.map((iss, i) => (
                   <div key={i}>
-                    <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>{iss.day}</span>
+                    <span style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--faint-ink)' }}>{iss.day}</span>
                     {' '}{iss.note}
                   </div>
                 ))}
@@ -595,10 +592,10 @@ export default async function ScanPage() {
               {runs.slice(0, 14).map((r) => (
                 <div
                   key={r.id}
-                  className="flex items-center flex-wrap gap-3 text-xs rounded-[var(--radius)] border p-2.5"
+                  className="eng-row flex items-center flex-wrap gap-3 text-xs p-2.5"
                   style={{ ...panel, color: 'var(--dim)' }}
                 >
-                  <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>{r.day}</span>
+                  <span style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--faint-ink)' }}>{r.day}</span>
                   <span
                     style={{
                       color:

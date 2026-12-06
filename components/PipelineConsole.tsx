@@ -361,8 +361,7 @@ export default function PipelineConsole({
 
   return (
     <div
-      className="rounded-[var(--radius)] border p-[var(--card-pad)]"
-      style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+      className="eng-card p-[var(--card-pad)]"
     >
       <div className="flex items-end gap-4 flex-wrap" style={{ marginBottom: 16 }}>
         <div className="field" style={{ minWidth: 160 }}>

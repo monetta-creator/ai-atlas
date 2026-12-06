@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Icon } from '@/components/ui';
 import { isAdmin } from '@/lib/auth';
 import {
   getResearchThreads, getWatchlist, getNotedPapers,
@@ -65,8 +66,7 @@ export default async function ResearchPage() {
           <section id="roundup" style={{ scrollMarginTop: 80, marginBottom: 26 }}>
             <div className="section-label">This week · the roundup</div>
             <div
-              className="rounded-[var(--radius)] border p-[var(--card-pad)]"
-              style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+              className="eng-card p-[var(--card-pad)]"
             >
               <div className="flex items-baseline gap-2 flex-wrap">
                 <Link
@@ -76,7 +76,7 @@ export default async function ResearchPage() {
                 >
                   {latestRoundup.title}
                 </Link>
-                <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', marginLeft: 'auto' }}>
+                <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums', marginLeft: 'auto' }}>
                   {latestRoundup.scope_from ?? ''}{latestRoundup.scope_from && latestRoundup.scope_to ? ' to ' : ''}{latestRoundup.scope_to ?? ''}
                 </span>
               </div>
@@ -86,13 +86,13 @@ export default async function ResearchPage() {
                 </p>
               )}
               <p style={{ marginTop: 10 }} className="flex items-center gap-2">
-                <Link href={`/reports/sheet/${latestRoundup.id}`} className="btn btn--ghost btn--sm">Read the roundup →</Link>
+                <Link href={`/reports/sheet/${latestRoundup.id}`} className="btn btn--sm">Read the Roundup</Link>
                 <a href={`/reports/sheet/${latestRoundup.id}/pdf`} className="btn btn--quiet btn--sm">PDF</a>
               </p>
             </div>
             {pastRoundups.length > 0 && (
               <div style={{ marginTop: 10 }}>
-                <div className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', marginBottom: 4 }}>
+                <div className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums', marginBottom: 4 }}>
                   Past roundups
                 </div>
                 <div className="flex flex-col gap-1">
@@ -104,7 +104,7 @@ export default async function ResearchPage() {
                       style={{ color: 'var(--dim)' }}
                     >
                       <span style={{ flex: 1 }}>{r.title}</span>
-                      <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>
+                      <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>
                         {r.scope_to ?? ''}
                       </span>
                     </Link>
@@ -122,16 +122,14 @@ export default async function ResearchPage() {
               {freshRevisions.map((r) => (
                 <div
                   key={r.id}
-                  className="rounded-[var(--radius)] border p-2.5 text-sm"
-                  style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+                  className="eng-card p-2.5 text-sm"
                 >
                   <div className="flex items-center flex-wrap gap-2">
-                    <span style={{ color: 'var(--accent)' }} aria-hidden="true">◆</span>
                     <Link href={`/research/threads/${r.thread_slug}`} className="hover:underline" style={{ color: 'var(--ink)' }}>
                       {r.thread_title}
                     </Link>
                     <span className="text-xs" style={{ color: 'var(--faint-ink)' }}>synthesis updated</span>
-                    <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', marginLeft: 'auto' }}>
+                    <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums', marginLeft: 'auto' }}>
                       {timeAgo(r.created_at)}
                     </span>
                   </div>
@@ -143,8 +141,7 @@ export default async function ResearchPage() {
               {freshPapers.map((p) => (
                 <div
                   key={p.id}
-                  className="rounded-[var(--radius)] border p-2.5 text-sm"
-                  style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+                  className="eng-card p-2.5 text-sm"
                 >
                   <div className="flex items-center flex-wrap gap-2">
                     <span style={{ color: 'var(--heat-2-text)' }} aria-hidden="true">★</span>
@@ -175,20 +172,20 @@ export default async function ResearchPage() {
                 <Link
                   key={t.slug}
                   href={`/research/threads/${t.slug}`}
-                  className="rounded-[var(--radius)] border p-[var(--card-pad)] flex flex-col gap-2"
-                  style={{ background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--ink)', textDecoration: 'none' }}
+                  className="eng-card p-[var(--card-pad)] flex flex-col gap-2"
+                  style={{ color: 'var(--ink)', textDecoration: 'none' }}
                 >
                   <span className="flex items-baseline gap-2">
                     <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 15.5 }}>{t.title}</span>
                     {t.status !== 'open' && (
-                      <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>{t.status}</span>
+                      <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>{t.status}</span>
                     )}
                   </span>
                   <span className="text-xs" style={{ color: 'var(--faint-ink)' }}>{t.question}</span>
                   <span className="text-sm" style={{ color: 'var(--dim)', flex: 1 }}>
                     {t.synthesis ? excerpt(t.synthesis) : 'No synthesis yet: the thread is gathering papers.'}
                   </span>
-                  <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>
+                  <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>
                     {t.paper_count ?? 0} paper{(t.paper_count ?? 0) === 1 ? '' : 's'}
                     {t.synthesis ? ` · updated ${timeAgo(t.updated_at)}` : ''}
                   </span>
@@ -205,11 +202,10 @@ export default async function ResearchPage() {
               {touchRollup.map((t) => (
                 <div
                   key={t.code}
-                  className="flex items-baseline flex-wrap gap-2 text-sm rounded-[var(--radius)] border p-2.5"
-                  style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+                  className="eng-row flex items-baseline flex-wrap gap-2 text-sm p-2.5"
                 >
                   {t.href ? (
-                    <Link href={t.href} className="hover:underline" style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)' }}>
+                    <Link href={t.href} className="hover:underline" style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent-text)' }}>
                       [{t.code}]
                     </Link>
                   ) : (
@@ -218,7 +214,7 @@ export default async function ResearchPage() {
                   <span style={{ color: 'var(--dim)', flex: 1, minWidth: 240 }}>
                     {t.statement ?? 'no longer on the map'}
                   </span>
-                  <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>
+                  <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>
                     {t.paper_count} paper{t.paper_count === 1 ? '' : 's'}
                   </span>
                 </div>
@@ -240,8 +236,7 @@ export default async function ResearchPage() {
                 return (
                   <div
                     key={p.id}
-                    className="rounded-[var(--radius)] border p-2.5 text-sm"
-                    style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+                    className="eng-card p-2.5 text-sm"
                   >
                     <div className="flex items-center flex-wrap gap-2">
                       <span style={{ color: 'var(--heat-2-text)' }} aria-hidden="true">★</span>
@@ -249,14 +244,14 @@ export default async function ResearchPage() {
                         {p.title}
                       </Link>
                       <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-xs hover:underline" style={{ color: 'var(--faint-ink)' }}>
-                        ↗
+                        <Icon name="open" size={12} />
                       </a>
                       {p.signal_id && (
                         <Link href={`/signals/${p.signal_id}`} className="text-xs hover:underline" style={{ color: 'var(--supports-text)' }}>
-                          signal →
+                          Signal
                         </Link>
                       )}
-                      <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', marginLeft: 'auto' }}>
+                      <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums', marginLeft: 'auto' }}>
                         {p.author_hindex != null ? `h-max ${p.author_hindex} · ` : ''}
                         {p.citation_count != null ? `${p.citation_count}× · ` : ''}
                         {p.arxiv_id ?? 'manual'}{p.published_at ? ` · ${p.published_at}` : ''}
@@ -281,8 +276,7 @@ export default async function ResearchPage() {
               {noted.map((p) => (
                 <div
                   key={p.id}
-                  className="flex items-center flex-wrap gap-2 text-sm rounded-[var(--radius)] border p-2.5"
-                  style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+                  className="eng-row flex items-center flex-wrap gap-2 text-sm p-2.5"
                 >
                   <Link href={`/research/${p.id}`} className="hover:underline" style={{ color: 'var(--dim)' }}>
                     {p.title}

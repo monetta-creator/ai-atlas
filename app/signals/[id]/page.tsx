@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { isAdmin, isPreview } from '@/lib/auth';
 import { getSignal, getSource, getRelatedSignals } from '@/lib/data';
 import { getAskClientData } from '@/lib/ask/retrieve';
-import { dateLabel, DOMAIN_LABEL, confidenceText, directionLabel, directionColor } from '@/lib/format';
+import { dateLabel, DOMAIN_LABEL, confidenceText } from '@/lib/format';
 import { publishSignalAction, deleteSignalAction, archiveSignalAction, unarchiveSignalAction } from '@/lib/actions';
 import PageTop from '@/components/PageTop';
 import { LensBadges, SignificanceTag, EvidenceTypeTag } from '@/components/SignalBadges';
@@ -13,6 +13,7 @@ import GenerateSignalAnalysisButton from '@/components/GenerateSignalAnalysisBut
 import GenerateDossierButton from '@/components/GenerateDossierButton';
 import DossierView from '@/components/DossierView';
 import AskAtlas from '@/components/AskAtlas';
+import { Badge, Dir, DocSection, Icon } from '@/components/ui';
 
 export const dynamic = 'force-dynamic';
 // The page hosts AI server actions (Generate analysis, Generate dossier).
@@ -43,208 +44,158 @@ export default async function SignalDetailPage({ params }: { params: Promise<{ i
   const dossier = srcData?.source.dossier ?? null;
 
   const date = dateLabel(signal.published_at);
+  const site = (() => { try { return signal.source_url ? new URL(signal.source_url).hostname.replace(/^www\./, '') : null; } catch { return null; } })();
+  const back = `/signals/${signal.id}`;
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 820, paddingBottom: 100 }}>
+      <section className="wrap">
         <PageTop
           pathname={`/signals/${signal.id}`}
           label={signal.title.length > 60 ? `${signal.title.slice(0, 60)}…` : signal.title}
           viewer={{ admin: personal, portal: personal }}
           infoKey="/signals/[id]"
-          compact
-          title={
-            <div>
-              <div className="signal-top" style={{ marginBottom: 12 }}>
-                <LensBadges lenses={signal.lenses} />
-                <SignificanceTag significance={signal.significance} />
-                <EvidenceTypeTag evidenceType={signal.evidence_type} />
-                {personal && !signal.is_published && (
-                  <span className="badge badge--dashed" style={{ fontSize: 11, padding: '3px 9px' }}>
-                    {signal.archived_at ? 'Archived' : 'Draft'}
-                  </span>
-                )}
-                {personal && signal.origin === 'pipeline' && (
-                  <span className="badge badge--accent" style={{ fontSize: 11, padding: '3px 9px' }}>pipeline</span>
-                )}
-                {personal && signal.origin === 'manual' && (
-                  <span className="badge" style={{ fontSize: 11, padding: '3px 9px' }}>manual</span>
-                )}
-                {personal && signal.drafted_by && (
-                  <span
-                    className="badge"
-                    style={{ fontSize: 11, padding: '3px 9px', fontFamily: 'var(--font-mono)' }}
-                    title="Model that drafted this signal (the analysis A/B stamp)"
-                  >
-                    {signal.drafted_by}
-                  </span>
-                )}
-              </div>
-              <h1>{signal.title}</h1>
-            </div>
-          }
-        >
-          {date}
-          {signal.source_title && (
-            <>
-              {' · '}
-              {signal.source_url ? (
-                <a href={signal.source_url} target="_blank" rel="noopener noreferrer">
-                  {signal.source_title}
-                </a>
-              ) : (
-                signal.source_title
+          title={null}
+        />
+
+        <article className="document sig-doc">
+          <header className="document__head">
+            <div className="signal-top">
+              <SignificanceTag significance={signal.significance} />
+              <LensBadges lenses={signal.lenses} />
+              <EvidenceTypeTag evidenceType={signal.evidence_type} />
+              {personal && !signal.is_published && (
+                <Badge tone="warning">{signal.archived_at ? 'Archived' : 'Draft'}</Badge>
               )}
-            </>
-          )}
-        </PageTop>
-
-        {signal.summary && (
-          <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--ink)', margin: '0 0 12px' }}>
-            {signal.summary}
-          </p>
-        )}
-
-        {/* Admin analyst tools, sat at the top right under the summary: generate the cached
-            analysis, profile the source, and ask the signal. */}
-        {personal && (
-          <section style={{ marginTop: 18, paddingTop: 16, borderTop: '1px solid var(--line)' }}>
-            <div className="section-label">Analyst tools</div>
-
-            <div className="flex items-center flex-wrap gap-3" style={{ marginTop: 12 }}>
-              <GenerateSignalAnalysisButton
-                signalId={signal.id}
-                hasAnalysis={Boolean(signal.brief || signal.counterpoint)}
-              />
-              {signal.source_id && (
-                <GenerateDossierButton
-                  sourceId={signal.source_id}
-                  hasDossier={Boolean(dossier)}
-                  redirectTo={`/signals/${signal.id}`}
-                />
+              {personal && signal.origin === 'pipeline' && <Badge tone="accent">Pipeline</Badge>}
+              {personal && signal.origin === 'manual' && <Badge>Manual</Badge>}
+              {personal && signal.drafted_by && (
+                <Badge title="Model that drafted this signal (the analysis A/B stamp)"><span className="mono">{signal.drafted_by}</span></Badge>
               )}
             </div>
-
-            {validIds && (
-              <div style={{ marginTop: 22 }}>
-                <div className="section-label">Ask this signal</div>
-                <p style={{ color: 'var(--faint-ink)', fontSize: 13, margin: '6px 0 0' }}>
-                  Answers are grounded only in this signal, its source, and the claims it touches.
-                </p>
-                <AskAtlas
-                  validIds={validIds}
-                  endpoint={`/api/signals/${signal.id}/ask`}
-                  placeholder="Ask about this development, for example: what is the strongest evidence here, and what is left unresolved?"
-                />
-              </div>
-            )}
-
-            {dossier && (
-              <div style={{ marginTop: 22 }}>
-                <div className="section-label">Source dossier</div>
-                <DossierView dossier={dossier} />
-              </div>
-            )}
-          </section>
-        )}
-
-        {/* Cached AI deep-dive: expands the one-paragraph summary. Public (admin generates). */}
-        {signal.brief && <SignalBriefSection brief={signal.brief} />}
-
-        {/* The other read: the opposing interpretation + what would deflate it. Public. */}
-        {signal.counterpoint && <SignalCounterpointSection counterpoint={signal.counterpoint} />}
-
-        {/* Claims and bridge-claims this signal links to. */}
-        <section style={{ marginTop: 30 }}>
-          <div className="section-label">On the Argument Map</div>
-          {touches.length === 0 ? (
-            <p style={{ color: 'var(--faint-ink)', fontSize: 14 }}>
-              Not yet linked to any claim or bridge-claim.
-            </p>
-          ) : (
-            <div className="flex flex-col gap-2.5">
-              {touches.map((t) => {
-                // A code that no longer resolves (admin-only) — flag it, don't link it.
-                if (t.unresolved) {
-                  return (
-                    <div key={t.code} className="touch-detail" style={{ opacity: 0.7 }}>
-                      <div className="td-head">
-                        <span>{t.code}</span>
-                        <span style={{ color: 'var(--heat-4-text)' }}>· unresolved code</span>
-                      </div>
-                      <div className="td-stmt">{t.statement}</div>
-                    </div>
-                  );
-                }
-                return (
-                  <Link key={t.code} href={t.href} className="touch-detail">
-                    <div className="td-head">
-                      <span>{t.code}</span>
-                      <span>· {t.type === 'bridge_claim' ? 'bridge-claim' : 'claim'}</span>
-                      {/* direction is descriptive (how it bears on the claim) — public */}
-                      {t.direction && (
-                        <span className={directionColor(t.direction)}>· {directionLabel(t.direction)}</span>
-                      )}
-                      {t.domain && <span>· {DOMAIN_LABEL[t.domain]}</span>}
-                      {/* confidence is the personal layer — admin only */}
-                      {personal && t.confidence_label && <span>· {confidenceText(t.confidence_label)}</span>}
-                    </div>
-                    <div className="td-stmt">{t.statement}</div>
-                    {/* the model's reason is admin-only (personal layer) */}
-                    {personal && t.reason && (
-                      <div className="td-stmt" style={{ color: 'var(--faint-ink)', fontSize: 13, marginTop: 2 }}>
-                        {t.reason}
-                      </div>
-                    )}
-                  </Link>
-                );
-              })}
+            <h1 className="t-28">{signal.title}</h1>
+            <div className="document__meta">
+              {date && <span className="num">{date}</span>}
+              {signal.source_title && (
+                signal.source_url ? (
+                  <a href={signal.source_url} target="_blank" rel="noopener noreferrer" className="link" title={signal.source_title}>
+                    {site ?? signal.source_title}<Icon name="open" size={12} />
+                  </a>
+                ) : <span>{signal.source_title}</span>
+              )}
+              <span>{touches.length === 0 ? 'Not on the map yet' : `Touches ${touches.length} record${touches.length === 1 ? '' : 's'}`}</span>
             </div>
-          )}
-        </section>
-
-        {/* In context: other tracked signals on the same claims, as a compact table. Public. */}
-        {related.length > 0 && (
-          <section style={{ marginTop: 30 }}>
-            <div className="section-label">In context</div>
-            <p style={{ color: 'var(--faint-ink)', fontSize: 13, margin: '0 0 12px' }}>
-              {related.length} other tracked development{related.length === 1 ? '' : 's'} touching the same claims.
-            </p>
-            <RelatedSignalsTable signals={related} />
-          </section>
-        )}
-
-        {/* Admin controls */}
-        {personal && (
-          <section style={{ marginTop: 28, paddingTop: 18, borderTop: '1px solid var(--line)' }}>
-            <div className="signal-admin-row" style={{ border: 'none', padding: 0, marginTop: 0 }}>
-              <form action={publishSignalAction}>
-                <input type="hidden" name="id" value={signal.id} />
-                <input type="hidden" name="publish" value={signal.is_published ? '0' : '1'} />
-                <input type="hidden" name="redirect_to" value={`/signals/${signal.id}`} />
-                <button type="submit" className="btn btn--ghost btn--sm">
-                  {signal.is_published ? 'Unpublish' : 'Publish'}
-                </button>
-              </form>
-              <Link href={`/signals/${signal.id}/edit`} className="btn btn--ghost btn--sm">Edit</Link>
-              {!signal.is_published && (
-                <form action={signal.archived_at ? unarchiveSignalAction : archiveSignalAction}>
+            {personal && (
+              <div className="document__actions signal-admin-row">
+                <form action={publishSignalAction}>
                   <input type="hidden" name="id" value={signal.id} />
-                  <input type="hidden" name="redirect_to" value={`/signals/${signal.id}`} />
-                  <button type="submit" className="btn btn--ghost btn--sm">
-                    {signal.archived_at ? 'Unarchive' : 'Archive'}
+                  <input type="hidden" name="publish" value={signal.is_published ? '0' : '1'} />
+                  <input type="hidden" name="redirect_to" value={back} />
+                  <button type="submit" className={signal.is_published ? 'btn btn--sm' : 'btn btn--primary btn--sm'}>
+                    {signal.is_published ? 'Unpublish' : 'Publish'}
                   </button>
                 </form>
+                <Link href={`/signals/${signal.id}/edit`} className="btn btn--sm">Edit</Link>
+                {!signal.is_published && (
+                  <form action={signal.archived_at ? unarchiveSignalAction : archiveSignalAction}>
+                    <input type="hidden" name="id" value={signal.id} />
+                    <input type="hidden" name="redirect_to" value={back} />
+                    <button type="submit" className="btn btn--sm">{signal.archived_at ? 'Unarchive' : 'Archive'}</button>
+                  </form>
+                )}
+                <form action={deleteSignalAction}>
+                  <input type="hidden" name="id" value={signal.id} />
+                  <button type="submit" className="btn btn--danger btn--sm">Delete</button>
+                </form>
+              </div>
+            )}
+          </header>
+
+          {signal.summary && <p className="sig-lede">{signal.summary}</p>}
+
+          {/* Claims and bridges this signal bears on. The direction is public;
+              the confidence word and the model's reason are the admin's. */}
+          <DocSection title="On the map" count={touches.length ? `${touches.length} record${touches.length === 1 ? '' : 's'}` : undefined}>
+            {touches.length === 0 ? (
+              <p className="c-3 ui">Not yet linked to any claim or bridge-claim.</p>
+            ) : (
+              <div className="sig-touches">
+                {touches.map((t) => {
+                  if (t.unresolved) {
+                    return (
+                      <div key={t.code} className="sig-touch" data-unresolved="">
+                        <span className="sig-touch__code">{t.code}</span>
+                        <span className="sig-touch__stmt">{t.statement}</span>
+                        <span className="sig-touch__meta"><span style={{ color: 'var(--critical-text)' }}>Unresolved code</span></span>
+                      </div>
+                    );
+                  }
+                  return (
+                    <Link key={t.code} href={t.href} className="sig-touch">
+                      <span className="sig-touch__code">{t.code}</span>
+                      <span className="sig-touch__stmt">{t.statement}</span>
+                      <span className="sig-touch__meta">
+                        <span>{t.type === 'bridge_claim' ? 'Bridge' : 'Claim'}</span>
+                        {t.direction && <Dir direction={t.direction} />}
+                        {t.domain && <span>{DOMAIN_LABEL[t.domain]}</span>}
+                        {personal && t.confidence_label && <span>{confidenceText(t.confidence_label)}</span>}
+                      </span>
+                      {personal && t.reason && <p className="sig-touch__reason">{t.reason}</p>}
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </DocSection>
+
+          {/* Cached AI deep-dive and the opposing read. Public (the admin generates). */}
+          {signal.brief && <SignalBriefSection brief={signal.brief} />}
+          {signal.counterpoint && <SignalCounterpointSection counterpoint={signal.counterpoint} />}
+
+          {/* Other tracked signals on the same claims. Public. */}
+          {related.length > 0 && (
+            <DocSection title="In context" count={`${related.length} other signal${related.length === 1 ? '' : 's'} on the same claims`}>
+              <RelatedSignalsTable signals={related} />
+            </DocSection>
+          )}
+
+          {/* Admin analyst tools: the cached analysis, the source dossier, and
+              a grounded Ask over this signal. */}
+          {personal && (
+            <DocSection title="Analyst tools">
+              <div className="flex items-center flex-wrap gap-3">
+                <GenerateSignalAnalysisButton
+                  signalId={signal.id}
+                  hasAnalysis={Boolean(signal.brief || signal.counterpoint)}
+                />
+                {signal.source_id && (
+                  <GenerateDossierButton
+                    sourceId={signal.source_id}
+                    hasDossier={Boolean(dossier)}
+                    redirectTo={back}
+                  />
+                )}
+              </div>
+              {validIds && (
+                <div className="sig-ask">
+                  <h3 className="t-13" style={{ fontWeight: 600 }}>Ask this signal</h3>
+                  <p className="c-3 t-12">Answers are grounded only in this signal, its source, and the claims it touches.</p>
+                  <AskAtlas
+                    validIds={validIds}
+                    endpoint={`/api/signals/${signal.id}/ask`}
+                    placeholder="Ask about this development, for example: what is the strongest evidence here, and what is left unresolved?"
+                  />
+                </div>
               )}
-              <form action={deleteSignalAction}>
-                <input type="hidden" name="id" value={signal.id} />
-                <button type="submit" className="btn btn--quiet btn--sm" style={{ color: 'var(--heat-4-text)' }}>
-                  Delete
-                </button>
-              </form>
-            </div>
-          </section>
-        )}
+              {dossier && (
+                <div className="sig-ask">
+                  <h3 className="t-13" style={{ fontWeight: 600 }}>Source dossier</h3>
+                  <DossierView dossier={dossier} />
+                </div>
+              )}
+            </DocSection>
+          )}
+        </article>
       </section>
     </>
   );

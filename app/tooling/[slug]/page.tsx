@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Icon } from '@/components/ui';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { isAdmin, isPortal } from '@/lib/auth';
@@ -97,7 +98,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           title={
             <h1 style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <ProductLogo name={product.name} domain={product.vendor_domain} url={product.url} size={36} />
-              {product.pinned && <span role="img" aria-label="Pinned by an editor" style={{ color: 'var(--accent)' }}>★</span>}
+              {product.pinned && <span role="img" aria-label="Pinned by an editor" style={{ color: 'var(--accent-text)' }}>★</span>}
               {product.name}
             </h1>
           }
@@ -116,8 +117,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {product.url && (
             <>
               {' '}
-              <a href={product.url} target="_blank" rel="noopener noreferrer" className="hover:underline" style={{ color: 'var(--accent)' }}>
-                {product.vendor_domain ?? product.url} ↗
+              <a href={product.url} target="_blank" rel="noopener noreferrer" className="hover:underline" style={{ color: 'var(--accent-text)' }}>
+                {product.vendor_domain ?? product.url} <Icon name="open" size={12} />
               </a>
             </>
           )}
@@ -126,8 +127,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <section style={{ marginBottom: 22 }}>
           <div className="section-label">Facts</div>
           <div
-            className="flex flex-col gap-2 rounded-[var(--radius)] border p-3"
-            style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+            className="eng-card flex flex-col gap-2 p-3"
           >
             {fieldRow('Description', product.description)}
             {tagList('Deployment', product.deployment.map((d) => DEPLOYMENT_LABEL[d] ?? d))}
@@ -144,24 +144,24 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             {product.feed_url && (
               <div className="flex items-baseline gap-2 text-sm">
                 <span style={{ color: 'var(--faint-ink)', minWidth: 130 }}>Feed</span>
-                <a href={product.feed_url} target="_blank" rel="noopener noreferrer" className="hover:underline" style={{ color: 'var(--accent)' }}>
-                  {product.feed_url} ↗
+                <a href={product.feed_url} target="_blank" rel="noopener noreferrer" className="hover:underline" style={{ color: 'var(--accent-text)' }}>
+                  {product.feed_url} <Icon name="open" size={12} />
                 </a>
               </div>
             )}
             {product.changelog_url && (
               <div className="flex items-baseline gap-2 text-sm">
                 <span style={{ color: 'var(--faint-ink)', minWidth: 130 }}>Changelog</span>
-                <a href={product.changelog_url} target="_blank" rel="noopener noreferrer" className="hover:underline" style={{ color: 'var(--accent)' }}>
-                  {product.changelog_url} ↗
+                <a href={product.changelog_url} target="_blank" rel="noopener noreferrer" className="hover:underline" style={{ color: 'var(--accent-text)' }}>
+                  {product.changelog_url} <Icon name="open" size={12} />
                 </a>
               </div>
             )}
             {product.github_repo && (
               <div className="flex items-baseline gap-2 text-sm">
                 <span style={{ color: 'var(--faint-ink)', minWidth: 130 }}>GitHub</span>
-                <a href={product.github_repo} target="_blank" rel="noopener noreferrer" className="hover:underline" style={{ color: 'var(--accent)' }}>
-                  {product.github_repo} ↗
+                <a href={product.github_repo} target="_blank" rel="noopener noreferrer" className="hover:underline" style={{ color: 'var(--accent-text)' }}>
+                  {product.github_repo} <Icon name="open" size={12} />
                 </a>
               </div>
             )}
@@ -181,8 +181,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <section style={{ marginBottom: 22 }}>
             <div className="section-label">Dossier · model-written summary</div>
             <div
-              className="rounded-[var(--radius)] border p-3 text-sm"
-              style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+              className="eng-card p-3 text-sm"
             >
               <p style={{ color: 'var(--dim)' }}>{dossier.summary}</p>
               {(dossier.customers?.length || dossier.sources?.length) ? (
@@ -207,8 +206,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <div className="section-label">Deep dive</div>
             {deepDive && (
               <div
-                className="flex flex-col gap-2 rounded-[var(--radius)] border p-3 text-sm"
-                style={{ background: 'var(--surface)', borderColor: 'var(--line)', marginBottom: 12 }}
+                className="eng-card flex flex-col gap-2 p-3 text-sm"
+                style={{ marginBottom: 12 }}
               >
                 <p style={{ color: 'var(--dim)' }}>{deepDive.summary}</p>
                 {tagList('Strengths', deepDive.strengths)}
@@ -227,9 +226,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hover:underline"
-                        style={{ color: 'var(--accent)' }}
+                        style={{ color: 'var(--accent-text)' }}
                       >
-                        {n.title}{n.date ? ` (${n.date})` : ''} ↗
+                        {n.title}{n.date ? ` (${n.date})` : ''} <Icon name="open" size={12} />
                       </a>
                     ))}
                   </div>
@@ -252,16 +251,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               {events.map((e) => (
                 <div
                   key={e.id}
-                  className="flex items-baseline flex-wrap gap-2 text-sm rounded-[var(--radius)] border p-2.5"
-                  style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+                  className="eng-row flex items-baseline flex-wrap gap-2 text-sm p-2.5"
                 >
-                  <span className="text-xs" style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>
-                    {e.event_date}
+                  <span className="text-xs" style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--faint-ink)' }}>
+                    {dateLabel(e.event_date) ?? e.event_date}
                   </span>
-                  <span className="text-xs" style={{ color: 'var(--accent)' }}>{TOOLING_EVENT_LABEL[e.kind]}</span>
+                  <span className="text-xs" style={{ color: 'var(--accent-text)' }}>{TOOLING_EVENT_LABEL[e.kind]}</span>
                   {e.url ? (
                     <a href={e.url} target="_blank" rel="noopener noreferrer" className="hover:underline" style={{ color: 'var(--ink)', flex: 1, minWidth: 200 }}>
-                      {e.title} ↗
+                      {e.title} <Icon name="open" size={12} />
                     </a>
                   ) : (
                     <span style={{ color: 'var(--ink)', flex: 1, minWidth: 200 }}>{e.title}</span>
@@ -295,8 +293,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <section style={{ marginBottom: 22 }}>
               <div className="section-label">Review</div>
               <div
-                className="rounded-[var(--radius)] border p-3"
-                style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+                className="eng-card p-3"
               >
                 {product.review_note && (
                   <p className="text-sm" style={{ color: 'var(--dim)', marginBottom: 10 }}>
@@ -321,13 +318,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <ProductFactsForm product={product} categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />
             </section>
 
-            <p className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>
+            <p className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>
               {product.origin ?? 'unknown origin'}
               {product.found_url && (
                 <>
                   {' · '}
                   <a href={product.found_url} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                    source ↗
+                    source <Icon name="open" size={12} />
                   </a>
                 </>
               )}

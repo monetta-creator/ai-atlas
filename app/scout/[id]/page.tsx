@@ -1,10 +1,10 @@
 import { notFound } from 'next/navigation';
+import { Icon } from '@/components/ui';
 import { isAdmin, isPortal } from '@/lib/auth';
 import { getCompany, getCompanyEvents, getScoutVerticals, getCompanyDocuments } from '@/lib/data';
 import {
   COMPANY_STAGE_LABEL, COMPANY_STATUS_LABEL, COMPANY_EVENT_LABEL,
-  SCOUT_VERDICT_LABEL, scoutVerdictColor, timeAgo,
-} from '@/lib/format';
+  SCOUT_VERDICT_LABEL, scoutVerdictColor, timeAgo, dateLabel } from '@/lib/format';
 import PageTop from '@/components/PageTop';
 import CompanyReviewControls from '@/components/scout/CompanyReviewControls';
 import CompanyEventForm from '@/components/scout/CompanyEventForm';
@@ -59,8 +59,8 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
           {company.url && (
             <>
               {' '}
-              <a href={company.url} target="_blank" rel="noopener noreferrer" className="hover:underline" style={{ color: 'var(--accent)' }}>
-                {company.domain ?? company.url} ↗
+              <a href={company.url} target="_blank" rel="noopener noreferrer" className="hover:underline" style={{ color: 'var(--accent-text)' }}>
+                {company.domain ?? company.url} <Icon name="open" size={12} />
               </a>
             </>
           )}
@@ -84,8 +84,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
           <section style={{ marginBottom: 22 }}>
             <div className="section-label">Dossier · machine-read from the homepage</div>
             <div
-              className="rounded-[var(--radius)] border p-3 text-sm"
-              style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+              className="eng-card p-3 text-sm"
             >
               <p style={{ color: 'var(--dim)' }}>{dossier.summary}</p>
               {(dossier.products?.length || dossier.customers?.length) ? (
@@ -102,15 +101,14 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
           <section style={{ marginBottom: 22 }}>
             <div className="section-label">Agent read · recommend-only</div>
             <div
-              className="rounded-[var(--radius)] border p-3 text-sm"
-              style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+              className="eng-card p-3 text-sm"
             >
               <div className="flex items-center flex-wrap gap-2">
                 <span style={{ color: scoutVerdictColor(company.agent_verdict), fontWeight: 600 }}>
                   ✦ {SCOUT_VERDICT_LABEL[company.agent_verdict]}
                 </span>
                 {company.agent_confidence != null && (
-                  <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>
+                  <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>
                     {company.agent_confidence}%
                   </span>
                 )}
@@ -124,7 +122,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
                 <p className="text-sm" style={{ color: 'var(--dim)', marginTop: 6 }}>{company.agent_reason}</p>
               )}
               {scores && (
-                <div className="flex items-center flex-wrap gap-3 text-xs" style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)', marginTop: 8 }}>
+                <div className="flex items-center flex-wrap gap-3 text-xs" style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--faint-ink)', marginTop: 8 }}>
                   <span>AI depth {scores.ai_depth}/5</span>
                   <span>fit {scores.acquisition_fit}/5</span>
                   <span>traction {scores.traction}/5</span>
@@ -140,8 +138,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
           <section style={{ marginBottom: 22 }}>
             <div className="section-label">Review</div>
             <div
-              className="rounded-[var(--radius)] border p-3"
-              style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+              className="eng-card p-3"
             >
               {company.review_note && (
                 <p className="text-sm" style={{ color: 'var(--dim)', marginBottom: 10 }}>
@@ -173,17 +170,16 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
               {events.map((e) => (
                 <div
                   key={e.id}
-                  className="flex items-baseline flex-wrap gap-2 text-sm rounded-[var(--radius)] border p-2.5"
-                  style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+                  className="eng-row flex items-baseline flex-wrap gap-2 text-sm p-2.5"
                 >
-                  <span className="text-xs" style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>
-                    {e.event_date}
+                  <span className="text-xs" style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--faint-ink)' }}>
+                    {dateLabel(e.event_date) ?? e.event_date}
                   </span>
-                  <span className="text-xs" style={{ color: 'var(--accent)' }}>{COMPANY_EVENT_LABEL[e.kind]}</span>
+                  <span className="text-xs" style={{ color: 'var(--accent-text)' }}>{COMPANY_EVENT_LABEL[e.kind]}</span>
                   <span style={{ color: 'var(--ink)', flex: 1, minWidth: 200 }}>{e.title}</span>
                   {e.url && (
                     <a href={e.url} target="_blank" rel="noopener noreferrer" className="text-xs hover:underline" style={{ color: 'var(--faint-ink)' }}>
-                      ↗
+                      <Icon name="open" size={12} />
                     </a>
                   )}
                   {admin && <DeleteEventButton id={e.id} />}
@@ -203,13 +199,13 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
               <div className="section-label">Edit the facts</div>
               <CompanyFactsForm company={company} />
             </section>
-            <p className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>
+            <p className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>
               {company.origin === 'discovery' ? 'found by discovery' : 'added manually'}
               {company.found_url && (
                 <>
                   {' · '}
                   <a href={company.found_url} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                    source article ↗
+                    source article <Icon name="open" size={12} />
                   </a>
                 </>
               )}

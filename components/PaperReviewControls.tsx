@@ -32,7 +32,7 @@ export default function PaperReviewControls({
   return (
     <div>
       <div className="flex items-center gap-2 flex-wrap">
-        <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+        <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums', fontWeight: 600 }}>
           {current === 'pending' ? 'awaiting review' : current}
         </span>
         {tracking ? (

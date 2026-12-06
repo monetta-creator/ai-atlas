@@ -42,8 +42,8 @@ export default function CategoriesManager({ categories }: { categories: ToolingC
       {categories.map((c) => (
         <div
           key={c.slug}
-          className="rounded-[var(--radius)] border p-3 text-sm"
-          style={{ background: 'var(--surface)', borderColor: 'var(--line)', opacity: c.active ? 1 : 0.6 }}
+          className="eng-card p-3 text-sm"
+          style={{ opacity: c.active ? 1 : 0.6 }}
         >
           <div className="flex items-center flex-wrap gap-2">
             <span style={{ fontWeight: 600, color: 'var(--ink)' }}>{c.name}</span>
@@ -76,8 +76,8 @@ export default function CategoriesManager({ categories }: { categories: ToolingC
             cancelEdit();
             router.refresh();
           }}
-          className="rounded-[var(--radius)] border p-[var(--card-pad)] flex flex-col gap-3"
-          style={{ background: 'var(--surface)', borderColor: 'var(--line)', marginTop: 8, maxWidth: 640 }}
+          className="eng-card p-[var(--card-pad)] flex flex-col gap-3"
+          style={{ marginTop: 8, maxWidth: 640 }}
         >
           <div className="flex items-center gap-3 flex-wrap">
             <div className="field" style={{ flex: 1, minWidth: 160 }}>

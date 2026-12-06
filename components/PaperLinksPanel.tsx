@@ -101,7 +101,7 @@ export default function PaperLinksPanel({
             <div key={t.slug} className="text-sm">
               <div className="flex items-center gap-2 flex-wrap">
                 <Link href={`/research/threads/${t.slug}`} className="hover:underline" style={{ color: 'var(--ink)' }}>{t.title}</Link>
-                <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>{t.relation}</span>
+                <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>{t.relation}</span>
                 <button className="btn btn--quiet btn--sm" disabled={pending}
                   onClick={() => act(() => removePaperFromThreadAction(paperId, t.slug))}>
                   Remove
@@ -114,7 +114,7 @@ export default function PaperLinksPanel({
             <div key={t.slug} className="text-sm">
               <div className="flex items-center gap-2 flex-wrap">
                 <span style={{ color: 'var(--dim)' }}>✦ {t.title}</span>
-                <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>{t.relation}</span>
+                <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>{t.relation}</span>
                 <span className="text-xs" style={{ color: 'var(--faint-ink)' }}>suggested</span>
                 <button className="btn btn--ghost btn--sm" disabled={pending}
                   onClick={() => act(() => placePaperInThreadAction(paperId, t.slug, t.relation, t.why))}>

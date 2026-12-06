@@ -24,8 +24,8 @@ export default function VerticalsManager({ verticals }: { verticals: ScoutVertic
       {verticals.map((v) => (
         <div
           key={v.slug}
-          className="rounded-[var(--radius)] border p-3 text-sm"
-          style={{ background: 'var(--surface)', borderColor: 'var(--line)', opacity: v.active ? 1 : 0.6 }}
+          className="eng-card p-3 text-sm"
+          style={{ opacity: v.active ? 1 : 0.6 }}
         >
           <div className="flex items-center flex-wrap gap-2">
             <span style={{ fontWeight: 600, color: 'var(--ink)' }}>{v.name}</span>
@@ -46,7 +46,7 @@ export default function VerticalsManager({ verticals }: { verticals: ScoutVertic
             <p className="text-xs" style={{ color: 'var(--dim)', marginTop: 4 }}>{v.description}</p>
           )}
           {v.search_queries.length > 0 && (
-            <p className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', marginTop: 4 }}>
+            <p className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums', marginTop: 4 }}>
               {v.search_queries.length} discovery quer{v.search_queries.length === 1 ? 'y' : 'ies'}
             </p>
           )}
@@ -59,8 +59,8 @@ export default function VerticalsManager({ verticals }: { verticals: ScoutVertic
         </summary>
         <form
           action={addVerticalAction}
-          className="rounded-[var(--radius)] border p-[var(--card-pad)] flex flex-col gap-3"
-          style={{ background: 'var(--surface)', borderColor: 'var(--line)', marginTop: 8, maxWidth: 560 }}
+          className="eng-card p-[var(--card-pad)] flex flex-col gap-3"
+          style={{ marginTop: 8, maxWidth: 560 }}
         >
           <div className="flex items-center gap-3 flex-wrap">
             <div className="field" style={{ flex: 1, minWidth: 160 }}>

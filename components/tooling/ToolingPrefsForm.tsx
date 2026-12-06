@@ -56,8 +56,7 @@ export default function ToolingPrefsForm({ prefs, defaultRubric }: { prefs: Tool
 
   return (
     <div
-      className="rounded-[var(--radius)] border p-[var(--card-pad)] flex flex-col gap-3"
-      style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
+      className="eng-card p-[var(--card-pad)] flex flex-col gap-3"
     >
       <label className="flex items-center gap-2 text-sm" style={{ color: 'var(--ink)' }}>
         <input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} />
