@@ -14,7 +14,7 @@ const STATUS_LABEL: Record<Ticket['status'], string> = {
   open: 'Open', in_progress: 'In progress', resolved: 'Resolved', declined: 'Declined',
 };
 const STATUS_COLOR: Record<Ticket['status'], string> = {
-  open: 'var(--heat-2)', in_progress: 'var(--accent)', resolved: 'var(--supports)', declined: 'var(--faint-ink)',
+  open: 'var(--heat-2-text)', in_progress: 'var(--accent)', resolved: 'var(--supports-text)', declined: 'var(--faint-ink)',
 };
 
 export default function TicketRow({ ticket }: { ticket: Ticket }) {
@@ -48,7 +48,7 @@ export default function TicketRow({ ticket }: { ticket: Ticket }) {
           {STATUS_LABEL[ticket.status]}
         </span>
         {ticket.severity && (
-          <span className="text-xs" style={{ color: ticket.severity === 'blocking' ? 'var(--heat-4)' : 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>
+          <span className="text-xs" style={{ color: ticket.severity === 'blocking' ? 'var(--heat-4-text)' : 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>
             {ticket.severity}
           </span>
         )}
@@ -109,7 +109,7 @@ export default function TicketRow({ ticket }: { ticket: Ticket }) {
         <button
           type="button"
           className="btn btn--quiet btn--sm"
-          style={{ color: 'var(--heat-4)', marginLeft: 'auto' }}
+          style={{ color: 'var(--heat-4-text)', marginLeft: 'auto' }}
           disabled={busy}
           onClick={() => { if (window.confirm('Delete this ticket for good?')) void run(() => deleteTicketAction(ticket.id)); }}
         >

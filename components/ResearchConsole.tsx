@@ -200,7 +200,7 @@ export default function ResearchConsole({
         <button className="btn btn--ghost btn--sm" onClick={() => startMode('pull')} disabled={busy}>1 · Pull</button>
         <button className="btn btn--ghost btn--sm" onClick={() => startMode('triage')} disabled={busy}>2 · Triage</button>
         {resumeId && !busy && (
-          <span className="text-xs" style={{ color: 'var(--heat-2)' }}>
+          <span className="text-xs" style={{ color: 'var(--heat-2-text)' }}>
             {pendingTriage} paper(s) pending triage from the last run · run 2 · Triage to resume
           </span>
         )}

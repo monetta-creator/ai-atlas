@@ -93,7 +93,7 @@ export default function IntelCalendar({ days }: { days: IntelCalDay[] }) {
             <span
               key={i}
               className="text-xs"
-              style={{ width: CELL, color: 'var(--faint-ink)', fontSize: 10, overflow: 'visible', whiteSpace: 'nowrap' }}
+              style={{ width: CELL, color: 'var(--faint-ink)', fontSize: 11, overflow: 'visible', whiteSpace: 'nowrap' }}
             >
               {m}
             </span>

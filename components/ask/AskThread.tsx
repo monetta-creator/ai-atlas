@@ -311,7 +311,7 @@ export default function AskThread({
                   <AskDatasetCard slugs={m.datasets} datasets={datasets} />
                 )}
                 {unverified > 0 && (
-                  <p style={{ marginTop: 6, fontSize: 11.5, color: 'var(--heat-4)' }}>
+                  <p style={{ marginTop: 6, fontSize: 11.5, color: 'var(--heat-4-text)' }}>
                     {unverified} reference{unverified === 1 ? '' : 's'} could not be verified and {unverified === 1 ? 'is' : 'are'} flagged above.
                   </p>
                 )}

@@ -216,6 +216,7 @@ export default function PaperSprint({
         {why !== null ? (
           <div className="ps-track">
             <input
+              aria-label="Why track this paper"
               className="input" autoFocus
               placeholder="Why track this paper? (required)"
               value={why}

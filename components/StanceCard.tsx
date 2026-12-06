@@ -40,15 +40,15 @@ export default function StanceCard({
         {opposing.length > 0 && (
           <p style={{ fontSize: 11.5, color: 'var(--faint-ink)', marginTop: 10 }}>
             Strongest opposing:{' '}
-            <span style={{ color: 'var(--contradicts)', fontWeight: 500 }}>{opposing.join(', ')}</span>
+            <span style={{ color: 'var(--contradicts-text)', fontWeight: 500 }}>{opposing.join(', ')}</span>
           </p>
         )}
         {evTotal > 0 && evidence && (
           <p style={{ fontSize: 11.5, color: 'var(--faint-ink)', marginTop: 10 }}>
             Evidence behind its claims:{' '}
-            <span style={{ color: 'var(--supports)', fontWeight: 500 }}>{evidence.supports} support</span>
+            <span style={{ color: 'var(--supports-text)', fontWeight: 500 }}>{evidence.supports} support</span>
             {' · '}
-            <span style={{ color: 'var(--contradicts)', fontWeight: 500 }}>{evidence.contradicts} contradict</span>
+            <span style={{ color: 'var(--contradicts-text)', fontWeight: 500 }}>{evidence.contradicts} contradict</span>
             {evidence.neutral > 0 && <> · {evidence.neutral} neutral</>}
           </p>
         )}

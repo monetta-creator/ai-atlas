@@ -45,7 +45,7 @@
   line-height: 1; font-variant-numeric: tabular-nums;
 }
 .show-stat-l {
-  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--faint-ink);
 }
 .show-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
@@ -111,7 +111,7 @@
   background: color-mix(in oklab, var(--accent) 7%, var(--surface));
 }
 .show-flow-k {
-  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.1em;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--faint-ink);
 }
 .show-flow-node[data-gate] .show-flow-k { color: var(--accent); }
@@ -143,7 +143,7 @@
 .show-compare-col[data-hero] .show-compare-h { color: var(--accent); border-bottom-color: color-mix(in oklab, var(--accent) 40%, transparent); }
 .show-compare-row { display: flex; flex-direction: column; gap: 2px; }
 .show-compare-k {
-  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.1em;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--faint-ink);
 }
 .show-compare-row span:last-child { font-size: 13.5px; line-height: 1.5; color: var(--dim); }
@@ -169,5 +169,5 @@
   font-family: var(--font-display); transition: border-color .18s;
 }
 .show-overview-card:hover, .show-overview-card[data-active] { border-color: var(--accent); }
-.show-overview-n { font-family: var(--font-mono); font-size: 10.5px; color: var(--accent); }
+.show-overview-n { font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
 

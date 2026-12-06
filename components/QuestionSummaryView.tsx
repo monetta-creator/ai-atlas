@@ -4,7 +4,7 @@ function Section({ label, children }: { label: string; children: string }) {
   if (!children?.trim()) return null;
   return (
     <div style={{ marginBottom: 16 }}>
-      <span className="lbl" style={{ fontSize: 10 }}>{label}</span>
+      <span className="lbl" style={{ fontSize: 11 }}>{label}</span>
       <p style={{ margin: '5px 0 0', fontSize: 14, lineHeight: 1.6, color: 'var(--ink)', whiteSpace: 'pre-wrap' }}>
         {children}
       </p>

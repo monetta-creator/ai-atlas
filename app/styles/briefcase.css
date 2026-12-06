@@ -14,9 +14,9 @@
 .bc-dl:hover { border-color: var(--ink); text-decoration: none; }
 .bc-dl--base { border-color: color-mix(in oklab, var(--accent) 45%, var(--line)); }
 .bc-dl-name { font-weight: 600; font-size: 13.5px; white-space: nowrap; }
-.bc-dl-name i { font-family: var(--font-mono); font-style: normal; font-weight: 400; font-size: 10.5px; color: var(--faint-ink); }
+.bc-dl-name i { font-family: var(--font-mono); font-style: normal; font-weight: 400; font-size: 11px; color: var(--faint-ink); }
 .bc-dl-meta {
-  font-family: var(--font-mono); font-size: 10.5px; color: var(--faint-ink);
+  font-family: var(--font-mono); font-size: 11px; color: var(--faint-ink);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 @media (max-width: 479px) { .bc-downloads { grid-template-columns: minmax(0, 1fr); } }
@@ -31,7 +31,7 @@
 .bc-explain-item:first-child { border-left: 0; }
 .bc-explain-item p { font-size: 13px; line-height: 1.55; color: var(--dim); margin: 0; }
 .bc-explain-item .bc-explain-name { font-weight: 600; font-size: 14px; color: var(--ink); margin-bottom: 5px; }
-.bc-explain-name span { font-family: var(--font-mono); font-weight: 400; font-size: 10.5px; color: var(--faint-ink); margin-left: 6px; }
+.bc-explain-name span { font-family: var(--font-mono); font-weight: 400; font-size: 11px; color: var(--faint-ink); margin-left: 6px; }
 @media (max-width: 767px) {
   .bc-explain { grid-template-columns: minmax(0, 1fr); }
   .bc-explain-item { border-left: 0; border-top: 1px solid var(--line); }
@@ -56,10 +56,10 @@
 .bc-card-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .bc-card-name { min-width: 0; flex: 1; }
 .bc-card-name h3 { font-size: 15.5px; font-weight: 650; margin: 0; overflow-wrap: anywhere; }
-.bc-card-name p { font-family: var(--font-mono); font-size: 10.5px; color: var(--faint-ink); margin: 3px 0 0; }
-.bc-card-fresh { font-family: var(--font-mono); font-size: 10.5px; color: var(--faint-ink); margin: -6px 0 0; }
+.bc-card-name p { font-family: var(--font-mono); font-size: 11px; color: var(--faint-ink); margin: 3px 0 0; }
+.bc-card-fresh { font-family: var(--font-mono); font-size: 11px; color: var(--faint-ink); margin: -6px 0 0; }
 .bc-tag {
-  flex: none; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  flex: none; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
   padding: 3px 7px; border: 1px solid var(--line); color: var(--faint-ink);
 }
 .bc-tag--deep { color: var(--accent); border-color: color-mix(in oklab, var(--accent) 40%, var(--line)); }

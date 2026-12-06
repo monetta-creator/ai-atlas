@@ -51,7 +51,7 @@ export default function CitationsPanel({ rising }: { rising: RisingReject[] }) {
       {rising.length > 0 && (
         <div style={{ marginTop: 10 }}>
           <div className="text-xs" style={{
-            color: 'var(--heat-2)', fontFamily: 'var(--font-mono)',
+            color: 'var(--heat-2-text)', fontFamily: 'var(--font-mono)',
             textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 6,
           }}>
             Rising outside the funnel · rejected here, cited out there
@@ -60,7 +60,7 @@ export default function CitationsPanel({ rising }: { rising: RisingReject[] }) {
             {rising.map((p) => (
               <div key={p.id} className="flex items-center flex-wrap gap-2 text-sm rounded-[var(--radius)] border p-2.5"
                 style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}>
-                <span className="text-xs" style={{ color: 'var(--heat-2)', fontFamily: 'var(--font-mono)' }}>
+                <span className="text-xs" style={{ color: 'var(--heat-2-text)', fontFamily: 'var(--font-mono)' }}>
                   {p.citation_count}×
                 </span>
                 <Link href={`/research/${p.id}`} className="hover:underline" style={{ color: 'var(--dim)' }}>

@@ -63,7 +63,7 @@ export default function ToolingWeekStrip({ weeks }: { weeks: ToolingWeekCell[] }
       <div style={{ overflowX: 'auto', paddingBottom: 4 }}>
         <div style={{ display: 'flex', gap: GAP, marginBottom: 4 }}>
           {monthLabels.map((m, i) => (
-            <span key={i} className="text-xs" style={{ width: CELL, color: 'var(--faint-ink)', fontSize: 10, overflow: 'visible', whiteSpace: 'nowrap' }}>
+            <span key={i} className="text-xs" style={{ width: CELL, color: 'var(--faint-ink)', fontSize: 11, overflow: 'visible', whiteSpace: 'nowrap' }}>
               {m}
             </span>
           ))}

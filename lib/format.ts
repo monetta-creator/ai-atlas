@@ -70,8 +70,23 @@ export const SIGNAL_LENS_COLOR: Record<SignalLens, string> = {
   society: 'var(--siglens-society)',
 };
 
+// The same hues as TEXT: the -text variants pass WCAG AA (tokens.css). Use
+// SIGNAL_LENS_COLOR for dots, stripes and borders; this map for `color`.
+export const SIGNAL_LENS_TEXT_COLOR: Record<SignalLens, string> = {
+  market: 'var(--siglens-market-text)',
+  labor: 'var(--siglens-labor-text)',
+  geopolitics: 'var(--siglens-geopolitics-text)',
+  regulatory: 'var(--siglens-regulatory-text)',
+  capability: 'var(--siglens-capability-text)',
+  society: 'var(--siglens-society-text)',
+};
+
 export function signalLensColor(lens: SignalLens): string {
   return SIGNAL_LENS_COLOR[lens] ?? 'var(--accent)';
+}
+
+export function signalLensTextColor(lens: SignalLens): string {
+  return SIGNAL_LENS_TEXT_COLOR[lens] ?? 'var(--accent)';
 }
 
 // A claim_touch code → its argument-map page. Bridge-claim codes are B1..Bn; every
@@ -111,6 +126,11 @@ export function significanceColor(s: Significance): string {
   return s === 'high' ? 'var(--heat-4)' : s === 'medium' ? 'var(--heat-2)' : 'var(--faint-ink)';
 }
 
+// significanceColor as text (the -text variants pass WCAG AA).
+export function significanceTextColor(s: Significance): string {
+  return s === 'high' ? 'var(--heat-4-text)' : s === 'medium' ? 'var(--heat-2-text)' : 'var(--faint-ink)';
+}
+
 export function confidenceText(label: ConfidenceLabel): string {
   return label ? label[0].toUpperCase() + label.slice(1) : '–';
 }
@@ -135,6 +155,19 @@ export function heatVar(label: ConfidenceLabel): string {
     case 'contested': return 'var(--heat-2)';
     case 'thin': return 'var(--heat-0)';
     default: return 'var(--ink-faint)';
+  }
+}
+
+// heatVar for TEXT: the -text variants pass WCAG AA where the raw heat hues
+// (tuned for dots and fills) do not. The unlabeled case falls back to the
+// tertiary text tone, not the hairline gray.
+export function heatTextVar(label: ConfidenceLabel): string {
+  switch (label) {
+    case 'settled': return 'var(--heat-4-text)';
+    case 'leaning': return 'var(--heat-3-text)';
+    case 'contested': return 'var(--heat-2-text)';
+    case 'thin': return 'var(--heat-0-text)';
+    default: return 'var(--faint-ink)';
   }
 }
 
@@ -288,8 +321,9 @@ export const SCOUT_VERDICT_LABEL: Record<ScoutVerdict, string> = {
 };
 
 // Pursue rides the supports green, watch the mid heat, pass stays quiet.
+// Rendered as text, so it returns the AA-safe -text variants.
 export function scoutVerdictColor(v: ScoutVerdict): string {
-  return v === 'pursue' ? 'var(--supports)' : v === 'watch' ? 'var(--heat-2)' : 'var(--faint-ink)';
+  return v === 'pursue' ? 'var(--supports-text)' : v === 'watch' ? 'var(--heat-2-text)' : 'var(--faint-ink)';
 }
 
 // ---- The Report Portal's generated reports (tear sheets) ----

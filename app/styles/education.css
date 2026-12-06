@@ -100,7 +100,7 @@
 .edu-tablewrap + .edu-tablewrap { margin-top: 22px; }
 .edu-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 680px; }
 .edu-table thead th {
-  text-align: left; font-family: var(--font-mono); font-size: 10.5px; font-weight: 500;
+  text-align: left; font-family: var(--font-mono); font-size: 11px; font-weight: 500;
   color: var(--dim); background: var(--bg); padding: 11px 15px;
   border-bottom: 1px solid var(--ink-faint); white-space: nowrap; letter-spacing: 0.04em;
 }
@@ -131,11 +131,12 @@
 .edu-infobox p { font-size: 13.5px; line-height: 1.6; color: var(--dim); margin: 0; }
 .edu-sbrow { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 12.5px; }
 .edu-sbrow:first-of-type { border-top: none; }
-.edu-sbk { font-family: var(--font-mono); font-size: 10.5px; color: var(--dim); flex: 0 0 42%; }
+.edu-sbk { font-family: var(--font-mono); font-size: 11px; color: var(--dim); flex: 0 0 42%; }
 .edu-sbv { color: var(--ink); text-align: right; flex: 1; }
 .edu-node { cursor: pointer; outline: none; }
 .edu-node rect { transition: filter .15s, stroke-width .15s; }
 .edu-node:hover rect, .edu-node:focus-visible rect { filter: brightness(1.06); stroke-width: 1.6; }
+.edu-node:focus-visible rect { stroke: var(--accent); stroke-width: 2; }
 
 /* ---- loop diagram (Spec 02) ---- */
 .edu-loop { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
@@ -184,7 +185,7 @@
   display: flex; justify-content: space-between; align-items: center; gap: 10px;
 }
 .edu-cat summary::-webkit-details-marker { display: none; }
-.edu-cat-tag { font-family: var(--font-mono); font-size: 10.5px; color: var(--edu-blue); letter-spacing: 0.07em; }
+.edu-cat-tag { font-family: var(--font-mono); font-size: 11px; color: var(--edu-blue); letter-spacing: 0.07em; }
 .edu-cat summary h3 { font-size: 16.5px; font-weight: 600; margin: 4px 0 0; color: var(--ink); }
 .edu-cat-chev { font-family: var(--font-mono); color: var(--dim); transition: transform .15s; flex-shrink: 0; }
 .edu-cat[open] .edu-cat-chev { transform: rotate(45deg); }
@@ -216,7 +217,7 @@
 .edu-t  { font-family: var(--font-body); font-size: 13px; fill: var(--ink); }
 .edu-ts { font-family: var(--font-body); font-size: 11px; fill: var(--dim); }
 .edu-th { font-family: var(--font-body); font-size: 13px; font-weight: 600; fill: var(--ink); }
-.edu-axis-label { font-family: var(--font-mono); font-size: 10px; fill: var(--dim); letter-spacing: 0.06em; }
+.edu-axis-label { font-family: var(--font-mono); font-size: 11px; fill: var(--dim); letter-spacing: 0.06em; }
 
 /* ---- sources footer ---- */
 .edu-sources {

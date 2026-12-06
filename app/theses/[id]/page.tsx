@@ -115,7 +115,7 @@ export default async function ThesisPage({ params }: { params: Promise<{ id: str
                   <li key={t.code} style={{ margin: '3px 0' }}>
                     <Link href={t.href} style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)' }}>{t.code}</Link>
                     {' · '}<span style={{ color: 'var(--ink)' }}>{t.statement}</span>
-                    {t.unresolved && <span style={{ color: 'var(--heat-4)' }}> · no longer resolves</span>}
+                    {t.unresolved && <span style={{ color: 'var(--heat-4-text)' }}> · no longer resolves</span>}
                   </li>
                 ))}
               </ul>

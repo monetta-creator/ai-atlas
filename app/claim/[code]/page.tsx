@@ -147,17 +147,17 @@ export default async function ClaimPage({
           <div className="flex items-center justify-between" style={{ margin: '44px 0 18px' }}>
             <span className="lbl">Evidence</span>
             <div className="flex items-center gap-3 text-xs">
-              <span style={{ color: 'var(--supports)' }}>{counts.supports} support</span>
-              <span style={{ color: 'var(--contradicts)' }}>{counts.contradicts} contradict</span>
+              <span style={{ color: 'var(--supports-text)' }}>{counts.supports} support</span>
+              <span style={{ color: 'var(--contradicts-text)' }}>{counts.contradicts} contradict</span>
               {counts.neutral > 0 && (
-                <span style={{ color: 'var(--heat-against)' }}>{counts.neutral} neutral</span>
+                <span style={{ color: 'var(--heat-against-text)' }}>{counts.neutral} neutral</span>
               )}
             </div>
           </div>
           {counts.oneSided && (
             <div
               className="rounded-[var(--radius)] px-3.5 py-2.5 mb-3 text-xs border"
-              style={{ borderColor: 'var(--heat-4)', color: 'var(--heat-4)' }}
+              style={{ borderColor: 'var(--heat-4)', color: 'var(--heat-4-text)' }}
             >
               ⚠ One-sided. All evidence points the same way.
             </div>
@@ -177,7 +177,7 @@ export default async function ClaimPage({
                   </span>
                   <span style={{ color: 'var(--dim)' }}>{s.title}</span>
                   {personal && !s.is_published && (
-                    <span className="badge badge--dashed" style={{ fontSize: 10, marginLeft: 6 }}>draft</span>
+                    <span className="badge badge--dashed" style={{ fontSize: 11, marginLeft: 6 }}>draft</span>
                   )}
                 </Link>
               ))}

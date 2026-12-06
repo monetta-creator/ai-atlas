@@ -116,8 +116,8 @@ export default async function ResearchConsolePage() {
                   <span
                     style={{
                       color:
-                        todayRun.status === 'failed' ? 'var(--heat-4)'
-                        : todayRun.status === 'completed' ? 'var(--supports)'
+                        todayRun.status === 'failed' ? 'var(--heat-4-text)'
+                        : todayRun.status === 'completed' ? 'var(--supports-text)'
                         : 'var(--dim)',
                     }}
                   >
@@ -132,7 +132,7 @@ export default async function ResearchConsolePage() {
                     {todayRun.notes.slice(-3).join(' · ')}
                   </span>
                 )}
-                {todayRun.error && <span style={{ color: 'var(--heat-4)' }}>{todayRun.error}</span>}
+                {todayRun.error && <span style={{ color: 'var(--heat-4-text)' }}>{todayRun.error}</span>}
               </div>
             ) : (
               <p className="text-xs" style={{ color: 'var(--faint-ink)' }}>No engine run yet today.</p>
@@ -212,7 +212,7 @@ export default async function ResearchConsolePage() {
             ].map((t) => (
               <div key={t.label} className="rounded-[var(--radius)] border p-3" style={panel}>
                 <div className="text-xs" style={{ color: 'var(--faint-ink)' }}>{t.label}</div>
-                <div style={{ fontSize: 22, fontWeight: 600, color: t.warn ? 'var(--heat-4)' : 'var(--ink)', marginTop: 2 }}>
+                <div style={{ fontSize: 22, fontWeight: 600, color: t.warn ? 'var(--heat-4-text)' : 'var(--ink)', marginTop: 2 }}>
                   {t.value}
                 </div>
                 <div className="text-xs" style={{ color: 'var(--faint-ink)', marginTop: 2 }}>{t.sub}</div>
@@ -397,13 +397,13 @@ export default async function ResearchConsolePage() {
                 >
                   <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>{timeAgo(r.triggered_at)}</span>
                   <span>· since {r.since_date}</span>
-                  <span style={{ color: r.status === 'failed' ? 'var(--heat-4)' : r.status === 'completed' ? 'var(--supports)' : 'var(--dim)' }}>
+                  <span style={{ color: r.status === 'failed' ? 'var(--heat-4-text)' : r.status === 'completed' ? 'var(--supports-text)' : 'var(--dim)' }}>
                     · {r.status} ({r.step})
                   </span>
                   <span style={{ marginLeft: 'auto' }}>
                     {r.scanned_count} scanned · {r.pulled_count} pulled · {r.kept_count} kept · {r.rejected_count} rejected
                   </span>
-                  {r.error && <span style={{ color: 'var(--heat-4)', width: '100%' }}>{r.error}</span>}
+                  {r.error && <span style={{ color: 'var(--heat-4-text)', width: '100%' }}>{r.error}</span>}
                 </div>
               ))}
             </div>

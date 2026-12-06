@@ -141,13 +141,13 @@ export default function DraftQueue({
         </div>
 
         {note && (
-          <div style={{ fontSize: 12.5, color: note.err ? 'var(--heat-4)' : 'var(--accent)' }}>{note.text}</div>
+          <div style={{ fontSize: 12.5, color: note.err ? 'var(--heat-4-text)' : 'var(--accent)' }}>{note.text}</div>
         )}
 
         {/* Results */}
         {rec && !scanning && (
           groups.length === 0 ? (
-            <div style={{ fontSize: 13, color: 'var(--supports)' }}>
+            <div style={{ fontSize: 13, color: 'var(--supports-text)' }}>
               ✓ No duplicates found among {rec.scanned} draft{rec.scanned === 1 ? '' : 's'}.
             </div>
           ) : (
@@ -169,7 +169,7 @@ export default function DraftQueue({
 
                   {/* keep */}
                   <div className="flex items-center gap-2 flex-wrap" style={{ fontSize: 13.5, marginBottom: 4 }}>
-                    <span className="badge badge--accent" style={{ fontSize: 10, padding: '2px 8px', flexShrink: 0 }}>KEEP</span>
+                    <span className="badge badge--accent" style={{ fontSize: 11, padding: '2px 8px', flexShrink: 0 }}>KEEP</span>
                     <Link href={`/signals/${g.canonical.signal_id}`} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ink)', fontWeight: 500 }}>
                       {g.canonical.title}
                     </Link>
@@ -188,7 +188,7 @@ export default function DraftQueue({
                       {m.source_domain && (
                         <span style={{ fontSize: 11, color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>{m.source_domain}</span>
                       )}
-                      <button type="button" className="btn btn--quiet btn--sm" disabled={acting} onClick={() => onDiscard(g, m)} style={{ color: 'var(--heat-4)' }}>
+                      <button type="button" className="btn btn--quiet btn--sm" disabled={acting} onClick={() => onDiscard(g, m)} style={{ color: 'var(--heat-4-text)' }}>
                         Discard
                       </button>
                     </div>

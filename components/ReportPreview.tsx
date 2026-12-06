@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { SIGNAL_LENS_LABEL, signalLensColor } from '@/lib/format';
+import { SIGNAL_LENS_LABEL, signalLensTextColor } from '@/lib/format';
 import type { Report, ReportRates } from '@/lib/types';
 
 // Phase-1 live data preview: renders the DATA half of a Report assembled by the real data
@@ -66,7 +66,7 @@ export default function ReportPreview({ report }: { report: Report }) {
             className="flex items-center flex-wrap gap-3 text-xs rounded-[var(--radius)] border p-2.5"
             style={{ background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--dim)' }}
           >
-            <span style={{ color: signalLensColor(lens), fontWeight: 600, minWidth: 150 }}>
+            <span style={{ color: signalLensTextColor(lens), fontWeight: 600, minWidth: 150 }}>
               {SIGNAL_LENS_LABEL[lens]}
             </span>
             <span>{funnel.counts.candidates} found</span>
@@ -97,7 +97,7 @@ export default function ReportPreview({ report }: { report: Report }) {
               style={{ background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--dim)' }}
             >
               {t.unresolved ? (
-                <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--heat-4)' }} title="Code no longer resolves">
+                <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--heat-4-text)' }} title="Code no longer resolves">
                   {t.code} ⚠
                 </span>
               ) : (
@@ -119,7 +119,7 @@ export default function ReportPreview({ report }: { report: Report }) {
       <div className="flex flex-wrap gap-x-5 gap-y-1" style={{ fontSize: 12, color: 'var(--faint-ink)' }}>
         {byLens.map((g) => (
           <span key={g.lens}>
-            <span style={{ color: signalLensColor(g.lens) }}>{SIGNAL_LENS_LABEL[g.lens]}</span>: {g.signals.length}
+            <span style={{ color: signalLensTextColor(g.lens) }}>{SIGNAL_LENS_LABEL[g.lens]}</span>: {g.signals.length}
           </span>
         ))}
       </div>

@@ -21,7 +21,7 @@ body:has(> .ask-page) { height: 100dvh; min-height: 0; display: flex; flex-direc
   background: var(--surface);
 }
 .ask-rail-brand {
-  font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
   letter-spacing: .12em; color: var(--faint-ink); padding: 0 8px 10px;
 }
 .ask-convo {
@@ -102,14 +102,14 @@ ol.ask-md-list { list-style: decimal; }
   background: color-mix(in oklab, var(--cite-tint) 18%, transparent);
   border-color: var(--cite-tint); text-decoration: none;
 }
-.ask-cite[data-kind="signal"] { --cite-tint: var(--siglens-capability); }
-.ask-cite[data-kind="paper"] { --cite-tint: var(--siglens-regulatory); }
-.ask-cite[data-kind="thread"] { --cite-tint: var(--siglens-regulatory); }
-.ask-cite[data-kind="stance"] { --cite-tint: var(--supports); }
-.ask-cite[data-kind="concept"] { --cite-tint: var(--siglens-society); }
-.ask-cite[data-kind="bridge"] { --cite-tint: var(--siglens-geopolitics); }
-.ask-cite[data-kind="report"] { --cite-tint: var(--siglens-labor); }
-.ask-cite[data-kind="history"] { --cite-tint: var(--siglens-market); }
+.ask-cite[data-kind="signal"] { --cite-tint: var(--siglens-capability-text); }
+.ask-cite[data-kind="paper"] { --cite-tint: var(--siglens-regulatory-text); }
+.ask-cite[data-kind="thread"] { --cite-tint: var(--siglens-regulatory-text); }
+.ask-cite[data-kind="stance"] { --cite-tint: var(--supports-text); }
+.ask-cite[data-kind="concept"] { --cite-tint: var(--siglens-society-text); }
+.ask-cite[data-kind="bridge"] { --cite-tint: var(--siglens-geopolitics-text); }
+.ask-cite[data-kind="report"] { --cite-tint: var(--siglens-labor-text); }
+.ask-cite[data-kind="history"] { --cite-tint: var(--siglens-market-text); }
 /* claims, questions, items, facts, datasets keep the cobalt default */
 
 /* The composer is the lobby launch box, verbatim: same ink-bordered plate,
@@ -183,7 +183,7 @@ ol.ask-md-list { list-style: decimal; }
 }
 .ask-verify--flagged { border-left-color: var(--heat-4); }
 .ask-verify-line { margin: 0; }
-.ask-verify-flag { margin: 0; color: var(--heat-4); }
+.ask-verify-flag { margin: 0; color: var(--heat-4-text); }
 /* softened line: web search ran, so a missing figure may be web-sourced */
 .ask-verify-soft { margin: 0; color: var(--faint-ink); }
 
@@ -248,7 +248,7 @@ ol.ask-md-list { list-style: decimal; }
 }
 .ask-trend-meta { margin-top: auto; font-size: 11.5px; color: var(--faint-ink); }
 .ask-trend-badge {
-  align-self: flex-start; font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
+  align-self: flex-start; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
   color: var(--accent); border: 1px solid currentColor; padding: 1px 5px;
 }
 .ask-trend-split { display: flex; height: 4px; gap: 2px; }
@@ -275,9 +275,9 @@ ol.ask-md-list { list-style: decimal; }
   color: var(--faint-ink);
 }
 .ask-lane[data-lane="covered"] { color: var(--faint-ink); }
-.ask-lane[data-lane="thin"] { color: var(--heat-2); border-color: color-mix(in oklab, var(--heat-2) 45%, var(--line)); }
-.ask-lane[data-lane="adjacent"] { color: var(--heat-3); border-color: color-mix(in oklab, var(--heat-3) 45%, var(--line)); }
-.ask-lane[data-lane="unrelated"] { color: var(--ink-faint); }
+.ask-lane[data-lane="thin"] { color: var(--heat-2-text); border-color: color-mix(in oklab, var(--heat-2) 45%, var(--line)); }
+.ask-lane[data-lane="adjacent"] { color: var(--heat-3-text); border-color: color-mix(in oklab, var(--heat-3) 45%, var(--line)); }
+.ask-lane[data-lane="unrelated"] { color: var(--faint-ink); }
 
 /* the Beyond the Atlas block: what the answer draws from once the records
    run out, always visibly separated from the cited head. */
@@ -288,7 +288,7 @@ ol.ask-md-list { list-style: decimal; }
 }
 .ask-beyond-kicker {
   margin: 0 0 6px; font-family: var(--font-mono); font-size: 11px;
-  text-transform: uppercase; letter-spacing: 0.06em; color: var(--heat-3);
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--heat-3-text);
 }
 .ask-beyond-body { font-size: 14.5px; line-height: 1.68; color: var(--ink); white-space: pre-wrap; }
 
@@ -323,12 +323,12 @@ ol.ask-md-list { list-style: decimal; }
   background: var(--surface);
 }
 .fr-kicker {
-  margin: 0; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em;
+  margin: 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em;
   text-transform: uppercase; color: var(--faint-ink);
 }
 .fr-title { font-family: var(--font-display); font-weight: 600; font-size: 18px; margin: 0; }
 .fr-summary { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; line-height: 1.6; color: var(--ink); }
-.fr-error { margin: 0; font-size: 13px; color: var(--heat-4); }
+.fr-error { margin: 0; font-size: 13px; color: var(--heat-4-text); }
 .fr-error-card { gap: 6px; }
 .fr-pending {
   display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--dim);
@@ -367,13 +367,13 @@ ol.ask-md-list { list-style: decimal; }
    working state itself is .mr-panel, from ModelRunPanel) */
 .fr-run { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
 .fr-run p { margin: 0; color: var(--dim); }
-.fr-run--failed p { color: var(--heat-4); }
+.fr-run--failed p { color: var(--heat-4-text); }
 
 /* the plan editor */
 .fr-plan { gap: 16px; }
 .fr-plan-field { display: flex; flex-direction: column; gap: 6px; }
 .fr-plan-label {
-  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em;
   text-transform: uppercase; color: var(--faint-ink);
 }
 .fr-plan-textarea { resize: vertical; min-height: 44px; font-family: var(--font-body); }
@@ -513,7 +513,7 @@ ol.ask-md-list { list-style: decimal; }
 .ask-enh-body { padding: 6px 0 2px; font-family: inherit; }
 .ask-enh-body p { margin: 0 0 4px; overflow-wrap: anywhere; }
 .ask-enh-q { font-family: var(--font-body, inherit); font-size: 13.5px; color: var(--ink); }
-.ask-enh-h { margin-top: 8px !important; text-transform: uppercase; letter-spacing: 0.06em; font-size: 10.5px; }
+.ask-enh-h { margin-top: 8px !important; text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; }
 .ask-enh-body ol, .ask-enh-body ul { margin: 0 0 4px; padding-left: 18px; }
 .ask-enh-body ol { list-style: decimal; }
 .ask-enh-body ul { list-style: disc; }
@@ -546,7 +546,7 @@ ol.ask-md-list { list-style: decimal; }
 .ask-view-chart { width: 100%; height: auto; display: block; }
 .ask-view-axis { stroke: var(--ink-faint, var(--line)); stroke-width: 1; }
 .ask-view-grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
-.ask-view-tick { font-family: var(--font-mono); font-size: 10.5px; fill: var(--faint-ink); }
+.ask-view-tick { font-family: var(--font-mono); font-size: 11px; fill: var(--faint-ink); }
 .ask-view-legend { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11.5px; color: var(--dim); }
 .ask-view-legend li { display: inline-flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }
 .ask-view-swatch { width: 10px; height: 3px; border-radius: 2px; flex: none; }
@@ -558,7 +558,7 @@ ol.ask-md-list { list-style: decimal; }
   .ask-view-table td { border: none; padding: 2px 0; text-align: left; overflow-wrap: anywhere; }
   .ask-view-table { width: 100%; }
   .ask-view-table [data-num] { text-align: left; padding-right: 0; }
-  .ask-view-table td::before { content: attr(data-label) ': '; font-family: var(--font-mono); font-size: 10.5px; color: var(--faint-ink); }
+  .ask-view-table td::before { content: attr(data-label) ': '; font-family: var(--font-mono); font-size: 11px; color: var(--faint-ink); }
   .ask-view-tl li { grid-template-columns: minmax(0, 1fr); }
   .ask-view-tl-cite { grid-column: 1; }
 }

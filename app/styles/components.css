@@ -41,7 +41,7 @@
 .btn--quiet { color: var(--dim); padding-left: 10px; padding-right: 10px; }
 .btn--quiet:hover { color: var(--ink); }
 
-.btn--danger { border-color: color-mix(in oklab, var(--heat-4) 40%, var(--line)); color: var(--heat-4); background: var(--surface); }
+.btn--danger { border-color: color-mix(in oklab, var(--heat-4) 40%, var(--line)); color: var(--heat-4-text); background: var(--surface); }
 .btn--danger:hover { background: color-mix(in oklab, var(--heat-4) 12%, var(--surface)); border-color: var(--heat-4); }
 
 /* ------------------------------------------------------------
@@ -57,7 +57,7 @@
    ------------------------------------------------------------ */
 .field { display: flex; flex-direction: column; gap: 7px; }
 .field label {
-  font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
   letter-spacing: 0.14em; color: var(--faint-ink);
 }
 .input {
@@ -202,7 +202,7 @@ svg.edges path { transition: opacity .2s, stroke-width .2s; }
 
 .editable-form { display: flex; flex-direction: column; gap: 8px; margin: 2px 0; }
 .editable-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
-.editable-error { font-size: 12.5px; color: var(--heat-4); }
+.editable-error { font-size: 12.5px; color: var(--heat-4-text); }
 
 /* edit-mode toggle pill in the header (.toggle base lives in base.css) */
 .toggle[data-action="editmode"][data-on] {
@@ -233,7 +233,7 @@ svg.edges path { transition: opacity .2s, stroke-width .2s; }
 }
 .datafield { display: flex; flex-direction: column; gap: 6px; }
 .datafield__label {
-  font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
   letter-spacing: 0.14em; color: var(--faint-ink);
 }
 .datafield__value {
@@ -287,7 +287,7 @@ svg.edges path { transition: opacity .2s, stroke-width .2s; }
   border: none; background: transparent; color: var(--faint-ink); cursor: pointer;
   font-size: 15px; line-height: 1; padding: 0 4px; border-radius: 50%;
 }
-.wv-chip__remove button:hover { color: var(--heat-4); }
+.wv-chip__remove button:hover { color: var(--heat-4-text); }
 .wv-add { display: flex; gap: 8px; align-items: center; }
 .wv-add .input { flex: 1; }
 .wv-delete { margin-top: 2px; }
@@ -327,7 +327,7 @@ a.plate:hover { border-color: var(--ink); text-decoration: none; }
   padding-top: 12px; margin-top: 2px; border-top: 1px dashed var(--line);
 }
 .lenstag__label {
-  font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
   letter-spacing: 0.14em; color: var(--faint-ink);
 }
 .lenstag__chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -382,7 +382,7 @@ a.plate:hover { border-color: var(--ink); text-decoration: none; }
   padding-top: 28px; border-top: 1px solid var(--line);
 }
 .tour-sec:not(:has(.tour-grab)) { grid-template-columns: minmax(0, 1fr); }
-.tour-kicker { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint-ink); margin: 0 0 6px; }
+.tour-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint-ink); margin: 0 0 6px; }
 .tour-name { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-family: var(--font-headline); font-size: 28px; line-height: 1.05; }
 .tour-name a { color: var(--ink); text-decoration: none; }
 .tour-name a:hover { color: var(--accent); }

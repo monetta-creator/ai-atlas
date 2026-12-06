@@ -108,13 +108,13 @@ export default async function ScoutConsolePage() {
                   style={{ background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--dim)' }}
                 >
                   <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>{timeAgo(r.triggered_at)}</span>
-                  <span style={{ color: r.status === 'failed' ? 'var(--heat-4)' : r.status === 'completed' ? 'var(--supports)' : 'var(--dim)' }}>
+                  <span style={{ color: r.status === 'failed' ? 'var(--heat-4-text)' : r.status === 'completed' ? 'var(--supports-text)' : 'var(--dim)' }}>
                     · {r.status} ({r.step})
                   </span>
                   <span style={{ marginLeft: 'auto' }}>
                     {r.found_count} found · {r.new_count} new
                   </span>
-                  {r.error && <span style={{ color: 'var(--heat-4)', width: '100%' }}>{r.error}</span>}
+                  {r.error && <span style={{ color: 'var(--heat-4-text)', width: '100%' }}>{r.error}</span>}
                 </div>
               ))}
             </div>

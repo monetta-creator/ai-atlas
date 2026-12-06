@@ -43,7 +43,7 @@ export default function SendToResearchButton({ sourceId }: { sourceId: string })
       </button>
       {status && (
         <span className="text-xs" role="status" aria-live="polite"
-          style={{ color: error ? 'var(--heat-4)' : 'var(--faint-ink)' }}>
+          style={{ color: error ? 'var(--heat-4-text)' : 'var(--faint-ink)' }}>
           {status}
         </span>
       )}

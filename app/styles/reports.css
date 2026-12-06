@@ -109,16 +109,16 @@
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
 }
 .rp-cover-meta {
-  font-family: var(--font-mono); font-size: 3.1cqw; color: #95a0b1; line-height: 1.5; margin-top: 2cqw;
+  font-family: var(--font-mono); font-size: 3.1cqw; color: #677282; line-height: 1.5; margin-top: 2cqw;
 }
 .rp-cover-foot {
   position: absolute; left: 9cqw; right: 9cqw; bottom: 7cqw;
-  font-size: 2.9cqw; line-height: 1.45; color: #95a0b1;
+  font-size: 2.9cqw; line-height: 1.45; color: #677282;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
 }
 .rp-cover-ribbon {
   position: absolute; top: 9cqw; right: -16cqw; transform: rotate(35deg);
-  background: #c8512f; color: #fff;
+  background: #b23d19; color: #fff;
   font-family: var(--font-mono); font-size: 3.4cqw; letter-spacing: .18em; text-transform: uppercase;
   padding: .8cqw 18cqw;
 }
@@ -182,7 +182,7 @@
 .rp-deck-foot {
   position: absolute; left: 7cqw; right: 7cqw; bottom: 4cqw;
   display: flex; justify-content: space-between; gap: 2cqw;
-  font-family: var(--font-mono); font-size: 2.2cqw; letter-spacing: .12em; color: #95a0b1;
+  font-family: var(--font-mono); font-size: 2.2cqw; letter-spacing: .12em; color: #677282;
 }
 .rp-deck-foot span:first-child { font-family: var(--font-headline); letter-spacing: .18em; color: #0f172a; }
 /* The company intel deck: a portrait card like its neighbors, holding the
@@ -227,14 +227,14 @@
 .rp-deck-tag {
   position: absolute; top: 0; left: 0;
   background: #0b1120; color: rgba(255,255,255,.85);
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
   padding: 4px 8px 5px;
 }
 .rp-card[data-kind="deck"] .rp-kicker { color: var(--accent); }
 
 /* A light per-kind tint on the kicker/rule; cheap, not load-bearing. */
-.rp-cover[data-kind^="tooling_"] .rp-cover-kicker { color: #4fae9f; }
-.rp-cover[data-kind="roundup"] .rp-cover-kicker { color: #b26a00; }
+.rp-cover[data-kind^="tooling_"] .rp-cover-kicker { color: #007164; }
+.rp-cover[data-kind="roundup"] .rp-cover-kicker { color: #9b5100; }
 
 /* ---- Field Report: paper-white like the default card, plus its deep-green
    topographic watermark (the same deterministic generator the read view and

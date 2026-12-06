@@ -129,7 +129,7 @@
 .tl-compare-table th, .tl-compare-table td { padding: 6px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .tl-compare-table thead th {
   text-align: left; font-weight: 500; color: var(--faint-ink); font-family: var(--font-mono);
-  font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
 }
 .tl-compare-table thead th:first-child { min-width: 160px; }
 .tl-compare-table tbody td:first-child { color: var(--ink); white-space: normal; min-width: 160px; }

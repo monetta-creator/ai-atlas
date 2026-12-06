@@ -14,15 +14,15 @@ import AskDoc, { type DocHighlight } from '@/components/ask/AskDoc';
 // .ask-peek media block).
 
 const DIR_GLYPH: Record<string, { glyph: string; color: string }> = {
-  supports: { glyph: '+', color: 'var(--supports)' },
-  contradicts: { glyph: '−', color: 'var(--contradicts)' },
+  supports: { glyph: '+', color: 'var(--supports-text)' },
+  contradicts: { glyph: '−', color: 'var(--contradicts-text)' },
   neutral: { glyph: '·', color: 'var(--faint-ink)' },
 };
 
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <div className="lbl" style={{ fontSize: 9.5, marginBottom: 6 }}>{label}</div>
+      <div className="lbl" style={{ fontSize: 11, marginBottom: 6 }}>{label}</div>
       <div style={{ fontSize: 13, lineHeight: 1.65, color: 'var(--dim)', whiteSpace: 'pre-wrap' }}>{children}</div>
     </div>
   );
@@ -75,7 +75,7 @@ export default function AskPeek({
   return (
     <div className="ask-peek">
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-        <span className="lbl" style={{ fontSize: 9.5 }}>
+        <span className="lbl" style={{ fontSize: 11 }}>
           {data?.kind === 'report' ? (data.section ?? 'Report') : (data?.subtitle ?? 'Record')}
         </span>
         <button
@@ -188,7 +188,7 @@ export default function AskPeek({
 
           {data.evidence.length > 0 && (
             <div>
-              <div className="lbl" style={{ fontSize: 9.5, marginBottom: 8 }}>Evidence</div>
+              <div className="lbl" style={{ fontSize: 11, marginBottom: 8 }}>Evidence</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {data.evidence.map((e, i) => {
                   const d = DIR_GLYPH[e.direction] ?? DIR_GLYPH.neutral;
@@ -218,7 +218,7 @@ export default function AskPeek({
 
           {data.signals.length > 0 && (
             <div>
-              <div className="lbl" style={{ fontSize: 9.5, marginBottom: 8 }}>Touching signals</div>
+              <div className="lbl" style={{ fontSize: 11, marginBottom: 8 }}>Touching signals</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {data.signals.map((s) => (
                   <Link key={s.id} href={`/signals/${s.id}`} prefetch={false} style={{ fontSize: 12.5, color: 'var(--accent)', textDecoration: 'none', lineHeight: 1.5 }}>
@@ -231,7 +231,7 @@ export default function AskPeek({
 
           {data.members.length > 0 && (
             <div>
-              <div className="lbl" style={{ fontSize: 9.5, marginBottom: 8 }}>Papers in this thread</div>
+              <div className="lbl" style={{ fontSize: 11, marginBottom: 8 }}>Papers in this thread</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {data.members.map((m) => (
                   <Link key={m.id} href={`/research/${m.id}`} prefetch={false} style={{ fontSize: 12.5, color: 'var(--accent)', textDecoration: 'none', lineHeight: 1.5 }}>

@@ -45,7 +45,7 @@ const GUARDRAILS_SECTIONS = [
         <div
           style={{
             border: '1px solid var(--heat-4)',
-            color: 'var(--heat-4)',
+            color: 'var(--heat-4-text)',
             borderRadius: 'var(--radius)',
             padding: '10px 14px',
             fontSize: 13,

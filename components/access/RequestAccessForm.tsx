@@ -57,7 +57,7 @@ export default function RequestAccessForm() {
   const sending = status.kind === 'sending';
   return (
     <form onSubmit={submit} className="plate" style={{ padding: 'var(--card-pad)', display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <input className="fb-hp" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <input aria-label="Website" className="fb-hp" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="field">
         <label htmlFor="ra-name">Your name</label>
         <input id="ra-name" className="input" name="name" required maxLength={120} autoComplete="name" />
@@ -72,7 +72,7 @@ export default function RequestAccessForm() {
           placeholder="A sentence is plenty: which datasets, which questions, which team." />
       </div>
       {status.kind === 'error' && (
-        <p style={{ fontSize: 12.5, color: 'var(--heat-4)', margin: 0 }}>{status.message}</p>
+        <p style={{ fontSize: 12.5, color: 'var(--heat-4-text)', margin: 0 }}>{status.message}</p>
       )}
       <div>
         <button type="submit" className="btn btn--primary" disabled={sending}>

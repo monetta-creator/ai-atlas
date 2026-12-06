@@ -45,7 +45,7 @@ export default function EnrichModelPicker({
               className="touch-chip"
               style={{
                 fontSize: 11.5, padding: '4px 11px',
-                color: on ? 'var(--supports)' : 'var(--faint-ink)',
+                color: on ? 'var(--supports-text)' : 'var(--faint-ink)',
                 borderColor: on ? 'var(--supports)' : undefined,
               }}
               title={`${m.id} · ${m.vendor}`}

@@ -24,7 +24,7 @@ import type { SavantFigure } from '../savant/figures-core';
 // Appendix B) follows lib/pdf/savant-doc.tsx.
 
 const ACCENT = '#1f6f4a';
-const FAINT = '#95a0b1';
+const FAINT = '#677282'; // = --faint-ink: 4.9:1 on white (the old #95a0b1 was 2.6:1)
 
 const p = StyleSheet.create({
   cover: { padding: 0, fontFamily: 'Schibsted', color: INK, backgroundColor: '#ffffff' },

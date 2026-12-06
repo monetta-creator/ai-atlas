@@ -90,6 +90,7 @@ export default function DataField({
         {multiline ? (
           <textarea
             name="value"
+            aria-label={label}
             className="input"
             rows={4}
             value={draft}
@@ -100,6 +101,7 @@ export default function DataField({
         ) : (
           <input
             name="value"
+            aria-label={label}
             className="input"
             value={draft}
             onChange={(e) => setDraft(e.target.value)}

@@ -84,6 +84,7 @@ export default function EditorToolbar() {
       {linkOpen && (
         <span className="editor-link-row">
           <input
+            aria-label="Link URL"
             className="input"
             value={url}
             onChange={(e) => setUrl(e.target.value)}

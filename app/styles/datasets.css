@@ -34,7 +34,7 @@
 .dp-card-head .badge { flex: none; white-space: nowrap; }
 
 .dp-kicker {
-  font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
   letter-spacing: 0.1em; color: var(--faint-ink); margin-bottom: 4px;
 }
 
@@ -51,7 +51,7 @@
 
 .dp-lens { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
 .dp-lens-label {
-  font-family: var(--font-mono); font-size: 9.5px; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
   letter-spacing: 0.1em; color: var(--faint-ink);
 }
 
@@ -89,7 +89,7 @@
 .dp-qb-section > .btn { align-self: flex-start; }
 
 .dp-qb-label {
-  font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
   letter-spacing: 0.08em; color: var(--faint-ink);
 }
 
@@ -170,7 +170,7 @@
   font-size: 13.5px; color: var(--ink); font-weight: 500;
 }
 
-.dp-views-badge { font-size: 10px; }
+.dp-views-badge { font-size: 11px; }
 
 .dp-views-desc {
   font-family: var(--font-mono); font-size: 11.5px; color: var(--faint-ink);
@@ -178,7 +178,7 @@
 }
 
 .dp-views-meta {
-  font-family: var(--font-mono); font-size: 10.5px; color: var(--faint-ink);
+  font-family: var(--font-mono); font-size: 11px; color: var(--faint-ink);
 }
 
 .dp-views-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -262,7 +262,7 @@
 .dp-schema-chip:hover { border-color: var(--frame); color: var(--ink); }
 .dp-schema-chip[data-active] { border-color: var(--accent); color: var(--accent); }
 .dp-schema-chip-key {
-  font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
   color: var(--accent); border: 1px solid var(--accent); padding: 1px 4px;
 }
 .dp-schema-chip-clear { color: var(--faint-ink); border-style: dashed; }
@@ -291,7 +291,7 @@
   border-bottom: 1px solid var(--line);
 }
 .dp-schema-group-title { font-size: 13px; font-weight: 500; color: var(--ink); }
-.dp-schema-group-count { font-family: var(--font-mono); font-size: 10.5px; color: var(--faint-ink); }
+.dp-schema-group-count { font-family: var(--font-mono); font-size: 11px; color: var(--faint-ink); }
 
 .dp-schema-group-rows { display: flex; flex-direction: column; }
 
@@ -304,11 +304,11 @@
 .dp-schema-row-btn:hover { background: color-mix(in oklab, var(--accent) 6%, transparent); }
 .dp-schema-row-btn[data-dim] { opacity: 0.32; }
 .dp-schema-row-btn > span:first-child { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dp-schema-row-rows { color: var(--faint-ink); font-size: 10.5px; }
+.dp-schema-row-rows { color: var(--faint-ink); font-size: 11px; }
 .dp-schema-dot { width: 6px; height: 6px; border-radius: 999px; flex: none; }
 
 .dp-schema-row-more {
-  font-family: var(--font-mono); font-size: 10.5px; color: var(--accent);
+  font-family: var(--font-mono); font-size: 11px; color: var(--accent);
   padding: 3px 12px; border: none; background: none; cursor: pointer; text-align: left;
 }
 
@@ -326,7 +326,7 @@
   cursor: pointer; padding: 10px 12px; font-size: 13px; color: var(--ink);
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
-.dp-schema-detail-count { font-family: var(--font-mono); font-size: 10.5px; color: var(--faint-ink); }
+.dp-schema-detail-count { font-family: var(--font-mono); font-size: 11px; color: var(--faint-ink); }
 .dp-schema-detail-rows { border-top: 1px solid var(--line); padding: 4px 0; }
 
 /* Drawer */
@@ -353,14 +353,14 @@
 
 .dp-schema-drawer-section { display: flex; flex-direction: column; gap: 6px; }
 .dp-schema-drawer-label {
-  font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
   letter-spacing: 0.08em; color: var(--faint-ink);
 }
 
 .dp-schema-cols { display: flex; flex-direction: column; gap: 8px; }
 .dp-schema-col { display: flex; flex-direction: column; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
 .dp-schema-col-name { font-family: var(--font-mono); font-size: 12px; color: var(--ink); }
-.dp-schema-col-type { font-family: var(--font-mono); font-size: 10.5px; color: var(--faint-ink); }
+.dp-schema-col-type { font-family: var(--font-mono); font-size: 11px; color: var(--faint-ink); }
 .dp-schema-col-enum { font-size: 11px; color: var(--dim); }
 .dp-schema-col-gloss { font-size: 11.5px; color: var(--dim); line-height: 1.4; }
 

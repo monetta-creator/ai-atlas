@@ -18,7 +18,7 @@ import KeyIssuedPanel from './KeyIssuedPanel';
 // server-rendered rows afterwards.
 
 const STATE_COLOR: Record<PortalKeyRow['state'], string> = {
-  active: 'var(--supports)', expired: 'var(--heat-2)', revoked: 'var(--faint-ink)',
+  active: 'var(--supports-text)', expired: 'var(--heat-2-text)', revoked: 'var(--faint-ink)',
 };
 
 const mono: CSSProperties = { fontFamily: 'var(--font-mono)', fontSize: 11.5 };
@@ -63,7 +63,7 @@ export default function AccessConsole({ requests, keys, defaultDays }: {
   return (
     <div className="flex flex-col" style={{ gap: 34 }}>
       {issued && <KeyIssuedPanel issued={issued} onClose={() => setIssued(null)} />}
-      {error && <p className="text-sm" style={{ color: 'var(--heat-4)', margin: 0 }}>{error}</p>}
+      {error && <p className="text-sm" style={{ color: 'var(--heat-4-text)', margin: 0 }}>{error}</p>}
 
       <section>
         <div className="section-label">Pending requests · {pending.length}</div>
@@ -190,7 +190,7 @@ function KeyRow({ row, busy, anyBusy, defaultDays, run }: {
           <span className="text-xs" style={faint} title="Add an email to this key to enable Savant's Friday email">Savant email: no email on key</span>
         )}
         {row.state !== 'revoked' && (
-          <button type="button" className="btn btn--quiet btn--sm" style={{ color: 'var(--heat-4)', marginLeft: 'auto' }} disabled={anyBusy}
+          <button type="button" className="btn btn--quiet btn--sm" style={{ color: 'var(--heat-4-text)', marginLeft: 'auto' }} disabled={anyBusy}
             onClick={() => { if (window.confirm(`Revoke ${row.name}'s key? Their browser and scripts stop working at once.`)) void run(row.id, () => revokePortalKeyAction(row.id)); }}>
             Revoke
           </button>

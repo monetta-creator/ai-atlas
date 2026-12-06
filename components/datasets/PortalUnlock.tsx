@@ -27,6 +27,7 @@ export default function PortalUnlock({ keyState }: { keyState?: RenewalState | n
         </p>
         <form action={formAction} className="flex items-center gap-3 flex-wrap">
           <input
+            aria-label="Access key"
             className="input"
             type="password"
             name="key"
@@ -39,7 +40,7 @@ export default function PortalUnlock({ keyState }: { keyState?: RenewalState | n
           </button>
         </form>
         {state.error && (
-          <p style={{ marginTop: 10, fontSize: 12.5, color: 'var(--heat-4)' }}>{state.error}</p>
+          <p style={{ marginTop: 10, fontSize: 12.5, color: 'var(--heat-4-text)' }}>{state.error}</p>
         )}
         <p style={{ marginTop: 14, fontSize: 12.5, color: 'var(--faint-ink)', marginBottom: 0 }}>
           No key yet? <Link href="/datasets/request">Request an access key</Link>. The maintainer approves

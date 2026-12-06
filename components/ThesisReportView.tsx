@@ -108,7 +108,7 @@ export default function ThesisReportView({ report }: { report: SavedThesisReport
       )}
 
       {pack.notes.length > 0 && (
-        <p style={{ margin: '18px 0 0', fontSize: 12, color: 'var(--heat-4)', lineHeight: 1.6 }}>
+        <p style={{ margin: '18px 0 0', fontSize: 12, color: 'var(--heat-4-text)', lineHeight: 1.6 }}>
           {pack.notes.join(' ')}
         </p>
       )}

@@ -9,7 +9,7 @@ function Para({ label, children }: { label: string; children: React.ReactNode })
   if (!children) return null;
   return (
     <div style={{ marginBottom: 14 }}>
-      <span className="lbl" style={{ fontSize: 9.5 }}>{label}</span>
+      <span className="lbl" style={{ fontSize: 11 }}>{label}</span>
       <p style={{ margin: '5px 0 0', fontSize: 15, lineHeight: 1.6, color: 'var(--ink)' }}>{children}</p>
     </div>
   );
@@ -19,7 +19,7 @@ function Bullets({ label, items }: { label: string; items: string[] }) {
   if (!items.length) return null;
   return (
     <div style={{ marginBottom: 14 }}>
-      <span className="lbl" style={{ fontSize: 9.5 }}>{label}</span>
+      <span className="lbl" style={{ fontSize: 11 }}>{label}</span>
       <ul style={{ margin: '6px 0 0', paddingLeft: 18, listStyle: 'disc' }}>
         {items.map((t, i) => (
           <li key={i} style={{ fontSize: 14, lineHeight: 1.55, color: 'var(--dim)', marginBottom: 4 }}>{t}</li>

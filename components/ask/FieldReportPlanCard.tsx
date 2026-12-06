@@ -56,6 +56,7 @@ function EditableList({
               </div>
             )}
             <input
+              aria-label={`${label} ${i + 1}`}
               className="input fr-plan-input"
               value={it}
               placeholder={placeholder}
@@ -170,7 +171,7 @@ export default function FieldReportPlanCard({
 
       <div className="fr-plan-field">
         <label className="fr-plan-label">Title</label>
-        <input className="input" value={title} maxLength={PLAN_LIMITS.titleMax} onChange={(e) => setTitle(e.target.value)} />
+        <input aria-label="Report title" className="input" value={title} maxLength={PLAN_LIMITS.titleMax} onChange={(e) => setTitle(e.target.value)} />
       </div>
 
       <div className="fr-plan-field">
@@ -251,6 +252,7 @@ export default function FieldReportPlanCard({
 
       <div className="fr-plan-regen">
         <input
+          aria-label="Note for the regenerated plan"
           className="input"
           placeholder="A note for the regenerated plan (optional)"
           value={note}

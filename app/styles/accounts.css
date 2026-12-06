@@ -9,8 +9,8 @@
 .acct-title { font-size: 16px; font-weight: 600; color: var(--ink); margin: 0 0 6px; }
 .acct-text { color: var(--dim); font-size: 13.5px; line-height: 1.55; margin: 0 0 12px; }
 .acct-hint { color: var(--faint-ink); font-size: 11.5px; line-height: 1.5; margin: 0; }
-.acct-error { color: var(--heat-4); font-size: 12.5px; line-height: 1.45; margin: 0; }
-.acct-ok { color: var(--supports, var(--ink)); font-size: 12.5px; line-height: 1.45; margin: 0; }
+.acct-error { color: var(--heat-4-text); font-size: 12.5px; line-height: 1.45; margin: 0; }
+.acct-ok { color: var(--supports-text, var(--ink)); font-size: 12.5px; line-height: 1.45; margin: 0; }
 .acct-pow { color: var(--faint-ink); font-size: 11.5px; margin: 0; min-height: 1.2em; }
 .acct-full { width: 100%; justify-content: center; }
 .acct-pwrow { display: flex; gap: 8px; align-items: stretch; }
@@ -47,8 +47,8 @@
 .acct-table th { text-align: left; padding: 6px 8px; font-family: var(--font-mono); font-size: 11px; font-weight: 400; color: var(--faint-ink); }
 .acct-table td { padding: 6px 8px; border-top: 1px solid var(--line); vertical-align: top; }
 .acct-table .acct-mono { font-size: 11.5px; }
-.acct-tag { display: inline-block; font-family: var(--font-mono); font-size: 10.5px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--dim); white-space: nowrap; }
-.acct-tag--warn { color: var(--heat-4); border-color: color-mix(in oklab, var(--heat-4) 40%, var(--line)); }
+.acct-tag { display: inline-block; font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--dim); white-space: nowrap; }
+.acct-tag--warn { color: var(--heat-4-text); border-color: color-mix(in oklab, var(--heat-4) 40%, var(--line)); }
 .acct-tag--ok { color: var(--accent); border-color: color-mix(in oklab, var(--accent) 40%, var(--line)); }
 
 /* People panel on /access */

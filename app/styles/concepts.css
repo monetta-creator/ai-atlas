@@ -56,17 +56,17 @@
 .concept-tip-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .concept-tip-head strong { font-size: 13px; color: var(--ink); font-weight: 620; }
 .concept-tip-status {
-  font-family: var(--font-mono); font-size: 9.5px; text-transform: uppercase;
-  letter-spacing: .08em; white-space: nowrap; color: var(--heat-1);
+  font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
+  letter-spacing: .08em; white-space: nowrap; color: var(--heat-1-text);
 }
-.concept-tip-status[data-status="contested"] { color: var(--heat-4); }
+.concept-tip-status[data-status="contested"] { color: var(--heat-4-text); }
 .concept-tip p { margin: 5px 0 0; font-size: 12px; line-height: 1.5; color: var(--dim); }
 
 /* narrow-screen fallback: layers as rows of chips, most advanced first */
 .concept-layers { display: flex; flex-direction: column; gap: 14px; }
 .concept-layer { display: flex; flex-direction: column; gap: 6px; }
 .concept-layer-label {
-  font-family: var(--font-mono); font-size: 9.5px; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
   letter-spacing: .09em; color: var(--faint-ink);
 }
 .concept-layer-row { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -90,15 +90,15 @@
   padding: 13px 16px; margin-bottom: 8px;
 }
 .concept-status-panel .clabel {
-  font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
-  letter-spacing: .1em; color: var(--heat-1);
+  font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
+  letter-spacing: .1em; color: var(--heat-1-text);
 }
 .concept-status-panel p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--dim); }
 .concept-status-panel[data-status="contested"] {
   border-left-color: var(--heat-4);
   background: color-mix(in oklab, var(--heat-4) 4%, var(--surface));
 }
-.concept-status-panel[data-status="contested"] .clabel { color: var(--heat-4); }
+.concept-status-panel[data-status="contested"] .clabel { color: var(--heat-4-text); }
 
 /* authoring form: status toggle + AI-suggestion rows */
 .concept-status-btn {
@@ -108,12 +108,12 @@
 }
 .concept-status-btn[data-kind="contested"] { border-style: dashed; }
 .concept-status-btn[data-on][data-kind="settled"] {
-  color: var(--heat-1);
+  color: var(--heat-1-text);
   border-color: color-mix(in oklab, var(--heat-1) 55%, var(--line));
   background: color-mix(in oklab, var(--heat-1) 9%, var(--surface));
 }
 .concept-status-btn[data-on][data-kind="contested"] {
-  color: var(--heat-4);
+  color: var(--heat-4-text);
   border-color: color-mix(in oklab, var(--heat-4) 55%, var(--line));
   background: color-mix(in oklab, var(--heat-4) 9%, var(--surface));
 }
@@ -138,7 +138,7 @@
 .gap-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
 .gap-panel-head .section-label::after { display: none; }
 .gap-panel-sub { margin: 6px 0 0; font-size: 12.5px; color: var(--faint-ink); line-height: 1.5; max-width: 56ch; }
-.gap-meta { margin: 0; font-family: var(--font-mono); font-size: 10.5px; color: var(--faint-ink); }
+.gap-meta { margin: 0; font-family: var(--font-mono); font-size: 11px; color: var(--faint-ink); }
 .gap-empty { margin: 0; font-size: 13px; color: var(--dim); font-style: italic; }
 .gap-list { display: flex; flex-direction: column; gap: 10px; }
 .gap-rec {
@@ -155,14 +155,14 @@
   padding-left: 10px;
 }
 .gap-argument-label {
-  font-family: var(--font-mono); font-size: 9.5px; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
   letter-spacing: .09em; color: var(--accent); margin-right: 6px;
 }
 .gap-wiring { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11.5px; color: var(--faint-ink); }
 .gap-chip { font-family: var(--font-mono); font-size: 11px; color: var(--ink); }
 a.gap-chip:hover { color: var(--accent); }
 .gap-kind {
-  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
   padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--faint-ink);
 }
 .gap-kind[data-kind="bridge"] {

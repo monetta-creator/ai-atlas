@@ -17,9 +17,9 @@ import type { ToolingProduct, ToolingStatus } from '@/lib/types';
 // enforces it per row; the bulk Catalog button applies ONE shared note to
 // every selected product and stays disabled until that note is typed).
 const FIT_COLOR: Record<string, string> = {
-  strong: 'var(--supports)',
-  solid: 'var(--heat-2)',
-  marginal: 'var(--heat-3)',
+  strong: 'var(--supports-text)',
+  solid: 'var(--heat-2-text)',
+  marginal: 'var(--heat-3-text)',
   weak: 'var(--faint-ink)',
 };
 
@@ -71,12 +71,12 @@ function Group({
           return (
             <div key={p.id} className="rounded-[var(--radius)] border p-2.5" style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}>
               <div className="flex items-center flex-wrap gap-2 text-xs" style={{ color: 'var(--dim)' }}>
-                <input type="checkbox" checked={selected.has(p.id)} onChange={() => onToggle(p.id)} />
+                <input type="checkbox" aria-label={`Select ${p.name}`} checked={selected.has(p.id)} onChange={() => onToggle(p.id)} />
                 <Link href={`/tooling/${p.slug}`} className="hover:underline" style={{ color: 'var(--ink)', fontWeight: 600 }}>
                   {p.name}
                 </Link>
                 {p.vendor && <span style={{ color: 'var(--faint-ink)' }}>{p.vendor}</span>}
-                <span className="touch-chip" style={{ fontSize: 10, padding: '2px 8px' }}>{p.category}</span>
+                <span className="touch-chip" style={{ fontSize: 11, padding: '2px 8px' }}>{p.category}</span>
                 <span style={{ color: 'var(--faint-ink)' }}>{TOOLING_MATURITY_LABEL[p.maturity]}</span>
                 {band && (
                   <span style={{ color: FIT_COLOR[band] ?? 'var(--faint-ink)', fontWeight: 600 }}>
@@ -136,7 +136,7 @@ function Group({
                 </div>
               )}
               {rowError?.id === p.id && (
-                <p className="text-xs" style={{ color: 'var(--heat-4)', marginTop: 6 }}>{rowError.msg}</p>
+                <p className="text-xs" style={{ color: 'var(--heat-4-text)', marginTop: 6 }}>{rowError.msg}</p>
               )}
             </div>
           );

@@ -32,7 +32,7 @@
 .mr-step { display: inline-flex; align-items: center; gap: 6px; color: var(--faint-ink); }
 .mr-step[data-state="running"] { color: var(--ink); font-weight: 600; }
 .mr-step[data-state="done"] { color: var(--accent); }
-.mr-step[data-state="failed"] { color: var(--heat-4); }
+.mr-step[data-state="failed"] { color: var(--heat-4-text); }
 .mr-step + .mr-step::before { content: "→"; color: var(--faint-ink); margin-right: 8px; font-weight: 400; }
 .mr-glyph { font-family: var(--font-mono); font-size: 11px; }
 .mr-step[data-state="running"] .mr-glyph { animation: mr-pulse 1.2s ease-in-out infinite; }
@@ -47,17 +47,17 @@
 .mr-bar { height: 3px; border-radius: 3px; background: color-mix(in oklab, var(--accent) 14%, transparent); overflow: hidden; }
 .mr-bar > i { display: block; height: 100%; background: var(--accent); transition: width .9s linear; }
 
-.mr-retry { margin: 0; font-size: 12.5px; color: #a7651b; }
+.mr-retry { margin: 0; font-size: 12.5px; color: var(--heat-3-text); }
 .mr-leave { margin: 0; font-size: 11.5px; color: var(--faint-ink); }
 .mr-paused { margin: 0; color: var(--dim); }
 .mr-done { margin: 0; font-weight: 500; }
-.mr-done > span { color: var(--supports); margin-right: 2px; }
+.mr-done > span { color: var(--supports-text); margin-right: 2px; }
 .mr-link { color: var(--accent); font-weight: 600; text-decoration: none; }
 .mr-link:hover { text-decoration: underline; }
 .mr-fail { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.mr-fail p { margin: 0; color: var(--heat-4); flex: 1 1 260px; }
+.mr-fail p { margin: 0; color: var(--heat-4-text); flex: 1 1 260px; }
 
-.mr-log summary { cursor: pointer; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint-ink); }
+.mr-log summary { cursor: pointer; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint-ink); }
 .mr-log pre {
   margin: 6px 0 0; max-height: 180px; overflow: auto; white-space: pre-wrap;
   font-family: var(--font-mono); font-size: 11.5px; line-height: 1.5; color: var(--dim);
@@ -68,9 +68,9 @@
 .mr-btn-spin { width: 11px; height: 11px; margin-right: 7px; vertical-align: -1px; }
 .mr-inline { font-size: 12.5px; color: var(--dim); }
 .mr-inline .mr-clock { margin-left: 4px; }
-.mr-inline-retry { color: #a7651b; }
-.mr-inline--done { color: var(--supports); }
-.mr-inline--fail { color: var(--heat-4); }
+.mr-inline-retry { color: var(--heat-3-text); }
+.mr-inline--done { color: var(--supports-text); }
+.mr-inline--fail { color: var(--heat-4-text); }
 .mr-inline--hint { color: var(--faint-ink); font-size: 12px; }
 .mr-inline-btn {
   background: none; border: none; padding: 0; font: inherit; color: var(--accent);
@@ -81,7 +81,7 @@
 .jobs-badge {
   position: absolute; top: 3px; right: 3px; min-width: 16px; height: 16px; padding: 0 4px;
   border-radius: 999px; background: var(--accent); color: #fff;
-  font-size: 10px; font-weight: 700; line-height: 16px; text-align: center;
+  font-size: 11px; font-weight: 700; line-height: 16px; text-align: center;
 }
 .jobs-spin { width: 16px; height: 16px; border-width: 2px; }
 .jobs-pop {
@@ -92,7 +92,7 @@
   animation: navmenu-in .14s var(--ease-soft);
 }
 .portal-rail[data-expanded] ~ .jobs-pop, .jobs-pop[data-wide] { left: 272px; }
-.jobs-pop-head { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint-ink); margin: 2px 4px 4px; }
+.jobs-pop-head { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint-ink); margin: 2px 4px 4px; }
 .jobs-row { display: flex; flex-direction: column; gap: 2px; padding: 7px 8px; border-radius: 8px; text-decoration: none; color: var(--ink); }
 .jobs-row:hover { background: color-mix(in oklab, var(--ink) 4%, transparent); }
 .jobs-row-label { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 7px; }

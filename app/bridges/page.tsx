@@ -67,7 +67,7 @@ export default async function BridgesPage() {
               </Link>
               {fedBy.length > 0 && (
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                  <span className="lbl" style={{ fontSize: 9.5 }}>fed by</span>
+                  <span className="lbl" style={{ fontSize: 11 }}>fed by</span>
                   {fedBy.map((f, i) => (
                     <Link
                       key={i}

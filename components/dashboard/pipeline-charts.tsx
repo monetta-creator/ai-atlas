@@ -2,7 +2,7 @@
 
 import { Fragment } from 'react';
 import type { PipelineImpact, SignalLens } from '@/lib/types';
-import { signalLensColor, dateLabel, touchHref } from '@/lib/format';
+import { signalLensTextColor, dateLabel, touchHref } from '@/lib/format';
 
 // The pipeline dashboard's hand-rolled chart primitives (no chart dep), split out
 // of PipelineAnalytics.tsx so the view file holds only arrangement. Palette rule:
@@ -42,7 +42,7 @@ export function RateCard({
 }: { label: string; value: string; sub: string; trend: (number | null)[] }) {
   return (
     <div className="ls-card" style={{ padding: '15px 0', display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <div style={{ fontSize: 10.5, color: 'var(--faint-ink)', textTransform: 'uppercase', letterSpacing: '0.07em', fontFamily: 'var(--font-mono)' }}>{label}</div>
+      <div style={{ fontSize: 11, color: 'var(--faint-ink)', textTransform: 'uppercase', letterSpacing: '0.07em', fontFamily: 'var(--font-mono)' }}>{label}</div>
       <div className="flex items-end justify-between gap-2">
         <span className="bs-pct">{value}</span>
         <MiniSpark values={trend} />
@@ -107,12 +107,12 @@ export function StackedBar({ segments, total }: { segments: { v: number; color: 
 // and 'approved' is sub-split into published vs awaiting-publish — so the segments sum to
 // candidates EXACTLY (each bar is a true 100% of that lens's discovered candidates).
 export const FUNNEL_LEGEND = [
-  { label: 'Published', color: 'var(--supports)' },
+  { label: 'Published', color: 'var(--supports-text)' },
   { label: 'Approved · awaiting publish', color: 'var(--accent)' },
   { label: 'Pending review', color: 'var(--ink-faint)' },
-  { label: 'Duplicate', color: 'var(--heat-2)' },
-  { label: 'Rejected', color: 'var(--contradicts)' },
-  { label: 'Archived', color: 'var(--heat-against)' },
+  { label: 'Duplicate', color: 'var(--heat-2-text)' },
+  { label: 'Rejected', color: 'var(--contradicts-text)' },
+  { label: 'Archived', color: 'var(--heat-against-text)' },
 ];
 export function funnelSegments(x: { candidates: number; approved: number; pending: number; duplicate: number; publishedC: number; archived: number }) {
   const published = Math.min(x.publishedC, x.approved);
@@ -123,12 +123,12 @@ export function funnelSegments(x: { candidates: number; approved: number; pendin
   // published + approvedActive + pending + duplicate + rejected + archived = candidates.
   const rejected = Math.max(0, x.candidates - x.pending - x.approved - x.duplicate - x.archived);
   return [
-    { v: published, color: 'var(--supports)', label: 'Published' },
+    { v: published, color: 'var(--supports-text)', label: 'Published' },
     { v: approvedActive, color: 'var(--accent)', label: 'Approved · awaiting publish' },
     { v: x.pending, color: 'var(--ink-faint)', label: 'Pending review' },
-    { v: x.duplicate, color: 'var(--heat-2)', label: 'Duplicate' },
-    { v: rejected, color: 'var(--contradicts)', label: 'Rejected' },
-    { v: x.archived, color: 'var(--heat-against)', label: 'Archived' },
+    { v: x.duplicate, color: 'var(--heat-2-text)', label: 'Duplicate' },
+    { v: rejected, color: 'var(--contradicts-text)', label: 'Rejected' },
+    { v: x.archived, color: 'var(--heat-against-text)', label: 'Archived' },
   ];
 }
 // One composition row: label + candidate count + 100% stacked bar + published yield.
@@ -151,7 +151,7 @@ export function FunnelRow({
       <span style={{ width: 44, textAlign: 'right', flexShrink: 0, fontSize: 12, fontWeight: weight, fontFamily: 'var(--font-mono)', color: candidates ? 'var(--ink)' : 'var(--faint-ink)' }}>{candidates}</span>
       <StackedBar total={candidates} segments={segments.map((s) => ({ v: s.v, color: s.color, title: `${s.label} · ${s.v} (${fmtPct(pct(s.v, candidates))})` }))} />
       <span style={{ width: 70, textAlign: 'right', flexShrink: 0, fontSize: 12, fontWeight: weight, fontFamily: 'var(--font-mono)' }}>
-        <span style={{ color: 'var(--supports)' }}>{publishedC}</span>
+        <span style={{ color: 'var(--supports-text)' }}>{publishedC}</span>
         <span style={{ color: 'var(--faint-ink)' }}> · {fmtPct(pct(publishedC, candidates))}</span>
       </span>
     </div>
@@ -183,18 +183,18 @@ export function ConcentrationFunnel({ stages }: { stages: { label: string; count
         return (
           <Fragment key={s.label}>
             {i > 0 && (
-              <div style={{ textAlign: 'center', fontSize: 10, color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', padding: '3px 0' }}>
+              <div style={{ textAlign: 'center', fontSize: 11, color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', padding: '3px 0' }}>
                 ↓ {fmtPct(stepPct)}
               </div>
             )}
             <div className="flex items-center gap-2">
-              <span style={{ width: 110, flexShrink: 0, textAlign: 'right', fontSize: 10.5, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--dim)' }}>{s.label}</span>
+              <span style={{ width: 110, flexShrink: 0, textAlign: 'right', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--dim)' }}>{s.label}</span>
               <span style={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
                 <span style={{ width: `${widthPct}%`, minWidth: 46, height: 30, background: s.color, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--bg)', fontFamily: 'var(--font-mono)', fontSize: 13, fontWeight: 600 }}>
                   {s.count}
                 </span>
               </span>
-              <span style={{ width: 48, flexShrink: 0, textAlign: 'right', fontSize: 10.5, fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>{fmtPct(pct(s.count, top))}</span>
+              <span style={{ width: 48, flexShrink: 0, textAlign: 'right', fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>{fmtPct(pct(s.count, top))}</span>
             </div>
           </Fragment>
         );
@@ -237,7 +237,7 @@ export function LensRadar({ series }: { series: { lens: SignalLens; published: n
         const anchor = lx > cx + 4 ? 'start' : lx < cx - 4 ? 'end' : 'middle';
         return (
           <g key={`l${i}`}>
-            <text x={lx} y={ly} textAnchor={anchor} dominantBaseline="middle" fontSize="10.5" fontWeight={600} fill={signalLensColor(s.lens)}>{LENS_SHORT[s.lens] ?? s.lens}</text>
+            <text x={lx} y={ly} textAnchor={anchor} dominantBaseline="middle" fontSize="10.5" fontWeight={600} fill={signalLensTextColor(s.lens)}>{LENS_SHORT[s.lens] ?? s.lens}</text>
             <text x={lx} y={ly + 12} textAnchor={anchor} dominantBaseline="middle" fontSize="9.5" fontFamily="var(--font-mono)" fill="var(--faint-ink)">{s.published}</text>
           </g>
         );
@@ -289,7 +289,7 @@ export function ImpactBars({ impact, publishedSignals }: { impact: PipelineImpac
         })}
       </div>
       {impact.length > top.length && (
-        <p style={{ fontSize: 10.5, color: 'var(--faint-ink)', margin: '8px 0 0', fontFamily: 'var(--font-mono)' }}>+{impact.length - top.length} more touched</p>
+        <p style={{ fontSize: 11, color: 'var(--faint-ink)', margin: '8px 0 0', fontFamily: 'var(--font-mono)' }}>+{impact.length - top.length} more touched</p>
       )}
     </div>
   );
@@ -301,7 +301,7 @@ export function RateBar({ value, color, title }: { value: number; color: string;
       <span style={{ flex: 1, height: 6, borderRadius: 3, background: 'var(--line)', overflow: 'hidden' }}>
         <span style={{ display: 'block', height: '100%', width: `${Math.round(Math.min(1, value) * 100)}%`, background: color }} />
       </span>
-      <span style={{ width: 34, textAlign: 'right', fontSize: 10.5, fontFamily: 'var(--font-mono)', color: 'var(--dim)' }}>{fmtPct(value)}</span>
+      <span style={{ width: 34, textAlign: 'right', fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--dim)' }}>{fmtPct(value)}</span>
     </span>
   );
 }

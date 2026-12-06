@@ -245,7 +245,7 @@ export default function ClaimForm({
             const on = stanceEdges.has(s.code);
             return (
               <div key={s.id} className="touch-option" onClick={() => toggle(stanceEdges, setStanceEdges, s.code)} style={{ cursor: 'pointer' }}>
-                <input type="checkbox" checked={on} readOnly tabIndex={-1} />
+                <input type="checkbox" checked={on} readOnly tabIndex={-1} aria-label={`Stance ${s.code}`} />
                 <span className="touch-code">{s.code}</span>
                 <span className="touch-stmt">{truncate(s.title, 60)}</span>
                 {on && (
@@ -265,7 +265,7 @@ export default function ClaimForm({
             const on = bridgeEdges.has(b.code);
             return (
               <div key={b.id} className="touch-option" onClick={() => toggle(bridgeEdges, setBridgeEdges, b.code)} style={{ cursor: 'pointer' }}>
-                <input type="checkbox" checked={on} readOnly tabIndex={-1} />
+                <input type="checkbox" checked={on} readOnly tabIndex={-1} aria-label={`Bridge-claim ${b.code}`} />
                 <span className="touch-code">{b.code}</span>
                 <span className="touch-stmt">{truncate(b.statement)}</span>
                 {on && (

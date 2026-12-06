@@ -371,7 +371,7 @@ export default async function ScanPage() {
             ].map((t) => (
               <div key={t.label} className="rounded-[var(--radius)] border p-3" style={panel}>
                 <div className="text-xs" style={{ color: 'var(--faint-ink)' }}>{t.label}</div>
-                <div style={{ fontSize: 22, fontWeight: 600, color: t.warn ? 'var(--heat-4)' : 'var(--ink)', marginTop: 2 }}>
+                <div style={{ fontSize: 22, fontWeight: 600, color: t.warn ? 'var(--heat-4-text)' : 'var(--ink)', marginTop: 2 }}>
                   {t.value}
                 </div>
                 <div className="text-xs" style={{ color: 'var(--faint-ink)', marginTop: 2 }}>{t.sub}</div>
@@ -410,7 +410,7 @@ export default async function ScanPage() {
                           {modelLabel.get(m.model) ?? m.model}
                         </td>
                         <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.items}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)', color: m.errors > 0 ? 'var(--heat-4)' : undefined }}>{m.errors}</td>
+                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)', color: m.errors > 0 ? 'var(--heat-4-text)' : undefined }}>{m.errors}</td>
                         <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.avgRelevance === null ? '–' : m.avgRelevance.toFixed(2)}</td>
                         <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.avgTags === null ? '–' : m.avgTags.toFixed(1)}</td>
                         <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.avgSummaryChars === null ? '–' : m.avgSummaryChars}</td>
@@ -421,7 +421,7 @@ export default async function ScanPage() {
                         <td
                           style={{
                             padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)',
-                            color: m.avgBias !== null && Math.abs(m.avgBias) >= 0.1 ? 'var(--heat-4)' : undefined,
+                            color: m.avgBias !== null && Math.abs(m.avgBias) >= 0.1 ? 'var(--heat-4-text)' : undefined,
                           }}
                         >
                           {m.avgBias === null ? '–' : `${m.avgBias > 0 ? '+' : ''}${m.avgBias.toFixed(2)}`}
@@ -484,7 +484,7 @@ export default async function ScanPage() {
                     </span>
                     <span>{m.votes} vote{m.votes === 1 ? '' : 's'}</span>
                     <span>avg vote {m.avgVote === null ? '–' : m.avgVote.toFixed(2)}</span>
-                    <span style={{ color: m.avgBias !== null && Math.abs(m.avgBias) >= 0.1 ? 'var(--heat-4)' : undefined }}>
+                    <span style={{ color: m.avgBias !== null && Math.abs(m.avgBias) >= 0.1 ? 'var(--heat-4-text)' : undefined }}>
                       bias {m.avgBias === null ? '–' : `${m.avgBias > 0 ? '+' : ''}${m.avgBias.toFixed(2)}`}
                     </span>
                   </div>
@@ -517,7 +517,7 @@ export default async function ScanPage() {
                               .map(([model, vote]) => `${modelLabel.get(model) ?? model}: ${vote.toFixed(2)}`)
                               .join(' · ')}
                           </td>
-                          <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)', color: 'var(--heat-4)' }}>
+                          <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)', color: 'var(--heat-4-text)' }}>
                             {d.spread.toFixed(2)}
                           </td>
                         </tr>
@@ -562,7 +562,7 @@ export default async function ScanPage() {
                             : t.hasFeeds ? 'feeds only'
                             : 'dormant (tag only)'}
                         </td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)', color: dry ? 'var(--heat-4)' : undefined }}>
+                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)', color: dry ? 'var(--heat-4-text)' : undefined }}>
                           {t.items}{dry ? ' · dry' : ''}
                         </td>
                         <td style={{ padding: '4px 10px', fontFamily: 'var(--font-mono)', borderBottom: '1px solid var(--line)' }}>{t.lastItem ?? '–'}</td>
@@ -602,8 +602,8 @@ export default async function ScanPage() {
                   <span
                     style={{
                       color:
-                        r.status === 'failed' ? 'var(--heat-4)'
-                        : r.status === 'completed' ? 'var(--supports)'
+                        r.status === 'failed' ? 'var(--heat-4-text)'
+                        : r.status === 'completed' ? 'var(--supports-text)'
                         : 'var(--dim)',
                     }}
                   >
@@ -626,7 +626,7 @@ export default async function ScanPage() {
                       </a>
                     </span>
                   )}
-                  {r.error && <span style={{ color: 'var(--heat-4)', width: '100%' }}>{r.error}</span>}
+                  {r.error && <span style={{ color: 'var(--heat-4-text)', width: '100%' }}>{r.error}</span>}
                 </div>
               ))}
             </div>

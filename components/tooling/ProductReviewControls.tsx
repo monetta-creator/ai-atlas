@@ -72,7 +72,7 @@ export default function ProductReviewControls({
           {pending ? 'Saving…' : 'Save review'}
         </button>
       </div>
-      {error && <span className="text-xs" style={{ color: 'var(--heat-4)' }}>{error}</span>}
+      {error && <span className="text-xs" style={{ color: 'var(--heat-4-text)' }}>{error}</span>}
     </div>
   );
 }

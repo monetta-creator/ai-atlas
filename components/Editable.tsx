@@ -86,6 +86,7 @@ export default function Editable({
       {multiline ? (
         <textarea
           name="value"
+          aria-label="Edit text"
           className="input"
           rows={4}
           value={draft}
@@ -96,6 +97,7 @@ export default function Editable({
       ) : (
         <input
           name="value"
+          aria-label="Edit text"
           className="input"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}

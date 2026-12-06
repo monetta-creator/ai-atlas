@@ -170,7 +170,7 @@ export default async function SignalDetailPage({ params }: { params: Promise<{ i
                     <div key={t.code} className="touch-detail" style={{ opacity: 0.7 }}>
                       <div className="td-head">
                         <span>{t.code}</span>
-                        <span style={{ color: 'var(--heat-4)' }}>· unresolved code</span>
+                        <span style={{ color: 'var(--heat-4-text)' }}>· unresolved code</span>
                       </div>
                       <div className="td-stmt">{t.statement}</div>
                     </div>
@@ -238,7 +238,7 @@ export default async function SignalDetailPage({ params }: { params: Promise<{ i
               )}
               <form action={deleteSignalAction}>
                 <input type="hidden" name="id" value={signal.id} />
-                <button type="submit" className="btn btn--quiet btn--sm" style={{ color: 'var(--heat-4)' }}>
+                <button type="submit" className="btn btn--quiet btn--sm" style={{ color: 'var(--heat-4-text)' }}>
                   Delete
                 </button>
               </form>

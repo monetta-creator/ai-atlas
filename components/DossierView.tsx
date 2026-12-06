@@ -33,7 +33,7 @@ function ClaimList({ claims }: { claims: BasisClaim[] }) {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div style={{ marginBottom: 12 }}>
-      <span className="lbl" style={{ fontSize: 9.5 }}>{label}</span>
+      <span className="lbl" style={{ fontSize: 11 }}>{label}</span>
       <p style={{ margin: '4px 0 0', fontSize: 14, lineHeight: 1.55, color: 'var(--ink)' }}>{children}</p>
     </div>
   );
@@ -43,7 +43,7 @@ function Bullets({ label, items, warn }: { label: string; items: string[]; warn?
   if (!items.length) return null;
   return (
     <div style={{ marginBottom: 12 }}>
-      <span className="lbl" style={{ fontSize: 9.5, color: warn ? 'var(--heat-4)' : undefined }}>{label}</span>
+      <span className="lbl" style={{ fontSize: 11, color: warn ? 'var(--heat-4-text)' : undefined }}>{label}</span>
       <ul style={{ margin: '6px 0 0', paddingLeft: 18, listStyle: 'disc' }}>
         {items.map((t, i) => (
           <li key={i} style={{ fontSize: 13.5, lineHeight: 1.55, color: 'var(--dim)', marginBottom: 3 }}>{t}</li>
@@ -97,12 +97,12 @@ export default function DossierView({ dossier }: { dossier: Dossier }) {
             padding: '12px 14px', marginBottom: 12,
           }}
         >
-          <span className="lbl" style={{ fontSize: 9.5, color: 'var(--accent)' }}>Bias to model</span>
+          <span className="lbl" style={{ fontSize: 11, color: 'var(--accent)' }}>Bias to model</span>
           <p style={{ margin: '4px 0 0', fontSize: 14, lineHeight: 1.55, color: 'var(--ink)' }}>{fa.bias_to_model}</p>
         </div>
         <Bullets label="Questions to verify (most load-bearing first)" items={fa.questions_unverified} />
         <div className="flex items-center flex-wrap gap-2" style={{ marginTop: 4 }}>
-          <span className="lbl" style={{ fontSize: 9.5 }}>Suggested</span>
+          <span className="lbl" style={{ fontSize: 11 }}>Suggested</span>
           <span className="badge badge--accent">domain: {DOMAIN_LABEL[fa.suggested_domain_tag]}</span>
           {fa.suggested_lenses.map((l) => (
             <span key={l} className="badge">{LENS_LABEL[l]}</span>

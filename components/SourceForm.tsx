@@ -113,7 +113,7 @@ export default function SourceForm() {
             <input ref={fileInput} type="file" accept="application/pdf,.pdf" onChange={handleFile} disabled={busy} style={{ display: 'none' }} />
           </label>
           {status && (
-            <span className="text-xs" role="status" aria-live="polite" style={{ color: error ? 'var(--heat-4)' : 'var(--faint-ink)' }}>
+            <span className="text-xs" role="status" aria-live="polite" style={{ color: error ? 'var(--heat-4-text)' : 'var(--faint-ink)' }}>
               {status}
             </span>
           )}

@@ -25,6 +25,7 @@ export default function ToolingUnlock() {
       <form action={formAction} className="flex items-center gap-3 flex-wrap">
         <input type="hidden" name="next" value="/tooling/reports" />
         <input
+          aria-label="Access key"
           className="input"
           type="password"
           name="key"
@@ -37,7 +38,7 @@ export default function ToolingUnlock() {
         </button>
       </form>
       {state.error && (
-        <p style={{ marginTop: 10, fontSize: 12.5, color: 'var(--heat-4)' }}>{state.error}</p>
+        <p style={{ marginTop: 10, fontSize: 12.5, color: 'var(--heat-4-text)' }}>{state.error}</p>
       )}
     </div>
   );

@@ -59,7 +59,7 @@ export default function CompanyReviewControls({
             Cancel
           </button>
         </div>
-        {error && <span className="text-xs" style={{ color: 'var(--heat-4)' }}>{error}</span>}
+        {error && <span className="text-xs" style={{ color: 'var(--heat-4-text)' }}>{error}</span>}
       </div>
     );
   }
@@ -94,7 +94,7 @@ export default function CompanyReviewControls({
           Requeue
         </button>
       )}
-      {error && <span className="text-xs" style={{ color: 'var(--heat-4)' }}>{error}</span>}
+      {error && <span className="text-xs" style={{ color: 'var(--heat-4-text)' }}>{error}</span>}
     </div>
   );
 }

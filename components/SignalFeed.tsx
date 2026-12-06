@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import type { SignalsPageResult, SignalLens } from '@/lib/types';
 import { getSignalsFeedAction } from '@/lib/actions';
-import { SIGNAL_LENS_SLUGS, SIGNAL_LENS_LABEL, signalLensColor } from '@/lib/format';
+import { SIGNAL_LENS_SLUGS, SIGNAL_LENS_LABEL, signalLensColor, signalLensTextColor } from '@/lib/format';
 import SignalCard from './SignalCard';
 
 // One layer of the Signal Board feed (published OR draft). Lens/significance/search/pagination
@@ -100,7 +100,7 @@ export default function SignalFeed({
                 className="lenschip"
                 data-on={on ? '' : undefined}
                 onClick={() => toggleLens(l)}
-                style={on ? { color, borderColor: `color-mix(in oklab, ${color} 45%, var(--line))`, background: `color-mix(in oklab, ${color} 12%, var(--surface))` } : undefined}
+                style={on ? { color: signalLensTextColor(l), borderColor: `color-mix(in oklab, ${color} 45%, var(--line))`, background: `color-mix(in oklab, ${color} 12%, var(--surface))` } : undefined}
               >
                 {SIGNAL_LENS_LABEL[l]}
               </button>
@@ -109,6 +109,7 @@ export default function SignalFeed({
         </div>
         <div className="flex items-center gap-2 flex-wrap" style={{ fontSize: 12.5 }}>
           <input
+            aria-label="Search title or summary"
             className="input"
             placeholder="Search title or summary…"
             value={search}

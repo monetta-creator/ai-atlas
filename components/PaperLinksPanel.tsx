@@ -60,7 +60,7 @@ export default function PaperLinksPanel({
 
   return (
     <div className="flex flex-col gap-4">
-      {error && <p className="text-xs" style={{ color: 'var(--heat-4)' }}>{error}</p>}
+      {error && <p className="text-xs" style={{ color: 'var(--heat-4-text)' }}>{error}</p>}
 
       <div>
         <div className="lbl" style={{ marginBottom: 8 }}>Concepts</div>
@@ -70,7 +70,7 @@ export default function PaperLinksPanel({
               {c.name ? (
                 <Link href={`/concepts/${c.slug}`} className="hover:underline" style={{ color: 'var(--ink)' }}>{c.name}</Link>
               ) : (
-                <span style={{ color: 'var(--heat-4)' }}>{c.slug} (no longer exists)</span>
+                <span style={{ color: 'var(--heat-4-text)' }}>{c.slug} (no longer exists)</span>
               )}
               <button className="btn btn--quiet btn--sm" disabled={pending}
                 onClick={() => act(() => removePaperConceptAction(paperId, c.slug))}>

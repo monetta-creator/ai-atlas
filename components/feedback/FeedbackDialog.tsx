@@ -217,7 +217,7 @@ export default function FeedbackDialog({
 
             <form className="fb-form" onSubmit={(e) => void submit(e)}>
               {/* honeypot: humans never see it, bots love it */}
-              <input className="fb-hp" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+              <input aria-label="Website" className="fb-hp" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
               <div className="field">
                 <label htmlFor={`fb-title-${kind}`}>{c.nameLabel}</label>

@@ -38,6 +38,7 @@ export default function PaperReviewControls({
         {tracking ? (
           <>
             <input
+              aria-label="Why track this paper"
               className="input" style={{ flex: 1, minWidth: 220 }} autoFocus
               placeholder="Why track this paper? (required)"
               value={why} onChange={(e) => setWhy(e.target.value)}
@@ -75,7 +76,7 @@ export default function PaperReviewControls({
       {current === 'tracked' && note && !tracking && (
         <p className="text-xs" style={{ color: 'var(--dim)', marginTop: 6 }}>Why: {note}</p>
       )}
-      {error && <p className="text-xs" style={{ color: 'var(--heat-4)', marginTop: 6 }}>{error}</p>}
+      {error && <p className="text-xs" style={{ color: 'var(--heat-4-text)', marginTop: 6 }}>{error}</p>}
     </div>
   );
 }

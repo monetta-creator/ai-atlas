@@ -109,11 +109,11 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
           </p>
         )}
         {paper.comments && (
-          <p className="text-xs" style={{ color: 'var(--heat-2)', marginBottom: 12 }}>{paper.comments}</p>
+          <p className="text-xs" style={{ color: 'var(--heat-2-text)', marginBottom: 12 }}>{paper.comments}</p>
         )}
         {paper.signal_id && (
           <p className="text-xs" style={{ marginBottom: 12 }}>
-            <Link href={`/signals/${paper.signal_id}`} className="hover:underline" style={{ color: 'var(--supports)' }}>
+            <Link href={`/signals/${paper.signal_id}`} className="hover:underline" style={{ color: 'var(--supports-text)' }}>
               signal →
             </Link>
           </p>

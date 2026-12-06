@@ -18,13 +18,13 @@ export default function ToolingRunsTable({ runs }: { runs: ToolingRun[] }) {
           className="flex items-center flex-wrap gap-3 text-xs rounded-[var(--radius)] border p-2.5"
           style={{ background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--dim)' }}
         >
-          <span className="touch-chip" style={{ fontSize: 10, padding: '2px 8px' }}>{r.kind}</span>
+          <span className="touch-chip" style={{ fontSize: 11, padding: '2px 8px' }}>{r.kind}</span>
           <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>{r.day}</span>
           <span
             style={{
               color:
-                r.status === 'failed' ? 'var(--heat-4)'
-                : r.status === 'completed' ? 'var(--supports)'
+                r.status === 'failed' ? 'var(--heat-4-text)'
+                : r.status === 'completed' ? 'var(--supports-text)'
                 : 'var(--dim)',
             }}
           >
@@ -51,7 +51,7 @@ export default function ToolingRunsTable({ runs }: { runs: ToolingRun[] }) {
               </div>
             </details>
           )}
-          {r.error && <span style={{ color: 'var(--heat-4)', width: '100%' }}>{r.error}</span>}
+          {r.error && <span style={{ color: 'var(--heat-4-text)', width: '100%' }}>{r.error}</span>}
         </div>
       ))}
     </div>

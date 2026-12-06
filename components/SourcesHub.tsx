@@ -135,6 +135,7 @@ export default function SourcesHub({
           Has dossier
         </label>
         <input
+          aria-label="Search title, outlet or author"
           className="input"
           style={{ flex: 1, minWidth: 140, padding: '6px 10px', fontSize: 12.5 }}
           placeholder="Search title / outlet / author…"
@@ -166,7 +167,7 @@ export default function SourcesHub({
                 </div>
                 <div className="flex items-center gap-3 flex-wrap text-[11px]" style={{ color: 'var(--faint-ink)' }}>
                   {s.domain_tag && <span className="badge">{DOMAIN_LABEL[s.domain_tag]}</span>}
-                  {s.dossier && <span style={{ color: 'var(--supports)' }}>✦ dossier</span>}
+                  {s.dossier && <span style={{ color: 'var(--supports-text)' }}>✦ dossier</span>}
                   {s.reliability_prior != null && (
                     <span className="flex items-center gap-1.5">
                       <span style={{ display: 'inline-block', width: 40, height: 4, background: 'var(--line)', borderRadius: 2 }}>
@@ -181,8 +182,8 @@ export default function SourcesHub({
                       : `${s.evidence_count} evidence · `}
                     {s.evidence_count > 0 && (
                       <>
-                        <span style={{ color: 'var(--supports)' }}>{s.supports}↑</span>{' '}
-                        <span style={{ color: 'var(--contradicts)' }}>{s.contradicts}↓</span>
+                        <span style={{ color: 'var(--supports-text)' }}>{s.supports}↑</span>{' '}
+                        <span style={{ color: 'var(--contradicts-text)' }}>{s.contradicts}↓</span>
                       </>
                     )}
                   </span>
@@ -190,7 +191,7 @@ export default function SourcesHub({
               </div>
               {s.dossier && (
                 <details className="mt-2">
-                  <summary className="lbl cursor-pointer" style={{ fontSize: 9.5 }}>Dossier</summary>
+                  <summary className="lbl cursor-pointer" style={{ fontSize: 11 }}>Dossier</summary>
                   <div className="mt-2 text-[13px]" style={{ color: 'var(--dim)', lineHeight: 1.55 }}>
                     {s.dossier.document_internal?.thesis && (
                       <p style={{ margin: '0 0 6px' }}><span style={{ color: 'var(--faint-ink)' }}>Thesis: </span>{s.dossier.document_internal.thesis}</p>

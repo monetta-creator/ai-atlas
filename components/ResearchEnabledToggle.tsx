@@ -15,7 +15,7 @@ export default function ResearchEnabledToggle({ enabled }: { enabled: boolean })
       className="touch-chip"
       style={{
         fontSize: 12, padding: '4px 12px', opacity: pending ? 0.5 : 1,
-        color: enabled ? 'var(--supports)' : 'var(--heat-4)',
+        color: enabled ? 'var(--supports-text)' : 'var(--heat-4-text)',
       }}
       disabled={pending}
       title={enabled ? 'Pause the daily crons (manual runs stay available)' : 'Resume the daily crons'}

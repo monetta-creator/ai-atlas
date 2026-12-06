@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { SIGNAL_LENS_SLUGS, SIGNAL_LENS_LABEL, SIGNAL_LENS_COLOR } from '@/lib/format';
+import { SIGNAL_LENS_SLUGS, SIGNAL_LENS_LABEL, SIGNAL_LENS_COLOR, SIGNAL_LENS_TEXT_COLOR } from '@/lib/format';
 import {
   getReportDataAction, generateReportLensAction, synthesizeReportAction,
   saveReportAction, listSavedReportsAction, getSavedReportAction, deleteReportAction,
@@ -335,7 +335,7 @@ export default function ReportGenerator({
                   style={
                     on
                       ? {
-                          color: SIGNAL_LENS_COLOR[l],
+                          color: SIGNAL_LENS_TEXT_COLOR[l],
                           borderColor: `color-mix(in oklab, ${SIGNAL_LENS_COLOR[l]} 45%, var(--line))`,
                           background: `color-mix(in oklab, ${SIGNAL_LENS_COLOR[l]} 10%, var(--surface))`,
                         }

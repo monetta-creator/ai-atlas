@@ -132,7 +132,7 @@ export default async function ConceptPage({
                   </span>
                   <span style={{ color: 'var(--dim)' }}>{c.statement}</span>
                   {personal && c.unresolved && (
-                    <span className="badge badge--dashed" style={{ fontSize: 10, marginLeft: 6 }}>
+                    <span className="badge badge--dashed" style={{ fontSize: 11, marginLeft: 6 }}>
                       unresolved
                     </span>
                   )}

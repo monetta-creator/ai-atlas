@@ -11,7 +11,7 @@ import { monogram } from '../logo';
 // network calls. Fonts: Schibsted for every model-written string, JetBrains
 // only for the kicker and axis labels the layout core controls.
 
-const FAINT = '#95a0b1';
+const FAINT = '#677282'; // = --faint-ink: 4.9:1 on white (the old #95a0b1 was 2.6:1)
 const PAPER = '#ffffff';
 const TONE: Record<Tone, string> = {
   ink: INK, cobalt: COBALT, cobaltSoft: '#9fb3ff', dim: DIM, faint: FAINT, line: '#c9d0dc', paper: PAPER, none: 'none',

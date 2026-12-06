@@ -192,7 +192,7 @@ export default function ThesisForm({
         />
       </div>
 
-      {error && <p style={{ margin: 0, fontSize: 13, color: 'var(--heat-4)' }}>{error}</p>}
+      {error && <p style={{ margin: 0, fontSize: 13, color: 'var(--heat-4-text)' }}>{error}</p>}
 
       <div>
         <button type="button" className="btn btn--primary" onClick={save} disabled={!statement.trim() || saving}>

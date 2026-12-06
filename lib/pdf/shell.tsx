@@ -14,7 +14,7 @@ import type { ReactNode } from 'react';
 export const COBALT = '#2d5bff';
 export const INK = '#0f172a';
 export const DIM = '#5b6675';
-const FAINT = '#95a0b1';
+const FAINT = '#677282'; // = --faint-ink: 4.9:1 on white (the old #95a0b1 was 2.6:1)
 export const LINE = '#d9dee7';
 
 const FONT_DIR = path.join(process.cwd(), 'lib', 'pdf', 'fonts');

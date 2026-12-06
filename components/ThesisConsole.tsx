@@ -313,7 +313,7 @@ export default function ThesisConsole({
                 <button
                   type="button"
                   onClick={() => removeReport(r.id)}
-                  style={{ border: 'none', background: 'none', color: 'var(--heat-4)', cursor: 'pointer', padding: 0, fontSize: 12 }}
+                  style={{ border: 'none', background: 'none', color: 'var(--heat-4-text)', cursor: 'pointer', padding: 0, fontSize: 12 }}
                 >
                   delete
                 </button>
@@ -330,7 +330,7 @@ export default function ThesisConsole({
         <button
           type="button"
           className="btn"
-          style={{ color: 'var(--heat-4)' }}
+          style={{ color: 'var(--heat-4-text)' }}
           onClick={removeThesis}
         >
           Delete thesis

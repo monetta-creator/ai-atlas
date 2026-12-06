@@ -380,7 +380,7 @@ export default function ToolingReportConsole({
               </div>
             </div>
             {admin && !r.is_published && r.kind === 'tooling_brief' && (
-              <p className="text-xs" style={{ color: 'var(--heat-4)', marginTop: 8 }}>
+              <p className="text-xs" style={{ color: 'var(--heat-4-text)', marginTop: 8 }}>
                 Publishing makes the narrative public; the internal context stays hidden.
               </p>
             )}

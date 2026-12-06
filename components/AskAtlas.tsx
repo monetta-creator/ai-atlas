@@ -171,7 +171,7 @@ export default function AskAtlas({
       )}
 
       {status === 'done' && unverified > 0 && (
-        <p style={{ marginTop: 8, fontSize: 12, color: 'var(--heat-4)' }}>
+        <p style={{ marginTop: 8, fontSize: 12, color: 'var(--heat-4-text)' }}>
           {unverified} reference{unverified === 1 ? '' : 's'} could not be verified against the Atlas and {unverified === 1 ? 'is' : 'are'} flagged above.
         </p>
       )}

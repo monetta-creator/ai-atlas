@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { TopClaim } from '@/lib/types';
-import { DOMAIN_LABEL, confidenceText, heatVar } from '@/lib/format';
+import { DOMAIN_LABEL, confidenceText, heatTextVar } from '@/lib/format';
 
 // The claims ledger (Console Broadsheet, left column): claims ranked by attached
 // evidence as ruled rows — mono code, bold statement, big headline figure with the
@@ -30,7 +30,7 @@ export default function TopClaimsPanel({ claims, personal }: { claims: TopClaim[
                     {personal && c.confidence_label && (
                       <>
                         {c.domain && ' · '}
-                        <span style={{ color: heatVar(c.confidence_label) }}>{confidenceText(c.confidence_label)}</span>
+                        <span style={{ color: heatTextVar(c.confidence_label) }}>{confidenceText(c.confidence_label)}</span>
                       </>
                     )}
                   </span>

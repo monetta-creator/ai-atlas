@@ -59,7 +59,7 @@
   letter-spacing: 0.01em; font-variant-numeric: tabular-nums;
 }
 .ed-numbers-l {
-  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.12em;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--faint-ink);
 }
 
@@ -93,7 +93,7 @@
   }
 }
 .ed-kicker {
-  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--accent); margin: 0 0 6px;
 }
 .ed-column-title {
@@ -113,7 +113,7 @@
 .ed-desk { min-width: 0; }
 .ed-desk-head {
   font-family: var(--font-body); font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
-  font-size: 10.5px; color: var(--accent); margin: 0 0 4px; padding-bottom: 6px;
+  font-size: 11px; color: var(--accent); margin: 0 0 4px; padding-bottom: 6px;
   border-bottom: 1px solid var(--ink-faint); display: flex; justify-content: space-between;
 }
 .ed-desk-count { font-family: var(--font-mono); font-weight: 400; color: var(--faint-ink); letter-spacing: 0; }
@@ -129,18 +129,18 @@ a.ed-brief-hed:hover { color: var(--accent); text-decoration: none; }
 .ed-brief-domain { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ed-brief-line { font-size: 12.5px; color: var(--dim); line-height: 1.4; margin: 0; }
 .ed-inatlas {
-  font-family: var(--font-mono); font-size: 9px; letter-spacing: .06em; padding: 1px 5px; border-radius: 3px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; padding: 1px 5px; border-radius: 3px;
   color: var(--accent); background: color-mix(in oklab, var(--accent) 12%, transparent);
 }
 .ed-chip {
-  font-family: var(--font-mono); font-size: 9px; letter-spacing: .06em; padding: 1px 5px; border-radius: 3px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; padding: 1px 5px; border-radius: 3px;
   color: var(--dim); background: color-mix(in oklab, var(--ink) 8%, transparent);
 }
 
 /* ---- What builders are reading (grouped HN reads + vendor releases) ---- */
 .ed-builders { margin-top: 34px; padding-top: 22px; border-top: 4px double var(--ink-faint); }
 .ed-builders-note {
-  font-family: var(--font-mono); font-size: 10.5px; color: var(--faint-ink); margin: -6px 0 12px;
+  font-family: var(--font-mono); font-size: 11px; color: var(--faint-ink); margin: -6px 0 12px;
 }
 .ed-builders-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 0 36px; }
 .ed-builders-grid[data-solo] { grid-template-columns: 1fr; }
@@ -152,14 +152,14 @@ a.ed-brief-hed:hover { color: var(--accent); text-decoration: none; }
 
 /* ---- source-tier chip, T1 best .. T4 junk ---- */
 .ed-tier {
-  font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.06em; font-weight: 600;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; font-weight: 600;
   padding: 1px 5px; border-radius: 3px; color: var(--dim);
   background: color-mix(in oklab, var(--ink) 6%, transparent);
 }
-.ed-tier[data-tier="1"] { color: var(--supports); background: color-mix(in oklab, var(--supports) 14%, transparent); }
-.ed-tier[data-tier="2"] { color: var(--heat-1); background: color-mix(in oklab, var(--heat-1) 14%, transparent); }
-.ed-tier[data-tier="3"] { color: var(--heat-2); background: color-mix(in oklab, var(--heat-2) 14%, transparent); }
-.ed-tier[data-tier="4"] { color: var(--faint-ink); background: color-mix(in oklab, var(--ink) 8%, transparent); }
+.ed-tier[data-tier="1"] { color: var(--supports-text); background: color-mix(in oklab, var(--supports) 14%, transparent); }
+.ed-tier[data-tier="2"] { color: var(--heat-1-text); background: color-mix(in oklab, var(--heat-1) 14%, transparent); }
+.ed-tier[data-tier="3"] { color: var(--heat-2-text); background: color-mix(in oklab, var(--heat-2) 14%, transparent); }
+.ed-tier[data-tier="4"] { color: var(--dim); background: color-mix(in oklab, var(--ink) 8%, transparent); }
 
 /* ---- the section shelf: Tools (Mondays) / Blind spots ---- */
 .ed-sections {
@@ -186,10 +186,10 @@ a.ed-brief-hed:hover { color: var(--accent); text-decoration: none; }
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
 }
 .ed-paper-kicker {
-  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--faint-ink); margin: 4px 0 0;
 }
-.ed-kicker-contra { color: var(--contradicts); }
+.ed-kicker-contra { color: var(--contradicts-text); }
 
 /* ---- research weight dots, three per paper ---- */
 .ed-weight { display: inline-flex; align-items: center; gap: 3px; flex: none; }
@@ -226,8 +226,8 @@ a.ed-brief-hed:hover { color: var(--accent); text-decoration: none; }
 .ed-market { display: inline-flex; align-items: center; gap: 8px; }
 .ed-market-label { color: var(--ink); }
 .ed-spark { color: var(--faint-ink); }
-.ed-market[data-dir="up"] .ed-market-chg, .ed-market[data-dir="up"] .ed-spark { color: var(--supports); }
-.ed-market[data-dir="down"] .ed-market-chg, .ed-market[data-dir="down"] .ed-spark { color: var(--contradicts); }
+.ed-market[data-dir="up"] .ed-market-chg, .ed-market[data-dir="up"] .ed-spark { color: var(--supports-text); }
+.ed-market[data-dir="down"] .ed-market-chg, .ed-market[data-dir="down"] .ed-spark { color: var(--contradicts-text); }
 
 /* ---- Full-width card grid: Hacker News ---- */
 .ed-hn { margin-top: 34px; }

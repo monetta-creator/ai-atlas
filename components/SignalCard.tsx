@@ -37,7 +37,7 @@ export default function SignalCard({
         </span>
         <SignificanceTag significance={signal.significance} />
         {admin && !signal.is_published && (
-          <span className="sig-tag" style={{ color: 'var(--heat-2)' }}>
+          <span className="sig-tag" style={{ color: 'var(--heat-2-text)' }}>
             {signal.archived_at ? 'Archived' : 'Draft'}
           </span>
         )}

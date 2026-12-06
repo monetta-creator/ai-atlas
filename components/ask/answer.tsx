@@ -27,7 +27,7 @@ export interface RenderedAnswer {
 
 const CITE_BAD: CSSProperties = {
   background: 'color-mix(in oklab, var(--heat-4) 16%, transparent)',
-  color: 'var(--heat-4)',
+  color: 'var(--heat-4-text)',
   fontFamily: 'var(--font-mono)',
   fontSize: '0.92em',
   borderRadius: 4,

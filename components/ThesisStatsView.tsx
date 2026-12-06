@@ -1,4 +1,4 @@
-import { SIGNAL_LENS_LABEL, signalLensColor, EVIDENCE_TYPE_LABEL } from '@/lib/format';
+import { SIGNAL_LENS_LABEL, signalLensTextColor, EVIDENCE_TYPE_LABEL } from '@/lib/format';
 import type { EvidenceType, ThesisDelta, ThesisStats } from '@/lib/types';
 
 // Display order for the by-type table: types with an observed outcome first,
@@ -15,7 +15,7 @@ const EVIDENCE_TYPE_ORDER: EvidenceType[] = [
 const STANCE_META: { key: keyof ThesisStats['stances']; label: string; color: string }[] = [
   { key: 'supports', label: 'Supporting', color: 'var(--color-supports)' },
   { key: 'contradicts', label: 'Contradicting', color: 'var(--color-contradicts)' },
-  { key: 'mixed', label: 'Mixed', color: 'var(--heat-2)' },
+  { key: 'mixed', label: 'Mixed', color: 'var(--heat-2-text)' },
   { key: 'neutral', label: 'Neutral', color: 'var(--color-depends)' },
   { key: 'untyped', label: 'No direction', color: 'var(--faint-ink)' },
 ];
@@ -55,7 +55,7 @@ export default function ThesisStatsView({ stats, delta }: { stats: ThesisStats; 
       </div>
 
       {(s.oneSided || s.thin) && (
-        <p style={{ margin: 0, fontSize: 13, color: 'var(--heat-4)' }}>
+        <p style={{ margin: 0, fontSize: 13, color: 'var(--heat-4-text)' }}>
           {s.oneSided && 'One-sided evidence: no contradicting signal in the corpus. '}
           {s.thin && 'Thin coverage: fewer than 5 matched signals.'}
         </p>
@@ -102,7 +102,7 @@ export default function ThesisStatsView({ stats, delta }: { stats: ThesisStats; 
             <span
               key={l.lens}
               style={{
-                color: signalLensColor(l.lens),
+                color: signalLensTextColor(l.lens),
                 border: '1px solid var(--line)',
                 borderRadius: 999,
                 padding: '2px 10px',

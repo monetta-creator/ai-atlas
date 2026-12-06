@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { moveConfidenceAction } from '@/lib/actions';
-import { confidenceText, heatVar } from '@/lib/format';
+import { confidenceText, heatTextVar } from '@/lib/format';
 import HeatChips from './HeatChips';
 import type { ConfidenceLabel } from '@/lib/types';
 
@@ -50,7 +50,7 @@ export default function ConfidenceEditor({
           className="uppercase"
           style={{
             fontFamily: 'var(--font-mono)',
-            fontSize: '10.5px',
+            fontSize: '11px',
             letterSpacing: '0.14em',
             color: 'var(--faint-ink)',
           }}
@@ -59,7 +59,7 @@ export default function ConfidenceEditor({
         </span>
         <div className="flex items-center gap-3">
           <HeatChips confidence={val} label={label} />
-          <span className="font-medium text-sm" style={{ color: heatVar(label) }}>
+          <span className="font-medium text-sm" style={{ color: heatTextVar(label) }}>
             {val.toFixed(2)} · {confidenceText(label)}
           </span>
         </div>
@@ -78,7 +78,7 @@ export default function ConfidenceEditor({
       />
       <div
         className="flex justify-between mt-1"
-        style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--faint-ink)' }}
+        style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--faint-ink)' }}
       >
         <span>thin</span>
         <span>contested</span>

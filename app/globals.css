@@ -131,7 +131,7 @@ body { overflow-wrap: anywhere; }
 .bridge-link .bl-statement { flex: 1; font-size: 14px; line-height: 1.4; color: var(--ink); }
 .bridge-link:hover .bl-statement { color: var(--accent); }
 .bridge-link .bl-domains {
-  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.05em;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em;
   color: var(--dim); white-space: nowrap;
 }
 
@@ -150,7 +150,7 @@ body { overflow-wrap: anywhere; }
   padding: 16px var(--card-pad);
 }
 .test-panel .tlabel {
-  display: block; font-family: var(--font-mono); font-size: 10px;
+  display: block; font-family: var(--font-mono); font-size: 11px;
   letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint-ink);
   margin-bottom: 7px;
 }
@@ -160,7 +160,7 @@ body { overflow-wrap: anywhere; }
 .rel-list { display: flex; flex-direction: column; gap: 10px; }
 .rel-list .rel-item { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.5; }
 .rel-list .rel-kind {
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
   padding-top: 3px; white-space: nowrap;
 }
 
@@ -173,12 +173,12 @@ body { overflow-wrap: anywhere; }
    distinct from training-memory, per the design doc's UI obligation. */
 .basis {
   display: inline-flex; align-items: center; gap: 5px;
-  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
   padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap;
 }
 .basis::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
-.basis.web { color: var(--supports); border-color: color-mix(in oklab, var(--supports) 35%, var(--line)); }
-.basis.mem { color: var(--heat-2); border-color: color-mix(in oklab, var(--heat-2) 35%, var(--line)); opacity: .85; }
+.basis.web { color: var(--supports-text); border-color: color-mix(in oklab, var(--supports) 35%, var(--line)); }
+.basis.mem { color: var(--heat-2-text); border-color: color-mix(in oklab, var(--heat-2) 35%, var(--line)); opacity: .85; }
 .basis.doc { color: var(--faint-ink); }
 
 .dclaim { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; padding: 9px 0; border-top: 1px solid var(--line); }

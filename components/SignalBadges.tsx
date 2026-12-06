@@ -1,5 +1,6 @@
 import {
-  SIGNAL_LENS_LABEL, SIGNAL_LENS_COLOR, SIGNIFICANCE_LABEL, significanceColor,
+  SIGNAL_LENS_LABEL, SIGNAL_LENS_COLOR, SIGNAL_LENS_TEXT_COLOR, SIGNIFICANCE_LABEL,
+  significanceColor, significanceTextColor,
   EVIDENCE_TYPE_LABEL,
 } from '@/lib/format';
 import type { SignalLens, Significance, EvidenceType } from '@/lib/types';
@@ -14,7 +15,7 @@ export function LensBadges({ lenses }: { lenses: SignalLens[] }) {
           key={l}
           className="badge signal-lens-badge"
           style={{
-            color: SIGNAL_LENS_COLOR[l],
+            color: SIGNAL_LENS_TEXT_COLOR[l],
             borderColor: `color-mix(in oklab, ${SIGNAL_LENS_COLOR[l]} 38%, var(--line))`,
             background: `color-mix(in oklab, ${SIGNAL_LENS_COLOR[l]} 7%, var(--surface))`,
           }}
@@ -28,10 +29,9 @@ export function LensBadges({ lenses }: { lenses: SignalLens[] }) {
 
 // High/Medium/Low — a small mono tag with a colored dot (warm = High).
 export function SignificanceTag({ significance }: { significance: Significance }) {
-  const color = significanceColor(significance);
   return (
-    <span className="sig-tag" style={{ color }} title={`Significance: ${SIGNIFICANCE_LABEL[significance]}`}>
-      <span className="sig-dot" style={{ background: color }} />
+    <span className="sig-tag" style={{ color: significanceTextColor(significance) }} title={`Significance: ${SIGNIFICANCE_LABEL[significance]}`}>
+      <span className="sig-dot" style={{ background: significanceColor(significance) }} />
       {SIGNIFICANCE_LABEL[significance]}
     </span>
   );

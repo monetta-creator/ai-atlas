@@ -42,7 +42,7 @@ function logTime(iso: string): string {
 function StatCard({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
     <div className="ls-card" style={{ padding: '15px 16px', display: 'flex', flexDirection: 'column', gap: 7 }}>
-      <div style={{ fontSize: 10.5, color: 'var(--faint-ink)', textTransform: 'uppercase', letterSpacing: '0.07em' }}>{label}</div>
+      <div style={{ fontSize: 11, color: 'var(--faint-ink)', textTransform: 'uppercase', letterSpacing: '0.07em' }}>{label}</div>
       <span style={{ fontSize: 26, fontWeight: 600, lineHeight: 1, fontFamily: 'var(--font-mono)' }}>{value}</span>
       <div style={{ fontSize: 11, color: 'var(--dim)' }}>{sub}</div>
     </div>
@@ -186,8 +186,8 @@ export default function CostsDashboard({ data }: { data: CostDashboard }) {
           <div className="flex items-center gap-3 flex-wrap">
             <Legend items={[
               { label: 'Daily spend', color: 'var(--accent)' },
-              { label: '7-day avg', color: 'var(--heat-3)' },
-              { label: '30-day avg', color: 'var(--supports)' },
+              { label: '7-day avg', color: 'var(--heat-3-text)' },
+              { label: '30-day avg', color: 'var(--supports-text)' },
             ]} />
             <ViewData dataset={dsDaily} />
           </div>
@@ -254,7 +254,7 @@ export default function CostsDashboard({ data }: { data: CostDashboard }) {
                   <tr key={r.id}>
                     <td className="vd-label">{dateLabel(r.triggered_at) ?? '–'}</td>
                     <td className="vd-num">{r.cadence}</td>
-                    <td className="vd-num" style={{ color: r.status === 'failed' ? 'var(--heat-4)' : r.status === 'completed' ? 'var(--supports)' : 'var(--dim)' }}>{r.status}</td>
+                    <td className="vd-num" style={{ color: r.status === 'failed' ? 'var(--heat-4-text)' : r.status === 'completed' ? 'var(--supports-text)' : 'var(--dim)' }}>{r.status}</td>
                     <td className="vd-num">{r.calls}</td>
                     <td className="vd-num">{compact(r.tokens)}</td>
                     <td className="vd-num">{usd(r.cost)}</td>
@@ -363,7 +363,7 @@ export default function CostsDashboard({ data }: { data: CostDashboard }) {
                     const isActive = activeRateCards.some((a) => a.id === c.id);
                     return (
                       <tr key={c.id} style={isActive ? undefined : { opacity: 0.6 }}>
-                        <td className="vd-label">{c.model}{isActive && <span style={{ color: 'var(--accent)', fontSize: 10.5 }}> · active</span>}</td>
+                        <td className="vd-label">{c.model}{isActive && <span style={{ color: 'var(--accent)', fontSize: 11 }}> · active</span>}</td>
                         <td className="vd-num">{c.effective_date}</td>
                         <td className="vd-num">{usd(c.input_per_mtok)}</td>
                         <td className="vd-num">{usd(c.output_per_mtok)}</td>

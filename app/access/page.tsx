@@ -175,7 +175,7 @@ export default async function AccessPage() {
                 <div key={r.id} className="text-xs flex items-baseline gap-2 flex-wrap" style={{ color: 'var(--faint-ink)' }}>
                   <span style={{ color: 'var(--dim)' }}>{r.name}</span>
                   <span>{r.email}</span>
-                  <span style={{ ...mono, color: r.status === 'approved' ? 'var(--supports)' : 'var(--faint-ink)' }}>{r.status}</span>
+                  <span style={{ ...mono, color: r.status === 'approved' ? 'var(--supports-text)' : 'var(--faint-ink)' }}>{r.status}</span>
                   <span style={mono}>{r.decided_at ? timeAgo(r.decided_at) : ''}</span>
                 </div>
               ))}
@@ -206,7 +206,7 @@ export default async function AccessPage() {
                       <td style={{ padding: '6px 8px', ...mono, color: 'var(--faint-ink)', whiteSpace: 'nowrap' }}>{stamp(e.at)}</td>
                       <td style={{ padding: '6px 8px' }}>{e.name ?? e.email ?? '–'}</td>
                       <td style={{ padding: '6px 8px' }}>{eventWords(e.event, e.ok)}</td>
-                      <td style={{ padding: '6px 8px', ...mono, color: e.ok ? 'var(--dim)' : 'var(--heat-4)' }}>{e.ok ? 'ok' : 'failed'}</td>
+                      <td style={{ padding: '6px 8px', ...mono, color: e.ok ? 'var(--dim)' : 'var(--heat-4-text)' }}>{e.ok ? 'ok' : 'failed'}</td>
                       <td style={{ padding: '6px 8px', ...mono }}>{e.ip ?? '–'}</td>
                       <td style={{ padding: '6px 8px', ...mono, color: 'var(--faint-ink)' }}>{(e.userAgent ?? '–').slice(0, 40)}</td>
                     </tr>

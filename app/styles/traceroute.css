@@ -81,11 +81,11 @@
 .tr-prop-label { font-size: 13.5px; font-weight: 600; color: var(--ink); }
 .tr-prop-blurb { font-size: 12.5px; line-height: 1.5; color: var(--dim); margin: 0; }
 .tr-tag {
-  font-family: var(--font-mono, var(--font-body)); font-size: 9.5px;
+  font-family: var(--font-mono, var(--font-body)); font-size: 11px;
   text-transform: uppercase; letter-spacing: .09em; color: var(--faint-ink);
 }
 .tr-link {
-  font-family: var(--font-mono, var(--font-body)); font-size: 10.5px;
+  font-family: var(--font-mono, var(--font-body)); font-size: 11px;
   text-transform: uppercase; letter-spacing: .08em; color: var(--accent);
   text-decoration: none; align-self: flex-start;
 }
@@ -151,7 +151,7 @@
 
 .tr-prov { display: flex; gap: 10px; align-items: flex-start; }
 .tr-prov-tag {
-  font-family: var(--font-mono, var(--font-body)); font-size: 9px;
+  font-family: var(--font-mono, var(--font-body)); font-size: 11px;
   text-transform: uppercase; letter-spacing: .11em; color: var(--surface);
   background: var(--ink); padding: 3px 7px; flex-shrink: 0; margin-top: 1px;
 }
@@ -182,7 +182,7 @@
 .tr-btn--primary:hover { color: var(--surface); opacity: .88; }
 .tr-rates { display: inline-flex; margin-left: 4px; }
 .tr-rate {
-  font-family: var(--font-mono, var(--font-body)); font-size: 10px;
+  font-family: var(--font-mono, var(--font-body)); font-size: 11px;
   padding: 5px 9px; background: var(--surface); color: var(--faint-ink);
   border: 1px solid var(--line); cursor: pointer;
 }
@@ -190,7 +190,7 @@
 .tr-rate:hover { color: var(--ink); }
 .tr-rate[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
 .tr-counter {
-  font-family: var(--font-mono, var(--font-body)); font-size: 10.5px;
+  font-family: var(--font-mono, var(--font-body)); font-size: 11px;
   color: var(--faint-ink); margin-left: auto;
 }
 
@@ -198,7 +198,7 @@
 
 .tr-cycles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
 .tr-cycle {
-  font-family: var(--font-mono, var(--font-body)); font-size: 10px;
+  font-family: var(--font-mono, var(--font-body)); font-size: 11px;
   padding: 4px 8px; background: var(--surface); color: var(--faint-ink);
   border: 1px solid var(--line); cursor: pointer; white-space: nowrap;
 }
@@ -208,11 +208,11 @@
 .tr-stage { border-top: 1px solid var(--line); padding-top: 13px; display: flex; flex-direction: column; gap: 9px; }
 .tr-phase { display: flex; align-items: baseline; gap: 10px; }
 .tr-phase-name {
-  font-family: var(--font-mono, var(--font-body)); font-size: 10px;
+  font-family: var(--font-mono, var(--font-body)); font-size: 11px;
   text-transform: uppercase; letter-spacing: .12em; color: var(--accent);
 }
 .tr-phase-block {
-  font-family: var(--font-mono, var(--font-body)); font-size: 10px;
+  font-family: var(--font-mono, var(--font-body)); font-size: 11px;
   color: var(--faint-ink); letter-spacing: .06em;
 }
 .tr-caption { font-size: 14.5px; line-height: 1.55; color: var(--ink); margin: 0; max-width: 64ch; }
@@ -234,7 +234,7 @@
 .tr-bar[data-chosen] .tr-bar-fill { background: var(--accent); }
 .tr-bar[data-chosen] .tr-bar-tok { color: var(--ink); font-weight: 600; }
 .tr-bar-pct {
-  font-family: var(--font-mono, var(--font-body)); font-size: 10.5px;
+  font-family: var(--font-mono, var(--font-body)); font-size: 11px;
   color: var(--faint-ink); text-align: right;
 }
 .tr-panel-note { font-size: 11px; color: var(--faint-ink); margin: 7px 0 0; }
@@ -242,7 +242,7 @@
 .tr-dims { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 22px; }
 .tr-dims li { display: flex; flex-direction: column; gap: 1px; }
 .tr-dims b { font-family: var(--font-mono, var(--font-body)); font-size: 16px; color: var(--ink); font-weight: 500; }
-.tr-dims span { font-size: 10.5px; color: var(--faint-ink); text-transform: uppercase; letter-spacing: .08em; }
+.tr-dims span { font-size: 11px; color: var(--faint-ink); text-transform: uppercase; letter-spacing: .08em; }
 
 .tr-progress { height: 2px; background: color-mix(in oklab, var(--ink) 8%, transparent); }
 .tr-progress span { display: block; height: 100%; background: var(--accent); transition: width .2s linear; }
@@ -268,7 +268,7 @@
   .tr-bar-fill, .tr-progress span, .tr-rail-tick { transition: none; }
 }
 
-.tr-custom-err { font-size: 12px; color: var(--heat-4); margin: 0; }
+.tr-custom-err { font-size: 12px; color: var(--heat-4-text); margin: 0; }
 
 /* ---- schematic diagrams: the page's visual weight ------------------------- */
 .tr-dias { display: flex; flex-direction: column; gap: 14px; margin: 0 0 20px; }
@@ -302,7 +302,7 @@
 }
 .tr-dia-cap b { color: var(--ink); font-weight: 600; font-size: 13.5px; }
 .tr-dia-hint {
-  font-family: var(--font-mono, var(--font-body)); font-size: 10.5px;
+  font-family: var(--font-mono, var(--font-body)); font-size: 11px;
   color: var(--faint-ink); letter-spacing: .04em; text-transform: lowercase;
 }
 
@@ -330,7 +330,7 @@
 }
 .tr-world-tabs { display: inline-flex; }
 .tr-world-tab {
-  font-family: var(--font-mono, var(--font-body)); font-size: 10.5px;
+  font-family: var(--font-mono, var(--font-body)); font-size: 11px;
   text-transform: uppercase; letter-spacing: .08em; white-space: nowrap;
   padding: 5px 10px; background: var(--surface); color: var(--faint-ink);
   border: 1px solid var(--line); cursor: pointer;
@@ -357,7 +357,7 @@
 }
 .tr-drawer-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .tr-drawer-crumb {
-  font-family: var(--font-mono, var(--font-body)); font-size: 10px;
+  font-family: var(--font-mono, var(--font-body)); font-size: 11px;
   text-transform: uppercase; letter-spacing: .11em; color: var(--faint-ink);
 }
 .tr-drawer-close {
@@ -380,7 +380,7 @@
 .tr-drawer-sources b { font-size: 13px; font-weight: 600; color: var(--ink); }
 .tr-drawer-sources li[data-chokepoint] b { color: var(--accent); }
 .tr-drawer-meta {
-  font-family: var(--font-mono, var(--font-body)); font-size: 10px;
+  font-family: var(--font-mono, var(--font-body)); font-size: 11px;
   color: var(--faint-ink); letter-spacing: .04em;
 }
 .tr-drawer-actors { font-size: 11.5px; color: var(--dim); line-height: 1.45; }

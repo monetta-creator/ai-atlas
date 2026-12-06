@@ -147,7 +147,7 @@ export default async function ResearchPage() {
                   style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
                 >
                   <div className="flex items-center flex-wrap gap-2">
-                    <span style={{ color: 'var(--heat-2)' }} aria-hidden="true">★</span>
+                    <span style={{ color: 'var(--heat-2-text)' }} aria-hidden="true">★</span>
                     <Link href={`/research/${p.id}`} className="hover:underline" style={{ color: 'var(--ink)' }}>
                       {p.title}
                     </Link>
@@ -244,7 +244,7 @@ export default async function ResearchPage() {
                     style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
                   >
                     <div className="flex items-center flex-wrap gap-2">
-                      <span style={{ color: 'var(--heat-2)' }} aria-hidden="true">★</span>
+                      <span style={{ color: 'var(--heat-2-text)' }} aria-hidden="true">★</span>
                       <Link href={`/research/${p.id}`} className="hover:underline" style={{ color: 'var(--ink)' }}>
                         {p.title}
                       </Link>
@@ -252,7 +252,7 @@ export default async function ResearchPage() {
                         ↗
                       </a>
                       {p.signal_id && (
-                        <Link href={`/signals/${p.signal_id}`} className="text-xs hover:underline" style={{ color: 'var(--supports)' }}>
+                        <Link href={`/signals/${p.signal_id}`} className="text-xs hover:underline" style={{ color: 'var(--supports-text)' }}>
                           signal →
                         </Link>
                       )}

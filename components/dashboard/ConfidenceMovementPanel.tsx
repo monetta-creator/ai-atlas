@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { CalibrationMove } from '@/lib/types';
-import { heatVar, confidenceBand } from '@/lib/format';
+import { heatTextVar, confidenceBand } from '@/lib/format';
 
 // Audit proposal A — "Recent confidence moves": the personal-layer pulse of the map.
 // Admin-only (rendered only when personal); reuses getCalibration().moves. Shows the
@@ -28,9 +28,9 @@ export default function ConfidenceMovementPanel({ moves }: { moves: CalibrationM
                   <span style={{ fontFamily: 'var(--font-mono)' }}>{mv.label.slice(0, 36)}</span>
                 )}
                 <span style={{ display: 'inline-flex', gap: 4, fontFamily: 'var(--font-mono)' }}>
-                  <span style={{ color: heatVar(confidenceBand(mv.old_confidence)) }}>{mv.old_confidence?.toFixed(2) ?? '–'}</span>
+                  <span style={{ color: heatTextVar(confidenceBand(mv.old_confidence)) }}>{mv.old_confidence?.toFixed(2) ?? '–'}</span>
                   <span style={{ color: 'var(--faint-ink)' }}>→</span>
-                  <span style={{ color: heatVar(confidenceBand(mv.new_confidence)) }}>{mv.new_confidence?.toFixed(2) ?? '–'}</span>
+                  <span style={{ color: heatTextVar(confidenceBand(mv.new_confidence)) }}>{mv.new_confidence?.toFixed(2) ?? '–'}</span>
                 </span>
                 <span style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>· {mv.at}</span>
               </div>

@@ -111,7 +111,7 @@ export default function PromotePaperButton({ paperId }: { paperId: string }) {
             {overriding ? 'Overriding…' : 'Create anyway'}
           </button>
           {overrideError && (
-            <p className="text-xs" role="alert" style={{ margin: '8px 0 0', color: 'var(--heat-4)' }}>
+            <p className="text-xs" role="alert" style={{ margin: '8px 0 0', color: 'var(--heat-4-text)' }}>
               {overrideError}
             </p>
           )}

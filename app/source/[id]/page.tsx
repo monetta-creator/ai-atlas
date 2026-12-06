@@ -211,7 +211,7 @@ export default async function SourcePage({
                     <form action={deleteEvidenceAction}>
                       <input type="hidden" name="evidence_id" value={ev.id} />
                       <input type="hidden" name="source_id" value={source.id} />
-                      <button type="submit" className="btn btn--quiet btn--sm" style={{ color: 'var(--heat-4)' }}>
+                      <button type="submit" className="btn btn--quiet btn--sm" style={{ color: 'var(--heat-4-text)' }}>
                         Detach
                       </button>
                     </form>

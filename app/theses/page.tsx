@@ -53,7 +53,7 @@ export default async function ThesesPage() {
                   <span
                     style={{
                       display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap',
-                      fontFamily: 'var(--font-mono)', fontSize: 10.5, letterSpacing: '0.08em',
+                      fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.08em',
                       textTransform: 'uppercase', color: 'var(--faint-ink)', marginBottom: 8,
                     }}
                   >
@@ -70,7 +70,7 @@ export default async function ThesesPage() {
                     {t.statement}
                   </span>
                   {t.claim_codes.length === 0 && (
-                    <span style={{ display: 'block', marginTop: 6, fontSize: 12, color: 'var(--heat-2)' }}>
+                    <span style={{ display: 'block', marginTop: 6, fontSize: 12, color: 'var(--heat-2-text)' }}>
                       Not yet mapped to a claim: reports run text-only.
                     </span>
                   )}

@@ -74,14 +74,14 @@
 .sig-tag {
   display: inline-flex; align-items: center; gap: 6px;
   font-family: var(--font-mono, var(--font-body));
-  font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
 }
 .sig-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
 
 .touches { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .touch-label {
   font-family: var(--font-mono, var(--font-body));
-  font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--faint-ink);
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--faint-ink);
 }
 .touch-chip {
   font-family: var(--font-mono, var(--font-body)); font-size: 11px;
@@ -107,7 +107,7 @@ a.touch-chip:hover { color: var(--accent); border-color: color-mix(in oklab, var
 }
 .touch-group-label {
   font-family: var(--font-mono, var(--font-body));
-  font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--faint-ink);
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--faint-ink);
   padding: 8px 6px 4px;
 }
 .touch-option {
@@ -185,8 +185,8 @@ a.touch-chip:hover { color: var(--accent); border-color: color-mix(in oklab, var
 .ds-dir { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint-ink); margin-right: 6px; }
 .ds-none { color: var(--faint-ink); font-size: 13px; margin: 0; }
 .ds-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
-.ds-actions kbd { font-family: var(--font-mono); font-size: 10.5px; margin-left: 6px; padding: 1px 5px; border: 1px solid currentColor; border-radius: 3px; opacity: .7; }
-.ds-error { margin: 0; font-size: 12.5px; color: var(--heat-4); }
+.ds-actions kbd { font-family: var(--font-mono); font-size: 11px; margin-left: 6px; padding: 1px 5px; border: 1px solid currentColor; border-radius: 3px; opacity: .7; }
+.ds-error { margin: 0; font-size: 12.5px; color: var(--heat-4-text); }
 .ds-empty { background: var(--surface); border: 1px solid var(--line); padding: 24px; display: flex; align-items: center; gap: 14px; color: var(--dim); }
 .ds-empty p { margin: 0; }
 .ds-list > summary { cursor: pointer; font-size: 13.5px; color: var(--dim); list-style: none; display: flex; align-items: center; gap: 8px; }
@@ -210,5 +210,5 @@ a.touch-chip:hover { color: var(--accent); border-color: color-mix(in oklab, var
 .ps-abstract p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--dim); }
 .ps-track { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
 .ps-track .input { flex: 1; min-width: 220px; }
-.ps-track kbd { font-family: var(--font-mono); font-size: 10.5px; margin-left: 6px; padding: 1px 5px; border: 1px solid currentColor; border-radius: 3px; opacity: .7; }
+.ps-track kbd { font-family: var(--font-mono); font-size: 11px; margin-left: 6px; padding: 1px 5px; border: 1px solid currentColor; border-radius: 3px; opacity: .7; }
 

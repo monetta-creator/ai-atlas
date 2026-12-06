@@ -65,7 +65,7 @@ a.bs-index-cell:hover { background: color-mix(in oklab, var(--ink) 4%, transpare
   letter-spacing: 0.01em; font-variant-numeric: tabular-nums;
 }
 .bs-index-l {
-  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.12em;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--faint-ink);
 }
 
@@ -101,14 +101,14 @@ a.bs-index-cell:hover { background: color-mix(in oklab, var(--ink) 4%, transpare
 .bs-rowbody { flex: 1; min-width: 0; }
 .bs-rowhed { display: block; font-weight: 600; font-size: 15px; line-height: 1.38; }
 .bs-tags {
-  display: block; font-family: var(--font-mono); font-size: 10px;
+  display: block; font-family: var(--font-mono); font-size: 11px;
   letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint-ink); margin-top: 5px;
 }
 .bs-fig { text-align: right; flex: none; font-variant-numeric: tabular-nums; }
 .bs-fig-n { font-family: var(--font-headline); font-weight: 400; font-size: var(--bs-fig-size); line-height: 1; display: block; }
-.bs-split { font-family: var(--font-mono); font-size: 10.5px; margin-top: 4px; display: inline-flex; gap: 5px; }
-.bs-split .s { color: var(--supports); }
-.bs-split .c { color: var(--contradicts); }
+.bs-split { font-family: var(--font-mono); font-size: 11px; margin-top: 4px; display: inline-flex; gap: 5px; }
+.bs-split .s { color: var(--supports-text); }
+.bs-split .c { color: var(--contradicts-text); }
 .bs-split .n { color: var(--faint-ink); }
 
 /* signal wire specifics */

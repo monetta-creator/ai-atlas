@@ -15,9 +15,9 @@ export const metadata = { title: 'Research thread · The AI Atlas' };
 
 const RELATION_ORDER: ThreadRelation[] = ['supports', 'contradicts', 'complicates', 'context'];
 const RELATION_COLOR: Record<ThreadRelation, string> = {
-  supports: 'var(--supports)',
-  contradicts: 'var(--heat-4)',
-  complicates: 'var(--heat-2)',
+  supports: 'var(--supports-text)',
+  contradicts: 'var(--heat-4-text)',
+  complicates: 'var(--heat-2-text)',
   context: 'var(--faint-ink)',
 };
 

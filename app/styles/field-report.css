@@ -155,7 +155,7 @@
   width: 58px;
   margin-top: 2px;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-align: right;
@@ -163,13 +163,13 @@
 }
 .frv-chip[data-prov="atlas"] { color: var(--frv-accent); }
 .frv-chip[data-prov="web"] { color: var(--accent); }
-.frv-chip[data-prov="mixed"] { color: #b8860b; }
+.frv-chip[data-prov="mixed"] { color: var(--heat-2-text); }
 
 /* ---- editor's note ---- */
 .frv-editor { border-top: 1px solid var(--line); padding-top: 18px; }
 .frv-editor-verdict {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--frv-accent);
@@ -182,16 +182,16 @@
 .frv-appendix-stat { font-size: 13px; color: var(--dim); margin: 0 0 12px; }
 .frv-digest { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 12px; }
 .frv-digest-q { margin: 0; font-weight: 600; font-size: 14px; }
-.frv-digest-n { margin: 2px 0 0; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint-ink); }
+.frv-digest-n { margin: 2px 0 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint-ink); }
 .frv-digest-queries { margin: 4px 0 0; font-size: 12.5px; color: var(--dim); }
 .frv-log { margin-bottom: 12px; }
 .frv-log > summary { cursor: pointer; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
 .frv-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 12px; }
 .frv-table th, .frv-table td { text-align: left; padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); }
-.frv-table th { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint-ink); }
+.frv-table th { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint-ink); }
 .frv-sub {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--faint-ink);
@@ -271,12 +271,12 @@
 }
 
 .frd-status { font-size: 12.5px; }
-.frd-status[data-kind="ok"] { color: var(--supports); }
-.frd-status[data-kind="error"] { color: var(--contradicts); }
+.frd-status[data-kind="ok"] { color: var(--supports-text); }
+.frd-status[data-kind="error"] { color: var(--contradicts-text); }
 
 .frd-run-status { font-size: 12.5px; }
 .frd-run-status[data-status="planned"] { color: var(--faint-ink); }
 .frd-run-status[data-status="running"] { color: var(--dim); }
 .frd-run-status[data-status="paused"] { color: var(--dim); }
-.frd-run-status[data-status="done"] { color: var(--supports); }
-.frd-run-status[data-status="failed"] { color: var(--contradicts); }
+.frd-run-status[data-status="done"] { color: var(--supports-text); }
+.frd-run-status[data-status="failed"] { color: var(--contradicts-text); }

@@ -47,13 +47,13 @@ export function renderSavantEmail(issue: SavedSavantIssue, origin: string): { su
     `<p style="font-size:12px;letter-spacing:2px;color:#5b6675;margin:0">THE AI ATLAS</p>` +
     `<h1 style="font-family:Georgia,serif;font-style:italic;font-size:40px;margin:4px 0 2px;color:#2d5bff">Savant</h1>` +
     `<p style="font-size:12px;color:#5b6675;margin:0 0 18px">${SAVANT_STRAPLINE}</p>` +
-    `<p style="font-size:12px;color:#95a0b1;margin:0 0 6px">Issue No. ${pack.issueNumber} · week ending ${dateLabel(issue.week_end)}</p>` +
+    `<p style="font-size:12px;color:#677282;margin:0 0 6px">Issue No. ${pack.issueNumber} · week ending ${dateLabel(issue.week_end)}</p>` +
     `<h2 style="font-size:22px;margin:0 0 14px">${narrative.title}</h2>` +
     `<ol style="padding-left:20px;font-size:15px;line-height:1.5">${bullets}</ol>` +
     `<p style="margin:22px 0"><a href="${origin}/savant/${issue.week_end}" style="background:#2d5bff;color:#fff;padding:10px 16px;text-decoration:none;font-weight:600">Read the issue</a> ` +
     `<a href="${origin}/savant/${issue.week_end}/pdf" style="margin-left:12px;color:#2d5bff">PDF</a></p>` +
     `<p style="font-size:12px;color:#5b6675;margin:0 0 6px">In this issue</p><ol style="font-size:13px;line-height:1.6;color:#5b6675;padding-left:20px">${toc}</ol>` +
-    `<p style="font-size:11px;color:#95a0b1;margin-top:24px">Researched through the week from public sources, written by Savant, reviewed by ${narrative.editor?.name ?? 'the Desk Editor'}. Every figure links to its record. Read with your access key.</p>` +
+    `<p style="font-size:11px;color:#677282;margin-top:24px">Researched through the week from public sources, written by Savant, reviewed by ${narrative.editor?.name ?? 'the Desk Editor'}. Every figure links to its record. Read with your access key.</p>` +
     `</div>`;
   return { subject, html };
 }

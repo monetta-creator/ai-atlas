@@ -29,7 +29,7 @@ function DeckFooter(): ReactNode {
 const PAGE_SIZE: [number, number] = [960, 540];
 const PAD = 44;
 const CONTENT_W = 960 - PAD * 2; // 872
-const FAINT = '#95a0b1';
+const FAINT = '#677282'; // = --faint-ink: 4.9:1 on white (the old #95a0b1 was 2.6:1)
 
 const usd0 = (n: number): string => `$${Math.round(n).toLocaleString('en-US')}`;
 const usd2 = (n: number): string => `$${n.toFixed(2)}`;

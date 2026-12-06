@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import {
-  SIGNAL_LENS_SLUGS, SIGNAL_LENS_LABEL, SIGNAL_LENS_COLOR, SIGNIFICANCE_LABEL,
+  SIGNAL_LENS_SLUGS, SIGNAL_LENS_LABEL, SIGNAL_LENS_COLOR, SIGNAL_LENS_TEXT_COLOR, SIGNIFICANCE_LABEL,
   EVIDENCE_TYPE_LABEL,
 } from '@/lib/format';
 import type { Direction, EvidenceType, Significance, SignalLens } from '@/lib/types';
@@ -254,7 +254,7 @@ export default function SignalForm({
                 style={
                   on
                     ? {
-                        color: SIGNAL_LENS_COLOR[l],
+                        color: SIGNAL_LENS_TEXT_COLOR[l],
                         borderColor: `color-mix(in oklab, ${SIGNAL_LENS_COLOR[l]} 45%, var(--line))`,
                         background: `color-mix(in oklab, ${SIGNAL_LENS_COLOR[l]} 10%, var(--surface))`,
                       }

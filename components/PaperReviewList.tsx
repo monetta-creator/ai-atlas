@@ -50,7 +50,7 @@ export default function PaperReviewList({ papers }: { papers: Paper[] }) {
 
   return (
     <div className="flex flex-col gap-1.5">
-      {error && <p className="text-xs" style={{ color: 'var(--heat-4)' }}>{error}</p>}
+      {error && <p className="text-xs" style={{ color: 'var(--heat-4-text)' }}>{error}</p>}
       {papers.length > PAGE_SIZE && (
         <div className="text-xs" style={{ color: 'var(--faint-ink)' }}>
           Showing {start + 1}–{Math.min(start + PAGE_SIZE, papers.length)} of {papers.length}
@@ -72,14 +72,14 @@ export default function PaperReviewList({ papers }: { papers: Paper[] }) {
             )}
             {p.author_hindex != null && (
               <span
-                style={{ color: p.author_hindex >= 20 ? 'var(--supports)' : 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}
+                style={{ color: p.author_hindex >= 20 ? 'var(--supports-text)' : 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}
                 title="Highest author h-index (Semantic Scholar). A track-record prior, not a verdict: fresh papers may show low until S2 links the authors."
               >
                 · h-max {p.author_hindex}
               </span>
             )}
             {p.comments && (
-              <span style={{ color: 'var(--heat-2)' }} title={p.comments}>
+              <span style={{ color: 'var(--heat-2-text)' }} title={p.comments}>
                 · {p.comments.slice(0, 80)}
               </span>
             )}
@@ -117,7 +117,7 @@ export default function PaperReviewList({ papers }: { papers: Paper[] }) {
               <span
                 style={{
                   fontFamily: 'var(--font-mono)',
-                  color: p.agent_recommendation === 'tracked' ? 'var(--supports)'
+                  color: p.agent_recommendation === 'tracked' ? 'var(--supports-text)'
                     : p.agent_recommendation === 'dismissed' ? 'var(--faint-ink)' : 'var(--accent)',
                 }}
               >
@@ -141,6 +141,7 @@ export default function PaperReviewList({ papers }: { papers: Paper[] }) {
             {trackingId === p.id ? (
               <>
                 <input
+                  aria-label="Why track this paper"
                   className="input" style={{ flex: 1, minWidth: 200 }} autoFocus
                   placeholder="Why track this paper? (required)"
                   value={note} onChange={(e) => setNote(e.target.value)}

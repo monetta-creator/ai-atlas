@@ -109,7 +109,7 @@ export default async function DatasetPage({
 
         {def.filters?.lens && (
           <div className="flex items-center gap-2 flex-wrap" style={{ marginBottom: 10 }}>
-            <span className="lbl" style={{ fontSize: 9.5 }}>lens slices</span>
+            <span className="lbl" style={{ fontSize: 11 }}>lens slices</span>
             {SIGNAL_LENSES.map((lens) => (
               <a key={lens} className="btn btn--quiet btn--sm" href={`/api/datasets/${def.slug}?lens=${lens}`}>
                 {lens}

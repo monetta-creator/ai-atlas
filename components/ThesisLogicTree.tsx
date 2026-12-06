@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { ThesisTreeNode } from '@/lib/data';
-import { DOMAIN_LABEL, confidenceText, heatVar } from '@/lib/format';
+import { DOMAIN_LABEL, confidenceText, heatTextVar } from '@/lib/format';
 
 // The thesis logic tree (the deal workflow's step 2, visualized): the thesis at
 // the top, the claims/bridges it stands on beneath (confidence band colored),
@@ -166,7 +166,7 @@ export default function ThesisLogicTree({
                 {n.code}
               </Link>
               {n.confidence_label && (
-                <span style={{ fontSize: 11, marginLeft: 8, color: heatVar(n.confidence_label) }}>
+                <span style={{ fontSize: 11, marginLeft: 8, color: heatTextVar(n.confidence_label) }}>
                   {confidenceText(n.confidence_label)}
                 </span>
               )}
@@ -185,7 +185,7 @@ export default function ThesisLogicTree({
               <Link href={n.href} style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--accent)' }}>
                 {n.code}
               </Link>
-              <span style={{ fontSize: 10.5, marginLeft: 8, color: 'var(--accent)', letterSpacing: '0.04em' }}>proposed</span>
+              <span style={{ fontSize: 11, marginLeft: 8, color: 'var(--accent)', letterSpacing: '0.04em' }}>proposed</span>
               <p style={{ margin: '2px 0 0', fontSize: 13, color: 'var(--dim)', lineHeight: 1.4 }}>{n.statement}</p>
             </div>
           ))}
@@ -257,7 +257,7 @@ export default function ThesisLogicTree({
                   {n.code}
                 </text>
                 {n.confidence_label && (
-                  <text x={NODE_W - 12} y={18} fontSize={10} textAnchor="end" fill={heatVar(n.confidence_label)}>
+                  <text x={NODE_W - 12} y={18} fontSize={10} textAnchor="end" fill={heatTextVar(n.confidence_label)}>
                     {confidenceText(n.confidence_label)}
                   </text>
                 )}

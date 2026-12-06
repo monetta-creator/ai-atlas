@@ -152,7 +152,7 @@ export default async function ToolingConsolePage() {
 
           <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
             <div className="flex items-center gap-3 flex-wrap">
-              <span style={{ fontSize: 22, fontWeight: 600, color: quotaWarn ? 'var(--heat-4)' : 'var(--ink)' }}>
+              <span style={{ fontSize: 22, fontWeight: 600, color: quotaWarn ? 'var(--heat-4-text)' : 'var(--ink)' }}>
                 {quota.used.toLocaleString()} / {quota.cap.toLocaleString()}
               </span>
               <span className="text-xs" style={{ color: 'var(--faint-ink)' }}>
@@ -169,7 +169,7 @@ export default async function ToolingConsolePage() {
               />
             </div>
             {quota.capHit && (
-              <p className="text-xs" style={{ color: 'var(--heat-4)', marginTop: 10 }}>
+              <p className="text-xs" style={{ color: 'var(--heat-4-text)', marginTop: 10 }}>
                 Cap hit this month: upgrade the Tavily plan or wait for reset, then bump TAVILY_MONTHLY_CAP.
               </p>
             )}
@@ -279,7 +279,7 @@ export default async function ToolingConsolePage() {
             ].map((t) => (
               <div key={t.label} className="rounded-[var(--radius)] border p-3" style={panel}>
                 <div className="text-xs" style={{ color: 'var(--faint-ink)' }}>{t.label}</div>
-                <div style={{ fontSize: 22, fontWeight: 600, color: t.warn ? 'var(--heat-4)' : 'var(--ink)', marginTop: 2 }}>
+                <div style={{ fontSize: 22, fontWeight: 600, color: t.warn ? 'var(--heat-4-text)' : 'var(--ink)', marginTop: 2 }}>
                   {t.value}
                 </div>
                 <div className="text-xs" style={{ color: 'var(--faint-ink)', marginTop: 2 }}>{t.sub}</div>

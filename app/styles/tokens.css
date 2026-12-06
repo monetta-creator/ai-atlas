@@ -19,7 +19,7 @@
   --surface:   #ffffff;   /* cards, nodes, panels                           */
   --ink:       #0f172a;   /* primary text                                   */
   --dim:       #5b6675;   /* secondary text                                 */
-  --faint-ink: #95a0b1;   /* tertiary text / mono codes                     */
+  --faint-ink: #677282;   /* tertiary text / mono codes (4.57:1 on --bg)    */
   --line:      rgba(15,23,42,0.10);  /* hairline borders + dividers         */
   --ink-faint: rgba(15,23,42,0.22);  /* strong hairline / empty heat chip   */
   --accent:    #2d5bff;   /* signature cobalt — links, active, bridge       */
@@ -47,6 +47,27 @@
   --siglens-capability:  #4fae9f;  /* teal   — Technical Capability    */
   --siglens-society:     #d8893a;  /* amber  — Societal & Cultural     */
 
+  /* ---- text-safe variants of the hues above ----
+     The hues are tuned for dots, stripes, fills and borders, where 3:1 is
+     enough. As TEXT they fail WCAG AA (heat-2 is 2.3:1 on --bg). Any `color:`
+     that takes a hue uses its -text variant: same hue, darkened in OKLab to
+     >= 4.5:1 on --bg, --surface and a 12% tint of itself (chips). Dark theme
+     re-points them below. */
+  --heat-0-text:       #3467a2;
+  --heat-1-text:       #007164;
+  --heat-2-text:       #7f6100;
+  --heat-3-text:       #9b5100;
+  --heat-4-text:       #b23d19;
+  --heat-against-text: #61666e;
+  --supports-text:     #037449;
+  --contradicts-text:  #aa432c;
+  --siglens-market-text:      #2650f4;
+  --siglens-labor-text:       var(--supports-text);
+  --siglens-geopolitics-text: var(--contradicts-text);
+  --siglens-regulatory-text:  #8b49a5;
+  --siglens-capability-text:  var(--heat-1-text);
+  --siglens-society-text:     var(--heat-3-text);
+
   /* ---- density (override per-host via Tweaks) ---- */
   --maxw:     1180px;
   --gap:      20px;
@@ -66,10 +87,23 @@
   --surface:   #111a2c;
   --ink:       #e7edf7;
   --dim:       rgba(231,237,247,0.58);
-  --faint-ink: rgba(231,237,247,0.42);
+  --faint-ink: rgba(231,237,247,0.50);   /* 4.68:1 on --bg, 4.59:1 on --surface */
   --line:      rgba(231,237,247,0.11);
   --ink-faint: rgba(231,237,247,0.26);
   --accent:    #5b82ff;
+
+  /* Text-safe hues on the dark ground: the warm and cool ends lighten (raw
+     heat-4/contradicts are 3.9:1 here), the middle already passes. */
+  --heat-0-text:       #5e93d2;
+  --heat-1-text:       var(--heat-1);
+  --heat-2-text:       var(--heat-2);
+  --heat-3-text:       var(--heat-3);
+  --heat-4-text:       #e36a48;
+  --heat-against-text: #8b9099;
+  --supports-text:     #45a173;
+  --contradicts-text:  #db7057;
+  --siglens-market-text:      #538cff;
+  --siglens-regulatory-text:  #b875d4;
 }
 
 /* ---- Console surface treatment: faint plotting-grid field ---- */

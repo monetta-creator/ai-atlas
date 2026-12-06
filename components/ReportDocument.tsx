@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { SIGNAL_LENS_LABEL, signalLensColor, formatDateRange } from '@/lib/format';
+import { SIGNAL_LENS_LABEL, signalLensTextColor, formatDateRange } from '@/lib/format';
 import type { Report, SignalLens } from '@/lib/types';
 import RichTextEditable from './RichTextEditable';
 import EditorToolbar from './EditorToolbar';
@@ -41,6 +41,7 @@ function CalloutEditor({
         Callout
       </span>
       <input
+        aria-label="Section callout"
         className="input"
         value={value}
         placeholder="One-line key takeaway for the callout box…"
@@ -121,7 +122,7 @@ export default function ReportDocument({
             style={saving ? { opacity: 0.6, cursor: 'wait' } : undefined}>
             {saving ? 'Saving…' : saved ? 'Update' : 'Save'}
           </button>
-          {saved && !saving && <span className="text-xs" style={{ color: 'var(--supports)' }}>✓ saved</span>}
+          {saved && !saving && <span className="text-xs" style={{ color: 'var(--supports-text)' }}>✓ saved</span>}
           <button type="button" className="btn btn--ghost" onClick={onExport}
             title="Open the browser print / Save-as-PDF dialog (formatting + clickable links preserved)">
             Export to PDF
@@ -177,7 +178,7 @@ export default function ReportDocument({
         const err = lensErrors[lens];
         return (
           <section key={lens} style={{ marginTop: 14 }}>
-            <div className="section-label" style={{ color: signalLensColor(lens) }}>
+            <div className="section-label" style={{ color: signalLensTextColor(lens) }}>
               {SIGNAL_LENS_LABEL[lens]}
             </div>
             {html ? (
@@ -195,7 +196,7 @@ export default function ReportDocument({
                 className="flex items-center justify-between flex-wrap gap-3 rounded-[var(--radius)] border p-[var(--card-pad)]"
                 style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}
               >
-                <span className="text-sm" style={{ color: 'var(--heat-4)' }}>
+                <span className="text-sm" style={{ color: 'var(--heat-4-text)' }}>
                   Couldn’t generate this lens: {err}
                 </span>
                 <button

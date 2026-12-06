@@ -260,7 +260,7 @@ export default async function IntelPage() {
           <div className="section-label">Tavily quota · this month</div>
           <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, marginTop: 14 }}>
             <div className="flex items-center gap-3 flex-wrap">
-              <span style={{ fontSize: 22, fontWeight: 600, color: quotaWarn ? 'var(--heat-4)' : 'var(--ink)' }}>
+              <span style={{ fontSize: 22, fontWeight: 600, color: quotaWarn ? 'var(--heat-4-text)' : 'var(--ink)' }}>
                 {quota.used.toLocaleString()} / {quota.cap.toLocaleString()}
               </span>
               <span className="text-xs" style={{ color: 'var(--faint-ink)' }}>
@@ -282,13 +282,13 @@ export default async function IntelPage() {
               />
             </div>
             {quota.capHit && (
-              <p className="text-xs" style={{ color: 'var(--heat-4)', marginTop: 10 }}>
+              <p className="text-xs" style={{ color: 'var(--heat-4-text)', marginTop: 10 }}>
                 Cap hit this month: upgrade the Tavily plan or wait for reset, then bump
                 TAVILY_MONTHLY_CAP.
               </p>
             )}
             {!quota.capHit && quotaWarn && (
-              <p className="text-xs" style={{ color: 'var(--heat-4)', marginTop: 10 }}>
+              <p className="text-xs" style={{ color: 'var(--heat-4-text)', marginTop: 10 }}>
                 Trending over the monthly cap at the current pace.
               </p>
             )}
@@ -337,9 +337,9 @@ export default async function IntelPage() {
                           <span style={{ color: 'var(--ink)' }}>{c.name}</span>
                           <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>{c.slug}</span>
                           {c.niche && <span style={{ color: 'var(--faint-ink)' }}>{c.niche}</span>}
-                          {c.ticker && <span className="touch-chip" style={{ fontSize: 10, padding: '2px 8px' }}>{c.ticker}</span>}
-                          {c.cik && <span className="touch-chip" style={{ fontSize: 10, padding: '2px 8px' }}>CIK {c.cik}</span>}
-                          {c.fdic_cert && <span className="touch-chip" style={{ fontSize: 10, padding: '2px 8px' }}>FDIC {c.fdic_cert}</span>}
+                          {c.ticker && <span className="touch-chip" style={{ fontSize: 11, padding: '2px 8px' }}>{c.ticker}</span>}
+                          {c.cik && <span className="touch-chip" style={{ fontSize: 11, padding: '2px 8px' }}>CIK {c.cik}</span>}
+                          {c.fdic_cert && <span className="touch-chip" style={{ fontSize: 11, padding: '2px 8px' }}>FDIC {c.fdic_cert}</span>}
                           <span style={{ marginLeft: 'auto', color: 'var(--faint-ink)' }}>
                             {c.search_queries.length} quer{c.search_queries.length === 1 ? 'y' : 'ies'} ·
                             {' '}{c.feed_urls.length} feed{c.feed_urls.length === 1 ? '' : 's'}
@@ -422,7 +422,7 @@ export default async function IntelPage() {
             ].map((t) => (
               <div key={t.label} className="rounded-[var(--radius)] border p-3" style={panel}>
                 <div className="text-xs" style={{ color: 'var(--faint-ink)' }}>{t.label}</div>
-                <div style={{ fontSize: 22, fontWeight: 600, color: t.warn ? 'var(--heat-4)' : 'var(--ink)', marginTop: 2 }}>
+                <div style={{ fontSize: 22, fontWeight: 600, color: t.warn ? 'var(--heat-4-text)' : 'var(--ink)', marginTop: 2 }}>
                   {t.value}
                 </div>
                 <div className="text-xs" style={{ color: 'var(--faint-ink)', marginTop: 2 }}>{t.sub}</div>
@@ -459,7 +459,7 @@ export default async function IntelPage() {
                         <td style={{ padding: '4px 10px', fontFamily: 'var(--font-mono)', borderBottom: '1px solid var(--line)' }}>
                           {m.oldest ?? '–'} → {m.newest ?? '–'}
                         </td>
-                        <td style={{ padding: '4px 10px', borderBottom: '1px solid var(--line)', color: 'var(--heat-4)' }}>
+                        <td style={{ padding: '4px 10px', borderBottom: '1px solid var(--line)', color: 'var(--heat-4-text)' }}>
                           {m.stale ? 'stale: update needed' : ''}
                         </td>
                       </tr>
@@ -501,7 +501,7 @@ export default async function IntelPage() {
                           {modelLabel.get(m.model) ?? m.model}
                         </td>
                         <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.items}</td>
-                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)', color: m.errors > 0 ? 'var(--heat-4)' : undefined }}>{m.errors}</td>
+                        <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)', color: m.errors > 0 ? 'var(--heat-4-text)' : undefined }}>{m.errors}</td>
                         <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.avgSignificance === null ? '–' : m.avgSignificance.toFixed(2)}</td>
                         <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.avgWallMs ?? '–'}</td>
                         <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{m.costPerItem === null ? '–' : `$${m.costPerItem.toFixed(4)}`}</td>
@@ -548,7 +548,7 @@ export default async function IntelPage() {
                       <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{c.itemsByFeed}</td>
                       <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{c.itemsBySearch}</td>
                       <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)' }}>{c.itemsByFiling}</td>
-                      <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)', color: c.active && c.dry ? 'var(--heat-4)' : undefined }}>
+                      <td style={{ padding: '4px 10px', textAlign: 'right', borderBottom: '1px solid var(--line)', color: c.active && c.dry ? 'var(--heat-4-text)' : undefined }}>
                         {c.facts}{c.active && c.dry ? ' · dry' : ''}
                       </td>
                       <td style={{ padding: '4px 10px', fontFamily: 'var(--font-mono)', borderBottom: '1px solid var(--line)' }}>{c.lastItem ?? '–'}</td>
@@ -587,8 +587,8 @@ export default async function IntelPage() {
                   <span
                     style={{
                       color:
-                        r.status === 'failed' ? 'var(--heat-4)'
-                        : r.status === 'completed' ? 'var(--supports)'
+                        r.status === 'failed' ? 'var(--heat-4-text)'
+                        : r.status === 'completed' ? 'var(--supports-text)'
                         : 'var(--dim)',
                     }}
                   >
@@ -612,7 +612,7 @@ export default async function IntelPage() {
                       </a>
                     </span>
                   )}
-                  {r.error && <span style={{ color: 'var(--heat-4)', width: '100%' }}>{r.error}</span>}
+                  {r.error && <span style={{ color: 'var(--heat-4-text)', width: '100%' }}>{r.error}</span>}
                 </div>
               ))}
             </div>

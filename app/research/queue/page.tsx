@@ -62,7 +62,7 @@ export default async function ResearchQueuePage() {
       <section className="wrap" style={{ maxWidth: 980, paddingBottom: 100 }}>
         <PageTop pathname="/research/queue" label="Review desk" viewer={{ admin, portal: admin }} counts={await countsP} title="Review desk" />
         <div className="dbb">
-          <p className="dbb-note" style={{ color: 'var(--heat-4)' }}>The review desk could not read the database: {message}</p>
+          <p className="dbb-note" style={{ color: 'var(--heat-4-text)' }}>The review desk could not read the database: {message}</p>
           {pending.length > 0 ? (
             <>
               <p className="dbb-muted" style={{ margin: 0 }}>

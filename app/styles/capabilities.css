@@ -12,7 +12,7 @@
 .cap-trigger { font-family: var(--font-mono); font-size: 13px; color: var(--accent); overflow-wrap: anywhere; }
 .cap-line { margin: 0; font-size: 14px; line-height: 1.55; color: var(--dim); }
 .cap-usage { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
-.cap-label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint-ink); margin-right: 6px; }
+.cap-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint-ink); margin-right: 6px; }
 .cap-examples { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .cap-example {
   display: block; min-width: 0; padding: 6px 9px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
@@ -20,7 +20,7 @@
 }
 .cap-example:hover { border-color: var(--accent); text-decoration: none; }
 .cap-example code { font-family: var(--font-mono); font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
-.cap-meta { margin: auto 0 0; padding-top: 4px; font-family: var(--font-mono); font-size: 10.5px; color: var(--faint-ink); }
+.cap-meta { margin: auto 0 0; padding-top: 4px; font-family: var(--font-mono); font-size: 11px; color: var(--faint-ink); }
 .cap-tools { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); background: var(--surface); }
 .cap-tool { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 4px 16px; padding: 10px 14px; border-top: 1px solid var(--line); }
 .cap-tool:first-child { border-top: 0; }

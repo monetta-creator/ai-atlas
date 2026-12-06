@@ -142,7 +142,7 @@ export default async function PipelinePage() {
                   className="flex items-baseline flex-wrap gap-2 text-xs rounded-[var(--radius)] border p-2.5"
                   style={{ background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--dim)' }}
                 >
-                  <span style={{ color: d.covered ? 'var(--supports)' : 'var(--heat-4)', fontFamily: 'var(--font-mono)' }}>
+                  <span style={{ color: d.covered ? 'var(--supports-text)' : 'var(--heat-4-text)', fontFamily: 'var(--font-mono)' }}>
                     {d.covered ? '✓ covered' : '⚠ possible miss'}
                   </span>
                   {d.url ? (
@@ -185,13 +185,13 @@ export default async function PipelinePage() {
                 >
                   <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>{timeAgo(r.triggered_at)}</span>
                   <span>· {r.cadence}</span>
-                  <span style={{ color: r.status === 'failed' ? 'var(--heat-4)' : r.status === 'completed' ? 'var(--supports)' : 'var(--dim)' }}>
+                  <span style={{ color: r.status === 'failed' ? 'var(--heat-4-text)' : r.status === 'completed' ? 'var(--supports-text)' : 'var(--dim)' }}>
                     · {r.status} ({r.step})
                   </span>
                   <span style={{ marginLeft: 'auto' }}>
                     {r.candidate_count} found · {r.approved_count} approved · {r.signal_count} drafts
                   </span>
-                  {r.error && <span style={{ color: 'var(--heat-4)', width: '100%' }}>{r.error}</span>}
+                  {r.error && <span style={{ color: 'var(--heat-4-text)', width: '100%' }}>{r.error}</span>}
                 </div>
               ))}
             </div>

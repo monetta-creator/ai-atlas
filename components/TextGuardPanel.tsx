@@ -38,12 +38,12 @@ export default function TextGuardPanel({ initial }: { initial: TextCoverage }) {
         style={{ background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--dim)' }}
       >
         {missing === 0 ? (
-          <span style={{ color: 'var(--supports)', fontFamily: 'var(--font-mono)' }}>
+          <span style={{ color: 'var(--supports-text)', fontFamily: 'var(--font-mono)' }}>
             ✓ every published signal holds retained article text
           </span>
         ) : (
           <>
-            <span style={{ color: 'var(--heat-4)', fontFamily: 'var(--font-mono)' }}>
+            <span style={{ color: 'var(--heat-4-text)', fontFamily: 'var(--font-mono)' }}>
               ⚠ {missing} missing
             </span>
             <button type="button" className="btn btn--ghost btn--sm" onClick={() => void refetch()} disabled={busy}>
@@ -60,7 +60,7 @@ export default function TextGuardPanel({ initial }: { initial: TextCoverage }) {
           <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 2 }}>
             {result.failures.map((f, i) => (
               <span key={i} style={{ color: 'var(--faint-ink)' }}>
-                <span style={{ color: 'var(--heat-4)' }}>failed:</span> {f.title} · {f.reason}
+                <span style={{ color: 'var(--heat-4-text)' }}>failed:</span> {f.title} · {f.reason}
               </span>
             ))}
           </div>

@@ -72,12 +72,17 @@ export default function RootLayout({
     <html lang="en" className={`${schibsted.variable} ${jetbrains.variable} ${anton.variable} h-full`}>
       <body className="dir-console app min-h-full" data-dir="console">
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        {/* First tab stop: keyboard users skip the rail and header bar. The
+            target is a zero-size node, not a wrapper, because pages such as
+            the chat home style themselves as direct children of <body>. */}
+        <a className="skip-link" href="#main">Skip to content</a>
         {/* The chrome renders here, once, so it survives client navigation
             (pages used to render <Header> themselves and the rail remounted
             on every click). ChromeGate hides it on the chromeless routes. */}
         <ChromeGate>
           <Header />
         </ChromeGate>
+        <div id="main" tabIndex={-1} />
         {children}
         {/* Vercel Web Analytics: cookieless page views into the Vercel dashboard.
             Disclosed on /about/data-handling. */}

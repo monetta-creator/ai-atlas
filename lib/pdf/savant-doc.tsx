@@ -20,7 +20,7 @@ import { dateLabel } from '../format';
 // landmine in shell.tsx). The narrative is re-gated at render time with the
 // same allowlist the pack was built against, belt and braces.
 
-const FAINT = '#95a0b1';
+const FAINT = '#677282'; // = --faint-ink: 4.9:1 on white (the old #95a0b1 was 2.6:1)
 const UP = '#2e7d32';
 const DOWN = '#c62828';
 

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { SIGNAL_LENS_LABEL, signalLensColor, formatDateRange } from '@/lib/format';
+import { SIGNAL_LENS_LABEL, signalLensTextColor, formatDateRange } from '@/lib/format';
 import type { Report } from '@/lib/types';
 import ReportDisclaimer from './ReportDisclaimer';
 
@@ -65,7 +65,7 @@ export default function ReportReadView({ title, report }: { title: string; repor
 
       {lensesWithContent.map((l) => (
         <section key={l} style={{ marginTop: 22 }}>
-          <div className="section-label" style={{ color: signalLensColor(l) }}>{SIGNAL_LENS_LABEL[l]}</div>
+          <div className="section-label" style={{ color: signalLensTextColor(l) }}>{SIGNAL_LENS_LABEL[l]}</div>
           <Prose html={narrative.perLens[l] as string} />
         </section>
       ))}

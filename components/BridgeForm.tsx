@@ -212,7 +212,7 @@ export default function BridgeForm({
             const on = feeders.has(c.code);
             return (
               <div key={c.id} className="touch-option" onClick={() => toggle(c.code)} style={{ cursor: 'pointer' }}>
-                <input type="checkbox" checked={on} readOnly tabIndex={-1} />
+                <input type="checkbox" checked={on} readOnly tabIndex={-1} aria-label={`Feeder claim ${c.code}`} />
                 <span className="touch-code">{c.code}</span>
                 <span className="touch-stmt">{truncate(c.statement)}</span>
                 {on && (
@@ -253,7 +253,7 @@ export default function BridgeForm({
           </div>
           {feeders.size > 0 && (
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginTop: 10 }}>
-              <span style={{ fontSize: 10, color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>fed by</span>
+              <span style={{ fontSize: 11, color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>fed by</span>
               {[...feeders].map(([c, rel]) => (
                 <span key={c} className={`relchip ${rel === 'contradicts' ? 'con' : 'sup'}`} style={{ display: 'inline-flex' }}>
                   {c}

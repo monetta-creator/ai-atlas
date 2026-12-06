@@ -30,7 +30,7 @@
 .navmenu-trigger:hover,
 .navmenu-trigger[data-active],
 .navmenu-trigger[data-open] { color: var(--ink); }
-.navmenu-trigger .caret { font-size: 10px; color: var(--faint-ink); transition: transform .2s var(--ease-soft), color .18s; }
+.navmenu-trigger .caret { font-size: 11px; color: var(--faint-ink); transition: transform .2s var(--ease-soft), color .18s; }
 .navmenu-trigger[data-open] .caret { transform: rotate(180deg); color: var(--dim); }
 .navmenu-trigger[data-accent] { color: var(--ink); }
 .navmenu-dot {
@@ -63,7 +63,7 @@
 
 .navmenu-label {
   font-family: var(--font-mono, var(--font-body));
-  font-size: 10px; text-transform: uppercase; letter-spacing: 0.13em;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.13em;
   color: var(--faint-ink); padding: 8px 11px 4px;
 }
 .navmenu-sep { height: 1px; background: var(--line); margin: 5px 4px; }
@@ -162,7 +162,7 @@
 /* Per-section callout editor (Phase 3): the takeaway that becomes a PDF callout box. */
 .callout-edit { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
 .callout-edit-tag {
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
   color: #fff; background: #000099; padding: 2px 7px; border-radius: 4px; white-space: nowrap;
 }
 .callout-edit .input { height: 30px; padding: 2px 10px; font-size: 13px; flex: 1; }
@@ -175,7 +175,7 @@
   display: flex; flex-direction: column; justify-content: center;
 }
 .callout-box-lens {
-  color: #fff; font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em;
+  color: #fff; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
   opacity: 0.85; text-align: center; margin-bottom: 6px;
 }
 .callout-box-text { color: #fff; font-weight: 700; font-size: 14px; text-align: center; line-height: 1.35; }
@@ -294,7 +294,7 @@
 .modal-note { margin: 0; font-size: 12.5px; color: var(--dim); line-height: 1.5; }
 .modal-meta {
   margin: 0; display: flex; gap: 8px; flex-wrap: wrap;
-  font-family: var(--font-mono); font-size: 10.5px; color: var(--faint-ink);
+  font-family: var(--font-mono); font-size: 11px; color: var(--faint-ink);
 }
 .modal-meta span + span::before { content: "·"; margin-right: 8px; color: var(--line); }
 
@@ -307,7 +307,7 @@
 .viewdata-table thead th {
   position: sticky; top: 0; background: var(--surface); z-index: 1;
   text-align: right; font-weight: 500; color: var(--faint-ink);
-  text-transform: uppercase; letter-spacing: 0.04em; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.04em; font-size: 11px;
 }
 .viewdata-table thead th:first-child { text-align: left; }
 .viewdata-table td.vd-num { text-align: right; font-family: var(--font-mono); color: var(--ink); }
@@ -322,7 +322,7 @@
 }
 .related-table thead th {
   font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em;
-  font-size: 10px; font-weight: 500; color: var(--faint-ink);
+  font-size: 11px; font-weight: 500; color: var(--faint-ink);
 }
 .related-table tbody tr:last-child td { border-bottom: none; }
 .related-table tbody tr:hover td { background: color-mix(in oklab, var(--accent) 5%, transparent); }

@@ -8,9 +8,9 @@ import type { SignalCandidate, SignalLens, TriageStatus } from '@/lib/types';
 
 const STATUS_COLOR: Record<TriageStatus, string> = {
   pending: 'var(--faint-ink)',
-  approved: 'var(--supports)',
-  rejected: 'var(--heat-4)',
-  duplicate: 'var(--heat-2)',
+  approved: 'var(--supports-text)',
+  rejected: 'var(--heat-4-text)',
+  duplicate: 'var(--heat-2-text)',
 };
 
 // "needs manual" is a derived view of rejected candidates the pipeline couldn't fetch.
@@ -143,12 +143,12 @@ export default function PipelineCandidates({
                   · {c.triage_status}
                 </span>
                 {isUnanalyzable(c) && (
-                  <span style={{ color: 'var(--heat-2)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                  <span style={{ color: 'var(--heat-2-text)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                     · needs manual
                   </span>
                 )}
                 {c.archived_at && (
-                  <span style={{ color: 'var(--heat-against)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                  <span style={{ color: 'var(--heat-against-text)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                     · archived
                   </span>
                 )}
