@@ -72,7 +72,7 @@ export default function SourceReliabilityPanel({
 
       {recent.length > 0 && (
         <details style={{ marginTop: 10 }}>
-          <summary className="text-xs" style={{ color: 'var(--faint-ink)', cursor: 'pointer' }}>
+          <summary className="disclosure">
             Recently model-rated domains · {recent.length}
           </summary>
           <div style={{ marginTop: 10, overflowX: 'auto' }}>

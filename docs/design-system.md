@@ -52,6 +52,7 @@ export default async function Page() {
 - **Controls**: `Button` (`primary` is the one accent action of a view; `secondary` default; `plain` accent text; `quiet` neutral text; `danger`; sizes `sm` `md` `lg`; `icon`, `iconEnd`, `loading`), `ButtonLink`, `IconButton` (label required: it is the accessible name and the tooltip), `Field` with `Input` / `Textarea` / `Select`, `SearchField`, `Checkbox`, `Chip` (toggle or link), `Badge` (tones), `Kbd`, `Avatar`, `Spinner` (only while something loads), `Progress`, `Divider`, `Empty` (an empty state invites the next action).
 - **Interactive** (client): `Segmented`, `Switch`, `MenuButton` (keyboard: arrows, Home, End, Enter, Esc returns focus), `Popover`, `Inspector`, `Shortcut`.
 - **Data**: `Stat`, `Tally` (supports, contradicts, neutral, with the counts beside the bar), `InlineTally` (after a claim citation), `Dir` (a glyph and a word), `Meter` (the confidence word with a four-step echo), `Spark`, `List` and `Row`, `Record`, `Callout`, `AnswerBlock`, `DocSection`.
+- **Disclosure**: a `<details>` whose `<summary className="disclosure">` draws the one chevron marker on the site (no ▸, ›, or the browser triangle). Sheet-owned disclosures (`.tl-details`, `.ds-list`, `.rp-console`, `.acct-*`, `.rec-more`) draw the same chevron.
 - **Icons**: `Icon` from `components/ui/icons.tsx`, one family (16px grid, 1.5px stroke). Add a glyph there; never inline an svg in a page.
 
 ## Rules that keep it Native

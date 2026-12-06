@@ -16,8 +16,6 @@
   font-family: var(--font-ui); font-size: var(--text-13); font-weight: var(--weight-semibold); color: var(--text-1);
 }
 .rp-console > summary::-webkit-details-marker { display: none; }
-.rp-console > summary::before { content: '›'; display: inline-block; width: 12px; color: var(--text-3); font-size: var(--text-15); transition: transform var(--dur-1) var(--ease-out); }
-.rp-console[open] > summary::before { transform: rotate(90deg); }
 .rp-console[open] > summary { margin-bottom: var(--space-4); }
 
 .rp-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: var(--space-5); }

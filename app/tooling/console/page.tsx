@@ -98,7 +98,7 @@ export default async function ToolingConsolePage() {
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 980, paddingBottom: 100 }}>
+      <section className="wrap" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname="/tooling/console"
           label="Tooling console"
@@ -289,7 +289,7 @@ export default async function ToolingConsolePage() {
 
           {health.issues.length > 0 && (
             <details style={{ marginTop: 14 }}>
-              <summary className="text-xs" style={{ color: 'var(--faint-ink)', cursor: 'pointer' }}>
+              <summary className="disclosure">
                 Recent issues · {health.issues.length}
               </summary>
               <div className="text-xs" style={{ color: 'var(--dim)', marginTop: 10, display: 'grid', gap: 3 }}>

@@ -19,7 +19,7 @@
    ============================================================ */
 
 /* ---- The board ---- */
-.sb { display: flex; flex-direction: column; gap: var(--space-3); padding-bottom: var(--space-9); font-family: var(--font-ui); }
+.sb { display: flex; flex-direction: column; gap: var(--space-3); padding-bottom: var(--space-9); font-family: var(--font-ui); container: sb / inline-size; }
 .sb-filters { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
 .sb-chips { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; flex: 1 1 520px; }
 .sb-chips .key { width: 8px; height: 8px; border-radius: 2px; flex: none; }
@@ -80,10 +80,16 @@ td.sb-actions { white-space: nowrap; }
 td.sb-actions form { display: inline; }
 .sb-pager { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); font-size: var(--text-12); }
 
-@media (max-width: 1100px) {
+/* Breakpoints follow the board's own width (the pane beside the sidebar
+   and inspector), not the viewport: a 960 window leaves the table ~650px. */
+@container sb (max-width: 860px) {
+  .sb-table { min-width: 0; }
   .sb-table th.sb-source, .sb-table td.sb-source { display: none; }
 }
-@media (max-width: 760px) {
+@container sb (max-width: 680px) {
+  .sb-table th.sb-lenses, .sb-table td.sb-lenses { display: none; }
+}
+@container sb (max-width: 520px) {
   .sb-scroll { margin: 0; }
   .sb-table { min-width: 0; table-layout: auto; }
   .sb-table thead { display: none; }
@@ -231,8 +237,6 @@ a.touch-detail:hover { background: color-mix(in srgb, var(--bg-sunken) 100%, var
 .ds-empty p { margin: 0; }
 .ds-list > summary { display: flex; align-items: center; gap: 8px; list-style: none; cursor: pointer; font-size: var(--text-13); font-weight: var(--weight-medium); color: var(--text-2); }
 .ds-list > summary::-webkit-details-marker { display: none; }
-.ds-list > summary::before { content: '▸'; font-size: var(--text-11); color: var(--text-3); }
-.ds-list[open] > summary::before { content: '▾'; }
 
 /* ---- Research review desk (/research/queue, 0082) ---- */
 .ps-card[data-rec="tracked"] .ps-rec::before { background: var(--supports); }

@@ -64,7 +64,7 @@ export default function ProductFactsForm({
 
   return (
     <details>
-      <summary className="text-xs" style={{ color: 'var(--faint-ink)', cursor: 'pointer' }}>
+      <summary className="disclosure">
         Edit the facts…
       </summary>
       <form

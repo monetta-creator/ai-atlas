@@ -45,7 +45,7 @@ export default async function FieldReportPage({ params }: { params: Promise<{ id
 
   if (!viewer.admin && !viewer.keyId) {
     return (
-      <section className="wrap" style={{ maxWidth: 860, paddingBottom: 100 }}>
+      <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
         <PageTop pathname="/field-reports" label="Field Report" title={null} viewer={{ admin: false, portal: false }} infoKey="/field-reports/[id]" />
         <LockPlate />
       </section>
@@ -57,7 +57,7 @@ export default async function FieldReportPage({ params }: { params: Promise<{ id
   if (!saved) notFound();
 
   return (
-    <section className="wrap" style={{ maxWidth: 860, paddingBottom: 100 }}>
+    <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
       <PageTop
         pathname="/field-reports"
         label="Field Report"

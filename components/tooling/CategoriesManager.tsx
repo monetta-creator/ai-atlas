@@ -66,7 +66,7 @@ export default function CategoriesManager({ categories }: { categories: ToolingC
       ))}
 
       <details ref={detailsRef} style={{ marginTop: 6 }}>
-        <summary className="text-xs" style={{ color: 'var(--faint-ink)', cursor: 'pointer' }}>
+        <summary className="disclosure">
           Add or edit a category… (same slug updates in place)
         </summary>
         <form

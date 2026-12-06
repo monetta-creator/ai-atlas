@@ -42,7 +42,7 @@ export default async function TicketsPage({
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 900, paddingBottom: 100 }}>
+      <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname="/tickets"
           label="Tickets"

@@ -46,7 +46,7 @@ export default async function AccessPage() {
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 980, paddingBottom: 100 }}>
+      <section className="wrap" style={{ paddingBottom: 100 }}>
         <PageTop pathname="/access" label="Access" viewer={{ admin, portal: admin }} counts={counts}>
           email {emailConfigured() ? 'configured' : 'not configured'}
           {' · '}notify address {notifyTo ? 'set' : 'unset'}

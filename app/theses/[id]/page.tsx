@@ -63,7 +63,7 @@ export default async function ThesisPage({ params }: { params: Promise<{ id: str
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 900, paddingBottom: 100 }}>
+      <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname={`/theses/${thesis.id}`}
           label={thesis.statement.length > 60 ? `${thesis.statement.slice(0, 60)}…` : thesis.statement}
@@ -85,7 +85,7 @@ export default async function ThesisPage({ params }: { params: Promise<{ id: str
             unmapped, so a fresh draft from /map lands with the mapping form
             (and its "Map to Atlas claims" button) in view. */}
         <details style={{ marginBottom: 22 }} open={thesis.claim_codes.length === 0}>
-          <summary style={{ cursor: 'pointer', fontSize: 13, color: 'var(--faint-ink)' }}>
+          <summary className="disclosure">
             1 · Edit the thesis (statement and mapping)
           </summary>
           <div style={{ marginTop: 12 }}>
@@ -107,7 +107,7 @@ export default async function ThesisPage({ params }: { params: Promise<{ id: str
           <ThesisLogicTree statement={thesis.statement} nodes={treeNodes} ghosts={ghosts} />
           {touches.length > 0 && (
             <details style={{ marginTop: 10 }}>
-              <summary style={{ cursor: 'pointer', fontSize: 12.5, color: 'var(--faint-ink)' }}>
+              <summary className="disclosure">
                 Mapped claims as a list ({touches.length})
               </summary>
               <ul style={{ margin: '8px 0 0', paddingLeft: 18, color: 'var(--dim)', fontSize: 14, lineHeight: 1.6 }}>

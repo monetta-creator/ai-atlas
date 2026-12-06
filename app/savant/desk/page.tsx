@@ -58,7 +58,7 @@ export default async function SavantDeskPage({
   const openCount = hypotheses.filter((h) => h.status === 'open').length;
 
   return (
-    <section className="wrap" style={{ maxWidth: 1080, paddingBottom: 100 }}>
+    <section className="wrap" style={{ paddingBottom: 100 }}>
       <PageTop
         pathname="/savant/desk"
         label="Desk"

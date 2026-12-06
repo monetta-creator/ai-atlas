@@ -23,7 +23,7 @@ export default function CopyHandoff({ text, label = 'Copy importer handoff' }: {
         {copied ? '✓ Copied' : label}
       </button>
       <details style={{ marginTop: 12 }}>
-        <summary className="text-xs" style={{ color: 'var(--faint-ink)', cursor: 'pointer' }}>
+        <summary className="disclosure">
           Preview the handoff text ({text.length.toLocaleString()} chars)
         </summary>
         <pre

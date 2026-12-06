@@ -191,7 +191,7 @@ export default function SourcesHub({
               </div>
               {s.dossier && (
                 <details className="mt-2">
-                  <summary className="lbl cursor-pointer" style={{ fontSize: 11 }}>Dossier</summary>
+                  <summary className="disclosure">Dossier</summary>
                   <div className="mt-2 text-[13px]" style={{ color: 'var(--dim)', lineHeight: 1.55 }}>
                     {s.dossier.document_internal?.thesis && (
                       <p style={{ margin: '0 0 6px' }}><span style={{ color: 'var(--faint-ink)' }}>Thesis: </span>{s.dossier.document_internal.thesis}</p>

@@ -42,7 +42,7 @@ export default async function SheetPage({ params }: { params: Promise<{ id: stri
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 860, paddingBottom: 100 }}>
+      <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname={`/reports/sheet/${saved.id}`}
           label={saved.title.slice(0, 60)}

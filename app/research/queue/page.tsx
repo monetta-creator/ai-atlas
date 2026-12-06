@@ -59,7 +59,7 @@ export default async function ResearchQueuePage() {
     const message = e instanceof Error ? e.message : String(e);
     const pending = await getPendingMigrations().catch(() => [] as string[]);
     return (
-      <section className="wrap" style={{ maxWidth: 980, paddingBottom: 100 }}>
+      <section className="wrap" style={{ paddingBottom: 100 }}>
         <PageTop pathname="/research/queue" label="Review desk" viewer={{ admin, portal: admin }} counts={await countsP} title="Review desk" />
         <div className="dbb">
           <p className="dbb-note" style={{ color: 'var(--heat-4-text)' }}>The review desk could not read the database: {message}</p>
@@ -95,7 +95,7 @@ export default async function ResearchQueuePage() {
   for (const t of threadDigest) threads[t.slug] = t.title;
 
   return (
-    <section className="wrap" style={{ maxWidth: 980, paddingBottom: 100 }}>
+    <section className="wrap" style={{ paddingBottom: 100 }}>
       <PageTop
         pathname="/research/queue"
         label="Review desk"

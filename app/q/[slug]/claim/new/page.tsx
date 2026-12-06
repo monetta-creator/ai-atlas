@@ -78,7 +78,7 @@ export default async function NewClaimPage({
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 860, paddingBottom: 100 }}>
+      <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname={`/q/${slug}/claim/new`}
           label="New claim"

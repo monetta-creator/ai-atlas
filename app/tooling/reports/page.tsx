@@ -42,7 +42,7 @@ export default async function ToolingReportsPage() {
     const published = await listToolingReports({ admin: false, portal: false });
     return (
       <>
-        <section className="wrap" style={{ maxWidth: 760, paddingBottom: 100 }}>
+        <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
           <PageTop pathname="/tooling/reports" label="Tooling reports" viewer={{ admin, portal }} title={title} />
           {published.length > 0 && (
             <>
@@ -91,7 +91,7 @@ export default async function ToolingReportsPage() {
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 1000, paddingBottom: 100 }}>
+      <section className="wrap" style={{ paddingBottom: 100 }}>
         <PageTop pathname="/tooling/reports" label="Tooling reports" viewer={{ admin, portal }} title={title} />
         <ToolingReportConsole categories={categories} reports={reports} admin={admin} stats={runStats} initialJob={lastRun} />
       </section>

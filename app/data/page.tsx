@@ -25,7 +25,7 @@ export default async function DataPage() {
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 820, paddingBottom: 100 }}>
+      <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname="/data"
           label="Data"

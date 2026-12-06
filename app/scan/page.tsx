@@ -107,7 +107,7 @@ export default async function ScanPage() {
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 980, paddingBottom: 100 }}>
+      <section className="wrap" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname="/scan"
           label="External scan"
@@ -491,7 +491,7 @@ export default async function ScanPage() {
 
             {ensemble.topDisagreements.length > 0 && (
               <details style={{ marginTop: 12 }}>
-                <summary className="text-xs" style={{ color: 'var(--faint-ink)', cursor: 'pointer' }}>
+                <summary className="disclosure">
                   Most disagreed items · {ensemble.topDisagreements.length}
                 </summary>
                 <div style={{ marginTop: 10, overflowX: 'auto' }}>
@@ -527,7 +527,7 @@ export default async function ScanPage() {
           </div>
 
           <details style={{ marginTop: 14 }}>
-            <summary className="text-xs" style={{ color: 'var(--faint-ink)', cursor: 'pointer' }}>
+            <summary className="disclosure">
               Topic yield · last {health.days} days
               {(() => {
                 const dry = health.topicYield.filter((t) => t.searchable && t.items === 0).length;
@@ -573,7 +573,7 @@ export default async function ScanPage() {
 
           {health.issues.length > 0 && (
             <details style={{ marginTop: 10 }}>
-              <summary className="text-xs" style={{ color: 'var(--faint-ink)', cursor: 'pointer' }}>
+              <summary className="disclosure">
                 Recent issues · {health.issues.length}
               </summary>
               <div className="text-xs" style={{ color: 'var(--dim)', marginTop: 10, display: 'grid', gap: 3 }}>

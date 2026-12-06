@@ -143,7 +143,7 @@ export default function ProductTable({
           style={{ maxWidth: 240 }}
         />
         <details className="tl-details">
-          <summary className="text-sm" style={{ color: 'var(--dim)' }}>Columns</summary>
+          <summary className="disclosure">Columns</summary>
           <div className="flex flex-col gap-1.5" style={{ marginTop: 8, minWidth: 200 }}>
             {columns.map((c) => (
               <label key={c.key} style={{ fontSize: 12.5, display: 'flex', gap: 6, alignItems: 'center' }}>

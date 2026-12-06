@@ -22,7 +22,7 @@ export default async function IngestPage() {
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 820, paddingBottom: 100 }}>
+      <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname="/ingest"
           label="Add a source"

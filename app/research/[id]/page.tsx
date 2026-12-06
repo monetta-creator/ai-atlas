@@ -84,7 +84,7 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 860, paddingBottom: 100 }}>
+      <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname={`/research/${paper.id}`}
           label={paper.title.slice(0, 60)}

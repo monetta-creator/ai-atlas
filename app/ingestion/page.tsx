@@ -47,7 +47,7 @@ export default async function IngestionPage() {
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 980, paddingBottom: 100 }}>
+      <section className="wrap" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname="/ingestion"
           label="Signal ingestion"

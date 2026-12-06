@@ -47,7 +47,7 @@ export default async function SavantRecordPage({
 
   if (!allowed) {
     return (
-      <section className="wrap" style={{ maxWidth: 900, paddingBottom: 100 }}>
+      <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
         <PageTop pathname="/savant/record" label="Company record" viewer={viewer} />
         <LockPlate />
       </section>
@@ -60,7 +60,7 @@ export default async function SavantRecordPage({
 
   if (!data) {
     return (
-      <section className="wrap" style={{ maxWidth: 900, paddingBottom: 100 }}>
+      <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
         <PageTop pathname="/savant/record" label="Company record" viewer={viewer} />
         <p style={{ color: 'var(--faint-ink)', marginTop: 24 }}>No public record has been built yet.</p>
       </section>
@@ -78,7 +78,7 @@ export default async function SavantRecordPage({
   };
 
   return (
-    <section className="wrap sr-wrap" style={{ maxWidth: 900, paddingBottom: 100 }}>
+    <section className="wrap wrap--reading sr-wrap" style={{ paddingBottom: 100 }}>
       <PageTop
         pathname="/savant/record"
         label="Company record"

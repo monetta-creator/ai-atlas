@@ -37,7 +37,7 @@ export default async function AgentPage() {
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 1180, paddingBottom: 100 }}>
+      <section className="wrap" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname="/agent"
           label="Atlas Agent"

@@ -21,7 +21,7 @@ export default async function RequestAccessPage() {
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 760, paddingBottom: 100 }}>
+      <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
         <PageTop pathname="/datasets/request" label="Request Access" viewer={{ admin, portal: identity.active }} />
 
         <RenewalNotice identity={identity} style={{ marginBottom: 24 }} />

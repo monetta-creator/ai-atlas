@@ -104,7 +104,7 @@ export default function PaperReviewList({ papers }: { papers: Paper[] }) {
           )}
           {p.abstract && (
             <details style={{ marginTop: 4 }}>
-              <summary className="text-xs" style={{ color: 'var(--faint-ink)', cursor: 'pointer' }}>
+              <summary className="disclosure">
                 Abstract
               </summary>
               <p className="text-xs" style={{ color: 'var(--dim)', marginTop: 4, lineHeight: 1.6 }}>{p.abstract}</p>

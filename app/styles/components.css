@@ -163,3 +163,25 @@ span.spinner, div.spinner, i.spinner {
   .input, select.input, textarea.input, .field__input { font-size: 16px; }
   select.input { max-width: 100%; min-width: 0; }
 }
+
+/* ---- Disclosure (a <summary>): the drawn chevron, the one marker on the
+   site. `.disclosure` on the summary; sheet-owned disclosures (.tl-details,
+   .ds-list, .rp-console, .acct-*, .rec-more) draw the same chevron. ---- */
+.disclosure {
+  display: inline-flex; align-items: center; gap: 7px; width: fit-content;
+  list-style: none; cursor: pointer; user-select: none;
+  font-size: var(--text-12); line-height: var(--lh-12); font-weight: var(--weight-medium); color: var(--text-2);
+  border-radius: var(--radius-xs); transition: color var(--dur-1) var(--ease-out);
+}
+.disclosure::-webkit-details-marker { display: none; }
+.disclosure:hover { color: var(--text-1); }
+.disclosure::before,
+.tl-details > summary::before, .ds-list > summary::before, .rp-console > summary::before,
+.acct-details summary::before, .acct-disclosure summary::before {
+  content: ""; display: inline-block; flex: none; width: 6px; height: 6px; margin: 0 2px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg); transition: transform var(--dur-1) var(--ease-out);
+}
+details[open] > .disclosure::before,
+.tl-details[open] > summary::before, .ds-list[open] > summary::before, .rp-console[open] > summary::before,
+.acct-details[open] summary::before, .acct-disclosure[open] summary::before { content: ""; transform: rotate(45deg); }

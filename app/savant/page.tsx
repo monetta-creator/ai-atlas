@@ -23,7 +23,7 @@ export default async function SavantLatestPage() {
   const saved = await getLatestSavantIssue(identity.tier !== 'admin');
 
   return (
-    <section className="wrap" style={{ maxWidth: 900, paddingBottom: 100 }}>
+    <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
       <PageTop
         pathname="/savant"
         label="Savant"

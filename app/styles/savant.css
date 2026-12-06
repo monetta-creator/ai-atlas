@@ -48,6 +48,7 @@
   margin: 0; padding: var(--space-4) var(--space-5) var(--space-4) calc(var(--space-5) + 18px);
   border-radius: var(--radius-lg); background: var(--bg-sunken);
   display: grid; gap: var(--space-2); font-size: var(--text-15); line-height: var(--lh-15); letter-spacing: -0.01em;
+  list-style: decimal outside; /* preflight strips it; the gutter is for these numbers */
 }
 .sv-summary li::marker { color: var(--text-3); font-variant-numeric: tabular-nums; }
 .sv-summary a, .sv-prose a, .sv-hypo-note a { color: var(--accent-text); }

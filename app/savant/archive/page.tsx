@@ -24,7 +24,7 @@ export default async function SavantArchivePage() {
   const cards = metas.map(toSheetCard);
 
   return (
-    <section className="wrap rp-wrap" style={{ maxWidth: 900, paddingBottom: 100 }}>
+    <section className="wrap wrap--reading rp-wrap" style={{ paddingBottom: 100 }}>
       <PageTop
         pathname="/savant/archive"
         label="Archive"

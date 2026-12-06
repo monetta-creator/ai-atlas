@@ -77,7 +77,7 @@ export default async function DatasetPage({
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 980, paddingBottom: 100 }}>
+      <section className="wrap" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname={`/datasets/${def.slug}`}
           label={def.title.slice(0, 60)}

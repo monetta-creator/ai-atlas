@@ -38,7 +38,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 860, paddingBottom: 100 }}>
+      <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname={`/scout/${company.id}`}
           label={company.name.slice(0, 60)}

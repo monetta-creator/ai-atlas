@@ -39,7 +39,7 @@ export default async function SavantWeekPage({ params }: { params: Promise<{ wee
   const next = idx >= 0 && idx < sorted.length - 1 ? sorted[idx + 1] : null;
 
   return (
-    <section className="wrap" style={{ maxWidth: 900, paddingBottom: 100 }}>
+    <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
       <PageTop
         pathname={`/savant/${week}`}
         label={`Week ending ${dateLabel(week) ?? week}`}

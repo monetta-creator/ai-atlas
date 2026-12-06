@@ -59,14 +59,16 @@ hr { height: 1px; border: 0; margin: var(--space-6) 0; background: var(--separat
   padding: 8px 14px; border-radius: var(--radius-md);
   background: var(--accent); color: var(--text-on-accent);
   font: var(--weight-semibold) var(--text-13)/1.2 var(--font-ui); text-decoration: none;
-  box-shadow: var(--shadow-3);
+  /* no shadow while parked off-screen: a 30px blur bleeds into the toolbar */
 }
-.skip-link:focus { transform: none; outline: 3px solid var(--focus); outline-offset: 2px; }
+.skip-link:focus { transform: none; box-shadow: var(--shadow-3); outline: 3px solid var(--focus); outline-offset: 2px; }
 #main:focus { outline: none; }
 
 /* ---- The page frame ---- */
 .app { min-height: 100%; }
 .wrap { width: 100%; max-width: calc(var(--content-w) + 2 * var(--space-7)); margin: 0 auto; padding: 0 var(--space-7); }
+.wrap--reading { max-width: calc(var(--reading-w) + 2 * var(--space-7)); }
+.wrap--wide { max-width: calc(var(--wide-w) + 2 * var(--space-7)); }
 .lede { font-size: var(--text-15); line-height: var(--lh-15); color: var(--text-2); max-width: 64ch; text-wrap: pretty; }
 
 /* Section heading: plain semibold, no caps, no rule. */

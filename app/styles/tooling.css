@@ -40,8 +40,6 @@ a.tl-strip-card:hover { background: color-mix(in srgb, var(--bg-sunken) 100%, va
 .tl-details { padding: var(--space-3) var(--space-4); border: 0; border-radius: var(--radius-lg); background: var(--bg-sunken); font-family: var(--font-ui); }
 .tl-details summary { display: flex; align-items: center; gap: 8px; list-style: none; cursor: pointer; font-size: var(--text-13); font-weight: var(--weight-medium); color: var(--text-2); }
 .tl-details summary::-webkit-details-marker { display: none; }
-.tl-details summary::before { content: '▸'; font-size: var(--text-11); color: var(--text-3); }
-.tl-details[open] > summary::before { content: '▾'; }
 .tl-note { margin: 4px 0 10px; font-size: var(--text-12); color: var(--text-3); }
 
 /* One-row toolbar: search + a pop-up per facet */

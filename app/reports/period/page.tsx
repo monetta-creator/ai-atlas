@@ -58,7 +58,7 @@ export default async function PeriodReportPage({
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 980, paddingBottom: 100 }}>
+      <section className="wrap" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname="/reports/period"
           label="Period report generator"

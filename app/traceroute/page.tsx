@@ -33,7 +33,7 @@ export default async function TraceroutePage() {
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 1180, paddingBottom: 100 }}>
+      <section className="wrap" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname="/traceroute"
           label="Traceroute"

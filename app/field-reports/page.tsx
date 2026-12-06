@@ -42,7 +42,7 @@ export default async function FieldReportsIndexPage() {
 
   if (!viewer.admin && !viewer.keyId) {
     return (
-      <section className="wrap" style={{ maxWidth: 860, paddingBottom: 100 }}>
+      <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
         <PageTop pathname="/field-reports" label="Field Reports" viewer={{ admin: false, portal: false }} infoKey="/field-reports" />
         <LockPlate />
       </section>
@@ -52,7 +52,7 @@ export default async function FieldReportsIndexPage() {
   const reports = await listFieldReports(viewer, 100);
 
   return (
-    <section className="wrap" style={{ maxWidth: 860, paddingBottom: 100 }}>
+    <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
       <PageTop pathname="/field-reports" label="Field Reports" viewer={pageTopViewer} infoKey="/field-reports" />
 
       {reports.length === 0 ? (

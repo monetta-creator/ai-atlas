@@ -31,7 +31,7 @@ export default async function BlotterArchive() {
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 780, paddingBottom: 100 }}>
+      <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
         <PageTop pathname="/blotter/archive" label="Archive" viewer={{ admin, portal: admin }} />
 
         {months.length === 0 ? (

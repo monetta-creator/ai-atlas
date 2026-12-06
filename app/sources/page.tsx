@@ -20,7 +20,7 @@ export default async function SourcesPage() {
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 980, paddingBottom: 100 }}>
+      <section className="wrap" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname="/sources"
           label="Sources"

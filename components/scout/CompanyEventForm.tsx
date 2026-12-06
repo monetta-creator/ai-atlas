@@ -9,7 +9,7 @@ export default function CompanyEventForm({ companyId }: { companyId: string }) {
   const today = new Date().toISOString().slice(0, 10);
   return (
     <details style={{ marginTop: 10 }}>
-      <summary className="text-xs" style={{ color: 'var(--faint-ink)', cursor: 'pointer' }}>
+      <summary className="disclosure">
         Log an event…
       </summary>
       <form

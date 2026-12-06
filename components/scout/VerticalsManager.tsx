@@ -54,7 +54,7 @@ export default function VerticalsManager({ verticals }: { verticals: ScoutVertic
       ))}
 
       <details style={{ marginTop: 6 }}>
-        <summary className="text-xs" style={{ color: 'var(--faint-ink)', cursor: 'pointer' }}>
+        <summary className="disclosure">
           Add or edit a vertical… (same slug updates in place)
         </summary>
         <form

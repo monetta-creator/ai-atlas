@@ -138,7 +138,7 @@ export default async function IntelPage() {
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 980, paddingBottom: 100 }}>
+      <section className="wrap" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname="/intel"
           label="Intel desk"
@@ -515,7 +515,7 @@ export default async function IntelPage() {
           )}
 
           <details style={{ marginTop: 14 }}>
-            <summary className="text-xs" style={{ color: 'var(--faint-ink)', cursor: 'pointer' }}>
+            <summary className="disclosure">
               Company yield · last {health.days} days
               {(() => {
                 const dry = companyYield.filter((c) => c.active && c.dry).length;
@@ -561,7 +561,7 @@ export default async function IntelPage() {
 
           {health.issues.length > 0 && (
             <details style={{ marginTop: 10 }}>
-              <summary className="text-xs" style={{ color: 'var(--faint-ink)', cursor: 'pointer' }}>
+              <summary className="disclosure">
                 Recent issues · {health.issues.length}
               </summary>
               <div className="text-xs" style={{ color: 'var(--dim)', marginTop: 10, display: 'grid', gap: 3 }}>

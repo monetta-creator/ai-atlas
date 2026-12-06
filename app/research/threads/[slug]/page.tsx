@@ -39,7 +39,7 @@ export default async function ThreadPage({ params }: { params: Promise<{ slug: s
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 860, paddingBottom: 100 }}>
+      <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname={`/research/threads/${thread.slug}`}
           label={thread.title.slice(0, 60)}
@@ -132,8 +132,8 @@ export default async function ThreadPage({ params }: { params: Promise<{ slug: s
               {revisions.map((r, i) => (
                 <details key={r.id} className="eng-card p-2.5 text-xs"
                   style={{ color: 'var(--dim)' }}>
-                  <summary style={{ cursor: 'pointer' }}>
-                    {i === 0 ? 'current' : timeAgo(r.created_at)}
+                  <summary className="disclosure">
+                    {i === 0 ? 'Current' : timeAgo(r.created_at)}
                     {r.trigger_note ? ` · ${r.trigger_note}` : ''}
                   </summary>
                   <div

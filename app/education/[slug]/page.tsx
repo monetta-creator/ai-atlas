@@ -41,7 +41,7 @@ export default async function EducationGuidePage({
 
   return (
     <>
-      <section className="wrap edu" style={{ maxWidth: 980, paddingBottom: 100 }}>
+      <section className="wrap edu" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname={`/education/${guide.slug}`}
           label={guide.title.slice(0, 60)}

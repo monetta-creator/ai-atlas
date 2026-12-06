@@ -87,7 +87,7 @@ export default async function ResearchConsolePage() {
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 980, paddingBottom: 100 }}>
+      <section className="wrap" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname="/research/console"
           label="Research console"
@@ -264,7 +264,7 @@ export default async function ResearchConsolePage() {
 
           {health.issues.length > 0 && (
             <details style={{ marginTop: 14 }}>
-              <summary className="text-xs" style={{ color: 'var(--faint-ink)', cursor: 'pointer' }}>
+              <summary className="disclosure">
                 Recent issues · {health.issues.length}
               </summary>
               <div className="text-xs" style={{ color: 'var(--dim)', marginTop: 10, display: 'grid', gap: 3 }}>
@@ -348,7 +348,7 @@ export default async function ResearchConsolePage() {
         <section id="threads" style={{ marginTop: 8, scrollMarginTop: 80 }}>
           <div className="section-label">Thread tools</div>
           <details>
-            <summary className="text-xs" style={{ color: 'var(--faint-ink)', cursor: 'pointer' }}>
+            <summary className="disclosure">
               New thread…
             </summary>
             <form

@@ -106,8 +106,8 @@ body:has(> .toolbar) { --sticky-top: var(--toolbar-h); }
 .toolbar[data-scrolled] { box-shadow: 0 1px 0 var(--separator); }
 .toolbar__title { display: grid; min-width: 0; margin: 0 auto 0 4px; }
 .toolbar__h { margin: 0; font-size: var(--text-13); line-height: 16px; font-weight: var(--weight-bold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.toolbar__h a { color: var(--text-1); }
-.toolbar__h a:hover { text-decoration: none; color: var(--accent-text); }
+.toolbar .toolbar__h a { color: var(--text-1); }
+.toolbar .toolbar__h a:hover { text-decoration: none; color: var(--accent-text); }
 .toolbar__sub { margin: 0; font-size: var(--text-11); line-height: var(--lh-11); color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .toolbar__items { display: flex; align-items: center; gap: 4px; flex: none; }
 .toolbar__items:empty { display: none; }

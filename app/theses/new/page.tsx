@@ -22,7 +22,7 @@ export default async function NewThesisPage() {
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 760, paddingBottom: 100 }}>
+      <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname="/theses/new"
           label="New thesis"

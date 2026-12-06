@@ -127,7 +127,7 @@ export default async function ToolingPage({
         {viewer.portal && (
           <>
             <details className="tl-details" style={{ marginBottom: 22 }}>
-              <summary className="text-sm" style={{ color: 'var(--dim)' }}>
+              <summary className="disclosure">
                 Held for review · {parked.length}
               </summary>
               <div className="flex flex-col gap-1" style={{ marginTop: 10 }}>
@@ -157,7 +157,7 @@ export default async function ToolingPage({
             </details>
 
             <details className="tl-details" style={{ marginBottom: 26 }}>
-              <summary className="text-sm" style={{ color: 'var(--dim)' }}>
+              <summary className="disclosure">
                 Add a product…
               </summary>
               <div style={{ marginTop: 10 }}>

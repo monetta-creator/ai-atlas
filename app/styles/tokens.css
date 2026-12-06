@@ -102,6 +102,8 @@
   --inspector-w: 340px;
   --toolbar-h: 52px;
   --content-w: 1120px;                  /* widest page content inside the column */
+  --reading-w: 860px;                   /* documents and forms: one centred column */
+  --wide-w: 1360px;                     /* wide data tables */
 
   /* ---- shape and depth ---- */
   --radius-xs: 4px;

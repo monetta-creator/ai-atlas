@@ -236,6 +236,12 @@ export default function KitView() {
               <Button onClick={() => setInsp(true)} icon="sidebarR">Open the Inspector</Button>
             </div>
           </Panel>
+          <Panel title="Disclosure">
+            <details>
+              <summary className="disclosure">Show every step (12)</summary>
+              <p className="c-2" style={{ margin: '8px 0 0', fontSize: 13 }}>The summary carries <code>.disclosure</code>; the chevron turns when it opens.</p>
+            </details>
+          </Panel>
           <Panel title="Empty state">
             <Empty icon="signal" title="No signals for this lens yet" action={<Button size="sm">Clear Filters</Button>}>New signals land every weekday morning.</Empty>
           </Panel>

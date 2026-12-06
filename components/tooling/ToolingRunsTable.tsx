@@ -43,7 +43,7 @@ export default function ToolingRunsTable({ runs }: { runs: ToolingRun[] }) {
           )}
           {r.notes.length > 0 && (
             <details style={{ width: '100%' }}>
-              <summary style={{ cursor: 'pointer', color: 'var(--faint-ink)' }}>
+              <summary className="disclosure">
                 {r.notes.length} note{r.notes.length === 1 ? '' : 's'}
               </summary>
               <div style={{ marginTop: 6, display: 'grid', gap: 2 }}>

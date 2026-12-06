@@ -48,7 +48,7 @@ export default async function CostsPage() {
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 1080, paddingBottom: 100 }}>
+      <section className="wrap" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname="/costs"
           label="AI costs"

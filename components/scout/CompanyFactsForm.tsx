@@ -9,7 +9,7 @@ const STAGES = Object.keys(COMPANY_STAGE_LABEL) as CompanyStage[];
 export default function CompanyFactsForm({ company }: { company: Company }) {
   return (
     <details>
-      <summary className="text-xs" style={{ color: 'var(--faint-ink)', cursor: 'pointer' }}>
+      <summary className="disclosure">
         Edit description, stage, funding…
       </summary>
       <form

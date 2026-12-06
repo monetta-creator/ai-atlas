@@ -113,7 +113,7 @@ export default function ToolingPrefsForm({ prefs, defaultRubric }: { prefs: Tool
       </div>
 
       <details>
-        <summary className="text-xs" style={{ color: 'var(--faint-ink)', cursor: 'pointer' }}>
+        <summary className="disclosure">
           The scoring rubric… {prefs.rubric ? '(customized)' : '(using the default)'}
         </summary>
         <div className="field" style={{ marginTop: 8 }}>

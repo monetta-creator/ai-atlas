@@ -24,7 +24,7 @@ export default async function ThesesPage() {
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 900, paddingBottom: 100 }}>
+      <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname="/theses"
           label="Theses"

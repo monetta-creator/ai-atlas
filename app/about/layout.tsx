@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 export default function AboutLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 820, paddingBottom: 100 }}>
+      <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
         {children}
       </section>
     </>

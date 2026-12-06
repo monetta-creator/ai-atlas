@@ -48,7 +48,7 @@ export default async function ScoutPage({
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 980, paddingBottom: 100 }}>
+      <section className="wrap" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname="/scout"
           label="Startup Scout"
@@ -73,7 +73,7 @@ export default async function ScoutPage({
 
         {portal && (
           <details style={{ marginBottom: 22 }}>
-            <summary className="text-sm" style={{ color: 'var(--dim)', cursor: 'pointer' }}>
+            <summary className="disclosure">
               Add a target… {!personal && '(added companies wait for editorial review before joining the watchlist)'}
             </summary>
             <div style={{ marginTop: 10 }}>

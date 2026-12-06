@@ -52,7 +52,7 @@ export default async function ToolingTablePage({
 
   return (
     <>
-      <section className="wrap" style={{ maxWidth: 1360, paddingBottom: 100 }}>
+      <section className="wrap wrap--wide" style={{ paddingBottom: 100 }}>
         <PageTop pathname="/tooling/table" label="Tooling table" viewer={{ admin, portal: viewer.portal }} />
 
         <div className="tl-filters">
