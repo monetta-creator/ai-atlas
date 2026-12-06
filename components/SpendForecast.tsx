@@ -59,7 +59,7 @@ export default function SpendForecast({
           >
             {/* y max gridline + label */}
             <line x1={padL} y1={y(max)} x2={W - padR} y2={y(max)} stroke="var(--line)" strokeDasharray="2 3" />
-            <text x={padL - 6} y={y(max) + 3} textAnchor="end" fontSize="9" fontFamily="var(--font-mono)" fill="var(--faint-ink)">
+            <text x={padL - 6} y={y(max) + 3} textAnchor="end" fontSize="11" fontFamily="var(--font-ui)" fill="var(--faint-ink)">
               {usd2(max)}
             </text>
 
@@ -106,17 +106,17 @@ export default function SpendForecast({
             {nActual > 0 && nActual < n && (
               <>
                 <line x1={todayX} y1={padT} x2={todayX} y2={zeroY} stroke="var(--faint-ink)" strokeDasharray="3 3" />
-                <text x={todayX} y={padT - 6} textAnchor="middle" fontSize="9" fontFamily="var(--font-mono)" fill="var(--faint-ink)">
+                <text x={todayX} y={padT - 6} textAnchor="middle" fontSize="11" fontFamily="var(--font-ui)" fill="var(--faint-ink)">
                   today
                 </text>
               </>
             )}
 
             {/* first / last date labels */}
-            <text x={xc(0)} y={H - 10} textAnchor="middle" fontSize="9" fontFamily="var(--font-mono)" fill="var(--faint-ink)">
+            <text x={xc(0)} y={H - 10} textAnchor="middle" fontSize="11" fontFamily="var(--font-ui)" fill="var(--faint-ink)">
               {all[0].day.slice(5)}
             </text>
-            <text x={xc(n - 1)} y={H - 10} textAnchor="middle" fontSize="9" fontFamily="var(--font-mono)" fill="var(--faint-ink)">
+            <text x={xc(n - 1)} y={H - 10} textAnchor="middle" fontSize="11" fontFamily="var(--font-ui)" fill="var(--faint-ink)">
               {all[n - 1].day.slice(5)}
             </text>
           </svg>

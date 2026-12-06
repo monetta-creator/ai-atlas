@@ -51,11 +51,11 @@ export default async function EducationGuidePage({
           infoKey="/education/[slug]"
           action={guide.hasDeck && (
             <Link href={`/education/${guide.slug}/deck`} className="btn btn--primary btn--sm">
-              View as 16:9 deck
+              View as Slide Deck
             </Link>
           )}
         >
-          {guide.kicker}
+          {guide.kicker.charAt(0) + guide.kicker.slice(1).toLowerCase()}
         </PageTop>
 
         {GUIDE_BODIES[guide.slug] ?? null}

@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 
-// The public "Request access" form. Posts JSON to /api/access/request, which
+// The public "Request Access" form. Posts JSON to /api/access/request, which
 // validates, rate-limits and records the request, then notifies the
 // maintainer. The hidden `website` field is the honeypot (same idiom as the
 // feedback dialogs): a bot that fills it gets a quiet success.
@@ -76,7 +76,7 @@ export default function RequestAccessForm() {
       )}
       <div>
         <button type="submit" className="btn btn--primary" disabled={sending}>
-          {sending ? 'Sending…' : 'Request an access key'}
+          {sending ? 'Sending…' : 'Request an Access Key'}
         </button>
       </div>
     </form>

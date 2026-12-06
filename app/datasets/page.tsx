@@ -58,7 +58,7 @@ export default async function DatasetsPage({
           }
           action={
             <>
-              {!portal && <Link href="/datasets/request" className="btn btn--ghost">Request access</Link>}
+              {!portal && <Link href="/datasets/request" className="btn btn--ghost">Request Access</Link>}
               <Link href="/" className="btn btn--primary">Chat with Atlas</Link>
             </>
           }

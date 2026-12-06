@@ -105,7 +105,7 @@ export default function PeoplePanel({ accounts }: { accounts: AccountListRow[] }
             <option value="admin">Admin</option>
           </select>
         </div>
-        <button type="submit" className="btn btn--primary" disabled={pending}>Add person</button>
+        <button type="submit" className="btn btn--primary" disabled={pending}>Add Person</button>
       </form>
       {addError && <p className="acct-error" role="alert" style={{ marginTop: 8 }}>{addError}</p>}
       {link && <SetupLinkPanel r={link} onDone={() => setLink(null)} />}
@@ -141,7 +141,7 @@ export default function PeoplePanel({ accounts }: { accounts: AccountListRow[] }
                 ) : (
                   <button type="button" className="btn btn--ghost btn--sm" disabled={pending} onClick={() => setConfirm({ id: a.id, kind: 'disable' })}>Disable</button>
                 )}
-                <button type="button" className="btn btn--ghost btn--sm" disabled={pending} onClick={() => run(a.id, () => revokeAccountSessionsAction(a.id))}>Sign out everywhere</button>
+                <button type="button" className="btn btn--ghost btn--sm" disabled={pending} onClick={() => run(a.id, () => revokeAccountSessionsAction(a.id))}>Sign Out Everywhere</button>
                 {a.locked && (
                   <button type="button" className="btn btn--ghost btn--sm" disabled={pending} onClick={() => run(a.id, () => unlockAccountAction(a.id))}>Unlock</button>
                 )}
@@ -150,7 +150,7 @@ export default function PeoplePanel({ accounts }: { accounts: AccountListRow[] }
                 <div className="acct-confirm">
                   This signs them out and clears their password, authenticator and recovery codes. Do it only after confirming who is asking.
                   <div className="acct-actions">
-                    <button type="button" className="btn btn--danger btn--sm" disabled={pending} onClick={() => run(a.id, () => resetAccountAction(a.id))}>Yes, make a new link</button>
+                    <button type="button" className="btn btn--danger btn--sm" disabled={pending} onClick={() => run(a.id, () => resetAccountAction(a.id))}>Yes, Make a New Link</button>
                     <button type="button" className="btn btn--ghost btn--sm" onClick={() => setConfirm(null)}>Cancel</button>
                   </div>
                 </div>
@@ -159,7 +159,7 @@ export default function PeoplePanel({ accounts }: { accounts: AccountListRow[] }
                 <div className="acct-confirm">
                   This signs {a.name} out everywhere and blocks sign-in until you enable the account again.
                   <div className="acct-actions">
-                    <button type="button" className="btn btn--danger btn--sm" disabled={pending} onClick={() => run(a.id, () => setAccountDisabledAction(a.id, true))}>Yes, disable</button>
+                    <button type="button" className="btn btn--danger btn--sm" disabled={pending} onClick={() => run(a.id, () => setAccountDisabledAction(a.id, true))}>Yes, Disable</button>
                     <button type="button" className="btn btn--ghost btn--sm" onClick={() => setConfirm(null)}>Cancel</button>
                   </div>
                 </div>
@@ -175,7 +175,7 @@ export default function PeoplePanel({ accounts }: { accounts: AccountListRow[] }
           <div className="acct-confirm" style={{ marginTop: 0 }}>
             This signs out every account, except your own session.
             <div className="acct-actions">
-              <button type="button" className="btn btn--danger btn--sm" disabled={pending} onClick={() => run('all', () => revokeAllSessionsAction())}>Yes, sign everyone out</button>
+              <button type="button" className="btn btn--danger btn--sm" disabled={pending} onClick={() => run('all', () => revokeAllSessionsAction())}>Yes, Sign Everyone Out</button>
               <button type="button" className="btn btn--ghost btn--sm" onClick={() => setConfirm(null)}>Cancel</button>
             </div>
           </div>

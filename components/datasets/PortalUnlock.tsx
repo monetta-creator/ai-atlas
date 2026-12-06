@@ -43,7 +43,7 @@ export default function PortalUnlock({ keyState }: { keyState?: RenewalState | n
           <p style={{ marginTop: 10, fontSize: 12.5, color: 'var(--heat-4-text)' }}>{state.error}</p>
         )}
         <p style={{ marginTop: 14, fontSize: 12.5, color: 'var(--faint-ink)', marginBottom: 0 }}>
-          No key yet? <Link href="/datasets/request">Request an access key</Link>. The maintainer approves
+          No key yet? <Link href="/datasets/request">Request an Access Key</Link>. The maintainer approves
           requests by hand and sends the key as a link.
         </p>
       </div>

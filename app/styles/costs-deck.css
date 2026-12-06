@@ -1,20 +1,20 @@
 /* ============================================================
-   THE COST DECK (/costs/deck) — a live 16:9 presentation stage.
-   Fixed-aspect letterbox on a dark presentation ground, container-query
-   type so every slide scales with the stage instead of the viewport.
-   Broadsheet voice re-proportioned: Anton headlines, mono kickers, a
-   hairline rule, a standing takeaway band. All classes .cdk-*.
+   THE DECK STAGE (.cdk-*), Native (2026-12-06): the live 16:9
+   presentation stage for /costs/deck, the intel deck, the ingestion
+   deck and the education decks. Fixed-aspect letterbox on a dark
+   presentation ground, container-query type so every slide scales with
+   the stage. Keynote on a Mac: SF Pro bold headlines, semibold labels,
+   a standing takeaway band.
    ============================================================ */
 
 .cdk-root {
   position: fixed; inset: 0;
   min-height: 100dvh; width: 100vw;
   display: flex; align-items: center; justify-content: center;
-  background: color-mix(in oklab, var(--ink) 92%, black);
+  background: #0B0B0C;
   overflow: hidden;
   z-index: 40;
 }
-[data-theme="dark"] .cdk-root { background: #05070c; }
 
 .cdk-stage {
   position: relative;
@@ -22,7 +22,8 @@
   width: min(100vw, calc(100dvh * 16 / 9));
   height: min(100dvh, calc(100vw * 9 / 16));
   background: var(--bg);
-  border: 1px solid color-mix(in oklab, var(--ink) 30%, transparent);
+  border: 0;
+  border-radius: 0.6cqw;
   box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.65);
   container-type: size;
   overflow: hidden;
@@ -37,15 +38,15 @@
 @keyframes cdkIn { from { opacity: 0; transform: translateY(1cqh); } to { opacity: 1; transform: none; } }
 
 .cdk-kicker {
-  font-family: var(--font-mono); font-weight: 600;
-  font-size: 1.5cqw; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--accent);
+  font-family: var(--font-ui); font-weight: 600;
+  font-size: 1.5cqw;
+  color: var(--accent-text);
 }
-.cdk-rule { border-top: 0.28cqw solid var(--ink); border-bottom: 0.09cqw solid var(--ink); height: 0.5cqw; margin-top: 0.8cqh; }
+.cdk-rule { display: none; } /* the language has no rules; the element stays in the slide markup */
 
 .cdk-h2 {
-  font-family: var(--font-headline); font-weight: 400;
-  font-size: 4.4cqw; line-height: 1.05; letter-spacing: 0.002em;
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 4.4cqw; line-height: 1.08; letter-spacing: -0.025em;
   margin: 1.6cqh 0 0; text-wrap: balance; color: var(--ink);
 }
 .cdk-subtitle {
@@ -67,8 +68,7 @@
   border-top: 0.09cqw solid var(--line);
 }
 .cdk-takeaway-k {
-  font-family: var(--font-mono); font-size: 1cqw; font-weight: 600;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint-ink);
+  font-family: var(--font-ui); font-size: 1cqw; font-weight: 600; color: var(--faint-ink);
   margin-bottom: 0.5cqh;
 }
 .cdk-takeaway-t { font-size: 1.65cqw; line-height: 1.4; color: var(--ink); max-width: 92cqw; }
@@ -79,18 +79,18 @@
 .cdk-title .cdk-subtitle { font-size: 1.85cqw; max-width: 82cqw; margin-top: 2cqh; }
 .cdk-title-stat { margin-top: 4cqh; display: flex; flex-direction: column; gap: 0.6cqh; }
 .cdk-bigstat-n {
-  font-family: var(--font-headline); font-weight: 400;
+  font-family: var(--font-display); font-weight: 700;
   font-size: 7cqw; line-height: 1; color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 .cdk-bigstat-l { font-size: 1.4cqw; color: var(--dim); max-width: 60cqw; }
 .cdk-title-date {
   position: absolute; bottom: 3cqh; right: 4cqw;
-  font-family: var(--font-mono); font-size: 1.1cqw; color: var(--faint-ink);
+  font-family: var(--font-ui); font-size: 1.1cqw; color: var(--faint-ink);
 }
 
 /* ---- generic mono figure ---- */
-.cdk-fig { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.cdk-fig { font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
 
 /* ---- bill slide ---- */
 .cdk-bill-cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3.5cqw; flex: 1; min-height: 0; }
@@ -102,8 +102,7 @@
 .cdk-bill-running-l { font-size: 1.3cqw; color: var(--dim); }
 .cdk-table { width: 100%; border-collapse: collapse; }
 .cdk-table th { white-space: nowrap;
-  text-align: left; font-family: var(--font-mono); font-size: 1cqw;
-  letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint-ink);
+  text-align: left; font-family: var(--font-ui); font-size: 1cqw; color: var(--faint-ink);
   font-weight: 600; padding: 0 0.6cqw 0.8cqh;
 }
 .cdk-table th.cdk-num { text-align: right; }
@@ -112,15 +111,15 @@
   padding: 1cqh 0.6cqw; border-top: 0.07cqw solid var(--line);
   font-size: 1.45cqw; color: var(--dim); vertical-align: top;
 }
-.cdk-table td.cdk-num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink); }
+.cdk-table td.cdk-num { text-align: right; font-family: var(--font-ui); font-variant-numeric: tabular-nums; color: var(--ink); }
 .cdk-table td .cdk-cell-main { color: var(--ink); }
 .cdk-table td .cdk-cell-sub { font-size: 1.1cqw; color: var(--faint-ink); margin-top: 0.3cqh; }
-.cdk-table tr.cdk-total td { border-top: 0.14cqw solid var(--ink); font-weight: 600; color: var(--ink); }
+.cdk-table tr.cdk-total td { border-top: 0.09cqw solid var(--separator-strong); font-weight: 600; color: var(--ink); }
 
 .cdk-metered-stats { display: flex; flex-direction: column; gap: 2cqh; margin-top: 0.6cqh; }
 .cdk-metered-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1cqw; border-top: 0.07cqw solid var(--line); padding-top: 1.2cqh; }
 .cdk-metered-row:first-child { border-top: none; padding-top: 0; }
-.cdk-metered-n { font-family: var(--font-headline); font-size: 2.6cqw; color: var(--ink); font-variant-numeric: tabular-nums; }
+.cdk-metered-n { font-family: var(--font-display); font-weight: 700; font-size: 2.6cqw; color: var(--ink); font-variant-numeric: tabular-nums; }
 .cdk-metered-l { font-size: 1.25cqw; color: var(--faint-ink); }
 
 /* ---- bar-table slide ---- */
@@ -130,18 +129,18 @@
 .cdk-bar-sub { font-size: 1cqw; color: var(--faint-ink); margin-top: 0.2cqh; }
 .cdk-bar-track { position: relative; height: 2.2cqh; background: color-mix(in oklab, var(--ink) 6%, transparent); border-radius: 0.2cqw; overflow: hidden; }
 .cdk-bar-fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); opacity: 0.75; }
-.cdk-bar-cols { display: flex; gap: 1.6cqw; font-family: var(--font-mono); font-size: 1.15cqw; color: var(--dim); font-variant-numeric: tabular-nums; }
+.cdk-bar-cols { display: flex; gap: 1.6cqw; font-family: var(--font-ui); font-size: 1.15cqw; color: var(--dim); font-variant-numeric: tabular-nums; }
 .cdk-bar-cols span { min-width: 5cqw; text-align: right; }
 .cdk-bar-colheads { display: grid; grid-template-columns: 15cqw 1fr auto; gap: 1.4cqw; margin-bottom: 0.8cqh; }
-.cdk-bar-colheads-cols { display: flex; gap: 1.6cqw; font-family: var(--font-mono); font-size: 1cqw; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint-ink); }
+.cdk-bar-colheads-cols { display: flex; gap: 1.6cqw; font-family: var(--font-ui); font-size: 1cqw; color: var(--faint-ink); }
 .cdk-bar-colheads-cols span { min-width: 5cqw; text-align: right; }
 
 /* ---- forecast-chart slide ---- */
 .cdk-forecast-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1cqh; }
 .cdk-forecast-figs { display: flex; gap: 2.4cqw; }
 .cdk-forecast-fig { text-align: right; }
-.cdk-forecast-fig .cdk-fig-n { font-family: var(--font-headline); font-size: 2.2cqw; color: var(--ink); }
-.cdk-forecast-fig .cdk-fig-l { font-family: var(--font-mono); font-size: 0.95cqw; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint-ink); }
+.cdk-forecast-fig .cdk-fig-n { font-family: var(--font-display); font-weight: 700; font-size: 2.2cqw; color: var(--ink); }
+.cdk-forecast-fig .cdk-fig-l { font-family: var(--font-ui); font-size: 0.95cqw; color: var(--faint-ink); }
 .cdk-forecast-svg { flex: 1; min-height: 0; width: 100%; }
 
 /* ---- before-after slide ---- */
@@ -152,14 +151,14 @@
 }
 .cdk-ba-row:first-child { border-top: none; }
 .cdk-ba-label { font-size: 1.4cqw; color: var(--ink); line-height: 1.3; }
-.cdk-ba-stat-n { font-family: var(--font-headline); font-variant-numeric: tabular-nums; }
+.cdk-ba-stat-n { font-family: var(--font-display); font-weight: 700; font-variant-numeric: tabular-nums; }
 .cdk-ba-before .cdk-ba-stat-n { font-size: 2.2cqw; color: var(--faint-ink); text-decoration: line-through; text-decoration-color: color-mix(in oklab, var(--faint-ink) 60%, transparent); }
 .cdk-ba-before .cdk-ba-stat-l { font-size: 1cqw; color: var(--faint-ink); }
 .cdk-ba-after .cdk-ba-stat-n { font-size: 3cqw; color: var(--accent); }
 .cdk-ba-after .cdk-ba-stat-l { font-size: 1.05cqw; color: var(--dim); }
 .cdk-ba-arrow { font-size: 2cqw; color: var(--accent); text-align: center; }
 .cdk-ba-factor {
-  justify-self: end; font-family: var(--font-mono); font-weight: 600; font-size: 1.3cqw;
+  justify-self: end; font-family: var(--font-ui); font-weight: 600; font-size: 1.3cqw;
   padding: 0.5cqh 1cqw; border-radius: 999px; background: color-mix(in oklab, var(--accent) 14%, transparent);
   color: var(--accent); white-space: nowrap;
 }
@@ -175,8 +174,8 @@
   gap: 2cqh 2.4cqw; align-content: center;
 }
 .cdk-stat-cell { display: flex; flex-direction: column; gap: 0.5cqh; padding: 1.6cqh 0; border-top: 0.07cqw solid var(--line); }
-.cdk-stat-n { font-family: var(--font-headline); font-size: 3.2cqw; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1; }
-.cdk-stat-l { font-family: var(--font-mono); font-size: 1cqw; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint-ink); }
+.cdk-stat-n { font-family: var(--font-display); font-weight: 700; font-size: 3.2cqw; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1; }
+.cdk-stat-l { font-family: var(--font-ui); font-size: 1cqw; color: var(--faint-ink); }
 .cdk-stat-sub { font-size: 1.1cqw; color: var(--dim); }
 .cdk-stat-note { font-size: 1.1cqw; color: var(--faint-ink); margin-top: auto; padding-top: 1.2cqh; }
 
@@ -200,7 +199,7 @@ a.cdk-bullet-lead { color: var(--accent); text-decoration: none; }
 /* ---- matrix slide ---- */
 .cdk-matrix-wrap { flex: 1; min-height: 0; overflow: auto; }
 .cdk-matrix { width: 100%; border-collapse: collapse; }
-.cdk-matrix th { text-align: center; font-family: var(--font-mono); font-size: 0.95cqw; letter-spacing: 0.04em; color: var(--faint-ink); font-weight: 600; padding: 0 0.6cqw 0.9cqh; vertical-align: bottom; }
+.cdk-matrix th { text-align: center; font-family: var(--font-ui); font-size: 0.95cqw; color: var(--faint-ink); font-weight: 600; padding: 0 0.6cqw 0.9cqh; vertical-align: bottom; }
 .cdk-matrix th:first-child { text-align: left; }
 .cdk-matrix td { padding: 1cqh 0.6cqw; border-top: 0.07cqw solid var(--line); text-align: center; }
 .cdk-matrix td:first-child { text-align: left; font-size: 1.25cqw; color: var(--ink); }
@@ -210,7 +209,7 @@ a.cdk-bullet-lead { color: var(--accent); text-decoration: none; }
   width: 0.9cqw; height: 0.9cqw; border-radius: 50%; display: inline-block;
   border: 0.13cqw solid var(--accent); background: transparent;
 }
-.cdk-partial-label { font-family: var(--font-mono); font-size: 0.85cqw; color: var(--accent); margin-left: 0.4cqw; }
+.cdk-partial-label { font-family: var(--font-ui); font-size: 0.85cqw; color: var(--accent); margin-left: 0.4cqw; }
 .cdk-dot-no { color: var(--faint-ink); font-size: 1.2cqw; }
 .cdk-matrix-note { font-size: 1.05cqw; color: var(--faint-ink); line-height: 1.5; margin-top: 1.2cqh; max-width: 96cqw; }
 
@@ -224,7 +223,7 @@ a.cdk-bullet-lead { color: var(--accent); text-decoration: none; }
   background: color-mix(in oklab, var(--accent) 10%, transparent);
   margin-bottom: 0.6cqh;
 }
-.cdk-pc-ours-n { font-family: var(--font-headline); font-weight: 400; font-size: 3.8cqw; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1; }
+.cdk-pc-ours-n { font-family: var(--font-display); font-weight: 700; font-size: 3.8cqw; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1; }
 .cdk-pc-ours-meta { display: flex; flex-direction: column; gap: 0.3cqh; }
 .cdk-pc-ours-l { font-size: 1.35cqw; font-weight: 700; color: var(--ink); }
 .cdk-pc-ours-u { font-size: 0.9cqw; color: var(--dim); }
@@ -239,15 +238,15 @@ a.cdk-bullet-lead { color: var(--accent); text-decoration: none; }
 .cdk-pc-cat-label { font-size: 1.15cqw; font-weight: 700; color: var(--ink); line-height: 1.25; }
 .cdk-pc-cat-example { font-family: var(--font-mono); font-size: 0.85cqw; color: var(--faint-ink); margin-top: 0.15cqh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.cdk-pc-range-n { font-family: var(--font-mono); font-weight: 700; font-size: 1.95cqw; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.05; white-space: nowrap; }
+.cdk-pc-range-n { font-family: var(--font-ui); font-weight: 700; font-size: 1.95cqw; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.05; white-space: nowrap; }
 .cdk-pc-range-u { font-size: 0.85cqw; color: var(--dim); margin-top: 0.15cqh; }
 
 .cdk-pc-mult {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3cqh;
   padding: 0.45cqh 0.5cqw; border-radius: 0.35cqw; background: var(--accent); text-align: center;
 }
-.cdk-pc-mult-n { font-family: var(--font-mono); font-weight: 700; font-size: 1.2cqw; color: #fff; white-space: nowrap; line-height: 1.1; }
-.cdk-pc-mult-c { font-family: var(--font-mono); font-size: 0.6cqw; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255,255,255,0.85); }
+.cdk-pc-mult-n { font-family: var(--font-ui); font-weight: 700; font-size: 1.2cqw; color: #fff; white-space: nowrap; line-height: 1.1; }
+.cdk-pc-mult-c { font-family: var(--font-ui); font-size: 0.6cqw; color: rgba(255,255,255,0.85); }
 
 .cdk-pc-sources { display: flex; flex-direction: column; gap: 0.2cqh; margin-top: 0.8cqh; }
 .cdk-pc-source-row { font-size: 0.8cqw; line-height: 1.3; line-height: 1.4; color: var(--faint-ink); }
@@ -265,28 +264,28 @@ a.cdk-bullet-lead { color: var(--accent); text-decoration: none; }
 }
 .cdk-chrome-top > * { pointer-events: auto; }
 .cdk-back {
-  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em;
+  font-family: var(--font-ui); font-size: 12px;
   color: rgba(255, 255, 255, 0.85); text-decoration: none;
   display: inline-flex; align-items: center; gap: 6px;
-  background: rgba(15, 23, 42, 0.55); border-radius: 999px; padding: 6px 12px;
-  backdrop-filter: blur(4px);
+  background: rgba(30, 30, 32, 0.6); border-radius: 999px; padding: 6px 12px;
+  -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
   transition: color .18s, background .18s;
 }
-.cdk-back:hover { color: #fff; background: rgba(15, 23, 42, 0.75); }
+.cdk-back:hover { color: #fff; background: rgba(44, 44, 46, 0.8); }
 .cdk-chrome-actions { display: flex; align-items: center; gap: 10px; }
 .cdk-pdf-btn {
-  font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.85); background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; backdrop-filter: blur(4px);
+  font-family: var(--font-ui); font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.85); background: rgba(30, 30, 32, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
   padding: 6px 14px; cursor: pointer; transition: background .18s, color .18s;
   text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
 }
-.cdk-pdf-btn:hover { background: rgba(15, 23, 42, 0.75); color: #fff; }
+.cdk-pdf-btn:hover { background: rgba(44, 44, 46, 0.8); color: #fff; }
 .cdk-count {
-  font-family: var(--font-mono); font-size: 12px; color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-ui); font-size: 12px; color: rgba(255, 255, 255, 0.85);
   font-variant-numeric: tabular-nums;
-  background: rgba(15, 23, 42, 0.55); border-radius: 999px; padding: 6px 12px;
-  backdrop-filter: blur(4px);
+  background: rgba(30, 30, 32, 0.6); border-radius: 999px; padding: 6px 12px;
+  -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
 }
 
 .cdk-tap {
@@ -309,14 +308,13 @@ a.cdk-bullet-lead { color: var(--accent); text-decoration: none; }
 
 .cdk-overview {
   position: fixed; inset: 0; z-index: 55;
-  background: color-mix(in oklab, var(--ink) 92%, black);
+  background: #0B0B0C;
   min-height: 100dvh; padding: 40px 32px;
   display: flex; flex-direction: column; gap: 16px;
   overflow-y: auto;
 }
-[data-theme="dark"] .cdk-overview { background: #05070c; }
 .cdk-overview-head {
-  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: var(--font-ui); font-size: 12px;
   color: rgba(255, 255, 255, 0.5);
 }
 .cdk-overview-grid {
@@ -327,11 +325,11 @@ a.cdk-bullet-lead { color: var(--accent); text-decoration: none; }
   display: flex; flex-direction: column; gap: 8px; text-align: left;
   aspect-ratio: 16 / 9; padding: 14px; border-radius: 6px; cursor: pointer;
   border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.85); font-family: var(--font-display); font-size: 13px;
+  color: rgba(255, 255, 255, 0.85); font-family: var(--font-ui); font-size: 13px;
   transition: border-color .18s, background .18s;
 }
 .cdk-overview-card:hover, .cdk-overview-card[data-active] { border-color: var(--accent); background: rgba(255, 255, 255, 0.08); }
-.cdk-overview-n { font-family: var(--font-mono); font-size: 11px; color: #8aa4ff; }
+.cdk-overview-n { font-family: var(--font-ui); font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, 0.6); }
 
 @media (max-width: 720px) {
   .cdk-bill-cols { grid-template-columns: 1fr; }
@@ -343,21 +341,21 @@ a.cdk-bullet-lead { color: var(--accent); text-decoration: none; }
 .cdk-co-logo { width: 4.6cqw; height: 4.6cqw; border-radius: 0.6cqw; object-fit: contain; background: var(--surface); flex: none; }
 .cdk-co-logo--mono { display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.7cqw; }
 .cdk-co-name { min-width: 0; }
-.cdk-co-title { font-family: var(--font-headline); font-size: 3.4cqw; line-height: 1; margin: 0.2cqh 0 0; color: var(--ink); }
-.cdk-co-meta { font-family: var(--font-mono); font-size: 1cqw; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint-ink); margin-top: 0.5cqh; }
+.cdk-co-title { font-family: var(--font-display); font-weight: 700; font-size: 3.4cqw; line-height: 1; margin: 0.2cqh 0 0; color: var(--ink); }
+.cdk-co-meta { font-family: var(--font-ui); font-size: 1cqw; color: var(--faint-ink); margin-top: 0.5cqh; }
 .cdk-co-body { display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; flex: 1; min-height: 0; overflow: hidden; padding-top: 1.2cqh; }
 .cdk-co-col { min-width: 0; }
-.cdk-co-h { font-family: var(--font-mono); font-size: 0.95cqw; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint-ink); margin: 1.4cqh 0 0.8cqh; padding-bottom: 0.4cqh; border-bottom: 0.07cqw solid var(--line); }
+.cdk-co-h { font-family: var(--font-ui); font-size: 0.95cqw; color: var(--faint-ink); margin: 1.4cqh 0 0.8cqh; padding-bottom: 0.4cqh; border-bottom: 0.07cqw solid var(--line); }
 .cdk-co-item { margin-bottom: 1cqh; }
 .cdk-co-item-hed { font-size: 1.35cqw; line-height: 1.35; color: var(--accent); text-decoration: none; }
-.cdk-co-item-meta { font-family: var(--font-mono); font-size: 0.9cqw; color: var(--faint-ink); margin-top: 0.2cqh; }
+.cdk-co-item-meta { font-family: var(--font-ui); font-size: 0.9cqw; color: var(--faint-ink); margin-top: 0.2cqh; }
 .cdk-co-empty { font-size: 1.3cqw; color: var(--dim); font-style: italic; }
 .cdk-co-fact { display: flex; flex-direction: column; margin-bottom: 0.9cqh; }
 .cdk-co-fact-text { font-size: 1.3cqw; line-height: 1.35; color: var(--ink); }
-.cdk-co-fact-meta { font-family: var(--font-mono); font-size: 0.9cqw; color: var(--faint-ink); }
+.cdk-co-fact-meta { font-family: var(--font-ui); font-size: 0.9cqw; color: var(--faint-ink); }
 .cdk-co-metric { display: flex; gap: 1cqw; font-size: 1.25cqw; margin-bottom: 0.5cqh; }
 .cdk-co-metric-l { color: var(--dim); flex: 1; }
-.cdk-co-metric-v { font-family: var(--font-mono); color: var(--ink); }
-.cdk-co-metric-d { font-family: var(--font-mono); color: var(--accent); }
+.cdk-co-metric-v { font-family: var(--font-ui); color: var(--ink); }
+.cdk-co-metric-d { font-family: var(--font-ui); color: var(--accent); }
 .cdk-co-sentence { font-size: 1.55cqw; line-height: 1.45; color: var(--ink); padding-top: 1.4cqh; margin-top: 1cqh; border-top: 0.07cqw solid var(--line); }
 .cdk-co-sentence a { color: var(--accent); text-decoration: none; }

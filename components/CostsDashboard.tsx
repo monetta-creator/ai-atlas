@@ -41,10 +41,10 @@ function logTime(iso: string): string {
 
 function StatCard({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
-    <div className="ls-card" style={{ padding: '15px 16px', display: 'flex', flexDirection: 'column', gap: 7 }}>
-      <div style={{ fontSize: 11, color: 'var(--faint-ink)', textTransform: 'uppercase', letterSpacing: '0.07em' }}>{label}</div>
-      <span style={{ fontSize: 26, fontWeight: 600, lineHeight: 1, fontFamily: 'var(--font-mono)' }}>{value}</span>
-      <div style={{ fontSize: 11, color: 'var(--dim)' }}>{sub}</div>
+    <div className="ls-card" style={{ padding: 'var(--space-4)', display: 'flex', flexDirection: 'column', gap: 4 }}>
+      <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-2)' }}>{label}</div>
+      <span style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-28)', lineHeight: 'var(--lh-28)', fontWeight: 600, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>{value}</span>
+      <div style={{ fontSize: 12, color: 'var(--text-3)' }}>{sub}</div>
     </div>
   );
 }
@@ -69,7 +69,7 @@ function DailyChart({ daily }: { daily: DailyCostPoint[] }) {
       {[0, 0.5, 1].map((f) => (
         <g key={f}>
           <line x1={padL} y1={y(max * f)} x2={W - padR} y2={y(max * f)} stroke="var(--line)" strokeDasharray={f === 0 ? undefined : '2 3'} />
-          <text x={padL - 6} y={y(max * f) + 3} textAnchor="end" fontSize="9" fontFamily="var(--font-mono)" fill="var(--faint-ink)">{usd(max * f)}</text>
+          <text x={padL - 6} y={y(max * f) + 3} textAnchor="end" fontSize="11" fontFamily="var(--font-ui)" fill="var(--faint-ink)">{usd(max * f)}</text>
         </g>
       ))}
       {daily.map((d, i) => (
@@ -80,7 +80,7 @@ function DailyChart({ daily }: { daily: DailyCostPoint[] }) {
       {n > 1 && <path d={linePath('avg7')} fill="none" stroke="var(--heat-3)" strokeWidth={1.6} strokeLinejoin="round" />}
       {n > 1 && <path d={linePath('avg30')} fill="none" stroke="var(--supports)" strokeWidth={1.6} strokeLinejoin="round" />}
       {labelIdx.map((i) => (
-        <text key={i} x={xc(i)} y={H - 9} textAnchor="middle" fontSize="9" fontFamily="var(--font-mono)" fill="var(--faint-ink)">{daily[i].day.slice(5)}</text>
+        <text key={i} x={xc(i)} y={H - 9} textAnchor="middle" fontSize="11" fontFamily="var(--font-ui)" fill="var(--faint-ink)">{daily[i].day.slice(5)}</text>
       ))}
     </svg>
   );
@@ -305,7 +305,7 @@ export default function CostsDashboard({ data }: { data: CostDashboard }) {
                 </button>
               )}
               {showAll && recent.length > 50 && (
-                <button type="button" className="btn btn--quiet btn--sm" onClick={() => setShowAll(false)}>Show less</button>
+                <button type="button" className="btn btn--quiet btn--sm" onClick={() => setShowAll(false)}>Show Less</button>
               )}
               <span style={{ fontSize: 11, color: 'var(--faint-ink)' }}>
                 Showing {shown.length} of {recent.length} most recent (last 100 fetched).
@@ -330,12 +330,12 @@ export default function CostsDashboard({ data }: { data: CostDashboard }) {
                   <span className="badge badge--accent">active</span>
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'auto auto', gap: '3px 16px', fontSize: 12, color: 'var(--dim)' }}>
-                  <span>Input</span><span style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', color: 'var(--ink)' }}>{usd(c.input_per_mtok)}/M</span>
-                  <span>Output</span><span style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', color: 'var(--ink)' }}>{usd(c.output_per_mtok)}/M</span>
-                  <span>Cache write</span><span style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', color: 'var(--ink)' }}>{usd(c.cache_write_per_mtok)}/M</span>
-                  <span>Cache read</span><span style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', color: 'var(--ink)' }}>{usd(c.cache_read_per_mtok)}/M</span>
-                  <span>Context</span><span style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', color: 'var(--ink)' }}>{compact(c.context_window)}</span>
-                  <span>Since</span><span style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', color: 'var(--ink)' }}>{c.effective_date}</span>
+                  <span>Input</span><span style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums', color: 'var(--ink)' }}>{usd(c.input_per_mtok)}/M</span>
+                  <span>Output</span><span style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums', color: 'var(--ink)' }}>{usd(c.output_per_mtok)}/M</span>
+                  <span>Cache write</span><span style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums', color: 'var(--ink)' }}>{usd(c.cache_write_per_mtok)}/M</span>
+                  <span>Cache read</span><span style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums', color: 'var(--ink)' }}>{usd(c.cache_read_per_mtok)}/M</span>
+                  <span>Context</span><span style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums', color: 'var(--ink)' }}>{compact(c.context_window)}</span>
+                  <span>Since</span><span style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums', color: 'var(--ink)' }}>{c.effective_date}</span>
                 </div>
               </div>
             ))}

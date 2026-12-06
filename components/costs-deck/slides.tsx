@@ -193,7 +193,7 @@ function ForecastChartSlide(s: Extract<DeckSlide, { kind: 'forecast-chart' }>) {
             aria-label="daily AI spend, last 30 days, and a 30-day forecast"
           >
             <line x1={padL} y1={y(max)} x2={W - padR} y2={y(max)} stroke="var(--line)" strokeDasharray="4 6" />
-            <text x={padL - 10} y={y(max) + 5} textAnchor="end" fontSize="16" fontFamily="var(--font-mono)" fill="var(--faint-ink)">
+            <text x={padL - 10} y={y(max) + 5} textAnchor="end" fontSize="16" fontFamily="var(--font-ui)" fill="var(--faint-ink)">
               {usd2(max)}
             </text>
             <line x1={padL} y1={zeroY} x2={W - padR} y2={zeroY} stroke="var(--line)" />
@@ -235,16 +235,16 @@ function ForecastChartSlide(s: Extract<DeckSlide, { kind: 'forecast-chart' }>) {
             {nActual > 0 && nActual < n && (
               <>
                 <line x1={todayX} y1={padT} x2={todayX} y2={zeroY} stroke="var(--faint-ink)" strokeDasharray="4 4" />
-                <text x={todayX} y={padT - 8} textAnchor="middle" fontSize="15" fontFamily="var(--font-mono)" fill="var(--faint-ink)">
+                <text x={todayX} y={padT - 8} textAnchor="middle" fontSize="15" fontFamily="var(--font-ui)" fill="var(--faint-ink)">
                   today
                 </text>
               </>
             )}
 
-            <text x={xc(0)} y={H - 18} textAnchor="middle" fontSize="15" fontFamily="var(--font-mono)" fill="var(--faint-ink)">
+            <text x={xc(0)} y={H - 18} textAnchor="middle" fontSize="15" fontFamily="var(--font-ui)" fill="var(--faint-ink)">
               {all[0].day.slice(5)}
             </text>
-            <text x={xc(n - 1)} y={H - 18} textAnchor="middle" fontSize="15" fontFamily="var(--font-mono)" fill="var(--faint-ink)">
+            <text x={xc(n - 1)} y={H - 18} textAnchor="middle" fontSize="15" fontFamily="var(--font-ui)" fill="var(--faint-ink)">
               {all[n - 1].day.slice(5)}
             </text>
           </svg>

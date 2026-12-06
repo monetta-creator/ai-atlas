@@ -14,15 +14,15 @@ export default async function VerifyPage({ searchParams }: { searchParams: Promi
   const { next } = await searchParams;
   const pending = await pendingValid();
   return (
-    <main className="min-h-screen flex items-center justify-center px-6">
-      <div className="acct-wrap">
+    <main className="acct-screen">
+      <div className="acct-sheet">
         <div className="acct-card">
           {pending ? (
             <CodeForm next={safeNext(next)} />
           ) : (
             <div className="acct-form">
               <p className="acct-text" style={{ margin: 0 }}>That sign-in step expired.</p>
-              <Link href="/login" className="btn btn--primary acct-full">Back to sign in</Link>
+              <Link href="/login" className="btn btn--primary acct-full">Back to Sign In</Link>
             </div>
           )}
         </div>

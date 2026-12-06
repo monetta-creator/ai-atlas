@@ -45,7 +45,7 @@ export function ChangePasswordForm() {
       </div>
       <CodeField id="cp-code" />
       <Result state={state} />
-      <button type="submit" className="btn btn--primary" disabled={pending}>{pending ? 'Saving...' : 'Change password'}</button>
+      <button type="submit" className="btn btn--primary" disabled={pending}>{pending ? 'Saving...' : 'Change Password'}</button>
     </form>
   );
 }
@@ -62,7 +62,7 @@ export function RecoveryCodesForm() {
         <CodeField id="rc-code" />
         {!state.codes && <Result state={state} />}
         {state.error && state.codes && <Result state={state} />}
-        <button type="submit" className="btn btn--ghost" disabled={pending}>{pending ? 'Working...' : 'Generate new recovery codes'}</button>
+        <button type="submit" className="btn btn--ghost" disabled={pending}>{pending ? 'Working...' : 'Generate New Recovery Codes'}</button>
       </form>
       {state.codes && (
         <div style={{ marginTop: 16 }}>
@@ -82,7 +82,7 @@ export function SignOutOthersForm() {
         <PasswordInput id="so-current" name="current" autoComplete="current-password" required />
       </div>
       <Result state={state} />
-      <button type="submit" className="btn btn--ghost" disabled={pending}>{pending ? 'Working...' : 'Sign out other sessions'}</button>
+      <button type="submit" className="btn btn--ghost" disabled={pending}>{pending ? 'Working...' : 'Sign Out Other Sessions'}</button>
     </form>
   );
 }

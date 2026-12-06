@@ -2,7 +2,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import PageTop from '@/components/PageTop';
 import Editable from '@/components/Editable';
-import { PORTAL_ICONS, NAV_ICONS } from '@/components/portal-icons';
+import { Icon } from '@/components/ui/icons';
+import { GROUP_ICON } from '@/components/shell/nav-meta';
 import { getEditContext } from '@/lib/content';
 import { isAdmin, isPortal } from '@/lib/auth';
 import { canSee, portalGroups, NAV_TREE } from '@/lib/nav';
@@ -86,7 +87,7 @@ export default async function InsidePage() {
       />
 
       <div className="tour">
-        {groups.map((g, i) => {
+        {groups.map((g) => {
           const pages = g.children.filter((l) => !l.hidden && canSee(l.access, viewer));
           const summary = pageInfoFor(g.href)?.summary ?? '';
           const does = PORTAL_DOES[g.key] ?? '';
@@ -94,9 +95,8 @@ export default async function InsidePage() {
           return (
             <section key={g.key} id={g.key} className="tour-sec">
               <div className="tour-text">
-                <p className="tour-kicker">{String(i + 1).padStart(2, '0')} · portal</p>
                 <h2 className="tour-name">
-                  <span className="tour-icon" aria-hidden="true">{PORTAL_ICONS[g.icon] ?? NAV_ICONS[g.icon]}</span>
+                  <span className="tour-icon" aria-hidden="true"><Icon name={GROUP_ICON[g.key] ?? 'layers'} /></span>
                   <Link href={g.href}>{g.label}</Link>
                 </h2>
                 {summary && <p className="tour-summary">{summary}</p>}
@@ -125,7 +125,7 @@ export default async function InsidePage() {
             <div className="tour-text">
               <p className="tour-kicker">Beside the portals</p>
               <h2 className="tour-name">
-                <span className="tour-icon" aria-hidden="true">{NAV_ICONS[ask.icon] ?? PORTAL_ICONS[ask.icon]}</span>
+                <span className="tour-icon" aria-hidden="true"><Icon name="bubble" /></span>
                 <Link href={ask.href}>{ask.label}</Link>
               </h2>
               <Editable as="p" multiline k="about.inside.sec.ask.body" editing={editing} className="tour-body" value={txt('about.inside.sec.ask.body',
@@ -140,7 +140,7 @@ export default async function InsidePage() {
           <section id="education" className="tour-sec">
             <div className="tour-text">
               <h2 className="tour-name">
-                <span className="tour-icon" aria-hidden="true">{NAV_ICONS[education.icon] ?? PORTAL_ICONS[education.icon]}</span>
+                <span className="tour-icon" aria-hidden="true"><Icon name="cap" /></span>
                 <Link href={education.href}>{education.label}</Link>
               </h2>
               <Editable as="p" multiline k="about.inside.sec.education.body" editing={editing} className="tour-body" value={txt('about.inside.sec.education.body',

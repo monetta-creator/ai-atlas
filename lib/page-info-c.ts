@@ -200,11 +200,11 @@ export const PAGE_INFO_C: Record<string, PageInfoContent> = {
   },
   '/capabilities': {
     title: 'What the bar can do',
-    summary: 'Every skill, agent, and tool behind the Ask bar, generated from the capability manifests so it never drifts from what the bar actually does.',
+    summary: 'Every skill, agent, and tool behind Atlas, the chat, generated from the capability manifests so it never drifts from what the chat actually does.',
     sections: [
       {
         heading: 'Skills and agents',
-        body: 'A skill is a short recipe for one answer, started with a slash command. An agent is a longer job started with an at-mention: it plans, runs in the background, and leaves an artifact. Each example links to the Ask bar with the text filled in.',
+        body: 'A skill is a short recipe for one answer, started with a slash command. An agent is a longer job started with an at-mention: it plans, runs in the background, and leaves an artifact. Each example opens the chat with the text filled in.',
       },
       {
         heading: 'Who sees what',

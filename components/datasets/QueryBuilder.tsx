@@ -519,8 +519,8 @@ export default function QueryBuilder({
           </>
         ) : (
           <>
-            <Link className="btn btn--ghost btn--sm" href="/datasets/request">Request access</Link>
-            <Link className="btn btn--primary btn--sm" href="/">Unlock with an access key</Link>
+            <Link className="btn btn--ghost btn--sm" href="/datasets/request">Request Access</Link>
+            <Link className="btn btn--primary btn--sm" href="/">Unlock with an Access Key</Link>
           </>
         )}
         <button type="button" className="btn btn--quiet btn--sm" onClick={resetAll}>Reset</button>
@@ -536,7 +536,7 @@ export default function QueryBuilder({
           <span>View: {loadedView.name}{viewEdited ? ' (edited)' : ''}</span>
           {!viewEdited && (
             <button type="button" className="btn btn--quiet btn--sm" onClick={copyViewLink}>
-              {viewLinkCopied ? 'Copied' : 'Copy view link'}
+              {viewLinkCopied ? 'Copied' : 'Copy View Link'}
             </button>
           )}
         </div>

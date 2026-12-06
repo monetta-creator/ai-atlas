@@ -11,7 +11,7 @@ export default function KeyIssuedPanel({ issued, onClose }: { issued: KeyIssuedR
     <div className="plate" style={{ borderColor: 'var(--accent)', padding: 'var(--card-pad)', display: 'flex', flexDirection: 'column', gap: 12 }}>
       <div className="flex items-baseline gap-3 flex-wrap">
         <div className="section-label" style={{ flex: 1 }}>Key issued · {issued.name}</div>
-        <button type="button" className="btn btn--quiet btn--sm" onClick={onClose}>Done, hide it</button>
+        <button type="button" className="btn btn--quiet btn--sm" onClick={onClose}>Done, Hide It</button>
       </div>
       <p className="text-sm" style={{ color: 'var(--dim)', margin: 0, lineHeight: 1.6 }}>
         This key is shown once. It is stored only as a hash, so copy it or the link now; if it is lost,

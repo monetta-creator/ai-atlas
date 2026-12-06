@@ -19,11 +19,11 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
 
   if (!session) {
     return (
-      <main className="min-h-screen flex items-center justify-center px-6">
+      <main className="flex items-center justify-center px-6" style={{ minHeight: '70vh' }}>
         <div className="acct-wrap">
           <div className="acct-card">
             <p className="acct-title">You are not signed in.</p>
-            <Link href="/login?next=/account" className="btn btn--primary acct-full">Sign in</Link>
+            <Link href="/login?next=/account" className="btn btn--primary acct-full">Sign In</Link>
           </div>
         </div>
       </main>
@@ -44,8 +44,8 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
     : null;
 
   return (
-    <section className="wrap acct-page" style={{ paddingTop: 40, paddingBottom: 100 }}>
-      <h1 className="acct-title" style={{ fontSize: 22 }}>Your account</h1>
+    <section className="wrap acct-page" style={{ paddingTop: 32, paddingBottom: 100 }}>
+      <h1 className="t-28" style={{ margin: 0 }}>Your account</h1>
 
       {notice === 'recovery' && (
         <p className="acct-notice" role="status">
@@ -64,7 +64,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
       </div>
 
       <div className="acct-section">
-        <div className="section-label">Change password</div>
+        <div className="section-label">Change Password</div>
         <ChangePasswordForm />
       </div>
 
@@ -121,7 +121,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
       </div>
 
       <form action={logout} style={{ marginTop: 32 }}>
-        <button type="submit" className="btn btn--ghost">Sign out</button>
+        <button type="submit" className="btn btn--ghost">Sign Out</button>
       </form>
     </section>
   );

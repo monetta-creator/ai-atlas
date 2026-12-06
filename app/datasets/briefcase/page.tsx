@@ -120,7 +120,7 @@ export default async function BriefcasePage() {
             <Link className="btn btn--quiet btn--sm" href="/datasets/context-pack">Dataset and query builder</Link>
             {/* The whole Briefcase in one file: every company's three files, the handoff, a manifest. A file download, never client navigation. */}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-            <a className="btn btn--primary btn--sm" href="/api/datasets/context-pack?format=zip">Download all, .zip</a>
+            <a className="btn btn--primary btn--sm" href="/api/datasets/context-pack?format=zip">Download All (.zip)</a>
           </>
         }
       >

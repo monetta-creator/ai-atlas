@@ -175,7 +175,7 @@ export default function AskForData({
             </select>
           </label>
           <button type="submit" className="btn btn--primary btn--sm" disabled={!question.trim() || run.status === 'running'}>
-            {run.status === 'running' ? 'Thinking…' : 'Build query'}
+            {run.status === 'running' ? 'Thinking…' : 'Build Query'}
           </button>
           <span className="dp-ask-counter">{question.length}/{MAX_QUESTION_LEN}</span>
         </div>
@@ -200,7 +200,7 @@ export default function AskForData({
               </ul>
             )}
             <div className="dp-qb-actions">
-              <Link className="btn btn--primary btn--sm" href={builderHref} prefetch={false}>Open in the builder</Link>
+              <Link className="btn btn--primary btn--sm" href={builderHref} prefetch={false}>Open in the Builder</Link>
               <a className="btn btn--ghost btn--sm" href={csvHref}>Download CSV</a>
               <button type="button" className="btn btn--quiet btn--sm" onClick={() => copyUrl(csvHref)}>
                 {copied ? 'Copied' : 'Copy URL'}

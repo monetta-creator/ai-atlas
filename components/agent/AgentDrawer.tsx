@@ -143,7 +143,7 @@ function TodayTab({
     <div className="ag-today">
       <div className="ag-actions">
         <button type="button" className="btn btn--quiet btn--sm" onClick={onRunChecks} disabled={busyChecks}>
-          {busyChecks ? 'Running checks…' : 'Run checks now'}
+          {busyChecks ? 'Running checks…' : 'Run Checks Now'}
         </button>
         <ModelCallButton
           label="Run brief now"
@@ -335,7 +335,7 @@ function PrefsPanel({ prefs, onSaved }: { prefs: AgentPrefs; onSaved: () => void
       </div>
       {dirty && (
         <button type="button" className="btn btn--primary btn--sm" onClick={() => void save()} disabled={saving}>
-          {saving ? 'Saving…' : 'Save preferences'}
+          {saving ? 'Saving…' : 'Save Preferences'}
         </button>
       )}
     </div>

@@ -40,7 +40,7 @@ export default function RecoveryCodes({ codes, showContinue = false }: { codes: 
         {codes.map((c) => <code key={c}>{c}</code>)}
       </div>
       <div className="acct-row">
-        <button type="button" className="btn btn--ghost btn--sm" onClick={copy}>{copied ? 'Copied' : 'Copy all'}</button>
+        <button type="button" className="btn btn--ghost btn--sm" onClick={copy}>{copied ? 'Copied' : 'Copy All'}</button>
         <button type="button" className="btn btn--ghost btn--sm" onClick={download}>Download .txt</button>
       </div>
       {showContinue && (

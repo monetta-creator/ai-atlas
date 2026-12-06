@@ -7,7 +7,7 @@ import PageTop from '@/components/PageTop';
 import PortalUnlock from '@/components/datasets/PortalUnlock';
 
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: 'What the bar can do · The AI Atlas' };
+export const metadata: Metadata = { title: 'What Atlas can do · The AI Atlas' };
 
 const usd = (n: number) => `$${n.toFixed(2)}`;
 const timeLabel = (s: number) => (s < 90 ? `${s}s` : `about ${Math.round(s / 60)} min`);
@@ -67,9 +67,9 @@ export default async function CapabilitiesPage() {
   if (!admin && !identity.active) {
     return (
       <section className="wrap cap-page" style={{ paddingBottom: 100 }}>
-        <PageTop pathname="/capabilities" label="What the bar can do" viewer={viewer} title={<h1>What the bar can do</h1>} />
+        <PageTop pathname="/capabilities" label="What Atlas can do" viewer={viewer} title={<h1>What Atlas can do</h1>} />
         <p className="cap-blurb">
-          Every skill, agent, and tool behind the Ask bar, with how to call each one. It is open to access-key holders.
+          Every skill, agent, and tool behind the Atlas chat, with how to call each one. It is open to access-key holders.
         </p>
         <PortalUnlock keyState={identity.state === 'expired' || identity.state === 'revoked' ? identity : null} />
       </section>
@@ -83,12 +83,12 @@ export default async function CapabilitiesPage() {
 
   return (
     <section className="wrap cap-page" style={{ paddingBottom: 100 }}>
-      <PageTop pathname="/capabilities" label="What the bar can do" viewer={viewer} title={<h1>What the bar can do</h1>} />
+      <PageTop pathname="/capabilities" label="What Atlas can do" viewer={viewer} title={<h1>What Atlas can do</h1>} />
       <p className="cap-blurb">
-        Type <code>/</code> in the Ask bar for a skill or <code>@</code> for an agent. Click any example to run it there.
+        Type <code>/</code> in the chat for a skill or <code>@</code> for an agent. Click any example to run it there.
       </p>
 
-      <Section id="cap-skills" label="Skills" blurb="Short recipes the bar follows for one answer. Start a message with the slash command.">
+      <Section id="cap-skills" label="Skills" blurb="Short recipes Atlas follows for one answer. Start a message with the slash command.">
         <div className="cap-grid">{skills.map((c) => <Card key={c.slug} c={c} />)}</div>
       </Section>
 
@@ -96,7 +96,7 @@ export default async function CapabilitiesPage() {
         <div className="cap-grid">{agents.map((c) => <Card key={c.slug} c={c} />)}</div>
       </Section>
 
-      <Section id="cap-tools" label="Tools the model uses on its own" blurb="You never call these. The bar picks them while it answers.">
+      <Section id="cap-tools" label="Tools the model uses on its own" blurb="You never call these. Atlas picks them while it answers.">
         <ul className="cap-tools">
           {tools.map((c) => (
             <li key={c.slug} className="cap-tool">

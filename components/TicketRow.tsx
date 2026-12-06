@@ -44,15 +44,15 @@ export default function TicketRow({ ticket }: { ticket: Ticket }) {
           {KIND_GLYPH[ticket.kind]}
         </span>
         <span style={{ fontWeight: 600, fontSize: 15 }}>{ticket.title}</span>
-        <span className="text-xs" style={{ color: STATUS_COLOR[ticket.status], fontFamily: 'var(--font-mono)' }}>
+        <span className="text-xs" style={{ color: STATUS_COLOR[ticket.status] }}>
           {STATUS_LABEL[ticket.status]}
         </span>
         {ticket.severity && (
-          <span className="text-xs" style={{ color: ticket.severity === 'blocking' ? 'var(--heat-4-text)' : 'var(--faint-ink)', fontFamily: 'var(--font-mono)' }}>
+          <span className="text-xs" style={{ color: ticket.severity === 'blocking' ? 'var(--heat-4-text)' : 'var(--faint-ink)' }}>
             {ticket.severity}
           </span>
         )}
-        <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', marginLeft: 'auto' }}>
+        <span className="text-xs" style={{ color: 'var(--faint-ink)', marginLeft: 'auto' }}>
           {ticket.created_at.slice(0, 10)}
         </span>
       </div>
@@ -104,7 +104,7 @@ export default function TicketRow({ ticket }: { ticket: Ticket }) {
           {Object.entries(STATUS_LABEL).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
         <button type="button" className="btn btn--quiet btn--sm" onClick={() => setNoteOpen((o) => !o)}>
-          {ticket.admin_note ? 'Note ·' : 'Add note'}
+          {ticket.admin_note ? 'Note ·' : 'Add Note'}
         </button>
         <button
           type="button"

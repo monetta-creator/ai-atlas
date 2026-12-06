@@ -1,29 +1,31 @@
 /* ============================================================
-   CAPABILITIES (.cap-*): /capabilities, the catalog of skills,
-   agents, and tools behind the Ask bar. Wraps at 390px.
+   CAPABILITIES (.cap-*), Native (2026-12-06): /capabilities, the
+   catalog of skills, agents and tools behind the Atlas chat.
+   Wraps at 390px.
    ============================================================ */
-.cap-blurb { font-size: 15px; line-height: 1.6; color: var(--dim); max-width: 62ch; margin: 0 0 18px; }
-.cap-blurb code, .cap-usage code { font-family: var(--font-mono); font-size: 0.88em; }
-.cap-section { margin-top: 30px; }
-.cap-section .cap-blurb { margin-top: 8px; }
-.cap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; }
-.cap-card { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: var(--card-pad); }
-.cap-title { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; font-size: 16px; }
-.cap-trigger { font-family: var(--font-mono); font-size: 13px; color: var(--accent); overflow-wrap: anywhere; }
-.cap-line { margin: 0; font-size: 14px; line-height: 1.55; color: var(--dim); }
-.cap-usage { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
-.cap-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint-ink); margin-right: 6px; }
-.cap-examples { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.cap-blurb { max-width: 62ch; margin: 0 0 var(--space-4); font-size: var(--text-15); line-height: var(--lh-15); color: var(--text-2); }
+.cap-blurb code, .cap-usage code { font-family: var(--font-mono); font-size: 0.9em; }
+.cap-section { margin-top: var(--space-8); }
+.cap-section .cap-blurb { margin-top: var(--space-2); }
+.cap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--space-3); }
+.cap-card { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; padding: var(--space-4); font-family: var(--font-ui); }
+.cap-title { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: var(--text-15); line-height: 21px; font-weight: var(--weight-semibold); }
+.cap-trigger { font-family: var(--font-mono); font-size: var(--text-13); color: var(--accent-text); overflow-wrap: anywhere; }
+.cap-line { margin: 0; font-size: var(--text-13); line-height: 1.55; color: var(--text-2); }
+.cap-usage { margin: 0; font-size: var(--text-13); overflow-wrap: anywhere; }
+.cap-label { margin-right: 6px; font-size: var(--text-12); font-weight: var(--weight-semibold); color: var(--text-3); }
+.cap-examples { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .cap-example {
-  display: block; min-width: 0; padding: 6px 9px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
-  transition: border-color 0.15s var(--ease-soft);
+  display: block; min-width: 0; padding: 6px var(--space-3); border-radius: var(--radius-md);
+  background: var(--bg-elevated); box-shadow: var(--shadow-1); color: var(--text-1);
+  transition: box-shadow var(--dur-1) var(--ease-out);
 }
-.cap-example:hover { border-color: var(--accent); text-decoration: none; }
-.cap-example code { font-family: var(--font-mono); font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
-.cap-meta { margin: auto 0 0; padding-top: 4px; font-family: var(--font-mono); font-size: 11px; color: var(--faint-ink); }
-.cap-tools { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); background: var(--surface); }
-.cap-tool { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 4px 16px; padding: 10px 14px; border-top: 1px solid var(--line); }
-.cap-tool:first-child { border-top: 0; }
-.cap-tool-name { font-weight: 600; font-size: 13.5px; }
-.cap-tool-line { font-size: 13.5px; color: var(--dim); line-height: 1.5; }
+.cap-example:hover { box-shadow: var(--shadow-2), inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent); text-decoration: none; }
+.cap-example code { font-family: var(--font-mono); font-size: var(--text-12); white-space: normal; overflow-wrap: anywhere; }
+.cap-meta { margin: auto 0 0; padding-top: 4px; font-size: var(--text-12); color: var(--text-3); }
+.cap-tools { list-style: none; margin: 0; padding: var(--space-1) 0; border-radius: var(--radius-lg); background: var(--bg-sunken); font-family: var(--font-ui); }
+.cap-tool { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 4px var(--space-4); padding: var(--space-2) var(--space-4); }
+.cap-tool + .cap-tool { box-shadow: inset 0 1px 0 var(--separator); }
+.cap-tool-name { font-size: var(--text-13); font-weight: var(--weight-semibold); }
+.cap-tool-line { font-size: var(--text-13); line-height: 1.5; color: var(--text-2); }
 @media (max-width: 599px) { .cap-tool { grid-template-columns: minmax(0, 1fr); } }

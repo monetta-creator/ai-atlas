@@ -72,7 +72,7 @@ function WithDiagram() {
       <text className="edu-th" x={65} y={80} textAnchor="middle">You</text>
       <text className="edu-ts" x={65} y={96} textAnchor="middle">give the task</text>
       <circle cx={20} cy={60} r={9} fill="var(--ink)" />
-      <text x={20} y={60} textAnchor="middle" dominantBaseline="central" style={{ fill: 'var(--surface)', fontFamily: 'var(--font-mono)', fontSize: 10 }}>1</text>
+      <text x={20} y={60} textAnchor="middle" dominantBaseline="central" style={{ fill: 'var(--surface)', fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: 11 }}>1</text>
 
       <line x1={120} y1={85} x2={138} y2={85} stroke="var(--edu-blue)" strokeWidth={1} markerEnd="url(#edu-b1)" />
 
@@ -99,7 +99,7 @@ function WithDiagram() {
       <text className="edu-th" x={385} y={200} textAnchor="middle">You</text>
       <text className="edu-ts" x={385} y={216} textAnchor="middle">approve or deny?</text>
       <circle cx={320} cy={180} r={9} fill="var(--ink)" />
-      <text x={320} y={180} textAnchor="middle" dominantBaseline="central" style={{ fill: 'var(--surface)', fontFamily: 'var(--font-mono)', fontSize: 10 }}>2</text>
+      <text x={320} y={180} textAnchor="middle" dominantBaseline="central" style={{ fill: 'var(--surface)', fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: 11 }}>2</text>
 
       {/* Main feedback loop, routed clear of the human boxes */}
       <path d="M 510 85 L 550 85 L 550 345 L 185 345 L 185 110" fill="none" stroke="var(--edu-amber)" strokeWidth={1} strokeDasharray="4 3" markerEnd="url(#edu-b3)" />
@@ -111,7 +111,7 @@ function WithDiagram() {
       <text className="edu-th" x={460} y={290} textAnchor="middle">You</text>
       <text className="edu-ts" x={460} y={306} textAnchor="middle">review at loop exit</text>
       <circle cx={395} cy={270} r={9} fill="var(--ink)" />
-      <text x={395} y={270} textAnchor="middle" dominantBaseline="central" style={{ fill: 'var(--surface)', fontFamily: 'var(--font-mono)', fontSize: 10 }}>3</text>
+      <text x={395} y={270} textAnchor="middle" dominantBaseline="central" style={{ fill: 'var(--surface)', fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: 11 }}>3</text>
     </svg>
   );
 }

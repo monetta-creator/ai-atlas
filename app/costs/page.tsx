@@ -62,7 +62,7 @@ export default async function CostsPage() {
               editing={editing}
             />
           }
-          action={<Link href="/costs/deck" className="btn btn--primary">Produce cost report</Link>}
+          action={<Link href="/costs/deck" className="btn btn--primary">Produce Cost Report</Link>}
         />
 
         <section id="monthly-bill" style={{ marginTop: 24, scrollMarginTop: 80 }}>

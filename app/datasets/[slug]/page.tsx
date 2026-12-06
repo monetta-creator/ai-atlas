@@ -93,9 +93,9 @@ export default async function DatasetPage({
             </>
           ) : (
             <>
-              <Link className="btn btn--ghost btn--sm" href="/datasets/request">Request access</Link>
+              <Link className="btn btn--ghost btn--sm" href="/datasets/request">Request Access</Link>
               <Link className="btn btn--primary btn--sm" href="/">
-                Unlock with an access key
+                Unlock with an Access Key
               </Link>
             </>
           )}

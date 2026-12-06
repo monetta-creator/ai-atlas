@@ -25,10 +25,10 @@ function Plate({ title, body, links }: { title: string; body: string; links: { h
   return (
     <main className="wrap" style={{ maxWidth: 640, paddingTop: 96, paddingBottom: 96 }}>
       <div className="plate">
-        <p style={{ fontFamily: 'var(--font-mono, var(--font-body))', fontSize: 11, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--faint-ink)', margin: '0 0 10px' }}>
+        <p style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-3)', margin: '0 0 6px' }}>
           Company intel deck
         </p>
-        <h1 style={{ margin: '0 0 12px', fontSize: 26 }}>{title}</h1>
+        <h1 style={{ margin: '0 0 8px', fontSize: 'var(--text-22)', lineHeight: 'var(--lh-22)' }}>{title}</h1>
         <p style={{ color: 'var(--dim)', fontSize: 14.5, lineHeight: 1.6, margin: '0 0 22px', maxWidth: '56ch' }}>{body}</p>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           {links.map((l) => (

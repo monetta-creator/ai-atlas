@@ -1,68 +1,64 @@
 /* ============================================================
-   BRIEFCASE (.bc-*): /datasets/briefcase, the company context
-   packs, a tab of the Data Portal.
+   BRIEFCASE (.bc-*), Native (2026-12-06): /datasets/briefcase,
+   the company context packs, a tab of the Data Portal.
    Everything wraps at 375px; nothing forces horizontal scroll.
    ============================================================ */
 
-/* ---- downloads --------------------------------------------- */
-.bc-downloads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+/* ---- downloads: three quiet buttons, the base pack marked ---- */
+.bc-downloads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
 .bc-dl {
   display: flex; flex-direction: column; gap: 2px; min-width: 0;
-  padding: 9px 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-  transition: border-color 0.15s var(--ease-soft), background 0.15s var(--ease-soft);
+  padding: var(--space-2) var(--space-3); border-radius: var(--radius-md);
+  background: var(--bg-elevated); box-shadow: var(--shadow-1); color: var(--text-1);
+  font-family: var(--font-ui);
+  transition: box-shadow var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out);
 }
-.bc-dl:hover { border-color: var(--ink); text-decoration: none; }
-.bc-dl--base { border-color: color-mix(in oklab, var(--accent) 45%, var(--line)); }
-.bc-dl-name { font-weight: 600; font-size: 13.5px; white-space: nowrap; }
-.bc-dl-name i { font-family: var(--font-mono); font-style: normal; font-weight: 400; font-size: 11px; color: var(--faint-ink); }
-.bc-dl-meta {
-  font-family: var(--font-mono); font-size: 11px; color: var(--faint-ink);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
+.bc-dl:hover { box-shadow: var(--shadow-2); text-decoration: none; }
+.bc-dl--base { box-shadow: var(--shadow-1), inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); }
+.bc-dl-name { font-size: var(--text-13); font-weight: var(--weight-semibold); white-space: nowrap; }
+.bc-dl-name i { font-style: normal; font-weight: var(--weight-regular); font-size: var(--text-12); color: var(--text-3); }
+.bc-dl-meta { font-size: var(--text-11); line-height: var(--lh-11); color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 @media (max-width: 479px) { .bc-downloads { grid-template-columns: minmax(0, 1fr); } }
 
-/* ---- the page ---------------------------------------------- */
-.bc-lede { font-size: 15px; line-height: 1.6; color: var(--dim); max-width: 62ch; margin: 0 0 22px; }
+/* ---- the page ---- */
+.bc-lede { max-width: 62ch; margin: 0 0 var(--space-5); font-size: var(--text-15); line-height: var(--lh-15); color: var(--text-2); }
 .bc-explain {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;
-  border: 1px solid var(--line); background: var(--surface); margin-bottom: 36px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3);
+  margin-bottom: var(--space-8);
 }
-.bc-explain-item { padding: 16px 18px; border-left: 1px solid var(--line); }
-.bc-explain-item:first-child { border-left: 0; }
-.bc-explain-item p { font-size: 13px; line-height: 1.55; color: var(--dim); margin: 0; }
-.bc-explain-item .bc-explain-name { font-weight: 600; font-size: 14px; color: var(--ink); margin-bottom: 5px; }
-.bc-explain-name span { font-family: var(--font-mono); font-weight: 400; font-size: 11px; color: var(--faint-ink); margin-left: 6px; }
-@media (max-width: 767px) {
-  .bc-explain { grid-template-columns: minmax(0, 1fr); }
-  .bc-explain-item { border-left: 0; border-top: 1px solid var(--line); }
-  .bc-explain-item:first-child { border-top: 0; }
-}
+.bc-explain-item { padding: var(--space-4); border-radius: var(--radius-lg); background: var(--bg-sunken); font-family: var(--font-ui); }
+.bc-explain-item p { margin: 0; font-size: var(--text-13); line-height: 1.55; color: var(--text-2); }
+.bc-explain-item .bc-explain-name { margin-bottom: 4px; font-size: var(--text-13); font-weight: var(--weight-semibold); color: var(--text-1); }
+.bc-explain-name span { margin-left: 6px; font-weight: var(--weight-regular); font-size: var(--text-12); color: var(--text-3); }
+@media (max-width: 767px) { .bc-explain { grid-template-columns: minmax(0, 1fr); } }
 
-.bc-group { margin-bottom: 38px; }
-.bc-group-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
-.bc-group-title { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin: 0; }
-.bc-group-note { font-size: 12.5px; color: var(--faint-ink); margin: 0; }
+.bc-group { margin-bottom: var(--space-8); }
+.bc-group-head { display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-3); }
+.bc-group-title { margin: 0; font-family: var(--font-display); font-size: var(--text-17); line-height: var(--lh-17); font-weight: var(--weight-semibold); letter-spacing: -0.015em; }
+.bc-group-note { margin: 0; font-family: var(--font-ui); font-size: var(--text-13); color: var(--text-3); }
 
-.bc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.bc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
 @media (max-width: 1099px) { .bc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 719px) { .bc-grid { grid-template-columns: minmax(0, 1fr); } }
 
 .bc-card {
-  display: flex; flex-direction: column; gap: 16px; min-width: 0;
-  padding: 18px; background: var(--surface); border: 1px solid var(--frame);
+  display: flex; flex-direction: column; gap: var(--space-4); min-width: 0;
+  padding: var(--space-4); border-radius: var(--radius-lg); background: var(--bg-sunken);
+  font-family: var(--font-ui);
 }
-.bc-card--self { border-left: 4px solid var(--accent); grid-column: 1 / -1; }
+.bc-card--self { grid-column: 1 / -1; background: color-mix(in srgb, var(--accent) 6%, var(--bg-sunken)); }
 .bc-card--self .bc-downloads { max-width: 620px; }
-.bc-card-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.bc-card-head { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
 .bc-card-name { min-width: 0; flex: 1; }
-.bc-card-name h3 { font-size: 15.5px; font-weight: 650; margin: 0; overflow-wrap: anywhere; }
-.bc-card-name p { font-family: var(--font-mono); font-size: 11px; color: var(--faint-ink); margin: 3px 0 0; }
-.bc-card-fresh { font-family: var(--font-mono); font-size: 11px; color: var(--faint-ink); margin: -6px 0 0; }
+.bc-card-name h3 { margin: 0; font-size: var(--text-15); line-height: 21px; font-weight: var(--weight-semibold); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.bc-card-name p { margin: 2px 0 0; font-size: var(--text-12); color: var(--text-3); }
+.bc-card-fresh { margin: -8px 0 0; font-size: var(--text-12); color: var(--text-3); }
 .bc-tag {
-  flex: none; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
-  padding: 3px 7px; border: 1px solid var(--line); color: var(--faint-ink);
+  flex: none; height: 18px; padding: 0 6px; display: inline-flex; align-items: center;
+  border-radius: 5px; background: var(--fill-2); color: var(--text-2);
+  font-size: var(--text-11); font-weight: var(--weight-semibold);
 }
-.bc-tag--deep { color: var(--accent); border-color: color-mix(in oklab, var(--accent) 40%, var(--line)); }
+.bc-tag--deep { background: var(--accent-soft); color: var(--accent-text); }
 
-.bc-handoff { margin-top: 10px; padding-top: 26px; border-top: 1px solid var(--line); }
-.bc-handoff .bc-group-note { margin: 6px 0 16px; max-width: 62ch; }
+.bc-handoff { margin-top: var(--space-3); padding-top: var(--space-6); box-shadow: inset 0 1px 0 var(--separator); }
+.bc-handoff .bc-group-note { max-width: 62ch; margin: 6px 0 var(--space-4); }

@@ -6,7 +6,7 @@ import type { DatasetColumn } from '@/lib/datasets/core';
 export default function DatasetSchemaTable({ columns }: { columns: DatasetColumn[] }) {
   return (
     <div style={{ overflowX: 'auto' }}>
-      <table className="viewdata-table">
+      <table className="viewdata-table dp-schema-table">
         <thead>
           <tr>
             <th className="vd-label">Column</th>
@@ -19,7 +19,7 @@ export default function DatasetSchemaTable({ columns }: { columns: DatasetColumn
             <tr key={c.key}>
               <td className="vd-label" style={{ fontFamily: 'var(--font-mono)', whiteSpace: 'nowrap' }}>{c.key}</td>
               <td className="vd-label" style={{ color: 'var(--faint-ink)', whiteSpace: 'nowrap' }}>{c.type}</td>
-              <td className="vd-label">{c.def}</td>
+              <td className="vd-label dp-def">{c.def}</td>
             </tr>
           ))}
         </tbody>

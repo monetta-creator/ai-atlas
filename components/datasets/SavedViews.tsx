@@ -283,7 +283,7 @@ export default function SavedViews({
                         Load
                       </button>
                       <button type="button" className="btn btn--quiet btn--sm" onClick={() => copyLink(view)}>
-                        {copiedId === view.id ? 'Copied' : 'Copy download link'}
+                        {copiedId === view.id ? 'Copied' : 'Copy Download Link'}
                       </button>
                       <button type="button" className="btn btn--quiet btn--sm" onClick={() => startRename(view)}>
                         Rename

@@ -134,7 +134,7 @@ function IssueKeyForm({ defaultDays, busy, onSubmit }: { defaultDays: number; bu
       <div className="field"><label htmlFor="ik-calls">Daily Ask calls</label><input id="ik-calls" className="input" name="calls" type="number" min={0} max={10000} defaultValue={60} /></div>
       <div className="field" style={{ gridColumn: '1 / -1' }}><label htmlFor="ik-notes">Notes (admin only)</label><input id="ik-notes" className="input" name="notes" maxLength={2000} placeholder="Team, purpose, anything you want to remember" /></div>
       <div style={{ gridColumn: '1 / -1' }}>
-        <button type="submit" className="btn btn--primary" disabled={busy}>{busy ? 'Issuing…' : 'Issue key'}</button>
+        <button type="submit" className="btn btn--primary" disabled={busy}>{busy ? 'Issuing…' : 'Issue Key'}</button>
       </div>
     </form>
   );
