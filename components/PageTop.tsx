@@ -4,11 +4,12 @@ import { pathwayFor, tabsFor, leafFor, groupFor, type NavViewer, type BadgeKey }
 import { pageInfoFor, PAGE_INFO, type PageInfoContent } from '@/lib/page-info';
 import PageInfo from './PageInfo';
 
-// The one page-top grammar (2026-09-23): a pathway row with the "i" at its
-// right edge, the title row with an optional primary action, and the group's
-// tabs when the viewer can see two or more sibling pages. No lede: the
-// explanatory sentence lives in the info dialog. Server component; the
-// title may be a string or a node (an Editable h1).
+// The one page-top grammar (Native, 2026-12-06): the pathway (below a hub
+// only; the toolbar names the section) with the info button at its right
+// edge, a large title with an optional primary action, the group's tabs as a
+// scope bar when the viewer can see two or more sibling pages, and a status
+// line. No lede: the explanatory sentence lives in the info dialog. Server
+// component; the title may be a string or a node (an Editable h1).
 export default function PageTop({
   pathname, label, title, action, viewer, counts, info, infoKey, compact, children,
 }: {
@@ -31,17 +32,23 @@ export default function PageTop({
 
   return (
     <header className="pagetop" data-compact={compact ? '' : undefined}>
-      <div className="pagetop-path">
-        <nav aria-label="Pathway" className="pagetop-crumbs">
-          {segs.map((s, i) => (
-            <span key={`${s.label}-${i}`} className="pagetop-seg">
-              {i > 0 && <span className="pagetop-sepglyph" aria-hidden="true">›</span>}
-              {s.href ? <Link href={s.href}>{s.label}</Link> : <span aria-current="page">{s.label}</span>}
-            </span>
-          ))}
-        </nav>
-        {content && <PageInfo content={content} />}
-      </div>
+      {/* The toolbar names the section; the pathway shows only on pages below
+          a section's hub, where it is the way back. */}
+      {(segs.length > 1 || content) && (
+        <div className="pagetop-path">
+          {segs.length > 1 ? (
+            <nav aria-label="Pathway" className="pagetop-crumbs">
+              {segs.map((s, i) => (
+                <span key={`${s.label}-${i}`} className="pagetop-seg">
+                  {i > 0 && <span className="pagetop-sepglyph" aria-hidden="true">›</span>}
+                  {s.href ? <Link href={s.href}>{s.label}</Link> : <span aria-current="page">{s.label}</span>}
+                </span>
+              ))}
+            </nav>
+          ) : <span />}
+          {content && <PageInfo content={content} />}
+        </div>
+      )}
       {(title !== null || action) && (
         <div className="pagetop-title">
           {title === undefined ? <h1>{label}</h1> : title}

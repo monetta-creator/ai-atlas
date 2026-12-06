@@ -1,0 +1,70 @@
+/* ============================================================
+   AI ATLAS · DIALOGS  (Native, 2026-12-06)
+   The shared modal (PageInfo, View data, confirmations), the view-data
+   table, and the in-context related-signals table. Moved out of the
+   old sitenav.css when the top bar was retired.
+   ============================================================ */
+
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center; padding: var(--space-6);
+  background: rgba(0, 0, 0, 0.24);
+  animation: fade-in var(--dur-1) var(--ease-out);
+}
+.modal-panel {
+  display: flex; flex-direction: column; gap: var(--space-3);
+  width: min(760px, 100%); max-height: 86vh; padding: var(--space-5) var(--space-6);
+  border: 0; border-radius: var(--radius-lg); background: var(--bg-elevated);
+  box-shadow: var(--shadow-4);
+  font-family: var(--font-ui); font-size: var(--text-13); line-height: var(--lh-13); color: var(--text-1);
+  animation: pop-in var(--dur-2) var(--ease-spring);
+}
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.modal-head h2 { margin: 0; font-family: var(--font-display); font-size: var(--text-15); line-height: 21px; font-weight: var(--weight-semibold); letter-spacing: -0.01em; text-transform: none; color: var(--text-1); }
+.modal-close {
+  width: var(--control-md); height: var(--control-md); display: inline-grid; place-items: center; flex: none;
+  padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-2);
+  font-size: var(--text-15); line-height: 1; cursor: pointer;
+}
+.modal-close:hover { background: var(--fill-1); color: var(--text-1); }
+.modal-note { margin: 0; font-size: var(--text-12); line-height: var(--lh-12); color: var(--text-2); }
+.modal-meta { margin: 0; display: flex; gap: 4px 12px; flex-wrap: wrap; font-size: var(--text-12); color: var(--text-3); }
+.modal-scroll { overflow: auto; margin: 2px -4px; padding: 0 4px; }
+.modal-defs {
+  margin: 0; display: grid; gap: 4px var(--space-4); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  padding-top: var(--space-3); box-shadow: inset 0 1px 0 var(--separator);
+  font-size: var(--text-12); color: var(--text-2);
+}
+.modal-defs > div { display: flex; gap: 6px; }
+.modal-defs dt { font-weight: var(--weight-semibold); color: var(--text-1); white-space: nowrap; }
+.modal-defs dd { margin: 0; }
+.modal-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; justify-content: flex-end; padding-top: var(--space-3); }
+
+/* View data: the numbers behind a chart. */
+.viewdata-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--text-12); }
+.viewdata-table th, .viewdata-table td { height: 28px; padding: 0 10px; white-space: nowrap; }
+.viewdata-table thead th { position: sticky; top: 0; z-index: 1; background: var(--bg-elevated); box-shadow: inset 0 -1px 0 var(--separator); text-align: right; font-weight: var(--weight-medium); color: var(--text-2); }
+.viewdata-table thead th:first-child { text-align: left; }
+.viewdata-table tbody tr:hover td { background: var(--fill-1); }
+.viewdata-table td.vd-num { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-1); }
+.viewdata-table td.vd-label { text-align: left; color: var(--text-1); }
+
+/* Other signals touching the same claims (components/RelatedSignalsTable.tsx). */
+.related-table { width: 100%; border-collapse: separate; border-spacing: 0; font-family: var(--font-ui); font-size: var(--text-13); }
+.related-table th, .related-table td { padding: 0 10px; height: 34px; text-align: left; vertical-align: middle; }
+.related-table thead th { height: 28px; font-size: var(--text-12); font-weight: var(--weight-medium); color: var(--text-2); box-shadow: inset 0 -1px 0 var(--separator); }
+.related-table tbody tr:hover td { background: var(--fill-1); }
+.related-table td:first-child { border-radius: 7px 0 0 7px; }
+.related-table td:last-child { border-radius: 0 7px 7px 0; }
+.related-table .rt-title a { color: var(--text-1); text-decoration: none; }
+.related-table .rt-title a:hover { color: var(--accent-text); }
+.related-table .rt-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 8px; vertical-align: middle; flex: none; }
+.related-table .rt-sig, .related-table th:nth-child(2) { white-space: nowrap; }
+.related-table .rt-date { color: var(--text-3); font-size: var(--text-12); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 560px) {
+  .modal-backdrop { padding: var(--space-3); align-items: flex-start; }
+  .modal-panel { max-height: 92vh; padding: var(--space-4); }
+  .modal-actions { justify-content: stretch; }
+  .modal-actions .btn { flex: 1; }
+}

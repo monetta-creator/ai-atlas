@@ -22,7 +22,7 @@ function elapsed(job: UiJob, nowMs: number): string {
   return Number.isFinite(t) ? clockLabel(nowMs - t) : '';
 }
 
-export default function JobsIndicator({ enabled, variant = 'rail' }: { enabled: boolean; variant?: 'rail' | 'sidebar' }) {
+export default function JobsIndicator({ enabled }: { enabled: boolean; variant?: 'sidebar' }) {
   const { active } = useJobs(enabled);
   const [open, setOpen] = useState(false);
   const [openedAt, setOpenedAt] = useState(0);
@@ -32,17 +32,17 @@ export default function JobsIndicator({ enabled, variant = 'rail' }: { enabled: 
   const running = active.filter((j) => j.status === 'running');
 
   return (
-    <div className={variant === 'sidebar' ? 'jobs-sidebar' : 'portal-rail-item'}>
+    <div className="jobs-sidebar">
       <button
         type="button"
-        className={variant === 'sidebar' ? 'row--nav' : 'portal-rail-link'}
+        className="row--nav"
         data-tip={`${active.length} run${active.length === 1 ? '' : 's'} in progress`}
         aria-label={`${active.length} run${active.length === 1 ? '' : 's'} in progress`}
         aria-expanded={open}
         onClick={() => { setOpen((o) => !o); setOpenedAt(Date.now()); }}
       >
         {running.length ? <span className="spinner jobs-spin" aria-hidden="true" /> : <span aria-hidden="true">⏸</span>}
-        <span className="portal-rail-label">Running</span>
+        <span className="row__title">Running</span>
         <span className="jobs-badge">{active.length}</span>
       </button>
       {open && (

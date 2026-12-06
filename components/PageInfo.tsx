@@ -1,5 +1,6 @@
 'use client';
 
+import { Icon } from '@/components/ui/icons';
 import { useEffect, useState } from 'react';
 import type { PageInfoContent } from '@/lib/page-info';
 
@@ -28,7 +29,7 @@ export default function PageInfo({ content }: { content: PageInfoContent }) {
         title="About this page"
         onClick={() => setOpen(true)}
       >
-        i
+        <Icon name="info" />
       </button>
       {open && (
         <div className="fb-overlay" role="presentation" onClick={() => setOpen(false)}>
@@ -39,11 +40,10 @@ export default function PageInfo({ content }: { content: PageInfoContent }) {
             aria-labelledby="pagetop-info-title"
             onClick={(e) => e.stopPropagation()}
           >
-            <button type="button" className="btn btn--quiet btn--sm fb-close" onClick={() => setOpen(false)} autoFocus aria-label="Close">
+            <button type="button" className="btn btn--quiet btn--sm fb-close" onClick={() => setOpen(false)} autoFocus aria-label="Close" title="Close (Esc)">
               ✕
             </button>
-            <p className="fb-kicker">About this page</p>
-            <h2 id="pagetop-info-title" className="fb-title">{content.title}</h2>
+                        <h2 id="pagetop-info-title" className="fb-title">{content.title}</h2>
             <p className="fb-sub">{content.summary}</p>
             {content.sections.map((s) => (
               <div key={s.heading}>

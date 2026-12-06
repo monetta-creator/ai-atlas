@@ -3,7 +3,6 @@
 import { Icon } from '@/components/ui/icons';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { NAV_ICONS } from '@/components/portal-icons';
 import { usePathnameChange } from '@/lib/use-route-change';
 import { refreshChromeOnce, sessionLost, chromeSessionAlive } from '@/lib/chrome-session-client';
 import type { AgentPulse } from '@/lib/agent/types';
@@ -20,7 +19,7 @@ const POLL_MS = 60_000;
 // setState runs synchronously in an effect body.
 export default function AgentOrb({
   variant, initialPulse,
-}: { variant: 'rail' | 'menu' | 'sidebar'; initialPulse: AgentPulse | null }) {
+}: { variant: 'sidebar'; initialPulse: AgentPulse | null }) {
   const [open, setOpen] = useState(false);
   // Close the drawer when the page changes (lib/use-route-change.ts).
   usePathnameChange(() => setOpen(false));
@@ -76,7 +75,7 @@ export default function AgentOrb({
 
   return (
     <>
-      {variant === 'sidebar' ? (
+      {variant === 'sidebar' && (
         <button type="button" className="row--nav" aria-label={label} onClick={openDrawer}>
           <Icon name="agent" />
           <span className="row__title">Atlas Agent</span>
@@ -84,31 +83,9 @@ export default function AgentOrb({
             <span className={high > 0 ? 'badge badge--critical' : 'badge badge--accent'}>{unread > 99 ? '99+' : unread}</span>
           )}
         </button>
-      ) : variant === 'rail' ? (
-        <button
-          type="button"
-          className="portal-rail-link"
-          data-tip="Atlas Agent"
-          aria-label={label}
-          onClick={openDrawer}
-        >
-          {NAV_ICONS.agent}
-          <span className="portal-rail-label">Atlas Agent</span>
-          {unread > 0 && (
-            <span className="ag-badge" data-high={high > 0 ? '' : undefined}>{unread > 99 ? '99+' : unread}</span>
-          )}
-        </button>
-      ) : (
-        <button
-          type="button"
-          className="navmenu-item"
-          onClick={(e) => { e.stopPropagation(); openDrawer(); }}
-        >
-          Atlas Agent{unread > 0 ? ` · ${unread}` : ''}
-        </button>
       )}
 
-      {(variant === 'rail' || variant === 'sidebar') && pulse && (
+      {pulse && (
         <AgentToasts pulse={pulse} onOpen={openDrawer} />
       )}
 
