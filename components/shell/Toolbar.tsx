@@ -13,19 +13,23 @@ import { useEffect, useState } from 'react';
 import { Icon, Kbd } from '@/components/ui';
 import { groupFor, leafFor } from '@/lib/nav';
 import { GROUP_SHORT } from './nav-meta';
-import { openPalette, setActiveChat, toggleSidebar, usePalette } from './shell-state';
+import { openPalette, setActiveChat, toggleSidebar, useActiveChat, usePalette } from './shell-state';
+import { useAskConvos } from '@/components/ask/store';
 
 export default function Toolbar({ signedIn }: { signedIn: boolean }) {
   const path = usePathname() ?? '/';
   const router = useRouter();
   const palette = usePalette();
+  const active = useActiveChat();
+  const convos = useAskConvos();
   const [scrolled, setScrolled] = useState(false);
 
   const group = groupFor(path);
   const leaf = group ? leafFor(path, group) : null;
   const onHome = path === '/';
   const title = onHome ? 'Atlas' : group ? GROUP_SHORT[group.key] ?? group.label : 'The AI Atlas';
-  const sub = !onHome && leaf && group && leaf.href !== group.href ? leaf.label : null;
+  const chatTitle = onHome && active.id ? convos.find((c) => c.id === active.id)?.title ?? null : null;
+  const sub = chatTitle ?? (!onHome && leaf && group && leaf.href !== group.href ? leaf.label : null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 4);

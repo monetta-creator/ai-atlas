@@ -6,7 +6,7 @@ import type { PeekKind } from '@/lib/ask/search';
 import type { DatasetSuggestionMeta } from '@/components/datasets/AskDatasetCard';
 import type { VerifyReport } from '@/lib/ask/deep';
 import {
-  appendMessage, createConvo, deleteConvo, dropLastAssistant, enableServerSync, getConvo, importServerConvos,
+  appendMessage, createConvo, dropLastAssistant, enableServerSync, getConvo, importServerConvos,
   maxSignalSuffix, mergedSignalMap, setConvoModel, setMessageFieldReport, setMessageVerify, useAskConvos,
   type AskChip, type AskCostStored, type AskMessage, type EnhanceCardData,
 } from '@/components/ask/store';
@@ -17,7 +17,6 @@ import type { TrendingTab } from '@/lib/ask/trending';
 import { extractDecline, parseLane, type DeclinePayload, type Lane } from '@/lib/ask/lanes';
 import { fieldReportContext } from '@/components/ask/field-report-context';
 import type { FieldReportPlanResponse } from '@/lib/field-report/core';
-import AskRail from '@/components/ask/AskRail';
 import AskThread from '@/components/ask/AskThread';
 import AskComposer from '@/components/ask/AskComposer';
 import ModelSelect from '@/components/ask/ModelSelect';
@@ -29,6 +28,9 @@ import { buildHighlight, type DocHighlight } from '@/components/ask/AskDoc';
 import SignInPanel from '@/components/ask/SignInPanel';
 import type { RenewalState } from '@/components/portal/RenewalNotice';
 import { chatAudience, ENGINE_ENDPOINT, needsV2, pickEngine, wantsLegacy } from '@/lib/ask/home';
+import ToolbarPortal from '@/components/shell/ToolbarPortal';
+import { Icon } from '@/components/ui/icons';
+import { setActiveChat, takeAsk, useActiveChat, usePendingAsk } from '@/components/shell/shell-state';
 
 export type AskMode = 'admin' | 'portal' | 'locked';
 
@@ -68,7 +70,11 @@ export default function AskWorkspace({
   greeting?: string;
 }) {
   const convos = useAskConvos();
-  const [activeId, setActiveId] = useState<string | null>(null);
+  // The open conversation lives in the shell store: the sidebar lists the
+  // chats and switches between them, the palette opens one (shell-state.ts).
+  const { id: activeId } = useActiveChat();
+  const setActiveId = setActiveChat;
+  const pendingAsk = usePendingAsk();
   const [streaming, setStreaming] = useState(false);
   const [draft, setDraft] = useState('');
   const [draftMap, setDraftMap] = useState<SignalMap>({});
@@ -84,7 +90,6 @@ export default function AskWorkspace({
   const [pendingEnhance, setPendingEnhance] = useState<EnhanceCardData | null>(null);
   const [seed, setSeed] = useState<{ id: number; text: string } | null>(null);
   const [verifyingIndex, setVerifyingIndex] = useState<number | null>(null);
-  const [railOpen, setRailOpen] = useState(false);
   const [activePeek, setActivePeek] = useState<{ kind: PeekKind; id: string } | null>(null);
   const [peekDoc, setPeekDoc] = useState(false);
   const [peekHighlight, setPeekHighlight] = useState<DocHighlight>({ terms: [], phrases: [] });
@@ -122,6 +127,18 @@ export default function AskWorkspace({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // The palette's "Ask Atlas" hands a question over through the shell store;
+  // take it once and send it as a new chat. Deferred: send() sets state.
+  useEffect(() => {
+    if (!pendingAsk || locked) return;
+    const t = setTimeout(() => {
+      const q = takeAsk();
+      if (q) { setActiveChat(null); send(q); }
+    }, 0);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingAsk?.nonce, locked]);
+
   // Server mirror (redo P4.1): admin and access-key sessions keep a server copy
   // of every conversation and pull in threads started on another device. The
   // store is external (useSyncExternalStore), so no component state is set here.
@@ -135,16 +152,15 @@ export default function AskWorkspace({
   // Escape closes the mobile history sheet first, then steps the peek panel
   // back out: document view returns to the record before the panel closes.
   useEffect(() => {
-    if (!railOpen && !activePeek) return;
+    if (!activePeek) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      if (railOpen) setRailOpen(false);
-      else if (peekDoc) setPeekDoc(false);
+      if (peekDoc) setPeekDoc(false);
       else setActivePeek(null);
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [railOpen, activePeek, peekDoc]);
+  }, [activePeek, peekDoc]);
 
   // A citation click opens the peek and freezes the highlight context for the
   // document viewer: prefix terms from the question the cited answer follows,
@@ -681,49 +697,22 @@ export default function AskWorkspace({
     abortRef.current?.abort();
   }
 
-  function removeConvo(id: string) {
-    deleteConvo(id);
-    if (id === activeId) setActiveId(null);
-  }
-
-  const rail = (
-    <AskRail
-      convos={convos}
-      activeId={activeId}
-      onSelect={(id) => { setActiveId(id); setRailOpen(false); }}
-      onNew={() => { setActiveId(null); setRailOpen(false); }}
-      onDelete={removeConvo}
-    />
-  );
-
   return (
     <div className="ask-shell" data-peek={activePeek ? '' : undefined}>
-      <div className="ask-rail">{rail}</div>
+      {/* The window toolbar carries the chat's own items: the admin's model
+          picker and, on narrow windows where the sidebar hides, New Chat. */}
+      <ToolbarPortal>
+        {showModel && !fieldReportOn && !locked && (
+          <ModelSelect variant="pill" model={model} onModel={pickModel} disabled={streaming || frPlanning} />
+        )}
+        {!locked && (
+          <button type="button" className="btn btn--icon ask-newchat" onClick={() => setActiveId(null)} aria-label="New Chat" title="New Chat (⇧⌘O)">
+            <Icon name="compose" />
+          </button>
+        )}
+      </ToolbarPortal>
 
       <div className="ask-main" data-empty={active ? undefined : ''} data-locked={locked ? '' : undefined}>
-        {/* Phones only (ask.css hides it above 760px): the chat-app header.
-            History opens the left sheet, the admin's model picker sits in
-            the middle as a pill, New chat on the right. */}
-        <div className="ask-topbar">
-          <button type="button" className="ask-icon-btn" onClick={() => setRailOpen(true)} aria-label="Conversation history" title="History">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <path d="M4 8h16M4 16h10" />
-            </svg>
-          </button>
-          {showModel && !fieldReportOn ? (
-            <ModelSelect variant="pill" model={model} onModel={pickModel} disabled={streaming || frPlanning} />
-          ) : (
-            // The empty state's own title says "Ask the Atlas"; the bar names only an open thread.
-            <span className="ask-topbar-title">{active?.title ?? ''}</span>
-          )}
-          <button type="button" className="ask-icon-btn" onClick={() => setActiveId(null)} aria-label="New chat" title="New chat">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6" />
-              <path d="M17.5 3.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z" />
-            </svg>
-          </button>
-        </div>
-
         <AskThread
           convo={active}
           streaming={streaming}
@@ -772,9 +761,6 @@ export default function AskWorkspace({
             fieldReportAvailable={fieldReportAvailable}
             fieldReport={fieldReportOn}
             onToggleFieldReport={() => setFieldReportOn((v) => !v)}
-            showModel={showModel}
-            model={model}
-            onModel={pickModel}
           />
         )}
 
@@ -804,14 +790,6 @@ export default function AskWorkspace({
         </>
       )}
 
-      {railOpen && (
-        <>
-          <div className="ask-drawer-backdrop" onClick={() => setRailOpen(false)} />
-          <div className="ask-drawer ask-drawer--left" role="dialog" aria-modal="true" aria-label="Conversation history">
-            {rail}
-          </div>
-        </>
-      )}
     </div>
   );
 }

@@ -167,7 +167,7 @@ export default function FieldReportPlanCard({
 
   return (
     <div className="fr-card fr-plan">
-      <p className="fr-kicker">FIELD REPORT · PLAN</p>
+      <p className="fr-kicker">Field Report plan</p>
 
       <div className="fr-plan-field">
         <label className="fr-plan-label">Title</label>

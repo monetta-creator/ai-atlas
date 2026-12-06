@@ -22,7 +22,7 @@ export default function AskTrending({
   return (
     <section className="ask-trend" aria-label="Moving in the Atlas">
       <div className="ask-trend-head">
-        <div className="ask-trend-tabs" role="tablist">
+        <div className="ask-trend-tabs segmented" role="tablist" aria-label="Moving in the Atlas">
           {tabs.map((t) => (
             <button
               key={t.key}
@@ -56,10 +56,10 @@ export default function AskTrending({
                 )}
                 <span className="ask-trend-meta">
                   {c.meta}
-                  {c.split && total > 0 ? ` · ${c.split.sup} for, ${c.split.con} against` : ''}
+                  {c.split && total > 0 ? `, ${c.split.sup} for and ${c.split.con} against` : ''}
                 </span>
               </button>
-              <button type="button" className="ask-trend-ask" onClick={() => onAsk(c.ask)} title={c.ask}>
+              <button type="button" className="btn btn--plain btn--sm ask-trend-ask" onClick={() => onAsk(c.ask)} title={c.ask}>
                 Ask
               </button>
             </li>

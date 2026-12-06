@@ -45,7 +45,7 @@ export default function FieldReportCard({
 
   return (
     <div className="fr-card fr-done">
-      <p className="fr-kicker">FIELD REPORT · {report.size === 'full' ? 'FULL' : 'BRIEF'}</p>
+      <p className="fr-kicker">{report.size === 'full' ? 'Full' : 'Brief'} Field Report</p>
       <h3 className="fr-title">{report.title}</h3>
 
       {report.summary.length > 0 && (

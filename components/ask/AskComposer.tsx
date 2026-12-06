@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { suggest } from '@/lib/capabilities/registry';
 import { trigger, type Audience } from '@/lib/capabilities/types';
-import ModelSelect from '@/components/ask/ModelSelect';
+import { Icon } from '@/components/ui/icons';
 import AskToolsSheet, { type ToolRow } from '@/components/ask/AskToolsSheet';
 import { getEnhancePref, getEnhancePrefServer, setEnhancePref, subscribeEnhancePref } from '@/components/ask/enhance-pref';
 
@@ -27,12 +27,6 @@ const speechSupported = () => speechCtor() !== null;
 // The phone layout (ask.css, <=760px): read in event handlers only, never in render.
 const phoneLayout = () => window.matchMedia('(max-width: 760px)').matches;
 
-const ArrowUp = () => (
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M12 19V5M5 12l7-7 7 7" />
-  </svg>
-);
-
 // The pinned composer. Autosize is computed in the change handler from the
 // event target (never a ref read in render); Enter sends, Shift+Enter breaks
 // the line, and the house Cmd/Ctrl+Enter still works. On a phone (<=760px,
@@ -50,7 +44,6 @@ export default function AskComposer({
   streaming, onSend, onStop, researchMode,
   webAvailable, web, onToggleWeb,
   fieldReportAvailable, fieldReport, onToggleFieldReport,
-  showModel, model, onModel,
   audience, enhanceAvailable, enhancing, onEnhance, seed, above,
 }: {
   streaming: boolean;
@@ -64,10 +57,6 @@ export default function AskComposer({
   fieldReportAvailable: boolean;
   fieldReport: boolean;
   onToggleFieldReport: () => void;
-  // Admin only: the model selector (every turn runs v2 since 2026-12-06).
-  showModel: boolean;
-  model: string;
-  onModel: (id: string) => void;
   // Smart bar: who the autocomplete lists for (null = none), Enhance (admin), a text to load, a node shown above the box.
   audience: Audience | null;
   enhanceAvailable: boolean;
@@ -151,14 +140,14 @@ export default function AskComposer({
 
   const freshNote = ' Recent-events questions still search the web automatically.';
   const hint = fieldReport
-    ? 'drafts a research plan first, you edit it and pick Brief or Full, then it runs in the background · enter to send'
+    ? 'Atlas drafts a research plan first. You edit it, pick Brief or Full, and it runs in the background.'
     : researchMode
       ? web
-        ? 'researches the Atlas, then the web, before answering · sources listed under the answer'
-        : `researches the Atlas in rounds before answering, may take a minute.${freshNote}`
+        ? 'Atlas researches its records, then the web, before answering. Sources are listed under the answer.'
+        : `Atlas researches its records in rounds before answering, which can take a minute.${freshNote}`
       : web
-        ? 'web search on: the Atlas stays primary, the web fills gaps, sources listed under the answer'
-        : `grounded in the Atlas database · enter to send, shift+enter for a new line.${freshNote}`;
+        ? 'Web search is on: the records stay primary, the web fills gaps, sources are listed under the answer.'
+        : `Grounded in the Atlas records. Return sends, Shift-Return adds a line.${freshNote}`;
 
   // The phone sheet's switches: the same controls the desktop chip row shows.
   const toolRows: ToolRow[] = [];
@@ -189,32 +178,34 @@ export default function AskComposer({
                 onMouseEnter={() => setActive(i)}
               >
                 <span className="ask-ac-trig">{trigger(c)}</span>
-                <span className="ask-ac-title">{c.title}</span>
-                <span className="ask-ac-one">{c.oneLiner}</span>
+                <span className="ask-ac-text">
+                  <span className="ask-ac-title">{c.title}</span>
+                  <span className="ask-ac-one">{c.oneLiner}</span>
+                </span>
                 <span className="ask-ac-use">{c.usage}</span>
               </li>
             ))}
           </ul>
         )}
-        {!text && <span className="lobby-ask-caret" aria-hidden="true" />}
         <textarea
           id="ask-composer-input"
-          className="input"
+          className="ask-input"
           rows={1}
           role="combobox"
+          aria-label="Ask Atlas"
           aria-expanded={popOpen}
           aria-controls={popOpen ? 'ask-ac-list' : undefined}
           aria-activedescendant={popOpen ? `ask-ac-${activeIdx}` : undefined}
           aria-autocomplete="list"
           enterKeyHint="send"
-          placeholder={fieldReport ? 'Ask for a Field Report: the Atlas drafts a research plan first' : 'Ask Atlas anything it tracks'}
+          placeholder={fieldReport ? 'Ask for a Field Report. Atlas drafts a research plan first.' : audience ? 'Ask Atlas. Type / for skills, @ for agents.' : 'Ask Atlas anything it tracks'}
           value={text}
           onChange={(e) => {
             setText(e.target.value);
             setActive(0);
             const el = e.currentTarget;
             el.style.height = 'auto';
-            el.style.height = `${Math.min(200, el.scrollHeight)}px`;
+            el.style.height = `${Math.min(220, el.scrollHeight)}px`;
           }}
           onKeyDown={(e) => {
             if (popOpen) {
@@ -235,36 +226,49 @@ export default function AskComposer({
             }
           }}
         />
-        <div className="ask-composer-tools">
-          <button
-            type="button"
-            className="ask-plus"
-            aria-label="Options"
-            aria-haspopup="dialog"
-            aria-expanded={toolsOpen}
-            onClick={() => setToolsOpen(true)}
-          >
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-          </button>
-          {phoneEnhance && (
-            <button type="button" className="ask-mode-chip" onClick={() => setEnhancePref(false)} aria-label="Turn off Enhance before sending">
-              <span aria-hidden="true">✦</span> Enhance <span className="ask-mode-x" aria-hidden="true">×</span>
+        <div className="ask-bar">
+          {/* Phones: "+" opens the options sheet; active modes show as chips. */}
+          <div className="ask-composer-tools ask-mob">
+            <button
+              type="button"
+              className="ask-plus"
+              aria-label="Options"
+              aria-haspopup="dialog"
+              aria-expanded={toolsOpen}
+              onClick={() => setToolsOpen(true)}
+            >
+              <Icon name="plus" />
             </button>
-          )}
-          {fieldReport && (
-            <button type="button" className="ask-mode-chip" onClick={onToggleFieldReport} disabled={streaming} aria-label="Turn off Field Report">
-              Field Report <span className="ask-mode-x" aria-hidden="true">×</span>
-            </button>
-          )}
-          {webAvailable && web && !fieldReport && (
-            <button type="button" className="ask-mode-chip" onClick={onToggleWeb} disabled={streaming} aria-label="Turn off Web search">
-              Web <span className="ask-mode-x" aria-hidden="true">×</span>
-            </button>
-          )}
-        </div>
-        <div className="ask-composer-actions">
+            {phoneEnhance && (
+              <button type="button" className="ask-mode-chip" onClick={() => setEnhancePref(false)} aria-label="Turn off Enhance before sending">
+                <Icon name="sparkles" size={14} /> Enhance <Icon name="x" size={12} />
+              </button>
+            )}
+            {fieldReport && (
+              <button type="button" className="ask-mode-chip" onClick={onToggleFieldReport} disabled={streaming} aria-label="Turn off Field Report">
+                Field Report <Icon name="x" size={12} />
+              </button>
+            )}
+            {webAvailable && web && !fieldReport && (
+              <button type="button" className="ask-mode-chip" onClick={onToggleWeb} disabled={streaming} aria-label="Turn off Web search">
+                <Icon name="globe" size={14} /> Web <Icon name="x" size={12} />
+              </button>
+            )}
+          </div>
+          {/* Desktop: the modes as toggle chips inside the box. */}
+          <div className="ask-bar-modes ask-desk">
+            {webAvailable && !fieldReport && (
+              <button type="button" className="chip" aria-pressed={web} onClick={onToggleWeb} disabled={streaming} title="Add live web search on top of the Atlas records">
+                <Icon name="globe" size={14} /> Web Search
+              </button>
+            )}
+            {fieldReportAvailable && (
+              <button type="button" className="chip" aria-pressed={fieldReport} onClick={onToggleFieldReport} disabled={streaming} title="Draft an editable research plan, then run a longer report with citations, a PDF, and a place in the Report Portal">
+                <Icon name="doc" size={14} /> Field Report
+              </button>
+            )}
+          </div>
+          <span className="ask-bar-spacer" />
           {canDictate && !streaming && (
             <button
               type="button"
@@ -274,79 +278,43 @@ export default function AskComposer({
               title={listening ? 'Stop dictation' : 'Dictate your question'}
               onClick={toggleDictation}
             >
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect x="9" y="3" width="6" height="11" rx="3" />
-                <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
-              </svg>
+              <svg className="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.75" y="1.75" width="4.5" height="7.5" rx="2.25" /><path d="M3.25 7.5a4.75 4.75 0 0 0 9.5 0M8 12.25v2" /></svg>
             </button>
           )}
-          {streaming ? (
-            <button type="button" className="btn btn--ghost ask-desk" onClick={onStop}>Stop</button>
-          ) : enhanceAvailable && !fieldReport ? (
+          {!streaming && enhanceAvailable && !fieldReport && (
             <>
-              <button type="button" className="btn btn--quiet btn--sm ask-desk" onClick={() => enhance(false)} disabled={!text.trim() || enhancing} title="Tidy the question and show the plan, without sending">
-                Enhance
+              <button type="button" className="btn btn--plain btn--sm ask-desk" onClick={() => enhance(false)} disabled={!text.trim() || enhancing} title="Tidy the question and show the plan, without sending">
+                <Icon name="sparkles" size={14} /> Enhance
               </button>
-              <button type="button" className="btn btn--ghost btn--sm ask-desk" onClick={submit} disabled={!text.trim() || enhancing}>
-                Send
-              </button>
-              <button type="button" className="btn btn--primary ask-desk" onClick={() => enhance(true)} disabled={!text.trim() || enhancing} title="Tidy the question, then send the cleaned version">
-                {enhancing ? 'Enhancing...' : 'Enhance & send'}
+              <button type="button" className="btn btn--secondary btn--sm ask-desk" onClick={() => enhance(true)} disabled={!text.trim() || enhancing} title="Tidy the question, then send the cleaned version">
+                {enhancing ? 'Enhancing…' : 'Enhance & Send'}
               </button>
             </>
-          ) : (
-            <button type="button" className="btn btn--primary ask-desk" onClick={submit} disabled={!text.trim()}>
-              Send
-            </button>
           )}
           {streaming ? (
-            <button type="button" className="ask-send ask-mob" data-stop="" onClick={onStop} aria-label="Stop">
-              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" /></svg>
+            <button type="button" className="ask-send" data-stop="" onClick={onStop} aria-label="Stop" title="Stop">
+              <Icon name="stop" />
             </button>
           ) : (
-            <button
-              type="button"
-              className="ask-send ask-mob"
-              onClick={phoneSend}
-              disabled={!text.trim() || enhancing}
-              aria-label={phoneEnhance ? 'Enhance and send' : 'Send'}
-              title={phoneEnhance ? 'Tidy the question, then send the cleaned version' : 'Send'}
-            >
-              {enhancing ? <span className="spinner" aria-hidden="true" /> : <ArrowUp />}
-            </button>
+            <>
+              <button type="button" className="ask-send ask-desk" onClick={submit} disabled={!text.trim() || enhancing} aria-label="Send" title="Send (Return)">
+                <Icon name="up" />
+              </button>
+              <button
+                type="button"
+                className="ask-send ask-mob"
+                onClick={phoneSend}
+                disabled={!text.trim() || enhancing}
+                aria-label={phoneEnhance ? 'Enhance and send' : 'Send'}
+                title={phoneEnhance ? 'Tidy the question, then send the cleaned version' : 'Send'}
+              >
+                {enhancing ? <span className="spinner" aria-hidden="true" /> : <Icon name="up" />}
+              </button>
+            </>
           )}
         </div>
       </div>
-      <div className="ask-composer-foot">
-        {fieldReportAvailable && (
-          <button
-            type="button"
-            className="ask-deep-toggle"
-            aria-pressed={fieldReport}
-            onClick={onToggleFieldReport}
-            disabled={streaming}
-            title="Draft an editable research plan, then run a longer report with citations, a PDF, and a place in the Report Portal"
-          >
-            Field Report
-          </button>
-        )}
-        {showModel && !fieldReport && (
-          <ModelSelect model={model} onModel={onModel} disabled={streaming} />
-        )}
-        {webAvailable && !fieldReport && (
-          <button
-            type="button"
-            className="ask-deep-toggle"
-            aria-pressed={web}
-            onClick={onToggleWeb}
-            disabled={streaming}
-            title="Add live web search on top of the Atlas records"
-          >
-            Web search
-          </button>
-        )}
-        <p className="ask-composer-hint">{hint}</p>
-      </div>
+      <p className="ask-composer-hint">{hint}</p>
       {toolsOpen && (
         <AskToolsSheet
           rows={toolRows}

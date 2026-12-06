@@ -4,27 +4,33 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import type { PeekKind, PeekPayload } from '@/lib/ask/search';
 import AskDoc, { type DocHighlight } from '@/components/ask/AskDoc';
+import { Icon, type IconName } from '@/components/ui/icons';
+import { Dir, type Direction } from '@/components/ui/data';
 
-// The citation peek: the cited record beside the conversation. The panel leans
-// OUTWARD for guests: the primary CTA is the original source, with the Atlas
-// page secondary. Admin and portal readers additionally get the document
-// viewer (AskDoc): the retained article text opens in place of the peek body,
-// with the question's terms highlighted. One instance serves both layouts: a
-// grid column on desktop, a right sheet on mobile (CSS decides; see the
-// .ask-peek media block).
+// The citation peek, drawn as the window's inspector (Native, 2026-12-06): the
+// cited record beside the conversation, opened from a citation chip, the
+// receipts one click away. The panel leans OUTWARD for guests: the primary
+// action is the original source, with the Atlas page secondary. Admin and
+// portal readers additionally get the document viewer (AskDoc): the retained
+// article text opens in place of the record, with the question's terms
+// highlighted. One instance serves every width: a column of the chat on wide
+// windows, a panel over it on narrow ones (ask.css).
 
-const DIR_GLYPH: Record<string, { glyph: string; color: string }> = {
-  supports: { glyph: '+', color: 'var(--supports-text)' },
-  contradicts: { glyph: '−', color: 'var(--contradicts-text)' },
-  neutral: { glyph: '·', color: 'var(--faint-ink)' },
+const KIND_ICON: Partial<Record<PeekKind, IconName>> = {
+  claim: 'claim', bridge: 'bridge', signal: 'signal', paper: 'paper', stance: 'map', question: 'question',
+  concept: 'bulb', report: 'doc', thread: 'layers', history: 'clock',
+};
+const KIND_WORD: Partial<Record<PeekKind, string>> = {
+  claim: 'Claim', bridge: 'Bridge', signal: 'Signal', paper: 'Paper', stance: 'Stance', question: 'Question',
+  concept: 'Concept', report: 'Report', thread: 'Research thread', history: 'Company record',
 };
 
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div>
-      <div className="lbl" style={{ fontSize: 11, marginBottom: 6 }}>{label}</div>
-      <div style={{ fontSize: 13, lineHeight: 1.65, color: 'var(--dim)', whiteSpace: 'pre-wrap' }}>{children}</div>
-    </div>
+    <section className="insp-section">
+      <h3>{label}</h3>
+      <p className="insp-text" style={{ whiteSpace: 'pre-wrap' }}>{children}</p>
+    </section>
   );
 }
 
@@ -61,113 +67,76 @@ export default function AskPeek({
 
   if (docOpen && peek.kind === 'signal') {
     return (
-      <div className="ask-peek">
+      <aside className="ask-peek ask-peek--doc" aria-label="Retained text">
         <AskDoc
           signalId={peek.id}
           highlight={highlight}
           onBack={() => onDocOpen(false)}
           onClose={onClose}
         />
-      </div>
+      </aside>
     );
   }
 
+  const kindWord = KIND_WORD[peek.kind] ?? 'Record';
   return (
-    <div className="ask-peek">
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-        <span className="lbl" style={{ fontSize: 11 }}>
-          {data?.kind === 'report' ? (data.section ?? 'Report') : (data?.subtitle ?? 'Record')}
-        </span>
-        <button
-          type="button"
-          className="btn btn--quiet btn--sm"
-          onClick={onClose}
-          aria-label="Close record panel"
-        >
-          ✕
+    <aside className="ask-peek" aria-label={`${kindWord} inspector`}>
+      <header className="inspector__head">
+        <span className="inspector__tile" key={`${peek.kind}:${peek.id}`}><Icon name={KIND_ICON[peek.kind] ?? 'doc'} /></span>
+        <div style={{ minWidth: 0 }}>
+          <div className="inspector__kind">{data?.kind === 'report' ? (data.section ?? 'Report') : kindWord}</div>
+          {data?.code ? <div className="inspector__code">{data.code}</div> : data?.subtitle ? <div className="inspector__sub">{data.subtitle}</div> : null}
+        </div>
+        <button type="button" className="btn btn--icon" onClick={onClose} aria-label="Close inspector" title="Close (Esc)">
+          <Icon name="x" />
         </button>
-      </div>
+      </header>
+      <div className="inspector__body">
 
       {status === 'loading' && (
-        <p style={{ fontSize: 13, color: 'var(--faint-ink)' }}>Loading record…</p>
+        <p className="insp-loading"><span className="spinner" aria-hidden="true" /> Opening {kindWord.toLowerCase()} {peek.id.length < 12 ? peek.id : ''}</p>
       )}
       {status === 'error' && (
-        <div>
-          <p style={{ fontSize: 13, color: 'var(--faint-ink)', marginBottom: 10 }}>
-            The record could not be loaded.
-          </p>
-          <button type="button" className="btn btn--quiet btn--sm" onClick={() => setAttempt((a) => a + 1)}>
-            Retry
-          </button>
+        <div className="insp-section">
+          <p className="insp-text">This record could not be opened. It may have been archived, or the connection dropped.</p>
+          <div><button type="button" className="btn btn--sm" onClick={() => setAttempt((a) => a + 1)}><Icon name="retry" size={14} /> Try Again</button></div>
         </div>
       )}
 
       {status === 'done' && data && (
         <>
-          <h3 style={{ fontSize: 16.5, lineHeight: 1.45, margin: 0 }}>
-            {data.code ? <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)', marginRight: 8 }}>{data.code}</span> : null}
-            {data.title}
-          </h3>
+          <h2 className="insp-title">{data.title}</h2>
 
           {data.kind === 'signal' && data.source?.url && (
             <div>
-              <a
-                className="btn btn--primary"
-                style={{ display: 'block', textAlign: 'center' }}
-                href={data.source.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open original source ↗
+              <p className="insp-meta">{[data.source.outlet ?? data.source.title, data.source.published_on].filter(Boolean).join(' · ')}</p>
+              <a className="btn btn--primary insp-wide" href={data.source.url} target="_blank" rel="noopener noreferrer">
+                Open the Source <Icon name="open" size={14} />
               </a>
-              <p style={{ fontSize: 11.5, color: 'var(--faint-ink)', textAlign: 'center', marginTop: 6, fontFamily: 'var(--font-mono)' }}>
-                {[data.source.outlet ?? data.source.title, data.source.published_on].filter(Boolean).join(' · ')}
-              </p>
             </div>
           )}
 
           {data.kind === 'signal' && canReadDoc && (
-            <button
-              type="button"
-              className="btn btn--ghost btn--sm"
-              style={{ width: '100%', textAlign: 'center' }}
-              onClick={() => onDocOpen(true)}
-            >
-              Read the retained text
+            <button type="button" className="btn insp-wide" onClick={() => onDocOpen(true)}>
+              <Icon name="doc" size={14} /> Read the Retained Text
             </button>
           )}
 
           {data.kind === 'history' && data.source?.url && (
             <div>
-              <a
-                className="btn btn--primary"
-                style={{ display: 'block', textAlign: 'center' }}
-                href={data.source.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open the article ↗
+              <p className="insp-meta">{[data.source.outlet ?? data.source.title, data.source.published_on].filter(Boolean).join(' · ')}</p>
+              <a className="btn btn--primary insp-wide" href={data.source.url} target="_blank" rel="noopener noreferrer">
+                Open the Article <Icon name="open" size={14} />
               </a>
-              <p style={{ fontSize: 11.5, color: 'var(--faint-ink)', textAlign: 'center', marginTop: 6, fontFamily: 'var(--font-mono)' }}>
-                {[data.source.outlet ?? data.source.title, data.source.published_on].filter(Boolean).join(' · ')}
-              </p>
             </div>
           )}
 
           {data.kind === 'paper' && data.source?.url && (
             <div>
-              <a
-                className="btn btn--primary"
-                style={{ display: 'block', textAlign: 'center' }}
-                href={data.source.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open the paper ↗
+              <p className="insp-meta">{[data.source.title, data.source.published_on].filter(Boolean).join(' · ')}</p>
+              <a className="btn btn--primary insp-wide" href={data.source.url} target="_blank" rel="noopener noreferrer">
+                Open the Paper <Icon name="open" size={14} />
               </a>
-              <p style={{ fontSize: 11.5, color: 'var(--faint-ink)', textAlign: 'center', marginTop: 6, fontFamily: 'var(--font-mono)' }}>
-                {[data.source.title, data.source.published_on].filter(Boolean).join(' · ')}
-              </p>
             </div>
           )}
 
@@ -187,59 +156,50 @@ export default function AskPeek({
           )}
 
           {data.evidence.length > 0 && (
-            <div>
-              <div className="lbl" style={{ fontSize: 11, marginBottom: 8 }}>Evidence</div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                {data.evidence.map((e, i) => {
-                  const d = DIR_GLYPH[e.direction] ?? DIR_GLYPH.neutral;
-                  return (
-                    <div key={i} style={{ fontSize: 12.5, lineHeight: 1.6, color: 'var(--dim)' }}>
-                      <span style={{ color: d.color, fontFamily: 'var(--font-mono)', marginRight: 6 }}>{d.glyph}</span>
-                      {e.excerpt}
-                      {e.source_url && (
-                        <>
-                          {' '}
-                          <a
-                            href={e.source_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            style={{ color: 'var(--accent)', fontSize: 11.5, whiteSpace: 'nowrap' }}
-                          >
-                            {e.outlet ?? 'source'} ↗
-                          </a>
-                        </>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+            <section className="insp-section">
+              <h3>Evidence</h3>
+              <ul className="insp-ev">
+                {data.evidence.map((e, i) => (
+                  <li key={i}>
+                    <Dir direction={(['supports', 'contradicts'].includes(e.direction) ? e.direction : 'neutral') as Direction} />
+                    <p className="insp-text">{e.excerpt}</p>
+                    {e.source_url && (
+                      <a className="insp-link" href={e.source_url} target="_blank" rel="noopener noreferrer">
+                        {e.outlet ?? 'Source'} <Icon name="open" size={12} />
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
 
           {data.signals.length > 0 && (
-            <div>
-              <div className="lbl" style={{ fontSize: 11, marginBottom: 8 }}>Touching signals</div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <section className="insp-section">
+              <h3>Touching signals</h3>
+              <div className="insp-list">
                 {data.signals.map((s) => (
-                  <Link key={s.id} href={`/signals/${s.id}`} prefetch={false} style={{ fontSize: 12.5, color: 'var(--accent)', textDecoration: 'none', lineHeight: 1.5 }}>
-                    {s.title}{s.published_on ? ` (${s.published_on})` : ''}
+                  <Link key={s.id} href={`/signals/${s.id}`} prefetch={false} className="row">
+                    <Icon name="signal" size={14} />
+                    <span className="row__main"><span className="row__title">{s.title}</span>{s.published_on && <span className="row__meta">{s.published_on}</span>}</span>
                   </Link>
                 ))}
               </div>
-            </div>
+            </section>
           )}
 
           {data.members.length > 0 && (
-            <div>
-              <div className="lbl" style={{ fontSize: 11, marginBottom: 8 }}>Papers in this thread</div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <section className="insp-section">
+              <h3>Papers in this thread</h3>
+              <div className="insp-list">
                 {data.members.map((m) => (
-                  <Link key={m.id} href={`/research/${m.id}`} prefetch={false} style={{ fontSize: 12.5, color: 'var(--accent)', textDecoration: 'none', lineHeight: 1.5 }}>
-                    {m.title}{m.relation ? ` (${m.relation})` : ''}
+                  <Link key={m.id} href={`/research/${m.id}`} prefetch={false} className="row">
+                    <Icon name="paper" size={14} />
+                    <span className="row__main"><span className="row__title">{m.title}</span>{m.relation && <span className="row__meta">{m.relation}</span>}</span>
                   </Link>
                 ))}
               </div>
-            </div>
+            </section>
           )}
 
           {data.stances.length > 0 && (
@@ -260,16 +220,16 @@ export default function AskPeek({
 
           {data.kind !== 'history' && (
             <Link
-              className={data.kind === 'signal' && data.source?.url ? 'btn btn--ghost btn--sm' : 'btn btn--primary btn--sm'}
-              style={{ textAlign: 'center' }}
+              className={data.kind === 'signal' && data.source?.url ? 'btn insp-wide' : 'btn btn--primary insp-wide'}
               href={data.internal}
               prefetch={false}
             >
-              {data.kind === 'report' ? 'Open in the report' : 'Open in the Atlas'}
+              {data.kind === 'report' ? 'Open in the Report' : 'Open in the Atlas'} <Icon name="arrowR" size={14} />
             </Link>
           )}
         </>
       )}
-    </div>
+      </div>
+    </aside>
   );
 }

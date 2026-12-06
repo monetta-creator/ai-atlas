@@ -134,7 +134,7 @@ export default function AskThread({
               if (fr.stage === 'error') {
                 return (
                   <div key={i} className="fr-card fr-error-card">
-                    <p className="fr-kicker">FIELD REPORT</p>
+                    <p className="fr-kicker">Field Report</p>
                     <p className="fr-error">{fr.error ?? 'Something went wrong. Please try again.'}</p>
                   </div>
                 );
@@ -183,7 +183,7 @@ export default function AskThread({
               // fall through to the ordinary error line rather than crash.
               return (
                 <div key={i} className="fr-card fr-error-card">
-                  <p className="fr-kicker">FIELD REPORT</p>
+                  <p className="fr-kicker">Field Report</p>
                   <p className="fr-error">This report could not be displayed. Please try again.</p>
                 </div>
               );
@@ -215,7 +215,7 @@ export default function AskThread({
                     {d.starters.length > 0 && (
                       <div className="ask-decline-starters">
                         {d.starters.map((s, j) => (
-                          <button key={j} type="button" className="lenschip" onClick={() => onPickStarter(s)}>
+                          <button key={j} type="button" className="chip" onClick={() => onPickStarter(s)}>
                             {s}
                           </button>
                         ))}

@@ -1,6 +1,7 @@
 'use client';
 
 import type { VerifyReport } from '@/lib/ask/deep';
+import { Icon } from '@/components/ui/icons';
 
 // The verification strip under an assistant answer: one summary line, then a
 // flag line per problem. Verdicts are shown, never silently applied (the
@@ -30,33 +31,42 @@ export default function AskVerify({ report }: { report: VerifyReport }) {
     verdicts.length > 0 ||
     (!web && (report.quotesMissing.length > 0 || report.numbersMissing.length > 0));
 
+  const notes = report.flags.length + verdicts.length + report.quotesMissing.length + report.numbersMissing.length;
+  const summary = parts.join(', ');
+  const line = (
+    <span className="ask-verify-line">
+      <Icon name={flagged ? 'warning' : 'checkCircle'} size={14} />
+      {summary.charAt(0).toUpperCase() + summary.slice(1)}
+    </span>
+  );
+
   return (
     <div className={`ask-verify${flagged ? ' ask-verify--flagged' : ''}`}>
-      <p className="ask-verify-line">verification: {parts.join(' · ')}</p>
-      {report.flags.map((f, i) => (
-        <p key={`f${i}`} className="ask-verify-flag">
-          ! &quot;{f.excerpt}&quot;: {f.issue}
-        </p>
-      ))}
-      {verdicts.map((v, i) => (
-        <p key={`v${i}`} className="ask-verify-flag">
-          ! verdict language, the Atlas maps the debate and the reader judges: &quot;{v}&quot;
-        </p>
-      ))}
-      {report.quotesMissing.map((t, i) => (
-        <p key={`q${i}`} className={web ? 'ask-verify-soft' : 'ask-verify-flag'}>
-          ! quote not found in the records{web ? ' (web search ran; it may be web-sourced)' : ''}: &quot;{t.length > 90 ? `${t.slice(0, 90)} ...` : t}&quot;
-        </p>
-      ))}
-      {report.numbersMissing.map((n, i) => (
-        <p key={`n${i}`} className={web ? 'ask-verify-soft' : 'ask-verify-flag'}>
-          ! figure not found in the records{web ? ' (web search ran; it may be web-sourced)' : ''}: {n}
-        </p>
-      ))}
+      {notes > 0 ? (
+        <details>
+          <summary>{line}<span className="ask-verify-count">{notes} {notes === 1 ? 'note' : 'notes'}</span></summary>
+          <ul className="ask-verify-notes">
+            {report.flags.map((f, i) => (
+              <li key={`f${i}`} className="ask-verify-flag">&ldquo;{f.excerpt}&rdquo;: {f.issue}</li>
+            ))}
+            {verdicts.map((v, i) => (
+              <li key={`v${i}`} className="ask-verify-flag">Verdict language (the Atlas maps the debate and the reader judges): &ldquo;{v}&rdquo;</li>
+            ))}
+            {report.quotesMissing.map((t, i) => (
+              <li key={`q${i}`} className={web ? 'ask-verify-soft' : 'ask-verify-flag'}>
+                Quote not found in the records{web ? ' (web search ran, so it may come from the web)' : ''}: &ldquo;{t.length > 90 ? `${t.slice(0, 90)}…` : t}&rdquo;
+              </li>
+            ))}
+            {report.numbersMissing.map((n, i) => (
+              <li key={`n${i}`} className={web ? 'ask-verify-soft' : 'ask-verify-flag'}>
+                Figure not found in the records{web ? ' (web search ran, so it may come from the web)' : ''}: {n}
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : line}
       {report.beyondPresent && (
-        <p className="ask-verify-soft">
-          The Beyond the Atlas section was not checked against the records.
-        </p>
+        <p className="ask-verify-soft">The Beyond the Atlas section was not checked against the records.</p>
       )}
     </div>
   );
