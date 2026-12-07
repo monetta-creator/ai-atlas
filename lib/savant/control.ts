@@ -3,7 +3,7 @@
 // Dependency-free and client-safe (the panel imports it for live estimates;
 // the engine imports it for defaults; plain-Node tests load it).
 //
-// Principle (Kevin, 2026-12-06): the cheapest capable model for routine
+// Principle (the maintainer, 2026-12-06): the cheapest capable model for routine
 // work, an expensive one only where it buys the most (choosing the target,
 // writing, the standards edit). Steering is advisory: Savant reads every
 // control and still decides; nothing here gates the agent.
