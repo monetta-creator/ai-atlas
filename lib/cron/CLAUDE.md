@@ -7,12 +7,12 @@ Every `/api/cron/*` route gates on `CRON_SECRET`, not the admin cookie. Tavily/O
 - `pingDeadman` (same file) sends the optional `HC_PING_URL_*` dead-man ping (e.g. `HC_PING_URL_TOOLING`). Tested by `scripts/test-cron-gate.mjs`.
 - Never add a public API route without a gate marker or a `scripts/test-api-gates.mjs` EXEMPT entry.
 
-## Schedule (`vercel.json`, 29 entries)
+## Schedule (`vercel.json`, 31 entries)
 - Engines (scan, pipeline, intel, research), each with `/sweep` + `/sweep2` siblings and a 15:xx `/sweep3`: four weekday windows per engine.
 - Single-shot Friday `roundup` (`/api/cron/roundup`, Fri 21:00 UTC).
 - Tooling trio, Monday only: `/api/cron/tooling` 07:00, `/sweep` 08:20, `/sweep2` 17:00 UTC; `?kind=pull` advances a console-started pull headlessly.
 - `/api/cron/context-pack` Mondays 17:40 UTC.
-- `/api/cron/savant` weekdays 17:15 UTC; Friday `/api/cron/savant/issue` + `/sweep` + `/sweep2` at 20:00 / 20:20 / 20:40 UTC.
+- `/api/cron/savant` weekdays 17:15 UTC; Friday `/api/cron/savant/issue` + `/sweep` .. `/sweep4` at 20:00 / 20:20 / 20:40 / 21:00 / 21:20 UTC (Savant 2: every route `maxDuration = 800`, calls run 740s).
 - `/api/cron/agent` hourly (`45 * * * *`); `/api/cron/agent/brief` 12:30 UTC.
 - `/api/cron/edition` 16:45 UTC weekdays; `/api/cron/feeds` 20:30 UTC weekdays; `/api/cron/intel-deck` 16:20 UTC weekdays.
 - The sixteen engine/roundup routes run weekday-daily; the tooling three run Monday-only.
