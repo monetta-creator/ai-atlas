@@ -48,6 +48,7 @@
 .viewdata-table tbody tr:hover td { background: var(--fill-1); }
 .viewdata-table td.vd-num { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-1); }
 .viewdata-table td.vd-label { text-align: left; color: var(--text-1); }
+.viewdata-table thead th.vd-label { text-align: left; } /* a text column's head sits over its text */
 
 /* Other signals touching the same claims (components/RelatedSignalsTable.tsx). */
 .related-table { width: 100%; border-collapse: separate; border-spacing: 0; font-family: var(--font-ui); font-size: var(--text-13); }

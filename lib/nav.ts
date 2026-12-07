@@ -299,11 +299,13 @@ export function pathwayFor(pathname: string, pageLabel: string): PathwaySegment[
 // page's group, else the group hub, else home.
 export function publicParentFor(pathname: string): { label: string; href: string } {
   const group = groupFor(pathname);
-  if (!group) return { label: 'Home', href: '/' };
+  if (!group) return { label: 'Atlas', href: '/' };
   const pub = group.children.find((l) => l.access === 'public' && !l.hidden);
-  if (pub) return { label: `${group.label} · ${pub.label}`, href: pub.href };
+  // The group's own hub reads as the group ("Back to Report Portal"); another
+  // public leaf names itself.
+  if (pub) return { label: pub.href === group.href ? group.label : pub.label, href: pub.href };
   if (group.access === 'public') return { label: group.label, href: group.href };
-  return { label: 'Home', href: '/' };
+  return { label: 'Atlas', href: '/' };
 }
 
 export function isActiveGroup(pathname: string, group: NavGroup): boolean {

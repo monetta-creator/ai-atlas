@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { logout } from '@/app/login/actions';
 import { getSession } from '@/lib/accounts/server';
+import { isPortal } from '@/lib/auth';
 import { accountKeyState, listAuthEvents, listLiveSessions, recoveryCodesLeft } from '@/lib/data/accounts';
 import { dateLabel } from '@/lib/format';
 import { eventWords, stamp } from '@/lib/accounts/labels';
@@ -18,12 +19,26 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   const session = await getSession();
 
   if (!session) {
+    // An access key signs a browser in as a member without an account: say so,
+    // rather than "not signed in" under a sidebar that says Signed In.
+    const keyOnly = await isPortal();
     return (
       <main className="flex items-center justify-center px-6" style={{ minHeight: '70vh' }}>
         <div className="acct-wrap">
           <div className="acct-card">
-            <p className="acct-title">You are not signed in.</p>
-            <Link href="/login?next=/account" className="btn btn--primary acct-full">Sign In</Link>
+            {keyOnly ? (
+              <>
+                <p className="acct-title">You are using an access key.</p>
+                <p className="acct-text">An access key opens the chat and the key-gated data, but it has no account page. Accounts (email, password and an authenticator app) are set up by the Atlas&apos;s admin.</p>
+                <Link href="/" className="btn btn--primary acct-full">Back to Atlas</Link>
+                <Link href="/login?next=/account" className="btn acct-full">Sign In With an Account</Link>
+              </>
+            ) : (
+              <>
+                <p className="acct-title">You are not signed in.</p>
+                <Link href="/login?next=/account" className="btn btn--primary acct-full">Sign In</Link>
+              </>
+            )}
           </div>
         </div>
       </main>

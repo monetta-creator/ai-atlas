@@ -268,7 +268,10 @@ a.touch-detail:hover { background: color-mix(in srgb, var(--bg-sunken) 100%, var
 .eng-meta { font-family: var(--font-ui); font-size: var(--text-12); color: var(--text-3); font-variant-numeric: tabular-nums; }
 /* A quiet panel (was a framed white card): a tinted well, no border. */
 .eng-card { border: 0 !important; border-radius: var(--radius-lg); background: var(--bg-sunken); }
-a.eng-card, .eng-card[href] { display: block; color: var(--text-1); text-decoration: none; transition: background-color var(--dur-1) var(--ease-out); }
+/* The display default sits in a layer so a utility on the element (flex,
+   grid) wins: unlayered CSS beats Tailwind's layered utilities outright. */
+@layer components { a.eng-card, .eng-card[href] { display: block; } }
+a.eng-card, .eng-card[href] { color: var(--text-1); text-decoration: none; transition: background-color var(--dur-1) var(--ease-out); }
 a.eng-card:hover { background: color-mix(in srgb, var(--bg-sunken) 100%, var(--text-1) 4%); text-decoration: none; }
 .eng-card .eng-card { background: var(--bg-elevated); }
 /* A list row (was a framed box per row): no box, a hover fill, the Mac list. */
