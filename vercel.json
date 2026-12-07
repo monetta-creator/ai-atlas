@@ -27,6 +27,8 @@
     { "path": "/api/cron/savant/issue", "schedule": "0 20 * * 5" },
     { "path": "/api/cron/savant/issue/sweep", "schedule": "20 20 * * 5" },
     { "path": "/api/cron/savant/issue/sweep2", "schedule": "40 20 * * 5" },
+    { "path": "/api/cron/savant/issue/sweep3", "schedule": "0 21 * * 5" },
+    { "path": "/api/cron/savant/issue/sweep4", "schedule": "20 21 * * 5" },
     { "path": "/api/cron/agent", "schedule": "45 * * * *" },
     { "path": "/api/cron/agent/brief", "schedule": "30 12 * * *" }
   ]

@@ -58,6 +58,22 @@ export function reportSections(row: ReportRow): ReportSection[] {
     add('connections', 'Connections', strip(n.connections));
     add('watch', 'What to watch', strip(n.watch));
     add('bottomLine', 'Bottom line', strip(n.bottomLine));
+  } else if (row.kind === 'savant' && n.version === 2) {
+    // Savant 2 (2026-12-06): the web anchors are the story's own
+    // (SAVANT_TOC); lead.html is the whole story flattened, briefs are "Also
+    // this week". No peer section exists in a v2 issue.
+    add('bottom-line', 'The bottom line', arr(n.summary).map(strip).filter(Boolean).join(' '));
+    const lead = obj(n.lead);
+    add('lead', 'The investigation', [strip(lead.title), strip(lead.html)].filter(Boolean).join('. '));
+    const hyp = obj(n.hypotheses);
+    const fresh = obj(hyp.fresh);
+    const readings = arr(hyp.readings).map((r) => {
+      const x = obj(r);
+      return [strip(x.statement), x.direction ? `(${String(x.direction)})` : '', strip(x.html)].filter(Boolean).join(' ');
+    });
+    add('hypotheses', "Savant's hypotheses", [strip(fresh.statement), strip(fresh.html), ...readings].filter(Boolean).join(' '));
+    const briefs = arr(n.briefs).map((b) => { const x = obj(b); return [typeof x.title === 'string' ? x.title : '', typeof x.md === 'string' ? x.md.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') : ''].filter(Boolean).join('. '); });
+    add('briefs', 'Also this week', briefs.filter(Boolean).join(' '));
   } else if (row.kind === 'savant') {
     add('summary', 'Executive summary', arr(n.summary).map(strip).filter(Boolean).join(' '));
     const lead = obj(n.lead);

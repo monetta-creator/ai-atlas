@@ -70,12 +70,13 @@ export const NAV_TREE: NavGroup[] = [
     // Savant, the autonomous weekly research report, is its own imprint and
     // its own group (2026-09-26): the issue for keyholders, the archive, and
     // the admin desk that runs it. Guests see the group and the teaser.
+    // /savant/record (the company record) left the nav with Savant 2
+    // (2026-12-06): the issue no longer frames itself around one company.
     key: 'savant', href: '/savant', label: 'Savant', icon: 'savant', access: 'public',
     detailPrefixes: ['/savant/'],
     children: [
       { href: '/savant', label: 'Latest issue', access: 'portal' },
       { href: '/savant/archive', label: 'Archive', access: 'portal' },
-      { href: '/savant/record', label: 'Company record', access: 'portal' },
       { href: '/savant/desk', label: 'Desk', access: 'admin' },
     ],
   },

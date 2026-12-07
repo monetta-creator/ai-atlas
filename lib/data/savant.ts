@@ -63,11 +63,11 @@ export async function getNotebookWeeks(limit = 12): Promise<{ week_end: string; 
 }
 
 const HYPOTHESIS_ROW = `id::text as id, statement, question_slug, posed_week::text as posed_week, status, verdict,
-  what_would_settle, watch, updates`;
+  what_would_settle, watch, updates, to_char(horizon_week, 'YYYY-MM-DD') as horizon_week`;
 
 export async function getOpenHypotheses(): Promise<Hypothesis[]> {
   return q<Hypothesis>(
-    `select ${HYPOTHESIS_ROW} from savant_hypotheses where status <> 'closed' order by posed_week desc`
+    `select ${HYPOTHESIS_ROW} from savant_hypotheses where status = 'open' order by posed_week desc`
   );
 }
 

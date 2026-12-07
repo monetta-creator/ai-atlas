@@ -2,7 +2,7 @@ import { q } from '../db';
 import { sendEmail } from '../email/resend';
 import { enforceCitations } from '../citations';
 import { allowlistForSavant } from './allowlist';
-import { SAVANT_STRAPLINE, SAVANT_TOC } from './types';
+import { SAVANT_STRAPLINE, tocFor } from './types';
 import type { SavedSavantIssue } from './types';
 import { dateLabel } from '../format';
 
@@ -33,14 +33,14 @@ export async function savantRecipients(): Promise<Recipient[]> {
 
 export function renderSavantEmail(issue: SavedSavantIssue, origin: string): { subject: string; html: string } {
   const { pack, narrative } = issue;
-  const allow = allowlistForSavant(pack);
+  const allow = allowlistForSavant(pack, narrative);
   const abs = (h: string) => (h.startsWith('/') ? origin + h : h);
   const bullets = narrative.summary
     .map((s) => enforceCitations(s, allow).html ?? '')
     .map((s) => s.replace(/href="(\/[^"]*)"/g, (_m, h: string) => `href="${abs(h)}"`))
     .map((s) => `<li style="margin:0 0 10px">${s.replace(/^<p>|<\/p>$/g, '')}</li>`)
     .join('');
-  const toc = SAVANT_TOC.map((t) => `<li><a href="${origin}/savant/${issue.week_end}#${t.key}" style="color:#2d5bff">${t.title}</a></li>`).join('');
+  const toc = tocFor(narrative, 'web').map((t) => `<li><a href="${origin}/savant/${issue.week_end}#${t.key}" style="color:#2d5bff">${t.title}</a></li>`).join('');
   const subject = `Savant No. ${pack.issueNumber}: ${narrative.title}`;
   const html =
     `<div style="font-family:Helvetica,Arial,sans-serif;color:#0f172a;max-width:640px;margin:0 auto;padding:24px">` +
@@ -53,7 +53,7 @@ export function renderSavantEmail(issue: SavedSavantIssue, origin: string): { su
     `<p style="margin:22px 0"><a href="${origin}/savant/${issue.week_end}" style="background:#2d5bff;color:#fff;padding:10px 16px;text-decoration:none;font-weight:600">Read the issue</a> ` +
     `<a href="${origin}/savant/${issue.week_end}/pdf" style="margin-left:12px;color:#2d5bff">PDF</a></p>` +
     `<p style="font-size:12px;color:#5b6675;margin:0 0 6px">In this issue</p><ol style="font-size:13px;line-height:1.6;color:#5b6675;padding-left:20px">${toc}</ol>` +
-    `<p style="font-size:11px;color:#677282;margin-top:24px">Researched through the week from public sources, written by Savant, reviewed by ${narrative.editor?.name ?? 'the Desk Editor'}. Every figure links to its record. Read with your access key.</p>` +
+    `<p style="font-size:11px;color:#677282;margin-top:24px">Researched through the week from public sources, written by Savant, reviewed by ${narrative.editor?.name ?? 'the Desk Editor'}. Every figure links to its source. Read with your access key.</p>` +
     `</div>`;
   return { subject, html };
 }

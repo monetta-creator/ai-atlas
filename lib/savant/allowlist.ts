@@ -1,5 +1,5 @@
 import type { CitationAllowlist } from '../citations';
-import type { SavantPack } from './types';
+import type { SavantNarrative, SavantPack } from './types';
 
 // Savant's citation allow-list (plain-Node loadable: type imports only).
 // Every url and in-app href the pack carries, the query-stripped twin of
@@ -17,7 +17,9 @@ const urlForms = (u: string): string[] => {
   return out;
 };
 
-export function allowlistForSavant(pack: SavantPack): CitationAllowlist {
+// A Savant 2 issue also cites the sources its research captured
+// (narrative.story.sources); pass the narrative to admit them.
+export function allowlistForSavant(pack: SavantPack, narrative?: Pick<SavantNarrative, 'story'> | null): CitationAllowlist {
   const hrefs = new Set<string>();
   const tagByHref = new Map<string, string>();
   const add = (u: string | null | undefined) => {
@@ -52,6 +54,7 @@ export function allowlistForSavant(pack: SavantPack): CitationAllowlist {
   // sentence written from the record can still link its source.
   for (const u of pack.self?.recordUrls ?? []) add(u);
   for (const m of pack.mapHrefs) { hrefs.add(m.href); tagByHref.set(m.href, m.code); }
+  for (const s of narrative?.story?.sources ?? []) add(s.url);
   // The Atlas's own question pages are always fair to link.
   for (const slug of ['capability', 'build-out', 'unit-economics', 'mispricing', 'rent', 'geopolitics', 'labor']) hrefs.add(`/q/${slug}`);
   return { hrefs, tagByHref };

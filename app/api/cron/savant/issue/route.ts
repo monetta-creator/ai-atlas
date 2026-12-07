@@ -6,11 +6,11 @@ import { weekEndFor } from '@/lib/savant/week';
 // Savant's Friday issue: 20:00 UTC (vercel.json), with sweeps at 20:20 and
 // 20:40 that call the same runner (app/api/cron/savant/issue/sweep*/route.ts):
 // the run parks each finished leg in the notebook and a later call resumes,
-// so three 300s calls finish an issue that needs six to nine minutes.
+// so a call that runs short (an 800s cap, 740s of work) resumes in the next window.
 // ?week=YYYY-MM-DD (a Friday) backfills; ?force=1 rebuilds an existing issue.
 // Same gate as every cron route: Bearer CRON_SECRET, failing closed when unset.
 export const dynamic = 'force-dynamic';
-export const maxDuration = 300;
+export const maxDuration = 800;
 
 export async function handleIssueCron(req: NextRequest): Promise<Response> {
   const denied = cronGate(req);
@@ -21,7 +21,7 @@ export async function handleIssueCron(req: NextRequest): Promise<Response> {
   try {
     // Registered as a run (actor cron): the rail shows the Friday issue while it
     // writes, and a sweep window resumes the same row a parked call left.
-    const result = await runSavantIssueJob(weekEnd, { deadlineMs: 270_000, force, origin: req.nextUrl.origin || process.env.APP_BASE_URL, actor: 'cron' });
+    const result = await runSavantIssueJob(weekEnd, { deadlineMs: 740_000, force, origin: req.nextUrl.origin || process.env.APP_BASE_URL, actor: 'cron' });
     if ('id' in result) pingDeadman(process.env.HC_PING_URL_SAVANT_ISSUE);
     return Response.json(result);
   } catch (e) {

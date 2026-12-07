@@ -42,6 +42,7 @@ export async function routedStructured<T>(opts: {
   timeoutMs: number;
   feature: string;
   metadata?: Record<string, unknown>;
+  effort?: 'low' | 'medium' | 'high';
 }): Promise<T> {
   const picked = opts.model?.trim() || null;
 
@@ -58,6 +59,7 @@ export async function routedStructured<T>(opts: {
       timeoutMs: opts.timeoutMs,
       maxRetries: 0,
       model: picked ?? FALLBACK_MODEL,
+      ...(opts.effort ? { effort: opts.effort } : {}),
     });
   }
 

@@ -109,3 +109,49 @@ export function validatePlan(raw: unknown, ctx: ValidatePlanCtx): PlanPayload {
     fallback: false,
   };
 }
+
+// ---------------------------------------------------------------- Savant 2
+
+// Savant 2 (2026-12-06): the plan names an investigation (a target, the key
+// question, two to four competing explanations, leads to start from) on top
+// of the v1 fields every older reader still uses (topic = target). A plan
+// whose target names something on the desk's avoid list falls back.
+export interface ValidatePlanV2Ctx extends ValidatePlanCtx {
+  avoid: string[];
+  readerQuestions: string[];
+  horizonWeeks: number;
+}
+
+export function validatePlanV2(raw: unknown, ctx: ValidatePlanV2Ctx): PlanPayload {
+  // The v2 schema names the target, not a topic; the v1 validator reads topic.
+  const o = typeof raw === 'object' && raw !== null ? (raw as Record<string, unknown>) : null;
+  const base = validatePlan(o ? { ...o, topic: o.topic ?? o.target } : raw, ctx);
+  if (base.fallback) return { ...base, horizon_weeks: ctx.horizonWeeks };
+  const r = raw as Record<string, unknown>;
+  const str = (v: unknown, n: number) => {
+    const t = typeof v === 'string' ? deDash(v).trim() : '';
+    if (t.length <= n) return t;
+    const cut = t.slice(0, n);
+    return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), n * 0.6)).replace(/[,;:]$/, '')}…`;
+  };
+  const target = str(r.target, 200) || base.topic;
+  const key_question = str(r.key_question, 420);
+  const bad = ctx.avoid.map((a) => a.toLowerCase()).filter(Boolean);
+  const clean = (x: string) => !bad.some((b) => x.toLowerCase().includes(b));
+  const explanations = clipStringArray(r.explanations, 4, 200).filter(clean);
+  const leads = clipStringArray(r.leads, 8, 240).filter(clean);
+  const hay = `${target} ${key_question} ${base.hypothesis.statement}`.toLowerCase();
+  if (bad.some((b) => hay.includes(b))) return { ...ctx.fallback, horizon_weeks: ctx.horizonWeeks };
+  const tookRaw = str(r.took_question, 300);
+  const took_question = tookRaw && ctx.readerQuestions.some((q) => q.trim().toLowerCase() === tookRaw.toLowerCase()) ? tookRaw : null;
+  return {
+    ...base,
+    topic: target,
+    target,
+    key_question: key_question || base.why,
+    explanations: explanations.length >= 2 ? explanations : ['The obvious reading of the week is right', 'Something else explains the same facts'],
+    leads,
+    took_question,
+    horizon_weeks: ctx.horizonWeeks,
+  };
+}

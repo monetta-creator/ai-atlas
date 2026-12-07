@@ -9,6 +9,7 @@ import { stepsFromSpecs } from '../jobs/core';
 // through the legs. A call that runs out of its time budget parks the job
 // (queued, "resumes on the next run") and the next call, a click or the
 // 20:20 / 20:40 sweep, picks the same row up; the desk panel polls it.
+// Savant 2 (2026-12-06): calls run up to 740s (routes at maxDuration 800).
 
 const ADMIN = { admin: true, keyId: null };
 
@@ -40,7 +41,7 @@ export async function runSavantIssueJob(
     const result = await runSavantIssue(weekEnd, { ...opts, onLeg });
     if ('partial' in result) {
       await parkUiJob(jobId, `Paused before ${result.next}: the call used its time budget. The next run resumes here.`);
-    } else if ('id' in result) {
+    } else if ('id' in result || 'dry' in result) {
       await finishUiJob(jobId, `/savant/${weekEnd}`);
     } else if (result.skipped.startsWith('issue exists')) {
       await finishUiJob(jobId, `/savant/${weekEnd}`);

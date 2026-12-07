@@ -96,7 +96,7 @@ function notebookBrief(pack: SavantPack): string {
 
 // Resolve the loop's tags to hrefs: S -> /signals/<id>, P -> /research/<id>,
 // I -> the item's external url, X -> the fact's item url.
-async function resolveTagHrefs(refs: { tag: string; id: string }[]): Promise<Map<string, string>> {
+export async function resolveTagHrefs(refs: { tag: string; id: string }[]): Promise<Map<string, string>> {
   const out = new Map<string, string>();
   const by = (prefix: string) => refs.filter((r) => r.tag.startsWith(prefix)).map((r) => r.id);
   for (const r of refs) {

@@ -4,6 +4,20 @@ Savant is the Atlas's autonomous weekly research report: one issue every Friday,
 
 This document is the contract: what Savant reads, what it writes, and the rules that keep it publishable without a human in the loop.
 
+## Savant 2 (2026-12-06, first issue 2026-12-11)
+
+The maintainer's brief: research at the level of the best independent investigative shops, written like an intelligence analyst who also writes compelling long-form; a web edition that pushes visual storytelling (generative exhibits, interactive where it helps); the PDF stays as it is. Decisions on the audit (`private/savant/AUDIT-2026-12-06.md`):
+
+1. Investigate named third parties, under strict standards (an allegation only from a grade A source, attributed). Remove the reader-organization framing and its name entirely: Savant writes for the field, not one company. Rules 2 and 3 below now apply only to issues before 2026-12-11.
+2. Graded sources (A primary or official, B established reporting or the company's own statement, C single-source, D unverified) and ICD 203 estimative language (a likelihood word and a confidence on every judgment).
+3. The six departments become a short "Also this week".
+4. Cheapest models for legwork, expensive models for the high-leverage calls, and a control panel (`/savant/desk`) that shows projected cost per task and steers without gating: models per task with presets, research depth, a watchlist, reader questions, an avoid list, focus weights, a one-shot target suggestion, skepticism, the hypothesis horizon, length, visual appetite, tone, primary-source preference, favored and blocked domains, the audience note. Budget $15 a week.
+5. Issues keep auto-publishing; the build is tested visually (dry run to `/savant/preview/<week>`, Playwright screenshots) before it ships.
+6. The hypothesis ledger gets horizons: every hypothesis is closed with a verdict or retired by its horizon.
+7. Prompts describe the qualities of good investigative work; they never name outlets.
+
+The pipeline: Monday plan (a target, a checkable key question, two to four competing explanations, leads) → Friday research passes (Atlas tools + web search + web fetch into a graded evidence file; only sources the research actually captured survive) → the story (judgments, a sourced narrative, exhibits chosen from a fixed kit and validated against the evidence file, the case against, what would change the view) → a standards editor against each cited source → one revision by patches that may not add numbers → briefs → hypothesis readings → publish. Files and landmines: `lib/savant/CLAUDE.md`. The sections below describe the v1 issue, which still renders every issue before 2026-12-11.
+
 ## The rules
 
 1. **Public data only.** Savant reads the stores the engines fill from public sources (scan, intel feeds and filings, papers, the tooling monitor, published signals and their evidence). It reads no admin free text: `intel_companies.notes`, `review_note`, `raw_content`, `rigor_prior` and the `agent_*` columns never enter a prompt.

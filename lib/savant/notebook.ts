@@ -1,11 +1,11 @@
 import { windowFor } from '../edition/pure';
 import { getNotebook, getSavantPrefs, getSelfCompany } from '../data/savant';
-import { appendNotebook, insertHypothesis, setSavantPrefs } from '../mutations/savant';
+import { appendNotebook, consumeSteer, insertHypothesis, setSavantPrefs } from '../mutations/savant';
 import type { NotebookEntry } from '../mutations/savant';
 import { connectionEntries } from './connections';
 import { anomalyEntries } from './anomalies';
 import { missEntries } from './misses';
-import { makeMondayPlan, hypothesisExistsForWeek } from './plan';
+import { addWeeks, makeMondayPlan, hypothesisExistsForWeek } from './plan';
 import { writeDailyNote } from './note';
 import { checkSavantBudget } from './budget';
 import { issueWindow, isMonday, utcDate, weekEndFor } from './week';
@@ -44,6 +44,9 @@ export async function runNotebookDay(
   const week = issueWindow(weekEnd);
   const isFriday = utcDate(day).getUTCDay() === 5;
   const budget = await checkSavantBudget(weekEnd);
+  // Savant 2: the reader organization is never a subject (read from the registry, never from code).
+  const self = await getSelfCompany().catch(() => null);
+  const orgNames = self?.name ? [self.name] : [];
 
   const conn = await connectionEntries({ from: dayWindow.from, to: dayWindow.to }, week.from);
   const anom = await anomalyEntries(week.from, dayWindow.to, isFriday);
@@ -59,8 +62,7 @@ export async function runNotebookDay(
     plan = existingPlan;
     planState = 'existing';
   } else if (!opts.skipPlan && (isMonday(day) || !existingPlan)) {
-    const self = await getSelfCompany();
-    plan = await makeMondayPlan({ day, weekEnd, prefs, self, budgetOk: budget.ok });
+    plan = await makeMondayPlan({ day, weekEnd, prefs, budgetOk: budget.ok, avoidNames: orgNames });
     entries.push({ kind: 'plan', key: 'plan', payload: plan });
     if (!(await hypothesisExistsForWeek(weekEnd))) {
       await insertHypothesis({
@@ -69,16 +71,20 @@ export async function runNotebookDay(
         posed_week: weekEnd,
         what_would_settle: plan.hypothesis.what_would_settle_it,
         watch: plan.hypothesis.watch,
+        horizon_week: addWeeks(weekEnd, plan.horizon_weeks ?? prefs.steer.horizonWeeks),
       });
     }
     if (prefs.lead_override) await setSavantPrefs({ lead_override: null });
+    // A one-shot steer the plan used is spent: the suggested target, and the
+    // reader question it took up.
+    if (!plan.fallback) await consumeSteer({ clearTargetHint: Boolean(prefs.steer.targetHint), removeQuestion: plan.took_question ?? null });
     planState = 'new';
   }
 
   // The diary note, last, over today's entries; skipped past the cap.
   let noteWritten = false;
   if (budget.ok && !opts.skipNote) {
-    const note = await writeDailyNote({ day, weekEnd, model: prefs.notebook_model, plan, entries });
+    const note = await writeDailyNote({ day, weekEnd, model: prefs.models.note, plan, entries, avoidNames: orgNames });
     if (note) {
       entries.push({ kind: 'note', key: 'note', payload: note });
       noteWritten = true;

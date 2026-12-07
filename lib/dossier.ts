@@ -1,3 +1,4 @@
+import { claudeCaps, withThinkingHeadroom } from './llm/claude-caps';
 import Anthropic from '@anthropic-ai/sdk';
 import { recordApiCall } from './cost';
 import type {
@@ -250,37 +251,62 @@ export async function runStructured<T>(opts: {
     maxRetries: opts.maxRetries ?? 1,
   });
   const model = opts.model ?? MODEL;
-  const params = {
+  const caps = claudeCaps(model);
+  // Models that reject forced tool use (Opus 5.5, Sonnet 5.5, Fable 5.1/5.2:
+  // a 400 that silently disabled Savant's editor for two months) get
+  // tool_choice auto, an instruction naming the tool, and one nudge if they
+  // answer in text. Models that think by default get headroom in max_tokens
+  // (thinking counts against it) and low effort unless the caller asks.
+  // Live-verified 2026-08-28: claude-haiku-4-5 400s on the effort parameter,
+  // so an overridden model without effort support gets the bare call.
+  const forced = caps.forcedTool;
+  const thinkingParams = !opts.model
+    ? { thinking: { type: 'disabled' }, output_config: { effort: opts.effort ?? 'low' } }
+    : caps.thinkingDefault && caps.effort
+      ? { output_config: { effort: opts.effort ?? 'low' } }
+      : {};
+  const system = forced
+    ? opts.system
+    : `${opts.system}\n\nReturn your answer only by calling the ${opts.toolName} tool, once, with the complete input. Do not answer in text.`;
+  const baseMessages: Anthropic.MessageParam[] = [{ role: 'user', content: opts.user }];
+  const params = (messages: Anthropic.MessageParam[]) => ({
     model,
-    max_tokens: opts.maxTokens ?? 4000,
-    // Live-verified 2026-08-28: claude-haiku-4-5 400s on the effort parameter
-    // ("This model does not support the effort parameter"), so thinking and
-    // output_config ride only on the default Sonnet; an overridden model gets
-    // the bare call, matching the app's other Haiku call sites.
-    ...(opts.model
-      ? {}
-      : { thinking: { type: 'disabled' }, output_config: { effort: opts.effort ?? 'low' } }),
-    system: [{ type: 'text', text: opts.system, cache_control: { type: 'ephemeral' } }],
+    max_tokens: withThinkingHeadroom(model, opts.maxTokens ?? 4000),
+    ...thinkingParams,
+    system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }],
     tools: [{ name: opts.toolName, description: opts.toolDescription, strict: true, input_schema: opts.schema }],
-    tool_choice: { type: 'tool', name: opts.toolName },
-    messages: [{ role: 'user', content: opts.user }],
-  };
-  const t0 = Date.now();
-  const msg = (await client.messages.create(
-    params as unknown as Parameters<typeof client.messages.create>[0]
-  )) as Anthropic.Message;
-  await recordApiCall({
-    feature: opts.feature,
-    model,
-    usage: msg.usage,
-    wallMs: Date.now() - t0,
-    pipelineRunId: opts.pipelineRunId,
-    metadata: opts.metadata,
+    tool_choice: forced ? { type: 'tool', name: opts.toolName } : { type: 'auto' },
+    messages,
   });
-  const tu = msg.content.find(
+  const call = async (messages: Anthropic.MessageParam[]): Promise<Anthropic.Message> => {
+    const t0 = Date.now();
+    const msg = (await client.messages.create(
+      params(messages) as unknown as Parameters<typeof client.messages.create>[0]
+    )) as Anthropic.Message;
+    await recordApiCall({
+      feature: opts.feature,
+      model,
+      usage: msg.usage,
+      wallMs: Date.now() - t0,
+      pipelineRunId: opts.pipelineRunId,
+      metadata: opts.metadata,
+    });
+    return msg;
+  };
+  const find = (msg: Anthropic.Message) => msg.content.find(
     (b): b is Anthropic.ToolUseBlock => b.type === 'tool_use' && b.name === opts.toolName
   );
-  if (!tu) throw new Error('No structured output returned.');
+  let msg = await call(baseMessages);
+  let tu = find(msg);
+  if (!tu && !forced && msg.stop_reason !== 'max_tokens') {
+    msg = await call([
+      ...baseMessages,
+      { role: 'assistant', content: msg.content as unknown as Anthropic.ContentBlockParam[] },
+      { role: 'user', content: `Call the ${opts.toolName} tool now with the complete answer.` },
+    ]);
+    tu = find(msg);
+  }
+  if (!tu) throw new Error(msg.stop_reason === 'max_tokens' ? 'Structured output cut off at max_tokens.' : 'No structured output returned.');
   return tu.input as T;
 }
 

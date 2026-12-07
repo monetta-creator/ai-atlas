@@ -43,13 +43,29 @@ export async function insertHypothesis(input: {
   posed_week: string;
   what_would_settle: string[];
   watch: string[];
+  horizon_week?: string | null;   // Savant 2: the Friday by which it must be closed or retired
 }): Promise<string> {
   const row = await one<{ id: string }>(
-    `insert into savant_hypotheses (statement, question_slug, posed_week, what_would_settle, watch)
-     values ($1, $2, $3::date, $4::text[], $5::text[]) returning id::text as id`,
-    [input.statement.slice(0, 600), input.question_slug, input.posed_week, input.what_would_settle.slice(0, 6), input.watch.slice(0, 6)]
+    `insert into savant_hypotheses (statement, question_slug, posed_week, what_would_settle, watch, horizon_week)
+     values ($1, $2, $3::date, $4::text[], $5::text[], $6::date) returning id::text as id`,
+    [input.statement.slice(0, 600), input.question_slug, input.posed_week, input.what_would_settle.slice(0, 6), input.watch.slice(0, 6), input.horizon_week ?? null]
   );
   return row!.id;
+}
+
+// Savant 2: the plan consumed a one-shot steer (the desk's target hint, or a
+// reader question it took up). Edits the jsonb in place so a panel save in
+// the same minute is not clobbered.
+export async function consumeSteer(input: { clearTargetHint?: boolean; removeQuestion?: string | null }): Promise<void> {
+  if (input.clearTargetHint) await exec(`update savant_prefs set steer = steer - 'targetHint' where id = true`);
+  if (input.removeQuestion) {
+    await exec(
+      `update savant_prefs
+          set steer = jsonb_set(steer, '{questions}', coalesce((select jsonb_agg(x) from jsonb_array_elements(coalesce(steer->'questions', '[]'::jsonb)) x where lower(x #>> '{}') <> lower($1)), '[]'::jsonb))
+        where id = true`,
+      [input.removeQuestion]
+    );
+  }
 }
 
 // Friday appends this week's reading of an open hypothesis and moves its
@@ -58,15 +74,17 @@ export async function updateHypothesis(
   id: string,
   update: HypothesisUpdate,
   status: Hypothesis['status'],
-  verdict: string | null = null
+  verdict: string | null = null,
+  horizonWeek: string | null = null   // Savant 2: fills a missing horizon (hypotheses posed before horizons existed)
 ): Promise<void> {
   await exec(
     `update savant_hypotheses
         set updates = updates || $2::jsonb,
             status = $3,
-            verdict = coalesce($4, verdict)
+            verdict = coalesce($4, verdict),
+            horizon_week = coalesce(horizon_week, $5::date)
       where id = $1`,
-    [id, JSON.stringify([update]), status, verdict]
+    [id, JSON.stringify([update]), status, verdict, horizonWeek]
   );
 }
 

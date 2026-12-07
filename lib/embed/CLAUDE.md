@@ -23,7 +23,7 @@ Ask's retriever blends a lexical leg and a semantic leg. Mig `0066`. Public expl
 - `I<n>` items, `X<n>` facts, `R<n>` report passages. `F<n>` is a frame-claim code, not a tag.
 
 ## The Atlas's own reports in the corpus (mig `0074`)
-- Embedded per SECTION via `lib/embed/report-sections.ts reportSections`: edition front items + column, roundup sections, Savant summary/lead/hypotheses/departments. The editor's note is excluded.
+- Embedded per SECTION via `lib/embed/report-sections.ts reportSections`: edition front items + column, roundup sections, Savant summary/lead/hypotheses/departments (Savant 2 issues, `narrative.version === 2`: `bottom-line`/`lead`/`hypotheses`/`briefs`, the web anchors). The editor's note is excluded.
 - Editorial set: Daily Editions for a rolling 90 days, research roundups and Savant issues forever.
 - Record id is `<uuid>:<section>`. The Savant `peers` section is keyholder/admin only.
 - Lexically findable through `generated_reports.search_tsv`.

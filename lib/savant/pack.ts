@@ -148,17 +148,19 @@ async function loadToolsAndReads(w: { from: string; to: string }): Promise<Savan
   return { entrants: tools, releases: b.releases, reads };
 }
 
-export async function buildSavantPack(weekEnd: string): Promise<SavantPack> {
+// opts.v2 (Savant 2, 2026-12-06): no reader organization and no peer tables.
+// Savant no longer frames the issue around one company, so neither is read.
+export async function buildSavantPack(weekEnd: string, opts: { v2?: boolean } = {}): Promise<SavantPack> {
   const w = issueWindow(weekEnd);
   const [notebook, openHyps, self, existing, count, moved, peers, regulation, research, researchKept, tools, ahead, counts, sources, mapHrefs] =
     await Promise.all([
       getNotebook(weekEnd),
       getOpenHypotheses(),
-      getSelfCompany(),
+      opts.v2 ? Promise.resolve(null) : getSelfCompany(),
       getSavantIssue(weekEnd),
       countSavantIssues(),
       loadMoved(w),
-      buildPeers(w),
+      opts.v2 ? Promise.resolve({ self: null, tiers: [], codes: [] }) : buildPeers(w),
       loadRegulation(w),
       loadEditionPapers(w, 8),
       one<{ n: number }>(

@@ -17,19 +17,20 @@ export interface TaskInfo {
   leverage: 'high' | 'routine';
   anthropicOnly: boolean;     // tool use with server web search / fetch, or adaptive-thinking story writing
   features: string[];         // ai_cost_log feature slugs this task writes (for the actual-cost history)
-  // Tokens per issue at depth "standard" (estimates until measured; the
-  // panel shows the measured history beside them).
+  // Tokens per issue at depth "standard", measured on the 2026-12-06 dry run
+  // of the Dec 4 week (thinking included in output; the research leg's web
+  // results arrive as cache reads). The panel shows real history beside them.
   profile: { calls: number; input: number; cacheRead: number; output: number; webSearches?: number };
   scalesWithDepth?: boolean;
 }
 
 export const TASKS: TaskInfo[] = [
-  { key: 'plan', label: 'Choose the investigation', what: 'Monday: picks the target and the key question from the notebook, your watchlist and questions.', leverage: 'high', anthropicOnly: false, features: ['savant_plan'], profile: { calls: 1, input: 14_000, cacheRead: 0, output: 4_000 } },
-  { key: 'research', label: 'Research and evidence file', what: 'Friday: searches the Atlas and the web, reads primary documents, builds the graded evidence file.', leverage: 'routine', anthropicOnly: true, features: ['savant_research', 'savant_lead'], profile: { calls: 22, input: 70_000, cacheRead: 700_000, output: 18_000, webSearches: 10 }, scalesWithDepth: true },
-  { key: 'write', label: 'Analysis and story', what: 'Weighs the competing explanations, states the judgments, writes the story and picks its exhibits.', leverage: 'high', anthropicOnly: true, features: ['savant_write', 'savant_revise'], profile: { calls: 2, input: 75_000, cacheRead: 0, output: 22_000 } },
-  { key: 'editor', label: 'Standards editor', what: 'Checks sourcing, numbers, fairness and anything that reads as an allegation; orders the revision.', leverage: 'high', anthropicOnly: false, features: ['savant_editor'], profile: { calls: 1, input: 24_000, cacheRead: 0, output: 3_500 } },
-  { key: 'briefs', label: 'Also this week', what: 'Short briefs on what moved, regulation and research.', leverage: 'routine', anthropicOnly: false, features: ['savant_briefs', 'savant_sections'], profile: { calls: 1, input: 16_000, cacheRead: 0, output: 2_500 } },
-  { key: 'readings', label: 'Hypothesis ledger', what: 'Reads the open hypotheses against the week; closes or retires those at their horizon.', leverage: 'routine', anthropicOnly: false, features: ['savant_readings'], profile: { calls: 1, input: 10_000, cacheRead: 0, output: 2_000 } },
+  { key: 'plan', label: 'Choose the investigation', what: 'Monday: picks the target and the key question from the notebook, your watchlist and questions.', leverage: 'high', anthropicOnly: false, features: ['savant_plan'], profile: { calls: 1, input: 3_500, cacheRead: 700, output: 3_500 } },
+  { key: 'research', label: 'Research and evidence file', what: 'Friday: searches the Atlas and the web, reads primary documents, builds the graded evidence file.', leverage: 'routine', anthropicOnly: true, features: ['savant_research', 'savant_lead'], profile: { calls: 6, input: 2_500, cacheRead: 560_000, output: 23_000, webSearches: 6 }, scalesWithDepth: true },
+  { key: 'write', label: 'Analysis and story', what: 'Weighs the competing explanations, states the judgments, writes the story and picks its exhibits.', leverage: 'high', anthropicOnly: true, features: ['savant_write', 'savant_revise'], profile: { calls: 2, input: 19_000, cacheRead: 0, output: 22_500 } },
+  { key: 'editor', label: 'Standards editor', what: 'Checks sourcing, numbers, fairness and anything that reads as an allegation; orders the revision.', leverage: 'high', anthropicOnly: false, features: ['savant_editor'], profile: { calls: 1, input: 17_000, cacheRead: 0, output: 2_100 } },
+  { key: 'briefs', label: 'Also this week', what: 'Short briefs on what moved, regulation and research.', leverage: 'routine', anthropicOnly: false, features: ['savant_briefs', 'savant_sections'], profile: { calls: 1, input: 5_500, cacheRead: 300, output: 1_300 } },
+  { key: 'readings', label: 'Hypothesis ledger', what: 'Reads the open hypotheses against the week; closes or retires those at their horizon.', leverage: 'routine', anthropicOnly: false, features: ['savant_readings'], profile: { calls: 1, input: 9_700, cacheRead: 400, output: 1_300 } },
   { key: 'note', label: 'Daily notebook note', what: 'Weekdays: a short diary of what the notebook caught.', leverage: 'routine', anthropicOnly: false, features: ['savant_note'], profile: { calls: 5, input: 10_000, cacheRead: 0, output: 1_200 } },
 ];
 

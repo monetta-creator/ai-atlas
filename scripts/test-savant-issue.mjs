@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { allowlistForSavant } from '../lib/savant/allowlist.ts';
 import { deterministicChecks, stripTags, revisionKeepsFigures, numbersIn } from '../lib/savant/editor-core.ts';
-import { SAVANT_TOC, SAVANT_STRAPLINE } from '../lib/savant/types.ts';
+import { SAVANT_TOC, SAVANT_TOC_V1, SAVANT_STRAPLINE, tocFor } from '../lib/savant/types.ts';
 import { estimateSavantWeek, SAVANT_MODEL_OPTIONS, isAnthropicId, LEAD_FALLBACK_MODEL } from '../lib/savant/cost-model.ts';
 import { SCAN_ENRICH_MODELS } from '../lib/scan/models.ts';
 
@@ -92,9 +92,12 @@ check('stripTags removes links and tags but keeps text', () => {
 });
 
 check('the TOC has the fixed departments in order and the strapline names the producer', () => {
-  assert.equal(SAVANT_TOC[0].key, 'summary');
-  assert.equal(SAVANT_TOC[SAVANT_TOC.length - 1].key, 'editor');
-  assert.equal(SAVANT_TOC.length, 13);
+  assert.equal(SAVANT_TOC_V1[0].key, 'summary');
+  assert.equal(SAVANT_TOC_V1[SAVANT_TOC_V1.length - 1].key, 'editor');
+  assert.equal(SAVANT_TOC_V1.length, 13);
+  assert.equal(SAVANT_TOC[0].key, 'bottom-line');
+  assert.equal(tocFor({ version: 2 }, 'pdf')[0].key, 'summary');
+  assert.equal(tocFor({}, 'web'), SAVANT_TOC_V1);
   assert.ok(SAVANT_STRAPLINE.endsWith('Produced by The AI Atlas.'));
   assert.ok(!SAVANT_STRAPLINE.includes('—'));
 });

@@ -3,7 +3,7 @@ import {
   registerFonts, Html, PdfFooter, Callout, Disclaimer, Document, Page, View, Text, Link,
   COBALT, INK, DIM, LINE, s,
 } from './shell';
-import { SAVANT_TOC, type SavedSavantIssue } from '../savant/types';
+import { tocFor, type SavedSavantIssue } from '../savant/types';
 import { interleave, type FigureSection } from '../savant/figures-core';
 import { PdfFigure } from './savant-figures';
 import { allowlistForSavant } from '../savant/allowlist';
@@ -108,7 +108,7 @@ function CoverArt() {
 export async function renderSavantPdf(saved: SavedSavantIssue, origin: string): Promise<Buffer> {
   registerFonts();
   const { pack, narrative } = saved;
-  const allow = allowlistForSavant(pack);
+  const allow = allowlistForSavant(pack, narrative);
   const dateLine = `Issue No. ${pack.issueNumber} · Week ending ${dateLabel(pack.weekEnd)}`;
 
   const gate = (html: string | null) => enforceCitations(html, allow).html;
@@ -141,8 +141,9 @@ export async function renderSavantPdf(saved: SavedSavantIssue, origin: string): 
     const cut = text.slice(0, 140);
     return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), 60)).trim()}...`;
   };
+  const tocTitle = (key: string): string => tocFor(narrative, 'pdf').find((t) => t.key === key)?.title ?? key;
   const tocDetail: Record<string, string | undefined> = {
-    summary: `${narrative.summary.length} points, each linked to its record`,
+    summary: narrative.version === 2 ? `${narrative.summary.length} judgments, each with its likelihood and confidence` : `${narrative.summary.length} points, each linked to its record`,
     lead: narrative.lead.title,
     hypotheses: narrative.hypotheses.fresh
       ? `New this week: ${narrative.hypotheses.fresh.statement}`
@@ -186,7 +187,7 @@ export async function renderSavantPdf(saved: SavedSavantIssue, origin: string): 
           <View>
             <Text style={p.coverBandMeta}>{`${sourceCount} SOURCES`}</Text>
             <Text style={p.coverBandMeta}>{`${pack.numbers.itemsRead} ITEMS READ`}</Text>
-            <Text style={p.coverBandMeta}>{`${SAVANT_TOC.length} SECTIONS`}</Text>
+            <Text style={p.coverBandMeta}>{`${tocFor(narrative, 'pdf').length} SECTIONS`}</Text>
           </View>
         </View>
       </Page>
@@ -194,7 +195,7 @@ export async function renderSavantPdf(saved: SavedSavantIssue, origin: string): 
       <Page size="LETTER" style={p.tocPage}>
         <Text style={p.tocHead}>Contents</Text>
         <Text style={p.tocSub}>{dateLine}</Text>
-        {SAVANT_TOC.map((entry, i) => (
+        {tocFor(narrative, 'pdf').map((entry, i) => (
           <Link key={entry.key} src={`#${entry.key}`} style={{ textDecoration: 'none', color: INK }}>
             <View style={p.tocRow} wrap={false}>
               <Text style={p.tocN}>{String(i + 1)}</Text>
@@ -208,7 +209,7 @@ export async function renderSavantPdf(saved: SavedSavantIssue, origin: string): 
       </Page>
 
       <Page size="LETTER" style={p.page}>
-        <Text id="summary" style={s.sectionHead}>Executive summary</Text>
+        <Text id="summary" style={s.sectionHead}>{tocTitle('summary')}</Text>
         {narrative.summary.map((html, i) => (
           <View key={i} style={p.summaryItem}>
             <Text style={p.summaryN}>{`${i + 1}.`}</Text>
@@ -216,7 +217,7 @@ export async function renderSavantPdf(saved: SavedSavantIssue, origin: string): 
           </View>
         ))}
 
-        <Text id="lead" style={s.sectionHead}>Lead analysis</Text>
+        <Text id="lead" style={s.sectionHead}>{tocTitle('lead')}</Text>
         <Text style={p.byline}>By Savant</Text>
         <Text style={p.leadTitle}>{narrative.lead.title}</Text>
         {illustrated(narrative.lead.html, 'lead')}
@@ -249,7 +250,8 @@ export async function renderSavantPdf(saved: SavedSavantIssue, origin: string): 
         <Text id="appendix-a" style={s.sectionHead}>Appendix A: how this issue was researched</Text>
         {pack.plan && (
           <View wrap={false} style={{ marginBottom: 8 }}>
-            <Text style={[s.small, s.bold]}>{pack.plan.topic}</Text>
+            <Text style={[s.small, s.bold]}>{pack.plan.target ?? pack.plan.topic}</Text>
+            {pack.plan.key_question && <Text style={s.small}>{`Key question: ${pack.plan.key_question}`}</Text>}
             <Text style={s.small}>{pack.plan.why}</Text>
             <Text style={s.small}>{`Hypothesis: ${pack.plan.hypothesis.statement}`}</Text>
           </View>
@@ -266,14 +268,14 @@ export async function renderSavantPdf(saved: SavedSavantIssue, origin: string): 
               <Text style={[s.cellHead, { width: 30 }]}>Rd</Text>
               <Text style={[s.cellHead, { width: 60 }]}>Tool</Text>
               <Text style={[s.cellHead, { flex: 1 }]}>Query</Text>
-              <Text style={[s.cellHead, { width: 40 }]}>Hits</Text>
+              {narrative.version !== 2 && <Text style={[s.cellHead, { width: 40 }]}>Hits</Text>}
             </View>
             {narrative.research.queries.map((q, i) => (
               <View key={i} style={s.row} wrap={false}>
                 <Text style={[s.small, { width: 30 }]}>{q.round}</Text>
                 <Text style={[s.small, { width: 60 }]}>{q.tool}</Text>
                 <Text style={[s.small, { flex: 1 }]}>{q.query}</Text>
-                <Text style={[s.small, { width: 40 }]}>{q.results}</Text>
+                {narrative.version !== 2 && <Text style={[s.small, { width: 40 }]}>{q.results}</Text>}
               </View>
             ))}
           </View>

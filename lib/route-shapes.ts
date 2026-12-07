@@ -55,12 +55,13 @@ export function isMalformedDetailPath(pathname: string): boolean {
     return !isRealDay(seg);
   }
   // The Savant weekly issue: /savant (latest), /savant/archive, /savant/desk
-  // (the admin console) and /savant/record (the company record) are static
+  // (the admin console), /savant/record (the company record) and
+  // /savant/preview (dev-only dry-run preview, 404s in production) are static
   // siblings; everything else under /savant/
   // is a week-ending day, exactly like /blotter/<day>.
   if (path.startsWith('/savant/')) {
     const seg = path.slice('/savant/'.length).split('/')[0];
-    if (!seg || seg === 'archive' || seg === 'desk' || seg === 'record') return false;
+    if (!seg || seg === 'archive' || seg === 'desk' || seg === 'record' || seg === 'preview') return false;
     return !isRealDay(seg);
   }
   // The company intel deck: /intel/deck (latest) and /intel/deck/<day>[/pdf].

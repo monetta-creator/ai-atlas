@@ -63,6 +63,14 @@ export interface PlanPayload {
   hypothesis: { statement: string; what_would_settle_it: string[]; watch: string[] };
   sources_to_pull: string[];
   fallback: boolean;       // true when the deterministic plan stood in for the model
+  // Savant 2 (2026-12-06): an investigation, not a topic. Absent on plans
+  // written before then.
+  target?: string;          // the company, product, regulator action or market under investigation
+  key_question?: string;    // the question this week's evidence can answer
+  explanations?: string[];  // two to four competing explanations to test
+  leads?: string[];         // searches, documents and series to start from
+  took_question?: string | null; // a reader question from the panel this plan takes up
+  horizon_weeks?: number;   // the new hypothesis's horizon
 }
 
 export interface NotePayload {
@@ -85,6 +93,7 @@ export interface HypothesisUpdate {
   direction: 'strengthened' | 'weakened' | 'unchanged';
   note: string;
   hrefs: string[];
+  moved?: boolean;         // Savant 2: this week's evidence bore on it directly
 }
 
 export interface Hypothesis {
@@ -92,11 +101,12 @@ export interface Hypothesis {
   statement: string;
   question_slug: string | null;
   posed_week: string;
-  status: 'open' | 'strengthened' | 'weakened' | 'closed';
+  status: 'open' | 'closed' | 'retired';
   verdict: string | null;
   what_would_settle: string[];
   watch: string[];
   updates: HypothesisUpdate[];
+  horizon_week?: string | null;
 }
 
 export interface SavantPrefs {
@@ -256,10 +266,12 @@ export interface HypothesisReading {
   id: string;
   statement: string;
   posedWeek: string;
-  direction: 'strengthened' | 'weakened' | 'unchanged' | 'closed';
+  direction: 'strengthened' | 'weakened' | 'unchanged' | 'closed' | 'retired';
   note: string;              // one paragraph, plain text with markdown links allowed -> html at save
   html: string;
   verdict: string | null;
+  horizon?: string | null;   // Savant 2: the week by which it must be closed (YYYY-MM-DD)
+  moved?: boolean;           // Savant 2: this week's evidence moved it (the issue leads with these)
 }
 
 export interface SavantDepartment {
@@ -317,8 +329,21 @@ export interface SavantIssueListRow {
   is_published: boolean;
 }
 
-// The fixed table of contents; the public teaser prints exactly this.
+// The table of contents. SAVANT_TOC is the current (Savant 2) issue's web
+// anchors, which the public teaser and the email print; SAVANT_TOC_V1 is the
+// shape of the issues before 2026-12-11; SAVANT_PDF_TOC_V2 is a Savant 2
+// issue's PDF (the PDF keeps its own section anchors). tocFor picks by issue.
 export const SAVANT_TOC: { key: string; title: string }[] = [
+  { key: 'bottom-line', title: 'The bottom line' },
+  { key: 'lead', title: 'The investigation' },
+  { key: 'case-against', title: 'The case against' },
+  { key: 'briefs', title: 'Also this week' },
+  { key: 'hypotheses', title: "Savant's hypotheses" },
+  { key: 'method', title: 'How this was done' },
+  { key: 'sources', title: 'Sources' },
+];
+
+export const SAVANT_TOC_V1: { key: string; title: string }[] = [
   { key: 'summary', title: 'Executive summary' },
   { key: 'lead', title: 'Lead analysis' },
   { key: 'hypotheses', title: "Savant's hypotheses" },
@@ -333,5 +358,18 @@ export const SAVANT_TOC: { key: string; title: string }[] = [
   { key: 'appendix-b', title: 'Appendix B: sources' },
   { key: 'editor', title: "Editor's note" },
 ];
+
+export const SAVANT_PDF_TOC_V2: { key: string; title: string }[] = [
+  { key: 'summary', title: 'The bottom line' },
+  { key: 'lead', title: 'The investigation' },
+  { key: 'hypotheses', title: "Savant's hypotheses" },
+  { key: 'moved', title: 'Also this week' },
+  { key: 'appendix-a', title: 'Appendix A: how this issue was researched' },
+  { key: 'appendix-b', title: 'Appendix B: sources' },
+  { key: 'editor', title: "Editor's note" },
+];
+
+export const tocFor = (n: Pick<SavantNarrative, 'version'>, medium: 'web' | 'pdf'): { key: string; title: string }[] =>
+  n.version === 2 ? (medium === 'web' ? SAVANT_TOC : SAVANT_PDF_TOC_V2) : SAVANT_TOC_V1;
 
 export const SAVANT_STRAPLINE = 'An autonomous research agent with an editorial point of view. Produced by The AI Atlas.';

@@ -38,6 +38,21 @@ check('Savant cuts into summary, lead, hypotheses and departments; peers is port
   assert.ok(s.find((x) => x.key === 'hypotheses').text.includes('(strengthened)'));
 });
 
+check('a Savant 2 issue cuts into its web anchors: bottom line, investigation, hypotheses, briefs', () => {
+  const s = reportSections({ id: ID, kind: 'savant', scope_to: '2026-12-11', title: 't', narrative: {
+    version: 2,
+    summary: [`<p>${LONG}</p>`],
+    lead: { title: 'Lead', html: `<p>${LONG}</p>` },
+    hypotheses: { fresh: null, readings: [{ statement: 'H1', direction: 'retired', html: `<p>${LONG}</p>` }] },
+    departments: [{ key: 'moved', title: 'Also this week', html: `<p>${LONG}</p>`, empty: false }],
+    briefs: [{ kind: 'regulation', title: 'A rule', md: `${LONG} [the rule](https://example.gov/r)` }],
+    editor: { note: LONG },
+  } });
+  assert.deepEqual(s.map((x) => x.key), ['bottom-line', 'lead', 'hypotheses', 'briefs']);
+  assert.ok(s.find((x) => x.key === 'briefs').text.includes('the rule') && !s.find((x) => x.key === 'briefs').text.includes('example.gov'));
+  assert.ok(s.every((x) => !x.portalOnly));
+});
+
 check('a roundup cuts into its four sheet sections', () => {
   const s = reportSections({ id: ID, kind: 'roundup', scope_to: '2026-09-19', title: 't', narrative: { reading: LONG, connections: null, watch: LONG, bottomLine: LONG } });
   assert.deepEqual(s.map((x) => x.key), ['reading', 'watch', 'bottomLine']);
