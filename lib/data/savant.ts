@@ -1,3 +1,4 @@
+import { resolveModels, resolveSteer } from '../savant/control';
 import { q, one } from '../db';
 import type { Hypothesis, NotebookKind, NotebookRow, SavantPrefs, SelfCompany } from '../savant/types';
 import type { RateTable } from '../savant/cost-model';
@@ -9,22 +10,28 @@ import type { RateTable } from '../savant/cost-model';
 // guest-safe by construction in Phase 2).
 
 export async function getSavantPrefs(): Promise<SavantPrefs> {
-  const row = await one<SavantPrefs>(
-    `select enabled, writer_model, editor_model, notebook_model, editor_name, lead_rotation, lead_override, email_enabled
+  const row = await one<Omit<SavantPrefs, 'models' | 'steer' | 'budget_usd'> & { models: unknown; steer: unknown; budget_usd: number | null }>(
+    `select enabled, writer_model, editor_model, notebook_model, editor_name, lead_rotation, lead_override, email_enabled,
+            models, steer, budget_usd::float as budget_usd
        from savant_prefs where id = true`
   );
-  return (
-    row ?? {
-      enabled: true,
-      writer_model: 'claude-sonnet-4-6',
-      editor_model: 'claude-sonnet-4-6',
-      notebook_model: 'z-ai/glm-5.3-flash',
-      editor_name: 'the Desk Editor',
-      lead_rotation: ['capability', 'build-out', 'unit-economics', 'mispricing', 'rent', 'geopolitics', 'labor'],
-      lead_override: null,
-      email_enabled: false,
-    }
-  );
+  const base = row ?? {
+    enabled: true,
+    writer_model: 'claude-sonnet-4-6',
+    editor_model: 'claude-sonnet-4-6',
+    notebook_model: 'z-ai/glm-5.3-flash',
+    editor_name: 'the Desk Editor',
+    lead_rotation: ['capability', 'build-out', 'unit-economics', 'mispricing', 'rent', 'geopolitics', 'labor'],
+    lead_override: null,
+    email_enabled: false,
+    models: {}, steer: {}, budget_usd: 15,
+  };
+  return {
+    ...base,
+    models: resolveModels(base.models as Record<string, unknown>),
+    steer: resolveSteer(base.steer),
+    budget_usd: typeof base.budget_usd === 'number' && base.budget_usd > 0 ? base.budget_usd : 15,
+  };
 }
 
 const NOTEBOOK_ROW = `id::text as id, week_end::text as week_end, day::text as day, kind, key, payload, created_at::text as created_at`;

@@ -1,3 +1,5 @@
+import type { SavantStory, IssueBrief, LegDiagnostic } from './story-types';
+import type { SavantSteer, SavantTask } from './control';
 import type { SavantFigure } from './figures-core';
 // Savant's shapes (2026-09-26): the notebook rows the weekday pass writes,
 // the hypotheses ledger, the prefs singleton. The Friday issue's pack and
@@ -99,13 +101,18 @@ export interface Hypothesis {
 
 export interface SavantPrefs {
   enabled: boolean;
-  writer_model: string;
-  editor_model: string;
-  notebook_model: string;
+  writer_model: string;       // legacy (issues before Savant 2); models[] decides now
+  editor_model: string;       // legacy
+  notebook_model: string;     // legacy
   editor_name: string;
   lead_rotation: string[];
   lead_override: string | null;
   email_enabled: boolean;
+  // Savant 2 (mig 0089): per-task models, the steering controls and the
+  // weekly cap, already resolved against lib/savant/control.ts defaults.
+  models: Record<SavantTask, string>;
+  steer: SavantSteer;
+  budget_usd: number;
 }
 
 // The reader organization: the intel registry's `self` row, public fields
@@ -284,6 +291,13 @@ export interface SavantNarrative {
   models: { writer: string; editor: string; lead: string };
   revised: boolean;
   figures?: SavantFigure[];   // the figure leg's output (figures-core.ts); absent on issues before 2026-09-26
+  // Savant 2 (2026-12-06): the investigation as a story the web renders with
+  // its own components; `lead.html` is the same story flattened for the PDF
+  // and email. Absent on issues before 2026-12-11.
+  version?: 2;
+  story?: SavantStory;
+  briefs?: IssueBrief[];
+  diagnostics?: LegDiagnostic[];
 }
 
 export interface SavedSavantIssue {
