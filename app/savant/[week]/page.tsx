@@ -62,7 +62,7 @@ export default async function SavantWeekPage({ params }: { params: Promise<{ wee
         </span>
       </PageTop>
 
-      {allowed ? <SavantView saved={saved} admin={identity.tier === 'admin'} /> : <SavantTeaser title={saved.narrative.title} />}
+      {allowed ? <SavantView saved={saved} admin={identity.tier === 'admin'} /> : <SavantTeaser title={saved.narrative.title} v2={saved.narrative.version === 2} />}
     </section>
   );
 }

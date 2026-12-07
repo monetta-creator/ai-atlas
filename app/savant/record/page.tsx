@@ -98,7 +98,7 @@ export default async function SavantRecordPage({
       {data.profile.length > 0 && (
         <div className="sv-section sr-profile">
           <h2 className="sv-h2">The cited profile</h2>
-          <p className="sr-note">What Savant reads about the reader organization, sentence by sentence, each with the public record it cites.</p>
+          <p className="sr-note">The reader organization’s public profile, sentence by sentence, each with the public record it cites.</p>
           <ol className="sr-sentences">
             {data.profile.map((p, i) => (
               <li key={i}>

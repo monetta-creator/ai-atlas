@@ -330,7 +330,7 @@ export interface SavantIssueListRow {
 }
 
 // The table of contents. SAVANT_TOC is the current (Savant 2) issue's web
-// anchors, which the public teaser and the email print; SAVANT_TOC_V1 is the
+// anchors, which the public teaser (for a v2 issue) and the email print; SAVANT_TOC_V1 is the
 // shape of the issues before 2026-12-11; SAVANT_PDF_TOC_V2 is a Savant 2
 // issue's PDF (the PDF keeps its own section anchors). tocFor picks by issue.
 export const SAVANT_TOC: { key: string; title: string }[] = [

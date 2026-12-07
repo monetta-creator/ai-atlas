@@ -39,7 +39,7 @@ export default async function SavantLatestPage() {
       ) : allowed ? (
         <SavantView saved={saved} admin={identity.tier === 'admin'} />
       ) : (
-        <SavantTeaser title={saved.narrative.title} />
+        <SavantTeaser title={saved.narrative.title} v2={saved.narrative.version === 2} />
       )}
     </section>
   );
