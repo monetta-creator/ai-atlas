@@ -60,7 +60,7 @@ const PLAN_SCHEMA = {
       type: 'object',
       additionalProperties: false,
       properties: {
-        statement: { type: 'string', description: 'one falsifiable sentence' },
+        statement: { type: 'string', description: 'one falsifiable sentence, under 45 words' },
         what_would_settle_it: { type: 'array', items: { type: 'string' }, description: '2 to 3 items' },
         watch: { type: 'array', items: { type: 'string' }, description: 'public series or record types to watch, 2 to 4' },
       },

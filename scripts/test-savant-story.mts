@@ -210,6 +210,18 @@ test('dropSentencesNaming keeps every other sentence', () => {
   assert.equal(dropSentencesNaming('Initechs plural is a different word.', ['Initech']), 'Initechs plural is a different word.');
 });
 
+test('doubled escapes are undone and table cells clip at a word', () => {
+  assert.equal(cleanMd('It starts with the words \\"specially designed\\" [^d1].', sctx), 'It starts with the words "specially designed" [^d1].');
+  const long = 'Nvidia recorded a $4.5 billion H20 charge after US controls, which the filing describes in detail across several paragraphs of risk factors and notes';
+  const { story } = validateStory({ ...rawStory, exhibits: [{ id: 'x9', kind: 'table', title: 'T', caption: '', sources: ['d1'], columns: ['a', 'b'], rows: [{ cells: [long + ' ' + long, 'x'], source: 'd1' }] }], blocks: [...rawStory.blocks, { type: 'exhibit', id: 'x9' }] }, sctx);
+  const cell = (story.exhibits.find((e) => e.id === 'x9') as { rows: { cells: string[] }[] }).rows[0].cells[0];
+  const full = `${long} ${long}`;
+  const kept = cell.slice(0, -1);
+  assert.ok(cell.endsWith('…'), 'ends with an ellipsis');
+  assert.ok(full.startsWith(kept) && full[kept.length] === ' ', 'cut at a word boundary');
+  assert.ok(cell.length <= 221);
+});
+
 test('cleanMd and normLikelihood edge cases', () => {
   assert.equal(cleanMd('A — B [^dx] [^d1]', sctx), 'A, B [^d1]');
   assert.equal(normLikelihood('highly likely'), 'very likely');

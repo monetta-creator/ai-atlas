@@ -60,6 +60,13 @@ export function fallbackPlan(input: FallbackPlanInput): PlanPayload {
   };
 }
 
+// Word-boundary clip with an ellipsis: a statement cut mid-word reads as a bug.
+function clipAtWord(s: string, n: number): string {
+  if (s.length <= n) return s;
+  const cut = s.slice(0, n);
+  return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), n * 0.6)).replace(/[,;:]$/, '')}…`;
+}
+
 function clipStringArray(v: unknown, maxItems = 6, maxLen = 200): string[] {
   if (!Array.isArray(v)) return [];
   return v
@@ -101,7 +108,7 @@ export function validatePlan(raw: unknown, ctx: ValidatePlanCtx): PlanPayload {
     question_slug,
     why,
     hypothesis: {
-      statement: statement.slice(0, 400),
+      statement: clipAtWord(statement, 400),
       what_would_settle_it: what_would_settle_it.length ? what_would_settle_it : ctx.fallback.hypothesis.what_would_settle_it,
       watch: watch.length ? watch : ctx.fallback.hypothesis.watch,
     },

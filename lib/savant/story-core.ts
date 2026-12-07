@@ -18,7 +18,9 @@ import { METRIC_DEFS } from './metric-codes';
 export type Visual = 'light' | 'rich' | 'max';
 export const EXHIBIT_CAP: Record<Visual, number> = { light: 3, rich: 6, max: 10 };
 
-const clip = (s: unknown, n: number): string => String(s ?? '').replace(/[ \t]+/g, ' ').trim().slice(0, n);
+// A model sometimes double-escapes quotes inside a tool input (a literal \").
+const unescape = (s: string) => s.replace(/\\(["'])/g, '$1');
+const clip = (s: unknown, n: number): string => unescape(String(s ?? '')).replace(/[ \t]+/g, ' ').trim().slice(0, n);
 export const deDash = (s: string) => s.replace(/\s*—\s*/g, ', ').replace(/\s+–\s+/g, ', ');
 const wordCount = (s: string) => s.split(/\s+/).filter(Boolean).length;
 // Clip at a word boundary with an ellipsis (a question cut mid-word reads as a bug).
@@ -58,7 +60,7 @@ export interface StoryContext {
 export function cleanMd(md: unknown, ctx: StoryContext): string {
   const ids = new Set(ctx.dossier.sources.map((s) => s.id));
   const urls = new Set(ctx.dossier.sources.map((s) => normUrl(s.url)));
-  let s = deDash(String(md ?? '')).replace(/<[^>]{1,200}>/g, '').trim();
+  let s = deDash(unescape(String(md ?? ''))).replace(/<[^>]{1,200}>/g, '').trim();
   s = s.replace(CITE_RE, (m, id: string) => (ids.has(id) ? m : ''));
   s = s.replace(/\[\^([^\]]*)\]/g, (m, id: string) => (ids.has(id) ? m : ''));   // malformed cites
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, text: string, href: string) =>
@@ -161,7 +163,7 @@ function validateExhibit(raw: Record<string, unknown>, ctx: StoryContext, known:
       const columns = (Array.isArray(raw.columns) ? raw.columns : []).map((c) => deDash(clip(c, 40))).filter(Boolean).slice(0, 6);
       if (columns.length < 2) return why('needs two columns');
       const rows = ARR(raw.rows).slice(0, 14).map((r) => {
-        const cells = (Array.isArray(r.cells) ? r.cells : []).map((c) => deDash(clip(c, 140)));
+        const cells = (Array.isArray(r.cells) ? r.cells : []).map((c) => deDash(clipWords(c, 220)));
         while (cells.length < columns.length) cells.push('');
         return { cells: cells.slice(0, columns.length), source: src(r.source) || undefined };
       }).filter((r) => r.cells.some(Boolean));
