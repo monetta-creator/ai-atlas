@@ -197,7 +197,10 @@ export async function researchLeg(input: {
     const t0 = Date.now();
     const res = await client.messages.create({
       model: input.model,
-      max_tokens: withThinkingHeadroom(input.model, final ? 16_000 : 5_000),
+      // Every round may end in a voluntary submit_dossier, so every round gets
+      // room for the whole file (a 12.5k cap cut one off and the empty input
+      // was taken as the dossier). Output is billed as generated, not as capped.
+      max_tokens: withThinkingHeadroom(input.model, 16_000),
       system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }],
       tools,
       ...(final ? { tool_choice: caps.forcedTool ? { type: 'tool', name: 'submit_dossier' } : { type: 'auto' } } : {}),
@@ -212,16 +215,32 @@ export async function researchLeg(input: {
     return res;
   };
 
+  // A submission counts only when it is complete and carries sources.
+  const usable = (x: unknown): boolean => Boolean(x && typeof x === 'object' && Array.isArray((x as { sources?: unknown }).sources) && (x as { sources: unknown[] }).sources.length > 0);
+  // Add a user instruction, folding it into a trailing user turn (tool results).
+  const say = (text: string) => {
+    const last = messages[messages.length - 1];
+    if (last?.role === 'user') last.content = [...(typeof last.content === 'string' ? [{ type: 'text' as const, text: last.content }] : last.content), { type: 'text', text }];
+    else messages.push({ role: 'user', content: text });
+  };
+  let cutOff = false;
+
   try {
     for (let round = 1; round <= depth.rounds; round++) {
       if (Date.now() > input.deadlineAt - reserve) break;
       rounds = round;
       const res = await call(messages, false);
-      messages.push({ role: 'assistant', content: res.content as unknown as Anthropic.ContentBlockParam[] });
-      if (res.stop_reason === 'pause_turn') continue;
       const uses = res.content.filter((c): c is Anthropic.ToolUseBlock => c.type === 'tool_use');
       const sub = uses.find((u) => u.name === 'submit_dossier');
-      if (sub) { submitted = sub.input; break; }
+      if (sub) {
+        // A cut-off or empty submission is dropped with its turn (its other
+        // tool calls would need results); the final call below asks again.
+        if (res.stop_reason !== 'max_tokens' && usable(sub.input)) { submitted = sub.input; break; }
+        cutOff = res.stop_reason === 'max_tokens';
+        break;
+      }
+      messages.push({ role: 'assistant', content: res.content as unknown as Anthropic.ContentBlockParam[] });
+      if (res.stop_reason === 'pause_turn') continue;
       if (!uses.length) break;
       const results = await Promise.all(uses.map(async (u): Promise<Anthropic.ToolResultBlockParam> => {
         stats.toolCalls++;
@@ -239,17 +258,19 @@ export async function researchLeg(input: {
     }
 
     if (!submitted) {
-      messages.push({ role: 'user', content: 'Research time is up for this pass. Call submit_dossier now with the complete evidence file, from everything gathered above.' });
+      say(cutOff
+        ? 'Your evidence file was cut off. Research time is up: call submit_dossier now with the complete file, more concisely (quotes under 40 words, one or two sentences per piece of evidence, at most 30 sources).'
+        : 'Research time is up for this pass. Call submit_dossier now with the complete evidence file, from everything gathered above.');
       let fin = await call(messages, true);
       let sub = fin.content.find((c): c is Anthropic.ToolUseBlock => c.type === 'tool_use' && c.name === 'submit_dossier');
-      if (!sub && fin.stop_reason !== 'max_tokens') {
-        messages.push({ role: 'assistant', content: fin.content as unknown as Anthropic.ContentBlockParam[] });
-        messages.push({ role: 'user', content: 'Call submit_dossier now.' });
+      if (!(sub && fin.stop_reason !== 'max_tokens' && usable(sub.input))) {
+        if (!sub) messages.push({ role: 'assistant', content: fin.content as unknown as Anthropic.ContentBlockParam[] });
+        say(sub ? 'That evidence file was cut off or had no sources. Call submit_dossier again with a shorter, complete file.' : 'Call submit_dossier now.');
         fin = await call(messages, true);
         sub = fin.content.find((c): c is Anthropic.ToolUseBlock => c.type === 'tool_use' && c.name === 'submit_dossier');
       }
-      submitted = sub?.input ?? null;
-      if (!submitted) error = `no evidence file returned (${fin.stop_reason})`;
+      submitted = sub && fin.stop_reason !== 'max_tokens' && usable(sub.input) ? sub.input : null;
+      if (!submitted) error = `no usable evidence file returned (${fin.stop_reason}${sub ? ', submitted without sources' : ''})`;
     }
   } catch (e) {
     error = (e as Error).message.slice(0, 300);

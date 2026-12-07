@@ -40,7 +40,7 @@ import type { SavantNarrative, SavantPack, PlanPayload, HypothesisReading, Edito
 // PDF and the email. Past the budget or on a leg failure the run falls back
 // to a plainer issue and records why in narrative.diagnostics, never silence.
 
-type Leg = 'research1' | 'research2' | 'research3' | 'write' | 'editor' | 'revise' | 'briefs' | 'readings';
+type Leg = 'research1' | 'research2' | 'research3' | 'research4' | 'write' | 'editor' | 'revise' | 'briefs' | 'readings';
 
 interface ParkStore {
   get<T>(leg: string): Promise<T | null>;
@@ -196,12 +196,16 @@ export async function runSavantIssue(weekEnd: string, opts: IssueRunOpts = {}): 
   const depth = DEPTH[steer.depth] ?? DEPTH.standard;
   let dossier: Dossier | null = null;
   let corpus: CorpusEntry[] = [];
-  for (let i = 1; i <= depth.legs; i++) {
+  // One extra pass when the planned passes end with fewer than three sources
+  // (a pass that fails outright should not cost the week its story).
+  for (let i = 1; i <= depth.legs + 1; i++) {
+    const thin = !dossier || dossier.sources.length < 3;
+    if (i > depth.legs && !thin) break;
     const leg = `research${i}` as Leg;
     let r = await store.get<ResearchParked>(leg);
     if (!r) {
       if (!budget.ok) { diagnostics.push({ leg, status: 'skipped', note: 'weekly budget spent' }); break; }
-      if (i > 1 && dossier && !dossier.openLeads.length) break;
+      if (i > 1 && dossier && !dossier.openLeads.length && !thin) break;
       if (timeLeft() < 240_000) return partial(leg);
       await opts.onLeg?.('research', 'running');
       const t = Date.now();
