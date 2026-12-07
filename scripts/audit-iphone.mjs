@@ -12,7 +12,8 @@
 // widest offender), form fields under 16px (iOS zooms the page on focus),
 // tap targets under 44pt (Apple HIG) and under 24px (WCAG 2.5.8), links that
 // strand an installed app (same-origin PDFs and downloads without a new
-// tab), and fixed or sticky bars at the bottom edge without a safe-area gap.
+// tab; reported in STANDALONE mode, where the layout's handler covers them),
+// and fixed or sticky bars at the bottom edge without a safe-area gap.
 // Read-only: GETs pages, focuses nothing, submits nothing.
 import { chromium, devices } from 'playwright';
 import { mkdirSync } from 'node:fs';
@@ -121,7 +122,11 @@ for (const r of rows) {
   console.log(`\n${r.path}  ${r.status}  overflow ${r.overflow}px${r.widest ? ` (widest ${r.widest.tag}.${r.widest.cls} to ${r.widest.right}px)` : ''}`);
   console.log(`  fields <16px: ${r.fieldCount}${r.fields.length ? ` · ${r.fields.join(' · ')}` : ''}`);
   console.log(`  tap targets: ${r.targets} · under 44pt: ${r.under44} · under 24px (outside prose): ${r.under24}${r.under24eg.length ? ` · e.g. ${r.under24eg.join(' · ')}` : ''}`);
-  if (r.strandCount) console.log(`  strands the installed app: ${r.strandCount} · ${r.strand.join(' · ')}`);
+  // In a Safari tab these links are fine (the browser has a back button); in
+  // the installed app the layout's click handler opens them in a new sheet
+  // (app/layout.tsx, set together with data-standalone).
+  if (r.strandCount && STANDALONE && !r.metas.standalone) console.log(`  strands the installed app: ${r.strandCount} · ${r.strand.join(' · ')}`);
+  else if (r.strandCount && STANDALONE) console.log(`  file links opened in a new sheet by the installed-app handler: ${r.strandCount}`);
   if (r.bottomBars.length) console.log(`  bottom bars: ${r.bottomBars.join(' · ')}`);
   if (r.tiny) console.log(`  text under 11px: ${r.tiny}`);
   if (r.errors.length) console.log(`  console errors: ${r.errors.join(' | ')}`);
