@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import ChromeGate from "@/components/ChromeGate";
+import StandaloneResume from "@/components/StandaloneResume";
 import Header from "@/components/Header";
 import { Analytics } from "@vercel/analytics/next";
 import { ATLAS_ONE_LINER } from "@/lib/brand";
@@ -35,9 +36,15 @@ export const metadata: Metadata = {
 // which means none of the ≤720px responsive rules ever fire on a real phone. Make the
 // layout viewport the device width so the mobile CSS actually applies. No maximum-scale
 // or user-scalable:false — pinch-zoom stays available for accessibility.
+// themeColor tints Safari's bars (and the installed app's status bar) to the
+// page ground, light and dark (--bg in tokens.css).
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#1E1E1E" },
+  ],
 };
 
 // Appearance before first paint: Auto (follow the Mac) unless the viewer chose
@@ -45,8 +52,11 @@ export const viewport: Viewport = {
 // atlas-console; the pre-2026-12-06 toggle wrote only "dark", which still
 // applies). Also marks the installed iPhone web app (navigator.standalone):
 // it draws under the home bar while reporting a zero safe area, so
-// --safe-bottom (tokens.css) reserves that strip itself.
-const themeInit = `(function(){try{var s=JSON.parse(localStorage.getItem("atlas-console")||"{}");if(s&&(s.theme==="dark"||s.theme==="light"))document.documentElement.setAttribute("data-theme",s.theme);}catch(e){}try{if(window.navigator.standalone===true)document.documentElement.setAttribute("data-standalone","");}catch(e){}})();`;
+// --safe-bottom (tokens.css) reserves that strip itself. In the installed app
+// a same-origin PDF, download or /api JSON link would replace the app's only
+// page with a file and no way back (no browser chrome): those open in a new
+// sheet instead (iPhone audit, 2026-12-06).
+const themeInit = `(function(){try{var s=JSON.parse(localStorage.getItem("atlas-console")||"{}");if(s&&(s.theme==="dark"||s.theme==="light"))document.documentElement.setAttribute("data-theme",s.theme);}catch(e){}try{if(window.navigator.standalone===true){document.documentElement.setAttribute("data-standalone","");document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a||a.target==="_blank"||e.defaultPrevented||e.button!==0)return;var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;if(/(\\/pdf|\\.pdf)$/.test(u.pathname)||a.hasAttribute("download")||u.pathname.indexOf("/api/")===0){e.preventDefault();window.open(u.href,"_blank");}},true);}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -65,6 +75,7 @@ export default function RootLayout({
         <ChromeGate>
           <Header />
         </ChromeGate>
+        <StandaloneResume />
         <div id="main" tabIndex={-1} />
         {children}
         {/* Vercel Web Analytics: cookieless page views into the Vercel dashboard.

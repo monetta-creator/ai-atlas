@@ -36,9 +36,15 @@ check('dateLabel: a bare YYYY-MM-DD formats in UTC even in a US zone (the day-ea
   inZone('UTC', () => assert.equal(dateLabel('2026-09-23'), 'Sep 23, 2026'));
 });
 
-check('dateLabel: a full timestamp formats in the viewer zone (not forced to UTC)', () => {
+// Since 2026-12-06 a full timestamp formats in the house zone (ET) whatever
+// zone the process runs in: the UTC server and a phone in another zone must
+// print the same day, or React's hydration fails (#418) and a reader can see
+// the wrong date.
+check('dateLabel: a full timestamp formats in the house zone (ET), the same on server and phone', () => {
   inZone('America/Los_Angeles', () => assert.equal(dateLabel('2026-09-23T03:00:00.000Z'), 'Sep 22, 2026'));
-  inZone('UTC', () => assert.equal(dateLabel('2026-09-23T03:00:00.000Z'), 'Sep 23, 2026'));
+  inZone('UTC', () => assert.equal(dateLabel('2026-09-23T03:00:00.000Z'), 'Sep 22, 2026'));
+  inZone('Asia/Tokyo', () => assert.equal(dateLabel('2026-09-23T03:00:00.000Z'), 'Sep 22, 2026'));
+  inZone('UTC', () => assert.equal(dateLabel('2026-09-23T05:00:00.000Z'), 'Sep 23, 2026'));
 });
 
 check('dateLabel: accepts a Date, returns null for null and unparseable input', () => {

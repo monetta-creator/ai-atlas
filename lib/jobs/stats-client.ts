@@ -17,7 +17,9 @@ function load() {
   if (started) return;
   started = true;
   fetch('/api/jobs/stats', { cache: 'force-cache' })
-    .then((r) => (r.ok ? r.json() : null))
+    // A guest's 401 body is cancelled, not left open (an unread body kept the
+    // request pending, which the iPhone audit read as a page that never settles).
+    .then((r) => (r.ok ? r.json() : (r.body?.cancel().catch(() => {}), null)))
     .then((s: FeatureStats | null) => {
       if (!s) return;
       stats = s;

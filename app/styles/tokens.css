@@ -179,6 +179,12 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 html[data-standalone] { --safe-bottom: max(28px, env(safe-area-inset-bottom, 0px)); }
+/* Touch screens (an iPhone, the installed web app): the Mac control heights
+   (22/28/36) are too small to tap; every control sized from these tokens
+   grows to 32/36/44 (44 is Apple's minimum touch target). A Mac is unchanged. */
+@media (pointer: coarse) {
+  :root { --control-sm: 32px; --control-md: 36px; --control-lg: 44px; }
+}
 :root[data-theme="light"] { color-scheme: light; }
 
 /* ---- 4 · dark: the system setting, unless the viewer forced Light ---- */

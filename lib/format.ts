@@ -194,12 +194,19 @@ export function directionColor(d: Direction): string {
   return d === 'supports' ? 'text-supports' : d === 'contradicts' ? 'text-contradicts' : 'text-depends';
 }
 
+// Timestamps format in one fixed zone, the publication's (ET, the zone the
+// greeting already uses), never the machine's: the server renders in UTC and
+// a reader's phone in its own zone, so a local-zone label near midnight read
+// as different days on each side (React hydration error #418 on /signals,
+// found by the iPhone audit 2026-12-06) and could show a reader the wrong day.
+export const HOUSE_TZ = 'America/New_York';
+
 // "June 2026" for the share view's as-of dating.
 export function asOfLabel(iso: string | null): string | null {
   if (!iso) return null;
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return null;
-  return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: HOUSE_TZ });
 }
 
 // "Jun 3, 2026" — full publication date for Signal Board cards/detail. Accepts a
@@ -212,7 +219,7 @@ export function dateLabel(iso: string | Date | null): string | null {
   // as UTC midnight; formatting it in a US local zone would show the day before.
   const dateOnly = typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(iso);
   return d.toLocaleDateString('en-US', {
-    month: 'short', day: 'numeric', year: 'numeric', ...(dateOnly ? { timeZone: 'UTC' } : {}),
+    month: 'short', day: 'numeric', year: 'numeric', timeZone: dateOnly ? 'UTC' : HOUSE_TZ,
   });
 }
 

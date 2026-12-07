@@ -11,7 +11,19 @@ html, body { margin: 0; padding: 0; }
 /* A too-wide chart, table or string must never widen the document: clip
    (not hidden) keeps position: sticky working. Blocks that scroll sideways
    set their own overflow-x: auto. */
-html { overflow-x: clip; scroll-padding-top: calc(var(--toolbar-h) + var(--space-3)); }
+html { overflow-x: clip; scroll-padding-top: calc(var(--toolbar-h) + var(--space-3)); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* Touch screens (iPhone audit, 2026-12-06). iOS zooms the whole page when a
+   field whose text is under 16px takes focus, and stays zoomed; the kit's
+   fields are 13px. On a coarse pointer every text field, textarea and select
+   is 16px. !important because component rules (.search .field__input, the
+   composer, the panel's chip inputs) set their own size with more weight;
+   this is the platform's floor, not a style. Checkboxes grow to a tappable 20px. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]), textarea, select { font-size: 16px !important; }
+  .checkbox input { width: 20px; height: 20px; border-radius: 5px; }
+  .checkbox input::after { width: 11px; height: 6px; border-width: 2px; }
+}
 body {
   background: var(--bg);
   color: var(--text-1);

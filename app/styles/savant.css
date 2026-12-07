@@ -399,6 +399,7 @@ a.sv-fig-card-name:hover { color: var(--accent-text); }
   transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
 }
 .sv2-cite::after { content: ''; position: absolute; inset: -8px -4px; }
+@media (pointer: coarse) { .sv2-cite::after { inset: -14px -7px; } }
 .sv2-cite:hover, .sv2-cite[aria-pressed="true"] { background: var(--accent); color: var(--text-on-accent); }
 .sv2-nobr { white-space: nowrap; }
 .sv2-citelist { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }

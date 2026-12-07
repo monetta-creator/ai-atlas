@@ -20,6 +20,11 @@ The Atlas's look is the **Native** design system (2026-12-06): the site as a fir
 - Font-size floor 11px. Colour never carries meaning alone (a number, a word or a glyph beside it). Visible `:focus-visible` ring everywhere (`--focus`). Reduce Motion, Reduce Transparency and Increase Contrast each have an answer in the sheets.
 - Skip link: `app/layout.tsx` renders `.skip-link` → `#main`, a zero-size focus target before `{children}`. Not a wrapper: the chat home styles itself as a direct child of `<body>` (`body:has(> .ask-page)`).
 
+## iPhone and the installed web app (audit 2026-12-06, `scripts/audit-iphone.mjs`)
+- On `(pointer: coarse)`: `--control-sm|md|lg` grow to 32/36/44 (tokens.css), every text field, textarea and select is 16px (base.css; iOS zooms the page when a smaller field takes focus), kit checkboxes are 20px. Size controls from the tokens and a phone gets a tappable size for free.
+- The installed app (`html[data-standalone]`, set in `app/layout.tsx`) has no browser chrome: same-origin PDF, download and `/api/` links open in a new sheet (the layout's click handler), `components/StandaloneResume.tsx` refreshes server data after 10+ minutes in the background, `--safe-bottom` reserves the home-bar strip.
+- Dates in TSX go through `lib/format.ts` (`dateLabel`, fixed `HOUSE_TZ`): a local-zone label renders a different day on the UTC server than on a phone (React #418).
+
 ## The look, in rules (docs/design-system.md has the why)
 - No uppercase, no letter-spaced labels, no `--font-headline`, no dot grids, no square framed plates, no hairline under every row, no looping animation except a loading indicator (a spinner, or the chat's shimmering status line, `.ask-act__label`), no emoji as icons. `node scripts/test-design-lint.mjs` checks the mechanical ones; a restyled sheet joins its `MIGRATED` set and must stay clean.
 - Monospace (`--font-mono`) only for code, record codes and identifiers.
