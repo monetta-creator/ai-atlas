@@ -78,35 +78,39 @@ export const PAGE_INFO_C: Record<string, PageInfoContent> = {
   '/savant': {
     title: 'How Savant works',
     summary:
-      'Savant is the Atlas\'s autonomous weekly research report: one issue every Friday, written for people ' +
-      'doing AI transformation inside large regulated financial-services companies and read by their ' +
-      'executives. It is its own imprint under The AI Atlas, and it needs an access key.',
+      'Savant is the Atlas\'s autonomous weekly investigation: one issue every Friday, written for people ' +
+      'leading AI adoption inside large regulated financial institutions and the executives they report to. ' +
+      'It is its own imprint under The AI Atlas, and it needs an access key.',
     sections: [
       {
-        heading: 'Public data only',
-        body: 'Savant reads only what the Atlas\'s engines collect from public sources: news and filings, extracted facts, research papers, the tooling monitor, and published signals and their evidence. It never reads admin notes or free text, and every figure and every link in an issue traces to one of those records.',
+        heading: 'Public sources, graded',
+        body: 'Savant reads what the Atlas\'s engines collect from public sources and searches and reads the public web for the week\'s investigation: filings, regulator documents, official data, company statements and reporting. Every source is graded, from A (a primary document or official data) to D (unverified), and every figure and link in an issue traces to a source the research actually read. It never reads admin notes or free text.',
       },
       {
         heading: 'Who can read it',
-        body: 'An access key or the admin password. The public page shows an issue\'s title and table of contents only, because the peer and market watch section names the reader organization and its industry peers by tier.',
+        body: 'An access key. The public page shows an issue\'s title and table of contents only, because an issue can name the companies the Atlas\'s intelligence registry tracks.',
       },
       {
         heading: 'The editorial rules',
-        body: 'One new falsifiable hypothesis a week, carried forward and revisited every issue after. A model writes each department over a frozen weekly notebook; an editor persona reviews the draft against a fixed checklist before it publishes. Nothing about the reader organization may lean on anything but a cited public record.',
+        body: 'One investigation a week, tested against competing explanations, with judgments stated as a likelihood and a confidence and the strongest case against them. A second model acting as standards editor checks every cited sentence against its source before it publishes; an allegation of wrongdoing appears only when a court, regulator or filing makes it. One new falsifiable hypothesis a week, revisited until it is closed or retired at its horizon.',
       },
     ],
   },
   '/savant/[week]': {
-    title: 'Reading an archived issue',
+    title: 'Reading an issue',
     summary: 'One week\'s issue, exactly as it published. Use the archive to browse every past week.',
     sections: [
       {
         heading: 'A frozen record',
-        body: 'An issue never changes after it publishes: the notebook it drew on, the hypotheses it moved, and every link on the page are fixed to what the engines had stored that week.',
+        body: 'An issue never changes after it publishes: the sources it read, the hypotheses it moved, and every link on the page are fixed to that week.',
+      },
+      {
+        heading: 'Reading the judgments and sources',
+        body: 'Each judgment carries a likelihood (from almost no chance to almost certain) and a confidence that reflects the quality of the evidence. A footnote number opens its source: the grade, the type, and the passage the research used.',
       },
       {
         heading: 'Reading the hypotheses',
-        body: 'Each week either poses one new hypothesis or updates the standing ones: strengthened, weakened, unchanged, or closed with a verdict. Appendix A shows the notebook entries the week\'s reading rests on.',
+        body: 'Each week poses one new hypothesis and reads the standing ones: strengthened, weakened or unchanged, and by its horizon closed with a verdict or retired when the public record cannot settle it.',
       },
     ],
   },
@@ -137,14 +141,19 @@ export const PAGE_INFO_C: Record<string, PageInfoContent> = {
     ],
   },
   '/savant/desk': {
-    title: 'Savant desk',
+    title: 'Savant control panel',
     summary:
-      'Savant is the Atlas\'s autonomous weekly research report. This desk shows the week\'s notebook ' +
-      '(connections, anomalies, misses, the Monday plan, daily notes), the hypotheses ledger, and the prefs.',
+      'Steer Savant without gating it: choose the model for each task and see the projected cost per issue, ' +
+      'nudge what it looks at, how deep and how hard it researches and how the story reads, and follow its runs ' +
+      'and its hypothesis ledger.',
     sections: [
       {
         heading: 'How the week runs',
-        body: 'A weekday pass writes to the notebook at 17:15 UTC: it plans a lead for Monday, and every day adds notes, connections, echoes, anomalies, and misses as it finds them. Friday\'s issue reads the week\'s notebook and closes or moves each open hypothesis.',
+        body: 'A weekday pass writes to the notebook at 17:15 UTC: Monday it chooses the week\'s investigation, and every day it adds notes, connections, anomalies and misses. Friday at 20:00 UTC the issue researches, writes, passes the standards editor and publishes, resuming in later windows if a run needs more time.',
+      },
+      {
+        heading: 'Steering, not orders',
+        body: 'The watchlist, your questions, the suggested next investigation, focus weights and the avoid list are inputs the plan weighs; Savant still chooses. The suggested investigation and a question it takes up are used once.',
       },
     ],
   },
