@@ -23,6 +23,7 @@ export * from './agent';
 export * from './edition';
 export * from './portal';
 export * from './savant';
+export * from './savant-control';
 export * from './jobs';
 export * from './field-reports';
 export * from './schema';

@@ -22,5 +22,6 @@ export * from './ask';
 export * from './portal';
 export * from './portal-views';
 export * from './savant';
+export * from './savant-control';
 export * from './jobs';
 export * from './context-pack';

@@ -30,6 +30,7 @@
 @import "./styles/model-run.css";     /* the shared model-run panel, single-call button, rail run indicator (.mr-*, .jobs-*) */
 @import "./styles/edition.css"; /* /blotter daily edition read view (.ed-*) */
 @import "./styles/savant.css"; /* /savant/desk weekly notebook + hypotheses ledger (.sv-*) */
+@import "./styles/savant-control.css"; /* /savant/desk control panel: models and cost, steering, runs (.svc-*) */
 @import "./styles/traceroute.css"; /* Traceroute explainer — scoped to .tr (/traceroute) */
 @import "./styles/costs-deck.css"; /* /costs/deck live 16:9 presentation stage (.cdk-*) */
 @import "./styles/education.css"; /* /education hub + guides (.edu) */

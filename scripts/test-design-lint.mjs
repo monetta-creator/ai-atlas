@@ -18,6 +18,7 @@ import { join } from 'node:path';
 
 const MIGRATED = new Set([
   'tokens.css', 'base.css', 'components.css', 'kit.css', 'shell.css', 'dialogs.css',
+  'savant-control.css', // Savant control panel (2026-12-06)
   'signal-board.css', 'paper-reader.css', 'tooling.css', 'supply-chain.css', // F2 signals and engines
   'datasets.css', 'briefcase.css', 'accounts.css', 'education.css', 'capabilities.css', 'costs-deck.css', 'showcase.css', 'about.css', 'agent.css', // F4 data, people, about, admin
   'ask.css', 'feedback.css', 'model-run.css', // main session: chat, dialogs, run panels
