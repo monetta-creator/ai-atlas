@@ -37,7 +37,7 @@ export default async function SavantLatestPage() {
       {!saved ? (
         <Empty icon="quill" title="No issue yet">The first issue writes itself Friday 20:00 UTC.</Empty>
       ) : allowed ? (
-        <SavantView saved={saved} />
+        <SavantView saved={saved} admin={identity.tier === 'admin'} />
       ) : (
         <SavantTeaser title={saved.narrative.title} />
       )}

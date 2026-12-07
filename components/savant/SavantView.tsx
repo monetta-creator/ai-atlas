@@ -5,6 +5,7 @@ import { allowlistForSavant } from '@/lib/savant/allowlist';
 import { interleave, type SavantFigure, type FigureSection } from '@/lib/savant/figures-core';
 import Figure from './Figure';
 import SavantMasthead from './SavantMasthead';
+import StoryView from './story/StoryView';
 import { enforceCitations, type CitationAllowlist } from '@/lib/citations';
 import { dateLabel } from '@/lib/format';
 
@@ -111,8 +112,11 @@ function hostOf(href: string): string {
   }
 }
 
-export default function SavantView({ saved }: { saved: SavedSavantIssue }) {
+export default function SavantView({ saved, admin = false }: { saved: SavedSavantIssue; admin?: boolean }) {
   const { pack, narrative } = saved;
+  // Savant 2 issues (2026-12-11 on) render as a visual story; older issues
+  // keep the legacy document below, untouched.
+  if (narrative.version === 2 && narrative.story) return <StoryView saved={saved} admin={admin} />;
   const allow = allowlistForSavant(pack);
   const summaryGated = narrative.summary.map((html) => enforceCitations(html, allow).html).filter((h): h is string => !!h);
   const figures = narrative.figures ?? [];
