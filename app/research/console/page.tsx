@@ -287,7 +287,7 @@ export default async function ResearchConsolePage() {
                 Download JSON
               </a>
               <a className="btn" href={`/api/datasets/research-export?format=csv`}>CSV</a>
-              <Link className="btn" href="/datasets/research-export">Dataset page</Link>
+              <Link className="btn" href="/datasets/research-export">Dataset Page</Link>
             </div>
             <p className="text-xs" style={{ color: 'var(--faint-ink)', marginTop: 10 }}>
               The reviewed shelf (tracked + noted papers) with extraction and retained full text.
@@ -300,13 +300,13 @@ export default async function ResearchConsolePage() {
               </div>
             )}
             <div style={{ marginTop: 12 }}>
-              <CopyHandoff text={handoff} label="Copy research-export handoff" />
+              <CopyHandoff text={handoff} label="Copy Research-Export Handoff" />
             </div>
             <div className="flex items-center gap-3 flex-wrap" style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--line)' }}>
               <span className="text-xs" style={{ color: 'var(--faint-ink)' }}>Also public, no key needed:</span>
-              <a className="btn" href={`/api/datasets/research-papers?format=json`}>Research papers JSON</a>
+              <a className="btn" href={`/api/datasets/research-papers?format=json`}>Research Papers JSON</a>
               <a className="btn" href={`/api/datasets/research-papers?format=csv`}>CSV</a>
-              <Link className="btn" href="/datasets/research-papers">Dataset page</Link>
+              <Link className="btn" href="/datasets/research-papers">Dataset Page</Link>
             </div>
           </div>
         </section>
@@ -369,7 +369,7 @@ export default async function ResearchConsolePage() {
                 <input id="thread-question" name="question" className="input" required />
               </div>
               <div>
-                <button type="submit" className="btn btn--primary btn--sm">Create thread</button>
+                <button type="submit" className="btn btn--primary btn--sm">Create Thread</button>
               </div>
             </form>
           </details>

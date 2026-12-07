@@ -133,7 +133,7 @@ export default async function ScanPage() {
                 Download JSON{latestDay ? ` · ${latestDay}` : ''}
               </a>
               <a className="btn" href={`/api/datasets/${DATASET_SLUG}?format=csv`}>CSV</a>
-              <Link className="btn" href="/datasets/external-scan">Dataset page</Link>
+              <Link className="btn" href="/datasets/external-scan">Dataset Page</Link>
             </div>
             <p className="text-xs" style={{ color: 'var(--faint-ink)', marginTop: 10 }}>
               Serves the latest completed day; add ?day=YYYY-MM-DD for a specific one. From a
@@ -157,7 +157,7 @@ export default async function ScanPage() {
                   Download JSON · {signalCount} signal{signalCount === 1 ? '' : 's'}
                 </a>
                 <a className="btn" href={`/api/datasets/signals-export?format=csv`}>CSV</a>
-                <Link className="btn" href="/datasets/signals-export">Dataset page</Link>
+                <Link className="btn" href="/datasets/signals-export">Dataset Page</Link>
               </div>
               <p className="text-xs" style={{ color: 'var(--faint-ink)', marginTop: 10 }}>
                 Every published signal in the SAME row shape as the daily scan file (the intake

@@ -70,7 +70,7 @@ export default function FieldReportCard({
       </div>
 
       <div className="fr-actions">
-        <a href={report.href} className="btn btn--primary btn--sm">Open report</a>
+        <a href={report.href} className="btn btn--primary btn--sm">Open Report</a>
         <a href={report.pdfHref} className="btn btn--ghost btn--sm">PDF</a>
         {admin && (
           <button type="button" className="btn btn--quiet btn--sm" disabled={busy} onClick={() => void togglePublish()}>

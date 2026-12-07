@@ -49,7 +49,7 @@ export default function CompanyFactsForm({ company }: { company: Company }) {
           <input id="cf-funding" name="funding_note" className="input" maxLength={200} defaultValue={company.funding_note ?? ''} />
         </div>
         <div>
-          <button type="submit" className="btn btn--primary btn--sm">Save facts</button>
+          <button type="submit" className="btn btn--primary btn--sm">Save Facts</button>
         </div>
       </form>
     </details>

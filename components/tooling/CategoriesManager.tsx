@@ -123,7 +123,7 @@ export default function CategoriesManager({ categories }: { categories: ToolingC
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <button type="submit" className="btn btn--primary btn--sm">Save category</button>
+            <button type="submit" className="btn btn--primary btn--sm">Save Category</button>
             {editTarget !== null && (
               <button type="button" className="btn btn--quiet btn--sm" onClick={cancelEdit}>Cancel</button>
             )}

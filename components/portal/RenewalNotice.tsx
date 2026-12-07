@@ -20,7 +20,7 @@ export default function RenewalNotice({ identity, style }: { identity: RenewalSt
           ? `Your access key expired${day ? ` on ${day}` : ''}. Ask the maintainer to renew it; your saved views are kept. Public datasets stay downloadable meanwhile.`
           : 'Your access key was revoked. Ask the maintainer for a new one; public datasets stay downloadable meanwhile.'}
       </p>
-      <Link href="/datasets/request" className="btn btn--ghost btn--sm">Request access</Link>
+      <Link href="/datasets/request" className="btn btn--ghost btn--sm">Request Access</Link>
     </div>
   );
 }

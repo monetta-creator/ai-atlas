@@ -13,6 +13,7 @@ import type { PipelineRun, SignalLens } from '@/lib/types';
 import { useModelRun, type RunCtx } from '@/lib/jobs/use-model-run';
 import type { StepSpec } from '@/lib/jobs/core';
 import ModelRunPanel from '@/components/jobs/ModelRunPanel';
+import { Icon } from '@/components/ui/icons';
 
 // How many analyze calls run concurrently. Each is its own Vercel function, so this is
 // real parallelism; kept low to respect Anthropic rate limits and leave a per-host
@@ -384,7 +385,7 @@ export default function PipelineConsole({
 
       <div className="flex items-center gap-3 flex-wrap">
         <button className="btn btn--primary" onClick={() => startMode('full')} disabled={busy}>
-          {busy ? <><span className="spinner mr-btn-spin" aria-hidden="true" />Running</> : '▶ Run full pipeline'}
+          {busy ? <><span className="spinner mr-btn-spin" aria-hidden="true" />Running</> : <><Icon name="play" size={14} />Run Full Pipeline</>}
         </button>
         <button className="btn btn--ghost btn--sm" onClick={() => startMode('discovery')} disabled={busy}>1 · Discovery</button>
         <button className="btn btn--ghost btn--sm" onClick={() => startMode('triage')} disabled={busy}>2 · Triage</button>

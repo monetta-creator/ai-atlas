@@ -20,7 +20,7 @@ export default function SignInPanel({ keyState }: { keyState?: RenewalState | nu
         The pages below stay open to everyone.
       </p>
       <div className="ask-signin-row">
-        <Link id="ask-signin" href="/login?next=%2F" className="btn btn--primary">Sign in</Link>
+        <Link id="ask-signin" href="/login?next=%2F" className="btn btn--primary">Sign In</Link>
         <button type="button" className="ask-signin-key" aria-expanded={keyOpen} onClick={() => setKeyOpen((v) => !v)}>
           {keyOpen ? 'Hide the access key form' : 'I have an access key'}
         </button>

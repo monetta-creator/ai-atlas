@@ -202,7 +202,7 @@ export default async function ToolingConsolePage() {
                       Download {slug} JSON{def?.keyGated ? ' 🔒' : ''}
                     </a>
                     <a className="btn" href={`/api/datasets/${slug}?format=csv`}>CSV</a>
-                    <Link className="btn" href={`/datasets/${slug}`}>Dataset page</Link>
+                    <Link className="btn" href={`/datasets/${slug}`}>Dataset Page</Link>
                     {def?.keyGated && (
                       <span className="text-xs" style={{ color: 'var(--faint-ink)' }}>key-gated</span>
                     )}
@@ -227,7 +227,7 @@ export default async function ToolingConsolePage() {
                 Rendered from the live dataset registry and category roster, so this never drifts from what the
                 downloads actually serve.
               </div>
-              <CopyHandoff text={handoff} label="Copy importer handoff" />
+              <CopyHandoff text={handoff} label="Copy Importer Handoff" />
             </div>
           )}
         </section>

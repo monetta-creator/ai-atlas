@@ -87,7 +87,7 @@ export default function VerticalsManager({ verticals }: { verticals: ScoutVertic
             />
           </div>
           <div>
-            <button type="submit" className="btn btn--primary btn--sm">Save vertical</button>
+            <button type="submit" className="btn btn--primary btn--sm">Save Vertical</button>
           </div>
         </form>
       </details>

@@ -45,7 +45,7 @@ export default function CompanyEventForm({ companyId }: { companyId: string }) {
           <input id="ev-note" name="note" className="input" maxLength={500} />
         </div>
         <div>
-          <button type="submit" className="btn btn--primary btn--sm">Log it</button>
+          <button type="submit" className="btn btn--primary btn--sm">Log It</button>
         </div>
       </form>
     </details>

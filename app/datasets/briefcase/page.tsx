@@ -117,7 +117,7 @@ export default async function BriefcasePage() {
         title={<h1>Briefcase</h1>}
         action={
           <>
-            <Link className="btn btn--quiet btn--sm" href="/datasets/context-pack">Dataset and query builder</Link>
+            <Link className="btn btn--quiet btn--sm" href="/datasets/context-pack">Dataset and Query Builder</Link>
             {/* The whole Briefcase in one file: every company's three files, the handoff, a manifest. A file download, never client navigation. */}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a className="btn btn--primary btn--sm" href="/api/datasets/context-pack?format=zip">Download All (.zip)</a>
@@ -181,7 +181,7 @@ export default async function BriefcasePage() {
           The orientation document for the intake on the other side: the row contract, which file is for which
           job, and how to treat model-written rows.
         </p>
-        <CopyHandoff text={handoff} label="Copy importer handoff" />
+        <CopyHandoff text={handoff} label="Copy Importer Handoff" />
       </div>
     </section>
   );

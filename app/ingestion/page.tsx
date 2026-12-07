@@ -126,7 +126,7 @@ export default async function IngestionPage() {
               worked out on the numbers above.
             </p>
             <div className="flex items-center gap-3 flex-wrap" style={{ marginTop: 16 }}>
-              <a className="btn btn--primary" href="/ingestion/deck">Open the story deck</a>
+              <a className="btn btn--primary" href="/ingestion/deck">Open the Story Deck</a>
               <a className="btn" href="/ingestion/deck/pdf">Download the PDF</a>
             </div>
             <p className="text-xs" style={{ color: 'var(--faint-ink)', marginTop: 12 }}>

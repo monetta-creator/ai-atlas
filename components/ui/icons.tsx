@@ -14,6 +14,8 @@ const PATHS = {
   check: '<path d="m3.5 8.5 3 3 6-7"/>',
   up: '<path d="M8 13V3.5M4 7.5l4-4 4 4"/>',
   stop: '<rect x="4.75" y="4.75" width="6.5" height="6.5" rx="1.25" fill="currentColor" stroke="none"/>',
+  play: '<path d="M5.25 3.25v9.5l7.5-4.75z" stroke-linejoin="round"/>',
+  sliders: '<path d="M2.25 4.75h7.25M12.5 4.75h1.25M2.25 11.25h1.25M6.5 11.25h7.25"/><circle cx="11" cy="4.75" r="1.5"/><circle cx="5" cy="11.25" r="1.5"/>',
   share: '<path d="M8 9.75V2.25M5.25 5 8 2.25 10.75 5"/><path d="M5.5 7.25H4.25a.75.75 0 0 0-.75.75v5.25c0 .41.34.75.75.75h7.5c.41 0 .75-.34.75-.75V8a.75.75 0 0 0-.75-.75H10.5"/>',
   copy: '<rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.75A1.25 1.25 0 0 0 9.25 2.5h-5.5A1.25 1.25 0 0 0 2.5 3.75v5.5a1.25 1.25 0 0 0 1.25 1.25H5.5"/>',
   retry: '<path d="M13 8a5 5 0 1 1-1.47-3.54"/><path d="M13 2.75v3h-3"/>',

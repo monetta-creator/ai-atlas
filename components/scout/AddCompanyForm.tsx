@@ -62,7 +62,7 @@ export default function AddCompanyForm({ verticals }: { verticals: ScoutVertical
         </div>
       </div>
       <div>
-        <button type="submit" className="btn btn--primary btn--sm">Add to the queue</button>
+        <button type="submit" className="btn btn--primary btn--sm">Add to the Queue</button>
       </div>
     </form>
   );

@@ -135,7 +135,7 @@ export default function PeoplePanel({ accounts }: { accounts: AccountListRow[] }
                 )}
               </div>
               <div className="acct-actions">
-                <button type="button" className="btn btn--ghost btn--sm" disabled={pending} onClick={() => setConfirm({ id: a.id, kind: 'reset' })}>New setup link</button>
+                <button type="button" className="btn btn--ghost btn--sm" disabled={pending} onClick={() => setConfirm({ id: a.id, kind: 'reset' })}>New Setup Link</button>
                 {a.status === 'disabled' ? (
                   <button type="button" className="btn btn--ghost btn--sm" disabled={pending} onClick={() => run(a.id, () => setAccountDisabledAction(a.id, false))}>Enable</button>
                 ) : (
@@ -180,7 +180,7 @@ export default function PeoplePanel({ accounts }: { accounts: AccountListRow[] }
             </div>
           </div>
         ) : (
-          <button type="button" className="btn btn--ghost btn--sm" disabled={pending} onClick={() => setConfirm({ id: 'all', kind: 'all' })}>Sign out every account</button>
+          <button type="button" className="btn btn--ghost btn--sm" disabled={pending} onClick={() => setConfirm({ id: 'all', kind: 'all' })}>Sign Out Every Account</button>
         )}
         {note.all && <p className={note.all.ok ? 'acct-ok' : 'acct-error'} role={note.all.ok ? 'status' : 'alert'} style={{ marginTop: 6 }}>{note.all.text}</p>}
       </div>

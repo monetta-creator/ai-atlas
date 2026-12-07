@@ -38,7 +38,7 @@ export default async function ThesesPage() {
               editing={editing}
             />
           }
-          action={<Link href="/theses/new" className="btn btn--primary">New thesis</Link>}
+          action={<Link href="/theses/new" className="btn btn--primary">New Thesis</Link>}
         />
 
         {theses.length === 0 ? (

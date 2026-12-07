@@ -39,7 +39,7 @@ export default function AddProductForm({ categories }: { categories: { slug: str
         <input id="ap-oneliner" name="one_liner" className="input" maxLength={300} />
       </div>
       <div>
-        <button type="submit" className="btn btn--primary btn--sm">Add the product</button>
+        <button type="submit" className="btn btn--primary btn--sm">Add the Product</button>
       </div>
     </form>
   );

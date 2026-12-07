@@ -57,7 +57,7 @@ export default function AddPaperForm() {
       )}
 
       <div style={{ marginTop: 12 }}>
-        <button type="submit" className="btn btn--primary btn--sm">Add to review queue</button>
+        <button type="submit" className="btn btn--primary btn--sm">Add to Review Queue</button>
       </div>
     </form>
   );

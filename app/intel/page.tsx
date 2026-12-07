@@ -168,7 +168,7 @@ export default async function IntelPage() {
                       Download {slug} JSON{slug === 'intel-items' && latestDay ? ` · ${latestDay}` : ''}
                     </a>
                     <a className="btn" href={`/api/datasets/${slug}?format=csv`}>CSV</a>
-                    <Link className="btn" href={`/datasets/${slug}`}>Dataset page</Link>
+                    <Link className="btn" href={`/datasets/${slug}`}>Dataset Page</Link>
                   </div>
                   {def && (
                     <p className="text-sm" style={{ color: 'var(--dim)', marginTop: 10, maxWidth: 760, lineHeight: 1.55 }}>
@@ -204,7 +204,7 @@ export default async function IntelPage() {
                 downloads actually serve: system overview, the formal contract for all four
                 files, and intake design guidance, as one hand-off document.
               </div>
-              <CopyHandoff text={handoff} label="Copy importer handoff" />
+              <CopyHandoff text={handoff} label="Copy Importer Handoff" />
             </div>
           )}
         </section>

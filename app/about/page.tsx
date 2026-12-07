@@ -158,8 +158,8 @@ export default async function AboutPage() {
       </div>
 
       <div style={{ marginTop: 40, paddingTop: 26, borderTop: '1px solid var(--line)', display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-        <Link href="/portals" className="btn btn--primary">Explore the portals →</Link>
-        <Link href="/map" className="btn">Open the argument map</Link>
+        <Link href="/portals" className="btn btn--primary">Explore the Portals →</Link>
+        <Link href="/map" className="btn">Open the Argument Map</Link>
       </div>
     </>
   );

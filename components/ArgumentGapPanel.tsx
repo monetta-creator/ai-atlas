@@ -121,7 +121,7 @@ export default function ArgumentGapPanel({
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Link href={draftHref(r, thesisId)} className="btn btn--primary btn--sm">Start draft</Link>
+                    <Link href={draftHref(r, thesisId)} className="btn btn--primary btn--sm">Start Draft</Link>
                     <button type="button" className="btn btn--quiet btn--sm" onClick={() => dismiss(r.code)}>
                       Dismiss
                     </button>

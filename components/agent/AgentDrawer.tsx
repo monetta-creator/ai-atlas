@@ -8,6 +8,7 @@ import { SCAN_ENRICH_MODELS } from '@/lib/scan/models';
 import FindingCard from '@/components/agent/FindingCard';
 import AgentChat from '@/components/agent/AgentChat';
 import ModelCallButton from '@/components/jobs/ModelCallButton';
+import { Icon } from '@/components/ui/icons';
 
 type Tab = 'today' | 'findings' | 'activity' | 'chat';
 
@@ -98,7 +99,7 @@ export function AgentPanel({ variant }: { variant: 'drawer' | 'page' }) {
           aria-pressed={prefsOpen}
           onClick={() => setPrefsOpen((o) => !o)}
         >
-          ⚙
+          <Icon name="sliders" size={14} />
         </button>
       </div>
 
@@ -146,7 +147,7 @@ function TodayTab({
           {busyChecks ? 'Running checks…' : 'Run Checks Now'}
         </button>
         <ModelCallButton
-          label="Run brief now"
+          label="Run Brief Now"
           busyLabel="Writing brief…"
           kind="single:agent_brief"
           feature="agent_brief"
