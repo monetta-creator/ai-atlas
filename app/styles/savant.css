@@ -362,7 +362,9 @@ a.sv-fig-card-name:hover { color: var(--accent-text); }
 .sv2-main { grid-column: 2; }
 .sv2-rail__head { margin: 0 0 var(--space-2) 12px; font-size: var(--text-12); line-height: var(--lh-12); font-weight: var(--weight-semibold); color: var(--text-3); }
 .sv2-rail ol { list-style: none; margin: 0; padding: 0; box-shadow: inset 2px 0 0 var(--separator); }
-.sv2-rail a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; padding: 6px 8px 6px 12px; font-size: var(--text-13); line-height: var(--lh-13); color: var(--text-2); text-decoration: none; text-wrap: balance; transition: color var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out); }
+/* The bottom gap is a transparent border, not padding: overflow clips at the
+   padding edge, so bottom padding would show the top of a clamped third line. */
+.sv2-rail a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; padding: 6px 8px 0 12px; border-bottom: 6px solid transparent; font-size: var(--text-13); line-height: var(--lh-13); color: var(--text-2); text-decoration: none; text-wrap: balance; transition: color var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out); }
 .sv2-rail a:hover { color: var(--text-1); text-decoration: none; }
 .sv2-rail a[aria-current] { color: var(--accent-text); font-weight: var(--weight-semibold); box-shadow: inset 2px 0 0 var(--accent); }
 

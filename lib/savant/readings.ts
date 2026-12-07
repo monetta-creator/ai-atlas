@@ -52,6 +52,11 @@ const SCHEMA = {
 
 export const horizonOf = (h: Hypothesis, horizonWeeks: number): string => h.horizon_week ?? addWeeks(h.posed_week, horizonWeeks);
 
+// Statements posed before 2026-12-06 were stored cut at 400 characters,
+// sometimes mid-word; a statement that does not end like a sentence gets an
+// ellipsis when printed.
+export const printable = (statement: string): string => (/[.?!)"'\u201D\u2019…]$/.test(statement.trim()) ? statement.trim() : `${statement.trim()}…`);
+
 export async function readHypotheses(input: {
   pack: SavantPack;
   dossier: Dossier | null;
@@ -72,14 +77,14 @@ export async function readHypotheses(input: {
     const horizon = horizonOf(h, input.horizonWeeks);
     if (names.some((n) => h.statement.toLowerCase().includes(n))) {
       const note = 'Retired: Savant no longer frames its work around a single reader organization.';
-      out.push({ id: h.id, statement: h.statement, posedWeek: h.posed_week, direction: 'retired', note, html: `<p>${note}</p>`, verdict: null, horizon, moved: false });
+      out.push({ id: h.id, statement: printable(h.statement), posedWeek: h.posed_week, direction: 'retired', note, html: `<p>${note}</p>`, verdict: null, horizon, moved: false });
     } else toRead.push(h);
   }
 
   const atHorizon = (h: Hypothesis) => horizonOf(h, input.horizonWeeks) <= weekEnd;
   const fallback = (h: Hypothesis): HypothesisReading => atHorizon(h)
-    ? { id: h.id, statement: h.statement, posedWeek: h.posed_week, direction: 'retired', note: 'Retired at its horizon: the desk could not read it this week.', html: '<p>Retired at its horizon: the desk could not read it this week.</p>', verdict: 'Retired at its horizon without a reading.', horizon: horizonOf(h, input.horizonWeeks), moved: false }
-    : { id: h.id, statement: h.statement, posedWeek: h.posed_week, direction: 'unchanged', note: 'Not read this week.', html: '<p>Not read this week.</p>', verdict: null, horizon: horizonOf(h, input.horizonWeeks), moved: false };
+    ? { id: h.id, statement: printable(h.statement), posedWeek: h.posed_week, direction: 'retired', note: 'Retired at its horizon: the desk could not read it this week.', html: '<p>Retired at its horizon: the desk could not read it this week.</p>', verdict: 'Retired at its horizon without a reading.', horizon: horizonOf(h, input.horizonWeeks), moved: false }
+    : { id: h.id, statement: printable(h.statement), posedWeek: h.posed_week, direction: 'unchanged', note: 'Not read this week.', html: '<p>Not read this week.</p>', verdict: null, horizon: horizonOf(h, input.horizonWeeks), moved: false };
   if (!toRead.length) return out;
   if (!input.budgetOk) return [...out, ...toRead.map(fallback)];
 
@@ -137,7 +142,7 @@ export async function readHypotheses(input: {
     const direction = resolution === 'closed' ? 'closed' : resolution === 'retired' ? 'retired'
       : r.direction === 'strengthened' || r.direction === 'weakened' ? r.direction : 'unchanged';
     out.push({
-      id: h.id, statement: h.statement, posedWeek: h.posed_week, direction, note, html: '',
+      id: h.id, statement: printable(h.statement), posedWeek: h.posed_week, direction, note, html: '',
       verdict: resolution && !forced ? verdict : null,
       horizon: horizonOf(h, input.horizonWeeks),
       moved: Boolean(r.moved) && (direction === 'strengthened' || direction === 'weakened' || direction === 'closed'),

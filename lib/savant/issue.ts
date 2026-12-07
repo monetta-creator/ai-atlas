@@ -181,8 +181,20 @@ export async function runSavantIssue(weekEnd: string, opts: IssueRunOpts = {}): 
   const plan = await ensurePlan(weekEnd, prefs, store, opts, orgNames);
   await opts.onLeg?.('pack', 'running');
   const built = await buildSavantPack(weekEnd, { v2: true });
-  // The week's diary as printed: no sentence naming the reader organization.
-  const pack: SavantPack = { ...built, plan, notebook: { ...built.notebook, notes: built.notebook.notes.map((n) => ({ ...n, text: dropSentencesNaming(n.text, orgNames) })).filter((n) => n.text) } };
+  // The week's notebook as stored with the issue: no diary sentence and no
+  // connection, echo, anomaly or miss naming the reader organization.
+  const namesOrg = (x: unknown) => orgNames.some((n) => n.length >= 3 && JSON.stringify(x).toLowerCase().includes(n.toLowerCase()));
+  const nb = built.notebook;
+  const pack: SavantPack = {
+    ...built, plan,
+    notebook: {
+      notes: nb.notes.map((n) => ({ ...n, text: dropSentencesNaming(n.text, orgNames) })).filter((n) => n.text),
+      connections: nb.connections.filter((x) => !namesOrg(x)),
+      echoes: nb.echoes.filter((x) => !namesOrg(x)),
+      anomalies: nb.anomalies.filter((x) => !namesOrg(x)),
+      misses: nb.misses.filter((x) => !namesOrg(x)),
+    },
+  };
   await opts.onLeg?.('pack', 'done');
   const budget = await checkSavantBudget(weekEnd);
   const avoid = [...steer.avoid, ...orgNames];
