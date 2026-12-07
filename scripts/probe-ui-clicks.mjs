@@ -9,6 +9,9 @@
 //   node scripts/probe-ui-clicks.mjs [base=http://localhost:3100] [route ...]
 //   SMOKE_COOKIE="name=value" to load as a signed-in viewer; WIDTH=390 for phone;
 //   SHOTS=dir to save a screenshot of every page after its clicks.
+//   STRICT=1 (use it for an admin session; the dev server writes to the real
+//   database): only disclosures, tabs, menus, info popovers and inspector rows,
+//   and nothing inside a form. Chips and toggles can save on click.
 import { chromium } from 'playwright';
 import { mkdirSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -39,7 +42,7 @@ for (const file of pages(appDir)) {
 const list = only.length ? only : [...routes].sort();
 
 // Labels that mean an action with effects: never clicked.
-const UNSAFE = /publish|unpublish|delete|remove|archive|unarchive|run|save|send|generate|approve|reject|submit|create|add |import|reset|revoke|disable|enable|sign out|log ?out|regenerate|retry|start|stop|cancel|apply|draft|diagnose|suggest|summarize|enhance|scan|refresh|rebuild|upload|request|unlock|continue as guest|lock|promote|veto|backfill|capture|snapshot|email|download|copy|share/i;
+const UNSAFE = /resolve|dismiss|accept|keep|drop|skip|pin|track|mute|mark|merge|tag|assign|retire|restore|clear|confirm|pause|resume|kill|publish|unpublish|delete|remove|archive|unarchive|run|save|send|generate|approve|reject|submit|create|add |import|reset|revoke|disable|enable|sign out|log ?out|regenerate|retry|start|stop|cancel|apply|draft|diagnose|suggest|summarize|enhance|scan|refresh|rebuild|upload|request|unlock|continue as guest|lock|promote|veto|backfill|capture|snapshot|email|download|copy|share/i;
 
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: WIDTH, height: WIDTH < 600 ? 844 : 900 }, isMobile: WIDTH < 600, hasTouch: WIDTH < 600 });
@@ -66,14 +69,15 @@ for (const route of list) {
     await page.waitForTimeout(600);
     const url0 = page.url();
     // Candidates, tagged in the page so each can be clicked by index.
-    const n = await page.evaluate((unsafeSrc) => {
+    const n = await page.evaluate(([unsafeSrc, strict]) => {
       const UNSAFE = new RegExp(unsafeSrc, 'i');
-      const sel = [
-        'details > summary', '[role="tab"]', '.segmented button', 'button[aria-haspopup]', 'button[aria-expanded]',
-        'button.chip', 'button.ask-chip', '.sb-filters button', 'tr.sb-row', 'button.pagetop-info, .pagetop-info',
-      ].join(',');
+      const sel = (strict
+        ? ['details > summary', '[role="tab"]', 'button[aria-haspopup]', 'tr.sb-row', 'button.pagetop-info, .pagetop-info']
+        : ['details > summary', '[role="tab"]', '.segmented button', 'button[aria-haspopup]', 'button[aria-expanded]',
+          'button.chip', 'button.ask-chip', '.sb-filters button', 'tr.sb-row', 'button.pagetop-info, .pagetop-info']).join(',');
       const els = [...document.querySelectorAll(sel)].filter((el) => {
         if (el.closest('.sidebar, .toolbar')) return false; // the shell is covered by smoke-keyboard
+        if (strict && el.closest('form') && el.tagName !== 'SUMMARY') return false;
         if (el.closest('form') && (el.getAttribute('type') === 'submit' || el.tagName === 'BUTTON' && !el.getAttribute('type'))) return false;
         const label = (el.getAttribute('aria-label') || el.textContent || '').trim();
         if (UNSAFE.test(label)) return false;
@@ -82,7 +86,7 @@ for (const route of list) {
       }).slice(0, 30);
       els.forEach((el, i) => el.setAttribute('data-probe', String(i)));
       return els.length;
-    }, UNSAFE.source);
+    }, [UNSAFE.source, !!process.env.STRICT]);
     for (let i = 0; i < n; i++) {
       const loc = page.locator(`[data-probe="${i}"]`);
       if (!(await loc.count())) continue;
