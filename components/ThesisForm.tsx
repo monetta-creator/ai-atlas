@@ -49,7 +49,7 @@ export default function ThesisForm({
       return next;
     });
     if (r.note) setNote(r.note);
-    setError(r.proposals.length ? '' : 'No claim in the Atlas maps to this thesis yet. You can still save it: the report will run on text matches and say so.');
+    setError(r.proposals.length ? '' : 'No claim in Halftone maps to this thesis yet. You can still save it: the report will run on text matches and say so.');
   }
 
   async function save() {
@@ -90,7 +90,7 @@ export default function ThesisForm({
 
       <div className="flex items-center gap-3 flex-wrap">
         <ModelCallButton
-          label="Map to Atlas Claims"
+          label="Map to Halftone Claims"
           busyLabel="Mapping to claims…"
           kind="single:thesis_map"
           feature="thesis_map"
@@ -188,7 +188,7 @@ export default function ThesisForm({
           maxLength={2000}
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          placeholder="Context on the mapping, or what the Atlas lacks for this thesis."
+          placeholder="Context on the mapping, or what Halftone lacks for this thesis."
         />
       </div>
 

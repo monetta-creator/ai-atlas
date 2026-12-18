@@ -43,7 +43,7 @@ const SYSTEM_HEAD =
   `from the namespace, exactly as written; never invent one. Be conservative: a loose ` +
   `topical association is NOT a mapping. If nothing genuinely relates, return an empty ` +
   `list; that is a normal outcome, not a failure. In "note", give one or two sentences ` +
-  `of orientation: what the mapping covers, or what the Atlas lacks for this thesis. ` +
+  `of orientation: what the mapping covers, or what Halftone lacks for this thesis. ` +
   `Never use an em dash in your output; use a comma, a colon, or separate sentences instead.`;
 
 export async function mapThesisToClaims(

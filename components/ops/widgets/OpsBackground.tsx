@@ -42,7 +42,7 @@ export default async function OpsBackground() {
 
         <div className="ops-card">
           <div className="ops-card-head">
-            <span className="ops-card-title">Atlas Agent findings</span>
+            <span className="ops-card-title">Halftone Agent findings</span>
           </div>
           <p className="ops-card-desc">
             Every sensor check runs on the hourly tick; open findings wait on a remedy or a snooze.

@@ -1,4 +1,4 @@
-# The Atlas Agent
+# The Halftone Agent
 
 The resident operator (`/agent` + the rail orb, migration `0056`). All four layers are admin-only.
 

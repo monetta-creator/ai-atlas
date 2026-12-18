@@ -4,7 +4,7 @@ import ChromeGate from "@/components/ChromeGate";
 import StandaloneResume from "@/components/StandaloneResume";
 import Header from "@/components/Header";
 import { Analytics } from "@vercel/analytics/next";
-import { ATLAS_ONE_LINER } from "@/lib/brand";
+import { ONE_LINER } from "@/lib/brand";
 
 // Type is the system face (SF Pro on a Mac, the platform UI face elsewhere):
 // tokens.css --font-ui / --font-text / --font-display / --font-mono. No web
@@ -12,23 +12,23 @@ import { ATLAS_ONE_LINER } from "@/lib/brand";
 // script face in their subtrees.
 
 export const metadata: Metadata = {
-  title: "The AI Atlas",
-  description: ATLAS_ONE_LINER,
+  title: "Halftone",
+  description: ONE_LINER,
   metadataBase: new URL(process.env.APP_BASE_URL ?? "http://localhost:3000"),
   openGraph: {
-    siteName: "The AI Atlas",
+    siteName: "Halftone",
     type: "website",
-    title: "The AI Atlas",
-    description: ATLAS_ONE_LINER,
+    title: "Halftone",
+    description: ONE_LINER,
   },
-  appleWebApp: { capable: true, title: "Atlas", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Halftone", statusBarStyle: "default" },
   // 180x180 and opaque: iOS fills transparent pixels with black, and it keeps
   // the icon it captured when the app was added (changing it needs a re-add).
   icons: { apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] },
   twitter: {
     card: "summary_large_image",
-    title: "The AI Atlas",
-    description: ATLAS_ONE_LINER,
+    title: "Halftone",
+    description: ONE_LINER,
   },
 };
 

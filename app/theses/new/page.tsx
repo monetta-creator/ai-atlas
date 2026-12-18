@@ -8,7 +8,7 @@ import ThesisForm from '@/components/ThesisForm';
 export const dynamic = 'force-dynamic';
 // Hosts the AI mapping server action (mapThesisAction).
 export const maxDuration = 60;
-export const metadata = { title: 'New thesis · The AI Atlas' };
+export const metadata = { title: 'New thesis · Halftone' };
 
 export default async function NewThesisPage() {
   const gate = await adminGate('/theses/new', 'New thesis');

@@ -590,7 +590,7 @@ export async function buildAtlasSheetPack(q: Q, scope: SheetScope): Promise<Atla
   const signals = scoped.map((r, i) => toSheetSignal(r, i, null));
 
   const note =
-    `The Atlas tracks ${health.claims} claims and ${health.bridges} bridge-claims across ` +
+    `Halftone tracks ${health.claims} claims and ${health.bridges} bridge-claims across ` +
     `${questions.length} open questions, with ${health.evidence} evidence items and ` +
     `${health.signals_published} published signals. ${uncovered} tracked nodes carry no evidence yet, ` +
     `and the evidence on ${oneSidedAll.length} is one-sided. ` +

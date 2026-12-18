@@ -40,7 +40,7 @@ type Row = Record<string, string | number | null>;
 export const showViewTool: AtlasTool<ShowViewInput> = {
   name: 'show_view',
   description:
-    'Show the reader a table, timeline, or chart built from a query the server runs against the Atlas. You choose the view and the query, never the numbers: the server fills the rows and attaches each row\'s citation. Use when an answer has three or more comparable items, dates, or numbers. Sources: "metrics" (params company, series, from, to; table or chart; a chart plots one series over its periods), "tooling" (params query, category; table), "items" (params query, since, until, company, topic; table or timeline), "timeline" (params topic, from, to; timeline or table). The reader sees the view; refer to it in prose and never retype its numbers.',
+    'Show the reader a table, timeline, or chart built from a query the server runs against Halftone. You choose the view and the query, never the numbers: the server fills the rows and attaches each row\'s citation. Use when an answer has three or more comparable items, dates, or numbers. Sources: "metrics" (params company, series, from, to; table or chart; a chart plots one series over its periods), "tooling" (params query, category; table), "items" (params query, since, until, company, topic; table or timeline), "timeline" (params topic, from, to; timeline or table). The reader sees the view; refer to it in prose and never retype its numbers.',
   inputSchema: {
     type: 'object',
     properties: {

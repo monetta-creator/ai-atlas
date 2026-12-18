@@ -27,7 +27,7 @@ export default function Toolbar({ signedIn }: { signedIn: boolean }) {
   const group = groupFor(path);
   const leaf = group ? leafFor(path, group) : null;
   const onHome = path === '/';
-  const title = onHome ? 'Atlas' : group ? GROUP_SHORT[group.key] ?? group.label : 'The AI Atlas';
+  const title = onHome ? 'Halftone' : group ? GROUP_SHORT[group.key] ?? group.label : 'Halftone';
   const chatTitle = onHome && active.id ? convos.find((c) => c.id === active.id)?.title ?? null : null;
   const sub = chatTitle ?? (!onHome && leaf && group && leaf.href !== group.href ? leaf.label : null);
 

@@ -1,6 +1,6 @@
 # The design system (Native, since 2026-12-06)
 
-The AI Atlas looks and behaves like a first-party Mac app: a source-list sidebar, a glass toolbar, a calm content column, an inspector that opens beside the content when you click a citation or a row. Quiet by default, one accent colour for action and selection, colour in the data only where it carries meaning, the system face, everything reachable from the keyboard.
+Halftone looks and behaves like a first-party Mac app: a source-list sidebar, a glass toolbar, a calm content column, an inspector that opens beside the content when you click a citation or a row. Quiet by default, one accent colour for action and selection, colour in the data only where it carries meaning, the system face, everything reachable from the keyboard.
 
 This file is how to build a screen. The live reference is **`/kit`** (every token and every primitive in every state, drawn by the real components, contrast computed in the browser). The rules for the stylesheets are in `app/styles/CLAUDE.md`.
 

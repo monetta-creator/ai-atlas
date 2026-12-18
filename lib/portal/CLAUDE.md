@@ -1,6 +1,6 @@
 # Portal access (keys, identity, budgets)
 
-Per-person access keys and the identity resolver behind the key-gated half of the Atlas. Tiers: public (guest), keyholder (portal), admin. The dataset catalog, download route and query grammar are covered in `lib/datasets/CLAUDE.md`.
+Per-person access keys and the identity resolver behind the key-gated half of Halftone. Tiers: public (guest), keyholder (portal), admin. The dataset catalog, download route and query grammar are covered in `lib/datasets/CLAUDE.md`.
 
 Full write-up: docs/data-portal.md
 

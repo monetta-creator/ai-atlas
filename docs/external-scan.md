@@ -226,7 +226,7 @@ panel):
 - Full corpus every download, not a day; `run_day` varies per row (the
   signal's editorial date). Idempotent upsert on `item_id` (the signal UUID);
   a re-download is a full refresh that also picks up post-publish edits.
-- `url` falls back to the signal's Atlas page when no source article is
+- `url` falls back to the signal's Halftone page when no source article is
   linked, so `normalized_url` may repeat across signals sharing one source;
   key on `item_id` for this file.
 - `discovered_via` is always `atlas_signal`; `tags` carries the audience

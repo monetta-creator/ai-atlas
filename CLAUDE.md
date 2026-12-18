@@ -16,9 +16,9 @@ This root holds only cross-cutting rules and the surface index. **Each surface's
 
 **Growth rule**: a new surface gets ONE row in the index and its own nested `CLAUDE.md` (plus `docs/<surface>.md` for a long write-up). Never append narrative, history, or measurements to this file; history goes in `private/SESSION-LOG.md`.
 
-# The AI Atlas
+# Halftone
 
-**An intelligence system for the AI economy, built on a map of the argument** (`ATLAS_ONE_LINER` in `lib/brand.ts`). Engines collect what happens in AI every weekday (news, filings, research, the tool market) and place each development on the **Argument Map** (`/map`: open questions, stances, falsifiable claims, bridge-claims, evidence). The Signal Board, Daily Edition, and Savant read that record; Ask answers over the whole corpus with citations. Written for people carrying AI transformation inside regulated financial institutions. A private **personal layer** (confidence, rationales, source priors) sits on a public **share view**. The goal is orientation, not proof: **the model proposes, the human commits.**
+**Halftone reads the day's AI research and news, and shows you the picture** (`ONE_LINER` in `lib/brand.ts`). It was The AI Atlas until 2026-12-18. Engines collect what happens in AI every weekday (news, filings, research, the tool market) and place each development on the **Argument Map** (`/map`: open questions, stances, falsifiable claims, bridge-claims, evidence). The Signal Board, Daily Edition, and Savant read that record; Ask answers over the whole corpus with citations. Written for people carrying AI transformation inside regulated financial institutions. A private **personal layer** (confidence, rationales, source priors) sits on a public **share view**. The goal is orientation, not proof: **the model proposes, the human commits.**
 
 ## Stack & how to run
 - Next.js 16.2.6 (App Router, Turbopack; root pinned via `turbopack.root` in `next.config.ts`) · React 19.2.4 · TypeScript strict · Tailwind v4 (CSS-first, `@theme` in `app/globals.css`, no `tailwind.config`) · Supabase Postgres via the `pg` pool (no Supabase JS client).
@@ -40,6 +40,7 @@ This root holds only cross-cutting rules and the surface index. **Each surface's
 - **The human gate** (`moveConfidence` in `lib/mutations/core.ts`, one `withTx`): reads the old confidence, writes the new one, inserts a required `rationales` row (optionally citing an `evidence_id`), and writes a `post_commit` snapshot of every confidence. A confidence never moves without its why, and no model ever moves one. Pipelines only create **draft** signals; publishing materializes evidence (`app/signals/CLAUDE.md`).
 - **Confidence**: `numeric(3,2)` 0-1, shown as a word via the generated `confidence_label` (`conf_label()`): `<0.40 thin`, `<0.60 contested`, `<0.80 leaning`, else `settled`. `components/ConfidenceEditor.tsx` mirrors the thresholds; words/colors render via `lib/format.ts`.
 - **Rendering & durations**: every page reading cookies/DB sets `export const dynamic = 'force-dynamic'`. A page hosting an AI server action declares `maxDuration` (60 by default; per-surface exceptions are in each rules file); page-level `maxDuration` covers its server actions. Pages must NOT render `<Header>`: the chrome renders once in `app/layout.tsx` (`docs/navigation.md`). Page tops use `PageTop`.
+- **The name** is Halftone: no "The", no "AI", set in capitals only in a wordmark. Nothing a reader sees says Atlas. Names nobody sees keep the old word on purpose (cookies, `X-Atlas-Key`, `atlas_url` and dataset file names an importer reads, `search_atlas`, SQL, the `the-ai-atlas/accounts` key salt): never rename those. Saved reports and answers still carry the old name, so matching code accepts both (`isBrandName`, `isDefaultReportTitle` in `lib/brand.ts`).
 - **Public copy truth rules**: never name the employer or a person ("the maintainer"); never hard-code portal/dataset/table counts (derive from `NAV_TREE`, `portalGroups()`, `DATASETS`); say "access key", never "team key". When automation changes (a new auto-publishing kind, search leg, or processor), update `/about/data-handling` and the About set in the same commit.
 - **UI copy**: title-style capitalization on buttons, menu items and window titles; sentence case elsewhere (`docs/design-system.md`).
 - **No em dashes in user-facing text** (UI strings, prompts' output, PDFs): use a comma, colon, period, ` · ` for label separators, `–` for null placeholders. Every user-visible prompt carries a "never use an em dash" instruction; keep it when editing prompts. Code comments are exempt.
@@ -58,7 +59,7 @@ This root holds only cross-cutting rules and the surface index. **Each surface's
 ## Surface index
 | Surface | Routes | Rules | Long doc |
 |---|---|---|---|
-| Chat home (the box is named Atlas; was Ask) | `/` (`/ask` redirects) | `lib/ask/`, `lib/embed/` (retrieval) | |
+| Chat home (the box is named Halftone; was Ask) | `/` (`/ask` redirects) | `lib/ask/`, `lib/embed/` (retrieval) | |
 | Widget boards, FROZEN until 2026-12-20 then deleted | `/lobby`, `/ops` | `lib/widgets/`, `lib/ops/` | |
 | Signal Board + drafts desk + promotion | `/signals/*` | `app/signals/` | |
 | Claims & Theses (map page, theses workflow) | `/map`, `/theses/*`, `/thesis-report/*` | `lib/thesis/` | |
@@ -77,7 +78,7 @@ This root holds only cross-cutting rules and the surface index. **Each surface's
 | Intel Desk + intel deck | `/intel`, `/intel/deck/*` | `lib/intel/` | `docs/intel-desk.md` |
 | Discovery pipeline | `/pipeline` | `lib/pipeline/` | `docs/discovery-pipeline-2.md` |
 | Crons, schedules, hosting limits | `/api/cron/*` | `lib/cron/` | |
-| Atlas Agent | `/agent`, rail orb | `lib/agent/` | |
+| Halftone Agent | `/agent`, rail orb | `lib/agent/` | |
 | Model runs (`ui_jobs`) | every model button | `lib/jobs/` | |
 | History backfill + company record | `/savant/record`, scripts | `lib/history/` | `docs/history-backfill.md`, `docs/self-record.md` |
 | Traceroute (3D) | `/traceroute` | `lib/traceroute/` | `docs/traceroute.md` |

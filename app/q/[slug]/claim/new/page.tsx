@@ -11,7 +11,7 @@ import ClaimForm, { type ClaimEdgeInitial } from '@/components/ClaimForm';
 export const dynamic = 'force-dynamic';
 // Hosts the AI recommend-edges action.
 export const maxDuration = 60;
-export const metadata = { title: 'New claim · The AI Atlas' };
+export const metadata = { title: 'New claim · Halftone' };
 
 export default async function NewClaimPage({
   params,

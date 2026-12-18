@@ -18,7 +18,7 @@ export const dynamic = 'force-dynamic';
 // Hosts the review/add/vertical server actions (and, in later phases, the
 // discovery batches and the scoring agent); each unit call must fit the cap.
 export const maxDuration = 60;
-export const metadata = { title: 'Scout console · The AI Atlas' };
+export const metadata = { title: 'Scout console · Halftone' };
 
 // The Scout WORKBENCH (admin): the review queue, manual adds, verticals, run
 // history. The reading surface lives at /scout. Every server action re-checks

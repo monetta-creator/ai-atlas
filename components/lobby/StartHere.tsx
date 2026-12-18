@@ -133,7 +133,7 @@ export default function StartHere({
                     <th></th>
                     <th>Search</th>
                     <th>A chatbot</th>
-                    <th>The Atlas</th>
+                    <th>Halftone</th>
                   </tr>
                 </thead>
                 <tbody>

@@ -7,7 +7,7 @@ import ProductTable from '@/components/tooling/ProductTable';
 import type { ToolingViewer } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Tooling table · The AI Atlas' };
+export const metadata = { title: 'Tooling table · Halftone' };
 
 const MATURITIES = new Set([
   'startup_early', 'startup_growth', 'scaleup', 'incumbent', 'big_tech', 'open_source_project', 'unknown',

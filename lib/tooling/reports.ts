@@ -272,7 +272,7 @@ function appendSteering(text: string, steering: string | null): string {
 }
 
 const VOICE =
-  `You are writing a tooling-market report for The AI Atlas AI Tooling Monitor, read by a corporate ` +
+  `You are writing a tooling-market report for Halftone's AI Tooling Monitor, read by a corporate ` +
   `strategy team evaluating AI vendors for a large regulated organization. You receive a frozen ` +
   `product pack: cataloged AI tools with their category, maturity, deployment, pricing, features, ` +
   `and computed statistics. Write ONLY from this pack. The voice is a market analyst briefing an ` +
@@ -398,7 +398,7 @@ const CLOSE_SYSTEM =
   `(bold) and gives the reader's takeaway: what this report establishes and the single most ` +
   `important thing to do or watch next. Synthesize across the sections, do not repeat them. Also ` +
   `produce "report_title": a short editorial title for the report, at most 10 words, plain text, no ` +
-  `quotes, and do not include the words "AI Atlas".`;
+  `quotes, and do not include the words "Halftone".`;
 
 const CLOSE_SCHEMA = {
   type: 'object',

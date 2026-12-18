@@ -53,7 +53,7 @@ function PaletteDialog({ viewer, initialQuery }: { viewer: NavViewer; initialQue
     const out: Item[] = [];
     const query = q.trim();
     if (signedIn && query) {
-      out.push({ id: 'ask', group: 'Ask', label: `Ask Atlas: “${query}”`, icon: 'bubble', kbd: '↵', run: () => { closePalette(); requestAsk(query); if (path !== '/') router.push('/'); } });
+      out.push({ id: 'ask', group: 'Ask', label: `Ask Halftone: “${query}”`, icon: 'bubble', kbd: '↵', run: () => { closePalette(); requestAsk(query); if (path !== '/') router.push('/'); } });
     }
     if (signedIn) {
       for (const c of convos.slice(0, 40)) {
@@ -102,7 +102,7 @@ function PaletteDialog({ viewer, initialQuery }: { viewer: NavViewer; initialQue
           <input
             ref={inputRef}
             className="palette__input"
-            placeholder={signedIn ? 'Ask Atlas, open a chat, or go to a page' : 'Go to a page'}
+            placeholder={signedIn ? 'Ask Halftone, open a chat, or go to a page' : 'Go to a page'}
             value={q}
             onChange={(e) => { setQ(e.target.value); setSel(0); }}
             role="combobox"
@@ -114,7 +114,7 @@ function PaletteDialog({ viewer, initialQuery }: { viewer: NavViewer; initialQue
           <span className="kbd">esc</span>
         </div>
         <div className="palette__list" id="palette-list" role="listbox" ref={listRef} aria-label="Results">
-          {items.length === 0 && <p className="palette__empty">Nothing matches “{q}”. {signedIn ? 'Type a question and press Return to ask Atlas.' : 'Sign in to ask Atlas.'}</p>}
+          {items.length === 0 && <p className="palette__empty">Nothing matches “{q}”. {signedIn ? 'Type a question and press Return to ask Halftone.' : 'Sign in to ask Halftone.'}</p>}
           {items.map((it, i) => {
             const head = i === 0 || items[i - 1].group !== it.group ? <div className="menu__header" role="presentation">{it.group}</div> : null;
             return (

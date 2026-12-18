@@ -65,7 +65,7 @@ try {
     assert.notEqual(links[0], links[1]);
     assert.match(links[0], /^https:\/\/atlas\.example\/unsubscribe\/[A-Za-z0-9_-]{43}$/);
     assert.match(calls[0].headers['List-Unsubscribe'], /^<https:\/\/atlas\.example\/api\/newsletters\/unsubscribe\?t=/);
-    assert.equal(calls[0].from, 'Preprint from The AI Atlas <news@example.invalid>');
+    assert.equal(calls[0].from, 'Preprint from Halftone <news@example.invalid>');
     assert.ok(!calls[0].html.includes(UNSUBSCRIBE_SLOT) && !calls[0].text.includes(UNSUBSCRIBE_SLOT));
   });
 

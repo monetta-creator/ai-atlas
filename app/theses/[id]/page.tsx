@@ -18,7 +18,7 @@ import ThesisForm from '@/components/ThesisForm';
 export const dynamic = 'force-dynamic';
 // Hosts the pack build + the two narrative-generation server actions.
 export const maxDuration = 60;
-export const metadata = { title: 'Thesis · The AI Atlas' };
+export const metadata = { title: 'Thesis · Halftone' };
 
 const UUID_RE = /^[0-9a-f-]{36}$/i;
 

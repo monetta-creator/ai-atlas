@@ -9,7 +9,7 @@ import DeckController from '@/components/costs-deck/DeckController';
 // ingestion?", on the same slide machinery as the cost deck. Full-bleed,
 // admin-gated, live numbers.
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'The 1000x question · The AI Atlas' };
+export const metadata = { title: 'The 1000x question · Halftone' };
 
 export default async function IngestionDeckPage() {
   if (!(await isAdmin())) redirect(publicParentFor('/ingestion/deck').href);

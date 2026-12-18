@@ -28,7 +28,7 @@ import SourceReliabilityPanel from '@/components/scan/SourceReliabilityPanel';
 export const dynamic = 'force-dynamic';
 // Hosts the scan tick action (at most one bounded work unit per call).
 export const maxDuration = 60;
-export const metadata = { title: 'External scan · The AI Atlas' };
+export const metadata = { title: 'External scan · Halftone' };
 
 const DATASET_SLUG = 'external-scan';
 const panel = {

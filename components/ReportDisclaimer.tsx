@@ -42,7 +42,7 @@ function DisclaimerBody() {
           against the live map, not conjured.
         </li>
         <li>
-          <strong>A human is in the loop.</strong> The Atlas runs on a simple principle: the model
+          <strong>A human is in the loop.</strong> Halftone runs on a simple principle: the model
           proposes and the human commits. The underlying signals were published by a human or, for
           high-significance pipeline drafts, by the promotion policy after a 48-hour window in which a
           human could archive them, and the report&apos;s author can review and edit every section, and revise or remove the callouts,

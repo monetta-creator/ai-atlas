@@ -19,7 +19,7 @@ export default function ThesisStrip({ entries }: { entries: ThesisDeskEntry[] })
       <ThesisDraftBox />
       {entries.length === 0 ? (
         <p className="rec-empty">
-          No standing theses yet. Type the hypothesis above: the Atlas maps it to claims and
+          No standing theses yet. Type the hypothesis above: Halftone maps it to claims and
           tracks it from there.
         </p>
       ) : (

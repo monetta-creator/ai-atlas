@@ -27,7 +27,7 @@ interface ThesisGapSignal {
   summary: string;
 }
 
-const THESIS_GAP_SYSTEM = `You audit ONE standing thesis of The AI Atlas (a tool for staying oriented in the AI-economy debate) against its Argument Map, and recommend the few claims or bridge-claims the thesis depends on that the map cannot yet express.
+const THESIS_GAP_SYSTEM = `You audit ONE standing thesis of Halftone (a tool for staying oriented in the AI-economy debate) against its Argument Map, and recommend the few claims or bridge-claims the thesis depends on that the map cannot yet express.
 
 You are given: the thesis, the claims it is currently mapped to (in full), the existing questions / stances / claims / bridge-claims, and UNEXPLAINED SIGNALS: recent tracked developments that matched the thesis text but touch none of its mapped claims (evidence the thesis attracts that no mapped claim can absorb).
 

@@ -19,7 +19,7 @@ export default async function AtlasStats() {
   ];
   return (
     <>
-      <div className="lw-head">Atlas by the numbers</div>
+      <div className="lw-head">Halftone by the numbers</div>
       <div className="lw-statgrid">
         {cells.map((c) => (
           <div key={c.label}>

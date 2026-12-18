@@ -20,7 +20,7 @@ export const dynamic = 'force-dynamic';
 // The run button's server action researches, writes and edits an issue in
 // legs of up to 740s; the page's maxDuration covers it (the cron routes' 800).
 export const maxDuration = 800;
-export const metadata = { title: 'Savant control panel · The AI Atlas' };
+export const metadata = { title: 'Savant control panel · Halftone' };
 
 const WEEK_RE = /^\d{4}-\d{2}-\d{2}$/;
 

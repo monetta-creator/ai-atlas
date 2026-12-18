@@ -3,11 +3,11 @@ import { getLobbyStats, getPipelinePrefs, getTextCoverage, listGeneratedReports 
 import { isAdmin } from '@/lib/auth';
 import { portalGroups } from '@/lib/nav';
 import { DATASETS } from '@/lib/datasets/registry';
-import { ATLAS_ONE_LINER } from '@/lib/brand';
+import { ONE_LINER } from '@/lib/brand';
 import Showcase, { type ShowSlide } from '@/components/showcase/Showcase';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Showcase · The AI Atlas', robots: { index: false, follow: false } };
+export const metadata = { title: 'Showcase · Halftone', robots: { index: false, follow: false } };
 
 // The Showcase: an unlisted, in-app slide deck for demoing the Atlas live.
 // Public route (open by default, robots noindex) but linked from nowhere; the
@@ -107,9 +107,9 @@ export default async function ShowcasePage() {
       title: 'Cover',
       node: (
         <>
-          <div className="show-kicker">The AI Atlas · {datelineET()}</div>
+          <div className="show-kicker">Halftone · {datelineET()}</div>
           <div className="show-rule" />
-          <h2>{ATLAS_ONE_LINER}</h2>
+          <h2>{ONE_LINER}</h2>
           <p className="show-lede">
             An orientation tool for the AI-economy debate: the open questions, the claims they turn
             on, and the evidence as it lands. Every statistic in this deck is a live read from the
@@ -170,7 +170,7 @@ export default async function ShowcasePage() {
               ]}
             />
             <CompareCol
-              title="The Atlas"
+              title="Halftone"
               hero
               rows={[
                 ['Returns', 'a position on a map'],
@@ -354,7 +354,7 @@ export default async function ShowcasePage() {
     },
     {
       id: 'ask',
-      title: 'Ask the Atlas',
+      title: 'Ask Halftone',
       node: (
         <>
           <div className="show-kicker">The working surface</div>
@@ -366,7 +366,7 @@ export default async function ShowcasePage() {
               <li>Every answer ends with its cost: tokens, searches, model calls</li>
               <li>Verification on the maintainer&rsquo;s answers: quotes and figures checked against the record</li>
             </ul>
-            <Shot src="ask.png" alt="Ask the Atlas with the document viewer open" />
+            <Shot src="ask.png" alt="Ask Halftone with the document viewer open" />
           </div>
         </>
       ),
@@ -516,7 +516,7 @@ export default async function ShowcasePage() {
       admin: true,
       node: (
         <>
-          <div className="show-kicker">The AI Atlas</div>
+          <div className="show-kicker">Halftone</div>
           <div className="show-rule" />
           <h2>Worth a conversation.</h2>
           <p className="show-lede">
@@ -524,7 +524,7 @@ export default async function ShowcasePage() {
             conversation.
           </p>
           <div className="show-links">
-            <a className="btn btn--primary btn--sm" href="/" target="_blank" rel="noopener">Enter the Atlas ↗</a>
+            <a className="btn btn--primary btn--sm" href="/" target="_blank" rel="noopener">Enter Halftone ↗</a>
           </div>
         </>
       ),
@@ -535,7 +535,7 @@ export default async function ShowcasePage() {
       admin: false,
       node: (
         <>
-          <div className="show-kicker">The AI Atlas</div>
+          <div className="show-kicker">Halftone</div>
           <div className="show-rule" />
           <h2>Orientation, not proof.</h2>
           <p className="show-lede">
@@ -543,7 +543,7 @@ export default async function ShowcasePage() {
             pages describe how it works, where the data comes from, and what is stored.
           </p>
           <div className="show-links">
-            <a className="btn btn--primary btn--sm" href="/" target="_blank" rel="noopener">Enter the Atlas ↗</a>
+            <a className="btn btn--primary btn--sm" href="/" target="_blank" rel="noopener">Enter Halftone ↗</a>
             <a className="btn btn--ghost btn--sm" href="/about" target="_blank" rel="noopener">How it works ↗</a>
           </div>
         </>

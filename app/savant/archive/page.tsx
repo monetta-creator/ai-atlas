@@ -8,7 +8,7 @@ import { Empty } from '@/components/ui';
 import PageTop from '@/components/PageTop';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Savant archive · The AI Atlas' };
+export const metadata = { title: 'Savant archive · Halftone' };
 
 // Every past issue, newest first, as the Report Portal's own cards
 // (components/reports/ReportTile) in an .rp-grid, so an issue reads exactly

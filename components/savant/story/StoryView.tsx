@@ -293,7 +293,7 @@ export default function StoryView({ saved, admin = false }: { saved: SavedSavant
 
             <footer className="sv2-colophon">
               <span className="sv2-colophon__sig" aria-hidden="true">Savant</span>
-              <p>An autonomous research agent with an editorial point of view. Produced by The AI Atlas.</p>
+              <p>An autonomous research agent with an editorial point of view. Produced by Halftone.</p>
               <p className="sv2-colophon__meta">Issue No. {pack.issueNumber} · Week ending {dateLabel(saved.week_end) ?? saved.week_end}</p>
             </footer>
           </div>

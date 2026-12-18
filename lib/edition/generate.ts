@@ -75,7 +75,7 @@ function fmtCluster(c: StoryCluster): string {
 }
 
 const FRONT_SYSTEM =
-  `You are writing the FRONT PAGE of The AI Atlas's daily edition, a tool for staying oriented in ` +
+  `You are writing the FRONT PAGE of Halftone's daily edition, a tool for staying oriented in ` +
   `the AI-economy debate. You receive today's ranked story clusters (each already deduplicated ` +
   `across outlets, most significant first). Pick the strongest clusters and write one Axios-style ` +
   `Smart Brevity item per cluster: one idea, a bold-worthy headline, a "why it matters" of one or ` +
@@ -165,9 +165,9 @@ function fmtClaimsTouched(pack: EditionPack): string {
 }
 
 const COLUMN_SYSTEM =
-  `You are writing THE COLUMN of The AI Atlas's daily edition, in the style of Matt Levine's Money ` +
+  `You are writing THE COLUMN of Halftone's daily edition, in the style of Matt Levine's Money ` +
   `Stuff: one voice, two or three beats under plain sub-headers, for a general reader who has never ` +
-  `heard of The AI Atlas and does not need to. You receive today's front-page items and a list of ` +
+  `heard of Halftone and does not need to. You receive today's front-page items and a list of ` +
   `standing positions in the AI-economy debate, each with the page that argues it. Each beat makes an ` +
   `argument about what today's news means for one of these standing questions. State the position as ` +
   `your own reasoning: lay out what today's news suggests, then say plainly what evidence would ` +

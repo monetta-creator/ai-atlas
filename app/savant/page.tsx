@@ -15,7 +15,7 @@ import SavantPdfButton from '@/components/savant/SavantPdfButton';
 // (never a 404 that hides the product, never anything from the pack or the
 // narrative beyond the issue's own title).
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: 'Savant · The AI Atlas', description: descriptionFor('/savant') };
+export const metadata: Metadata = { title: 'Savant · Halftone', description: descriptionFor('/savant') };
 
 export default async function SavantLatestPage() {
   const identity = await getPortalIdentity();

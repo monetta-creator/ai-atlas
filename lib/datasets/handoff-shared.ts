@@ -455,7 +455,7 @@ ${pushdownLines}`;
 // (c) Saved views.
 export function savedViewsParagraph(): string {
   return `Saved views: view=<uuid> applies a view saved from the dataset's
-page on the Atlas. Any param the request also passes explicitly overrides
+page on Halftone. Any param the request also passes explicitly overrides
 the same-named one stored in the view; the dataset's own access gate still
 runs first, so a view can never grant access a plain download would not
 already have.`;

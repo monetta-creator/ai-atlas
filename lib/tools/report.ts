@@ -12,7 +12,7 @@ interface In { kind: ReportKind; scope?: string }
 export const reportTool: AtlasTool<In> = {
   name: 'report',
   description:
-    'Read the sections of one of the Atlas\'s own published reports: the Daily Edition (edition), the Friday research roundup (roundup) or Savant, the weekly research report (savant). Defaults to the latest one; pass scope as the date (YYYY-MM-DD) the report is dated, an edition day or a week-ending day. Each section is labeled with an R tag; open one in full with fetch_record kind report.',
+    'Read the sections of one of Halftone\'s own published reports: the Daily Edition (edition), the Friday research roundup (roundup) or Savant, the weekly research report (savant). Defaults to the latest one; pass scope as the date (YYYY-MM-DD) the report is dated, an edition day or a week-ending day. Each section is labeled with an R tag; open one in full with fetch_record kind report.',
   inputSchema: {
     type: 'object',
     properties: {

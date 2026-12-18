@@ -13,7 +13,7 @@ import { listAccounts, listAuthEvents } from '@/lib/data/accounts';
 import { eventWords, stamp } from '@/lib/accounts/labels';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Access · The AI Atlas' };
+export const metadata = { title: 'Access · Halftone' };
 
 // The access desk (admin): pending requests from the public form, the issue
 // form, every key with its state and today's spend, and the usage log. The

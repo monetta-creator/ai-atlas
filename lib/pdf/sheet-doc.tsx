@@ -96,7 +96,7 @@ function EvidenceLedger({ evidence }: { evidence: SheetEvidence[] }): ReactNode 
       ))}
       {evidence.length > shown.length && (
         <Text style={[s.note, { marginTop: 4 }]}>
-          And {evidence.length - shown.length} more evidence items in the Atlas record.
+          And {evidence.length - shown.length} more evidence items in the Halftone record.
         </Text>
       )}
     </View>
@@ -124,7 +124,7 @@ function SignalRecord({ signals, origin, withDirection }: { signals: SheetSignal
       ))}
       {signals.length > shown.length && (
         <Text style={[s.note, { marginTop: 4 }]}>
-          And {signals.length - shown.length} more signals in the Atlas record.
+          And {signals.length - shown.length} more signals in the Halftone record.
         </Text>
       )}
     </View>
@@ -564,7 +564,7 @@ function SheetPdf({
   const kindLabel = SHEET_KIND_LABEL[pack.kind];
   const subjectLine =
     pack.kind === 'lens' ? `The Signal Board through the ${pack.label} lens.` :
-    pack.kind === 'atlas' ? 'The state of the AI-economy debate across the Atlas.' :
+    pack.kind === 'atlas' ? 'The state of the AI-economy debate across Halftone.' :
     pack.kind === 'roundup' ? `Week of ${pack.scopeFrom} to ${pack.scopeTo}.` :
     pack.kind === 'tooling_landscape' ? `The ${pack.category_name} category.` :
     pack.kind === 'tooling_brief' ? `Build or buy: ${pack.capability}.` :
@@ -576,9 +576,9 @@ function SheetPdf({
     `Generated ${saved.generated_at.slice(0, 10)}`,
     `Report ${saved.id}`,
   ];
-  const footerLabel = `${saved.title} · The AI Atlas · ${saved.generated_at.slice(0, 10)}`;
+  const footerLabel = `${saved.title} · Halftone · ${saved.generated_at.slice(0, 10)}`;
   return (
-    <Document title={saved.title} author="The AI Atlas">
+    <Document title={saved.title} author="Halftone">
       <PdfCover kindLabel={kindLabel} title={saved.title} subject={subjectLine} metaLines={metaLines} />
       <Page size="A4" style={s.page}>
         {pack.kind === 'lens' ? (
@@ -609,5 +609,5 @@ export function renderSheetPdf(saved: SavedSheet, origin: string, includeInterna
 export function sheetPdfFilename(saved: SavedSheet): string {
   const base = [saved.kind, saved.subject ?? 'atlas', saved.generated_at.slice(0, 10)]
     .join('-').replace(/[^\w.-]+/g, '_');
-  return `ai-atlas-${base}.pdf`;
+  return `halftone-${base}.pdf`;
 }

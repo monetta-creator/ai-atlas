@@ -18,7 +18,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const guide = getGuide(slug);
-  return { title: guide ? `${guide.title} · The AI Atlas` : 'Education · The AI Atlas' };
+  return { title: guide ? `${guide.title} · Halftone` : 'Education · Halftone' };
 }
 
 export default async function EducationGuideDeckPage({

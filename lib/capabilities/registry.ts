@@ -26,7 +26,7 @@ const tool = (slug: string, title: string, oneLiner: string, audience: Audience[
 
 // Tools the model calls on its own. Names must match lib/tools (tested).
 export const TOOL_MANIFESTS: ToolManifest[] = [
-  tool('search_atlas', 'Search the Atlas', 'Search claims, signals, papers, reports, company items and facts, and history.', ['admin', 'keyholder']),
+  tool('search_atlas', 'Search Halftone', 'Search claims, signals, papers, reports, company items and facts, and history.', ['admin', 'keyholder']),
   tool('fetch_record', 'Open a record', 'Read one record in full: evidence, sources, findings.', ['admin', 'keyholder']),
   tool('search_articles', 'Search source articles', 'Search the retained text of the articles behind signals.', ['admin']),
   tool('whats_new', 'What is new', 'Everything collected since a date, grouped by engine.', ['admin', 'keyholder']),
@@ -35,7 +35,7 @@ export const TOOL_MANIFESTS: ToolManifest[] = [
   tool('company', 'Company', 'A tracked company: registry row, facts, items, history.', ['admin', 'keyholder']),
   tool('metrics', 'Metrics', 'Company metric series (filings, call reports, complaints, hiring) as a table.', ['admin', 'keyholder']),
   tool('question_map', 'Question map', 'A map question: stances, claims, edges, evidence balance.', ['admin', 'keyholder']),
-  tool('report', 'Reports', 'Sections of the Atlas reports (Savant, Daily Edition, roundup).', ['admin', 'keyholder']),
+  tool('report', 'Reports', 'Sections of the Halftone reports (Savant, Daily Edition, roundup).', ['admin', 'keyholder']),
   tool('tooling', 'Tooling market', 'AI tools and vendors from the Tooling Monitor.', ['admin', 'keyholder']),
   tool('show_view', 'Show a view', 'A table, timeline, or chart the server builds from a query, every row cited.', ['admin', 'keyholder']),
   tool('startups', 'Startups', 'Scout companies in a space, with verdicts.', ['admin']),
@@ -90,7 +90,7 @@ const cost = (usd: number) => (usd < 0.01 ? 'under 1¢' : usd < 1 ? `about ${Mat
 // The /help answer, written from the manifests (no model call).
 export function helpText(audience: Audience): string {
   const caps = capabilitiesFor(audience);
-  const lines: string[] = ['**Ask anything.** The Atlas reads what the question needs, picks a model (Auto), researches its records, and cites them. You can also call these by name:', ''];
+  const lines: string[] = ['**Ask anything.** Halftone reads what the question needs, picks a model (Auto), researches its records, and cites them. You can also call these by name:', ''];
   const skills = caps.filter((c): c is SkillManifest => c.kind === 'skill');
   lines.push('**Skills** (answer in the thread)');
   for (const s of skills) lines.push(`${s.usage}: ${s.oneLiner} e.g. ${s.examples[0]}`);

@@ -11,7 +11,7 @@ import NewslettersPanel from '@/components/newsletters/NewslettersPanel';
 export const dynamic = 'force-dynamic';
 // Hosts Send Test, which renders an issue and waits on the email service.
 export const maxDuration = 60;
-export const metadata = { title: 'Newsletters · The AI Atlas' };
+export const metadata = { title: 'Newsletters · Halftone' };
 
 const SEND_STATUS = {
   sent: { label: 'Sent', tone: 'positive' },
@@ -33,7 +33,7 @@ export default async function NewslettersPage() {
   return (
     <section className="wrap" style={{ paddingBottom: 100 }}>
       <PageTop pathname="/newsletters" label="Newsletters" viewer={{ admin: true, portal: true }} counts={counts}>
-        {active === 1 ? '1 person gets Atlas email' : `${active} people get Atlas email`}
+        {active === 1 ? '1 person gets Halftone email' : `${active} people get Halftone email`}
       </PageTop>
 
       {!(setup.key && setup.domain) && (

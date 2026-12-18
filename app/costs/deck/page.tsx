@@ -10,7 +10,7 @@ import DeckController from '@/components/costs-deck/DeckController';
 // only reads the cost log (no AI calls), so no maxDuration override is
 // needed, matching /costs itself.
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Cost report · The AI Atlas' };
+export const metadata = { title: 'Cost report · Halftone' };
 
 export default async function CostsDeckPage() {
   if (!(await isAdmin())) redirect(publicParentFor('/costs/deck').href);

@@ -5,7 +5,7 @@ import { getSupplyChain } from '@/lib/supply-chain/data';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'Traceroute · The AI Atlas',
+  title: 'Traceroute · Halftone',
   description: 'What happens between pressing enter on a cloud language model and the first token coming back.',
 };
 

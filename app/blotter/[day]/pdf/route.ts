@@ -29,7 +29,7 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ day: string
 
   const origin = req.nextUrl.origin || process.env.APP_BASE_URL || '';
   const model = buildEditionPaper(edition, origin);
-  const buf = await renderEditionPaperPdf(model, `Daily edition, ${dateLabel(day)}, The AI Atlas`);
+  const buf = await renderEditionPaperPdf(model, `Daily edition, ${dateLabel(day)}, Halftone`);
 
   return new Response(new Uint8Array(buf), {
     headers: {

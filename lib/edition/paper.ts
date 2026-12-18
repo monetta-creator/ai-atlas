@@ -265,7 +265,7 @@ export function buildEditionPaper(edition: SavedEdition, origin: string): PaperM
   return {
     day,
     masthead: {
-      wordmark: 'THE AI ATLAS',
+      wordmark: 'HALFTONE',
       dateLabel: dayLabel,
       issue: `No. ${pack.issueNumber}`,
       onlineUrl: `${origin}/blotter/${day}`,
@@ -290,5 +290,5 @@ export function buildEditionPaper(edition: SavedEdition, origin: string): PaperM
 }
 
 export function editionPaperFilename(day: string): string {
-  return `atlas-edition-${day}.pdf`;
+  return `halftone-edition-${day}.pdf`;
 }

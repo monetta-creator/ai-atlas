@@ -28,7 +28,7 @@ export const WIDGET_CATALOG: WidgetMeta[] = [
   { key: 'fresh-across-portals', name: 'New this week', desc: 'The newest tools, tracked papers and published signals, side by side.', access: 'public', span: 2, boards: ['home'] },
   { key: 'hypotheses-ledger', name: 'Open hypotheses', desc: 'The questions Savant is tracking week to week, and where each stands.', access: 'public', span: 1, boards: ['home'] },
   { key: 'latest-signals', name: 'Latest signals', desc: 'The three most recent published signals.', access: 'public', span: 2, boards: ['home'] },
-  { key: 'atlas-stats', name: 'Atlas by the numbers', desc: 'Live corpus counts.', access: 'public', span: 1, boards: ['home', 'ops'] },
+  { key: 'atlas-stats', name: 'Halftone by the numbers', desc: 'Live corpus counts.', access: 'public', span: 1, boards: ['home', 'ops'] },
   { key: 'tooling-entrants', name: 'New AI tools this week', desc: 'Cataloged AI products first seen in the last 7 days.', access: 'public', span: 2, boards: ['home'] },
   { key: 'add-document', name: 'Add a document', desc: 'The upload door into sources, dossiers, and draft signals.', access: 'public', span: 1, boards: ['home'] },
 
@@ -40,7 +40,7 @@ export const WIDGET_CATALOG: WidgetMeta[] = [
   { key: 'desk-counts', name: 'Desk', desc: 'The working queues: pipeline, drafts, papers, tickets.', access: 'admin', span: 1, boards: ['ops'] },
   { key: 'todays-spend', name: 'Today’s spend', desc: 'Today’s AI spend and the 30-day forecast.', access: 'admin', span: 1, boards: ['ops'] },
   { key: 'tavily-quota', name: 'Tavily quota', desc: 'Month-to-date search queries against the monthly cap.', access: 'admin', span: 1, boards: ['ops'] },
-  { key: 'ops-agent', name: 'Atlas Agent', desc: 'Open findings by severity and the latest daily brief.', access: 'admin', span: 1, boards: ['ops'] },
+  { key: 'ops-agent', name: 'Halftone Agent', desc: 'Open findings by severity and the latest daily brief.', access: 'admin', span: 1, boards: ['ops'] },
   { key: 'ops-savant-week', name: 'Savant this week', desc: 'The week’s notebook by day, the next issue, and what the last issue cost.', access: 'admin', span: 2, boards: ['ops'] },
   { key: 'ops-history', name: 'Last 14 days', desc: 'Every job by day, and the recent run notes that flagged a problem.', access: 'admin', span: 3, boards: ['ops'] },
   { key: 'ops-background', name: 'Background work', desc: 'Embedding hooks, the promotion sweep, and the agent’s findings.', access: 'admin', span: 2, boards: ['ops'] },

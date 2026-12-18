@@ -16,7 +16,7 @@ import { BriefFoot, BriefPoints, PaperLines } from '@/components/research/Brief'
 export const dynamic = 'force-dynamic';
 // Hosts the hydrate/analyze/promotion server actions; each must fit the 60s cap.
 export const maxDuration = 60;
-export const metadata = { title: 'Paper · The AI Atlas' };
+export const metadata = { title: 'Paper · Halftone' };
 
 const UUID_RE = /^[0-9a-f-]{36}$/i;
 

@@ -115,7 +115,7 @@ export default function Sidebar({ viewer, counts, agentPulse, shareToken }: {
         <div className="sidebar__head">
           <Link href="/" className="brand" onClick={() => setActiveChat(null)}>
             <Icon name="globe" size={20} />
-            <span>The AI Atlas</span>
+            <span>Halftone</span>
           </Link>
           {signedIn && (
             <button type="button" className="btn btn--icon" aria-label="New Chat" title="New Chat (⇧⌘O)" onClick={() => openChat(null)}>
@@ -134,7 +134,7 @@ export default function Sidebar({ viewer, counts, agentPulse, shareToken }: {
         <div className="sidebar__scroll">
           <Link href="/" className="row--nav" aria-current={path === '/' && !active.id ? 'page' : undefined} onClick={() => setActiveChat(null)}>
             <Icon name="bubble" />
-            <span className="row__title">Atlas</span>
+            <span className="row__title">Chat</span>
           </Link>
 
           {signedIn && convos.length > 0 && (

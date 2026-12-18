@@ -20,7 +20,7 @@ const dayLabel = (iso: string) => {
   const d = new Date(`${iso}T12:00:00Z`);
   return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 };
-export const metadata = { title: 'Education · The AI Atlas', description: descriptionFor('/education') };
+export const metadata = { title: 'Education · Halftone', description: descriptionFor('/education') };
 
 export default async function EducationPage() {
   const admin = await isAdmin();

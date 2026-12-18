@@ -13,7 +13,7 @@ import PageTop from '@/components/PageTop';
 import AddCompanyForm from '@/components/scout/AddCompanyForm';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Startup Scout · The AI Atlas', description: descriptionFor('/scout') };
+export const metadata = { title: 'Startup Scout · Halftone', description: descriptionFor('/scout') };
 
 // Startup Scout (public): the acquisition watchlist. Tracked companies grouped
 // by vertical, each profile a click away, plus a recent-activity strip. The

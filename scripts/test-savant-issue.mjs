@@ -98,7 +98,7 @@ check('the TOC has the fixed departments in order and the strapline names the pr
   assert.equal(SAVANT_TOC[0].key, 'bottom-line');
   assert.equal(tocFor({ version: 2 }, 'pdf')[0].key, 'summary');
   assert.equal(tocFor({}, 'web'), SAVANT_TOC_V1);
-  assert.ok(SAVANT_STRAPLINE.endsWith('Produced by The AI Atlas.'));
+  assert.ok(SAVANT_STRAPLINE.endsWith('Produced by Halftone.'));
   assert.ok(!SAVANT_STRAPLINE.includes('—'));
 });
 

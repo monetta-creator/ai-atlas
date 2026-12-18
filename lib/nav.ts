@@ -38,7 +38,7 @@ export interface NavGroup {
 export const NAV_TREE: NavGroup[] = [
   // The home page IS the chat, named Atlas (2026-12-06); the separate "Ask the
   // Atlas" entry folded into it.
-  { key: 'home', href: '/', label: 'Atlas', icon: 'ask', access: 'public', children: [] },
+  { key: 'home', href: '/', label: 'Halftone', icon: 'ask', access: 'public', children: [] },
   // The portals directory (2026-09-26): the rail shows ONE "Portals" entry
   // whose accordion lists every portal hub; each portal's sub-pages appear as
   // the page's own tabs (PageTop), not in the rail. /portals is the page form
@@ -156,7 +156,7 @@ export const NAV_ISLAND: NavGroup[] = [
     detailPrefixes: ['/about/'],
     children: [
       { href: '/about', label: 'Overview', access: 'public' },
-      { href: '/about/inside', label: 'Inside the Atlas', access: 'public' },
+      { href: '/about/inside', label: 'Inside Halftone', access: 'public' },
       { href: '/about/how-it-works', label: 'How it works', access: 'public' },
       { href: '/about/where-it-fails', label: 'Where it fails', access: 'public' },
       { href: '/about/data-handling', label: 'Data handling', access: 'public' },
@@ -172,7 +172,7 @@ export const NAV_ISLAND: NavGroup[] = [
     key: 'desk', href: '/access', label: 'Admin desk', icon: 'desk', access: 'admin',
     children: [
       { href: '/ops', label: 'Operations', access: 'admin', hidden: true },
-      { href: '/agent', label: 'Atlas Agent', access: 'admin', badge: 'agent' },
+      { href: '/agent', label: 'Halftone Agent', access: 'admin', badge: 'agent' },
       { href: '/tickets', label: 'Tickets', access: 'admin', badge: 'tickets' },
       { href: '/access', label: 'Access', access: 'admin', badge: 'access' },
       { href: '/newsletters', label: 'Newsletters', access: 'admin' },
@@ -299,13 +299,13 @@ export function pathwayFor(pathname: string, pageLabel: string): PathwaySegment[
 // page's group, else the group hub, else home.
 export function publicParentFor(pathname: string): { label: string; href: string } {
   const group = groupFor(pathname);
-  if (!group) return { label: 'Atlas', href: '/' };
+  if (!group) return { label: 'Halftone', href: '/' };
   const pub = group.children.find((l) => l.access === 'public' && !l.hidden);
   // The group's own hub reads as the group ("Back to Report Portal"); another
   // public leaf names itself.
   if (pub) return { label: pub.href === group.href ? group.label : pub.label, href: pub.href };
   if (group.access === 'public') return { label: group.label, href: group.href };
-  return { label: 'Atlas', href: '/' };
+  return { label: 'Halftone', href: '/' };
 }
 
 export function isActiveGroup(pathname: string, group: NavGroup): boolean {

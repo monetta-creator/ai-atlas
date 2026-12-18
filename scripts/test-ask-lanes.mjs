@@ -1,6 +1,6 @@
 // Tests for the Ask lanes (lib/ask/lanes.ts): the soft-failure classifier that
 // decides whether a question is covered, thinly covered, adjacent to the
-// Atlas's beat, or unrelated to it, plus the @@BEYOND@@ marker split and the
+// Halftone's beat, or unrelated to it, plus the @@BEYOND@@ marker split and the
 // coded decline card. Pure, no DB, no network; lanes.ts imports nothing.
 //
 // Run: node scripts/test-ask-lanes.mjs
@@ -170,8 +170,8 @@ check('splitBeyond: marker absent returns the whole text as atlas, beyond null',
 });
 
 check('splitBeyond: marker present splits atlas from beyond', () => {
-  const r = splitBeyond(`Atlas part.\n${BEYOND_MARKER}\nBeyond part.`);
-  assert.equal(r.atlas, 'Atlas part.');
+  const r = splitBeyond(`Halftone part.\n${BEYOND_MARKER}\nBeyond part.`);
+  assert.equal(r.atlas, 'Halftone part.');
   assert.equal(r.beyond, 'Beyond part.');
 });
 
@@ -247,12 +247,12 @@ check('laneAddendum: thin/adjacent mention the @@BEYOND@@ marker', () => {
 
 check('laneAddendum: web mode names the exact web first-line label', () => {
   const a = laneAddendum('thin', { web: true, fresh: false });
-  assert.ok(a.includes('"From the web, not the Atlas records."'));
+  assert.ok(a.includes('"From the web, not the Halftone records."'));
 });
 
 check('laneAddendum: model mode names the exact model-knowledge first-line label', () => {
   const a = laneAddendum('adjacent', { web: false, fresh: false });
-  assert.ok(a.includes('"From the model\'s own knowledge, not the Atlas records, and not current."'));
+  assert.ok(a.includes('"From the model\'s own knowledge, not the Halftone records, and not current."'));
 });
 
 check('laneAddendum: fresh without web calls out the staleness', () => {

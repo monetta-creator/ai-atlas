@@ -37,7 +37,7 @@ export const PAGE_SIZE = 15;
 export function toSheetCard(meta: GeneratedReportMeta): ReportCard {
   const subjectLabel =
     meta.kind === 'lens' ? SIGNAL_LENS_LABEL[meta.subject as SignalLens] ?? meta.subject :
-    meta.kind === 'atlas' ? 'Whole Atlas' :
+    meta.kind === 'atlas' ? 'All of Halftone' :
     meta.kind === 'edition' ? (meta.scope_to ? dateLabel(meta.scope_to) : 'Today') :
     meta.kind === 'intel_deck' ? (meta.scope_to ? dateLabel(meta.scope_to) : 'Today') :
     meta.kind === 'savant' ? (meta.scope_to ? `Week ending ${dateLabel(meta.scope_to)}` : 'This week') :

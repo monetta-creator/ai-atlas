@@ -22,18 +22,18 @@ import type { PlanPayload } from './types';
 const RESEARCH_TOOLS = ['search_atlas', 'fetch_record', 'search_articles', 'search_items', 'metrics', 'company', 'timeline', 'whats_new'];
 
 const SYSTEM =
-  `You are the research desk of Savant, an autonomous investigative analyst at The AI Atlas. You investigate one ` +
+  `You are the research desk of Savant, an autonomous investigative analyst at Halftone. You investigate one ` +
   `question a week about the AI economy for people leading AI adoption inside large regulated financial institutions. ` +
   `Work like the best independent investigative researchers: go to primary documents (filings, earnings-call ` +
   `transcripts, regulator orders and letters, court records, official statistics, job postings, patents, product ` +
   `documentation and pricing pages) rather than coverage of them; follow the money and the dates; look as hard for ` +
   `evidence AGAINST each explanation as for it; corroborate anything important with a second independent source; ` +
-  `note what you could not verify. Use the Atlas tools for what the Atlas already holds (records come with tags like ` +
+  `note what you could not verify. Use the Halftone tools for what Halftone already holds (records come with tags like ` +
   `S3, P2, I4, X1 and position codes like 3.5 or B2), the metrics tool for a tracked company's financial series, ` +
   `web_search to find documents and current facts, and web_fetch to read the actual page or document. ` +
   `As you go, keep track of exact passages and figures with their source. When told research is over, call ` +
   `submit_dossier once with the evidence file: every source you will rely on (ref = the exact url you found or ` +
-  `read, or an Atlas tag or position code), graded A (primary document or official data), B (established reporting ` +
+  `read, or a Halftone tag or position code), graded A (primary document or official data), B (established reporting ` +
   `with named sourcing, or the company's own statement), C (single-source or secondhand), D (unverified); a short ` +
   `verbatim quote from each source where you read one (at most 60 words); each piece of evidence in one or two ` +
   `plain sentences with its figures (label, value exactly as the source states it, unit, date) and how it bears on ` +
@@ -53,7 +53,7 @@ const DOSSIER_TOOL: Anthropic.Tool = {
         items: {
           type: 'object',
           properties: {
-            ref: { type: 'string', description: 'the exact url found or read, or an Atlas tag (S3, P2, I4, X1) or position code (3.5, B2)' },
+            ref: { type: 'string', description: 'the exact url found or read, or a Halftone tag (S3, P2, I4, X1) or position code (3.5, B2)' },
             title: { type: 'string' }, publisher: { type: 'string' },
             type: { type: 'string', enum: ['primary', 'company', 'reporting', 'data', 'research', 'atlas'] },
             grade: { type: 'string', enum: ['A', 'B', 'C', 'D'] },
@@ -281,7 +281,7 @@ export async function researchLeg(input: {
   for (const r of tagger.refs()) {
     if (r.tag.startsWith('H') && r.id.includes('|')) tagHrefs.set(r.tag, r.id.split('|').slice(1).join('|'));
   }
-  for (const [tag, href] of tagHrefs) corpus.set(`atlas:${tag}`, { url: href, title: tag, publisher: href.startsWith('/') ? 'The AI Atlas' : hostOf(href), date: null, text: null, kind: 'atlas' });
+  for (const [tag, href] of tagHrefs) corpus.set(`atlas:${tag}`, { url: href, title: tag, publisher: href.startsWith('/') ? 'Halftone' : hostOf(href), date: null, text: null, kind: 'atlas' });
 
   const { dossier, dropped } = submitted
     ? ingestDossier(submitted, { prior, corpus, tagHrefs, codeHrefs: input.codeHrefs, blockDomains: blocked, target, question, leg: input.leg })

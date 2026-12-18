@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { BRAND_NAME, ONE_LINER } from '@/lib/brand';
 
 // Installable web app: opens straight into the chat (the home page since 2026-12-06). Colors are the light
 // ground in app/styles/tokens.css (--bg #FFFFFF since the Native redesign). The icons
@@ -6,9 +7,9 @@ import type { MetadataRoute } from 'next';
 // platform rounds the corners). No service worker and no push yet.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'The AI Atlas',
-    short_name: 'Atlas',
-    description: 'An intelligence system for the AI economy, built on a map of the argument.',
+    name: BRAND_NAME,
+    short_name: BRAND_NAME,
+    description: ONE_LINER,
     start_url: '/',
     scope: '/',
     display: 'standalone',

@@ -23,7 +23,7 @@ import FieldReportActions from './FieldReportActions';
 // enforceCitations at render time, belt and braces with the engine's own
 // gate at save time, the same discipline SavantView applies.
 
-const PROV_LABEL: Record<Provenance, string> = { atlas: 'Atlas', web: 'Web', mixed: 'Mixed', analysis: 'Analysis' };
+const PROV_LABEL: Record<Provenance, string> = { atlas: 'Halftone', web: 'Web', mixed: 'Mixed', analysis: 'Analysis' };
 
 function isInternal(href: string): boolean {
   return href.startsWith('/') && !href.startsWith('//');
@@ -252,7 +252,7 @@ export default function FieldReportView({ saved, admin }: { saved: SavedFieldRep
 
       <p className="frv-colophon">
         Researched by {pack.models.research} and written by {pack.models.writer}
-        {narrative.editor ? `, reviewed by ${narrative.editor.name} (${pack.models.editor})` : ''}. Produced by The AI Atlas.
+        {narrative.editor ? `, reviewed by ${narrative.editor.name} (${pack.models.editor})` : ''}. Produced by Halftone.
       </p>
     </div>
   );

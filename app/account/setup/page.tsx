@@ -1,6 +1,6 @@
 import SetupFlow from '@/components/accounts/SetupFlow';
 
-export const metadata = { title: 'Set up your account · The AI Atlas', robots: { index: false, follow: false } };
+export const metadata = { title: 'Set up your account · Halftone', robots: { index: false, follow: false } };
 
 export default function SetupPage() {
   return (

@@ -7,7 +7,7 @@ import PageTop from '@/components/PageTop';
 import CalibrationView from '@/components/CalibrationView';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Calibration · The AI Atlas' };
+export const metadata = { title: 'Calibration · Halftone' };
 
 // Admin-only: the confidence history is the personal layer made legible. Every move
 // already writes a snapshot + rationale (moveConfidence); this is the reader.

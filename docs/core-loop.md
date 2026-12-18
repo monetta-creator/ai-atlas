@@ -1,11 +1,11 @@
 # The core loop
 
-How the AI Atlas turns published material into a position you can defend, and how
+How Halftone turns published material into a position you can defend, and how
 that position stays current.
 
 Four surfaces carry the loop. Material enters at the **Signal Board**. It lands on
 the **Claims & Theses** map as evidence against falsifiable statements. **Ask the
-Atlas** reads that corpus back as cited answers and checks its own work. The
+Halftone** reads that corpus back as cited answers and checks its own work. The
 **Report Portal** freezes a slice of it into a document you can hand to someone.
 
 Each section below is written three times, at three altitudes:
@@ -283,7 +283,7 @@ rather than hidden in the client, so it never enters the RSC payload.
 
 ---
 
-## 3. Ask the Atlas
+## 3. Ask Halftone
 
 ### 3.1 The product view
 
@@ -603,7 +603,7 @@ The loop closes rather than running in a line.
                               |
               +---------------+---------------+
               |                               |
-        Claims & Theses                 Ask the Atlas
+        Claims & Theses                 Ask Halftone
       confidence moves with          cited answers over
       a written rationale            the same records,
               |                      checked against them

@@ -128,7 +128,7 @@ const SUBSYSTEM_RULES: { test: (feature: string) => boolean; name: string; cron:
   { test: (f) => f === 'ask' || f.startsWith('ask_'), name: 'Ask', cron: false },
   { test: (f) => f.startsWith('report_') || f.startsWith('tearsheet_') || f.startsWith('thesis_'), name: 'Reports & Theses', cron: false },
 ];
-const CATCH_ALL_SUBSYSTEM = { name: 'Atlas core', cron: false };
+const CATCH_ALL_SUBSYSTEM = { name: 'Halftone core', cron: false };
 
 function subsystemFor(feature: string): { name: string; cron: boolean } {
   const rule = SUBSYSTEM_RULES.find((r) => r.test(feature));

@@ -21,7 +21,7 @@ const SWATCHES = [
   ['Evidence and status', ['--supports', '--contradicts', '--neutral', '--positive', '--warning', '--critical']],
 ] as const;
 const TYPE = [
-  ['36 Display', 't-36', 'The AI Atlas'],
+  ['36 Display', 't-36', 'Halftone'],
   ['28 Large title', 't-28', 'Claims and theses'],
   ['22 Title', 't-22', 'Enterprises achieve measurable ROI'],
   ['17 Headline', 't-17', 'Evidence per month'],
@@ -160,7 +160,7 @@ export default function KitView() {
   return (
     <div className="kit">
       <div className="kit__intro">
-        <p className="t-15 c-2">The Atlas is built from these parts. A new screen composes them: tokens for every colour, size and duration, the kit classes for every control, and the React primitives in <span className="mono">components/ui</span> that emit them. Nothing on this page is a picture: each piece is the real component.</p>
+        <p className="t-15 c-2">Halftone is built from these parts. A new screen composes them: tokens for every colour, size and duration, the kit classes for every control, and the React primitives in <span className="mono">components/ui</span> that emit them. Nothing on this page is a picture: each piece is the real component.</p>
       </div>
 
       <DocSection title="Colour" count="semantic tokens, light and dark">

@@ -28,7 +28,7 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ day: string
   const deck = buildIntelDeck(saved, origin);
   const buf = await renderCostDeckPdf(deck, {
     footerLabel: `COMPANY INTEL DECK · ${dateLabel(day)}`,
-    docTitle: `Company intel deck, ${dateLabel(day)}, The AI Atlas`,
+    docTitle: `Company intel deck, ${dateLabel(day)}, Halftone`,
   });
   if (identity.tier !== 'none') {
     logPortalUsage({ keyId: identity.keyId, identity: identity.tier === 'key' ? 'key' : identity.tier === 'legacy' ? 'legacy' : 'admin', kind: 'deck', datasetSlug: `intel-deck:${day}`, bytes: buf.length, status: 200, ua: req.headers.get('user-agent') });
@@ -37,7 +37,7 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ day: string
   return new Response(new Uint8Array(buf), {
     headers: {
       'content-type': 'application/pdf',
-      'content-disposition': `attachment; filename="atlas-company-intel-${day}.pdf"`,
+      'content-disposition': `attachment; filename="halftone-company-intel-${day}.pdf"`,
       'cache-control': 'no-store',
     },
   });

@@ -3,7 +3,7 @@ import { Icon } from '@/components/ui';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
-  title: 'Unsubscribe · The AI Atlas',
+  title: 'Unsubscribe · Halftone',
   robots: { index: false, follow: false },
   referrer: 'no-referrer',
 };
@@ -24,7 +24,7 @@ export default async function UnsubscribePage({ params, searchParams }: {
         <header className="acct-brand">
           <span className="acct-mark" aria-hidden="true"><Icon name="globe" /></span>
           <h1>{done ? 'You’re Unsubscribed' : 'Unsubscribe'}</h1>
-          <p>{done ? 'No more newsletters from The AI Atlas.' : 'This stops every newsletter from The AI Atlas to your address.'}</p>
+          <p>{done ? 'No more newsletters from Halftone.' : 'This stops every newsletter from Halftone to your address.'}</p>
         </header>
         <div className="acct-card">
           {done ? (

@@ -20,7 +20,7 @@ const decode = (s: string) => s
   .replace(/\s+/g, ' ').trim();
 
 export function hostOf(href: string): string {
-  if (href.startsWith('/')) return 'The AI Atlas';
+  if (href.startsWith('/')) return 'Halftone';
   try { return new URL(href).hostname.replace(/^www\./, ''); } catch { return href; }
 }
 
@@ -56,8 +56,8 @@ export function fallbackLabel(href: string): string {
     const [, kind, id] = atlas;
     const names: Record<string, string> = {
       claim: `Claim ${id}`, bridge: `Bridge-claim ${id}`, q: `Question: ${id.replace(/-/g, ' ')}`,
-      stance: `Stance ${id}`, concepts: `Concept: ${id.replace(/-/g, ' ')}`, signals: 'Atlas signal',
-      research: 'Research paper', tooling: `Tool: ${id.replace(/-/g, ' ')}`, scout: 'Scout company', reports: 'Atlas report',
+      stance: `Stance ${id}`, concepts: `Concept: ${id.replace(/-/g, ' ')}`, signals: 'Halftone signal',
+      research: 'Research paper', tooling: `Tool: ${id.replace(/-/g, ' ')}`, scout: 'Scout company', reports: 'Halftone report',
     };
     return names[kind];
   }

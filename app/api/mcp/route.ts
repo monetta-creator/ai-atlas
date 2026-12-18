@@ -20,7 +20,7 @@ function buildServer(identity: Identity): Server {
     {
       capabilities: { tools: {} },
       instructions:
-        'The AI Atlas: a curated, dated record of the AI economy (news, filings, research papers, company facts) placed on an argument map of open questions, claims and stances. Search first, then fetch the records that matter, and cite them by the bracketed IDs the results show.',
+        'Halftone: a curated, dated record of the AI economy (news, filings, research papers, company facts) placed on an argument map of open questions, claims and stances. Search first, then fetch the records that matter, and cite them by the bracketed IDs the results show.',
     },
   );
   server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: mcpTools(identity) }));

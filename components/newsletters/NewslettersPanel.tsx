@@ -77,7 +77,7 @@ export default function NewslettersPanel({ people, canSend }: { people: Newslett
 
       <div style={{ marginTop: 'var(--space-5)' }}>
         {people.length === 0 && (
-          <Empty icon="envelope" title="No one gets Atlas email yet">Add yourself first, then use Send Test to see how an issue looks in your inbox.</Empty>
+          <Empty icon="envelope" title="No one gets Halftone email yet">Add yourself first, then use Send Test to see how an issue looks in your inbox.</Empty>
         )}
         {people.map((p) => {
           const who = p.name ?? p.email;

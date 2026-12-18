@@ -81,7 +81,7 @@ context was fresh. Work top-down when a trigger fires; several entries depend on
 - **Trigger**: three or more colleagues asking for saved dashboards, or a standing exec
   reporting need. Depends on entry 2 (needs the read-only PG connection).
 - **Notes**: point it at the `portal` schema only. Metabase Cloud is the low-ops option;
-  self-hosted Superset needs its own infra decision. Embedding into the Atlas is optional;
+  self-hosted Superset needs its own infra decision. Embedding into Halftone is optional;
   linking out is fine for internal use.
 
 ## 6. First chart dependency (Observable Plot or Perspective)
@@ -98,7 +98,7 @@ context was fresh. Work top-down when a trigger fires; several entries depend on
 
 - **Unlocks**: semantic matching where FTS misses paraphrase ("layoffs" vs "workforce
   reduction") across article text and signals.
-- **Trigger**: recurring false "Not in the Atlas" refusals on questions the corpus does cover
+- **Trigger**: recurring false "Not in Halftone" refusals on questions the corpus does cover
   (watch `portal_ask` zero-hit rates in `ai_cost_log` metadata if instrumented, or just
   colleague reports).
 - **Notes**: pgvector is available on Supabase. Embed `signals.summary` + article chunks

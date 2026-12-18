@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic';
 // Hosts the pack -> sections -> close -> save chain, each its own bounded
 // server action; the page's own cap covers whichever leg runs longest.
 export const maxDuration = 120;
-export const metadata = { title: 'Tooling reports · The AI Atlas' };
+export const metadata = { title: 'Tooling reports · Halftone' };
 
 // The AI Tooling Monitor's report console: a category landscape, a
 // build-or-buy brief, the weekly new entrants, or a feature-steal sheet,

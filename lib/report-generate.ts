@@ -152,7 +152,7 @@ const SYNTH_SYSTEM =
   `Keep macro_survey to ~250–350 words and claims_recap to ~150–250 words. ` +
   `Also provide report_title: a short, vivid editorial headline for the whole report ` +
   `(≤ 8 words) that captures the period's through-line, like a magazine cover line. Plain ` +
-  `text only — no date, no markdown, no quotes, and do not include the words "AI Atlas". ${ANALYST_VOICE}`;
+  `text only — no date, no markdown, no quotes, and do not include the words "Halftone". ${ANALYST_VOICE}`;
 
 const SYNTH_SCHEMA = {
   type: 'object',

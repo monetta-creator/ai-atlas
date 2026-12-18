@@ -33,7 +33,7 @@ export async function editorReview(d: Draft, checks: string[], opts: { model: st
     `autonomous analyst (Savant) has written. Your checklist: the bottom line comes first; every factual sentence traces to a linked ` +
     `record; nothing about the reader organization${opts.self ? ` (${opts.self.name})` : ''} reads as insider knowledge (a statement about it ` +
     `without a linked public record is cut, not softened; the one exception is the peer and market watch, whose figures are the ` +
-    `Atlas's own counts of public items and filings, printed as tables in Appendix B, so its sentences need no per-sentence link); no hedging clouds; no repetition across sections; figures consistent between the ` +
+    `Halftone's own counts of public items and filings, printed as tables in Appendix B, so its sentences need no per-sentence link); no hedging clouds; no repetition across sections; figures consistent between the ` +
     `prose and the tables; the lead answers its own hypothesis and ends with what to watch; the words claim, confidence, argument map, ` +
     `logic tree and bare position codes never appear in prose; no em dashes. You are exacting but fair: a "hold" is for a report an ` +
     `executive should not see; "publish_with_edits" names the sections to fix; "publish" needs nothing. Required edits are concrete ` +

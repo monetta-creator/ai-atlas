@@ -1,7 +1,7 @@
 # The Datasets portal (`/datasets`)
 
 Written 2026-08-13, at v1 ship; counts refreshed 2026-09-23. The self-service data product
-over the Atlas: colleagues query the data, download structured datasets, and ask in plain
+over Halftone: colleagues query the data, download structured datasets, and ask in plain
 language, without accounts. The registry (`lib/datasets/registry.ts`, `DATASETS`) is the
 source of truth for what exists: 24 datasets at this writing (23 plus the `catalog`
 self-description), 11 of them key-gated (`keyGated: true`).

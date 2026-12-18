@@ -5,9 +5,9 @@ record, unique per company).
 
 ## What it is
 
-A model that runs where the Atlas cannot reach, inside a firewall or on an
-internal open-weight endpoint, knows nothing the Atlas has collected. The
-Briefcase packs everything public the Atlas holds about one tracked company into
+A model that runs where Halftone cannot reach, inside a firewall or on an
+internal open-weight endpoint, knows nothing Halftone has collected. The
+Briefcase packs everything public Halftone holds about one tracked company into
 files that model can use. Three files per company, all from one input:
 
 | File | Size | Job |

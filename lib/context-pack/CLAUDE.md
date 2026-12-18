@@ -1,6 +1,6 @@
 # The Briefcase: company context packs
 
-Everything public the Atlas holds about one tracked company, packed for a model that runs where the Atlas cannot reach (the firewalled internal app, on open-weight models). Lives at `/datasets/briefcase`, the Briefcase tab of the Data Portal. Migs `0080`-`0081`.
+Everything public Halftone holds about one tracked company, packed for a model that runs where Halftone cannot reach (the firewalled internal app, on open-weight models). Lives at `/datasets/briefcase`, the Briefcase tab of the Data Portal. Migs `0080`-`0081`.
 Full write-up: docs/context-pack.md
 
 ## Outputs

@@ -140,14 +140,14 @@ export default function AskComposer({
 
   const freshNote = ' Recent-events questions still search the web automatically.';
   const hint = fieldReport
-    ? 'Atlas drafts a research plan first. You edit it, pick Brief or Full, and it runs in the background.'
+    ? 'Halftone drafts a research plan first. You edit it, pick Brief or Full, and it runs in the background.'
     : researchMode
       ? web
-        ? 'Atlas researches its records, then the web, before answering. Sources are listed under the answer.'
-        : `Atlas researches its records in rounds before answering, which can take a minute.${freshNote}`
+        ? 'Halftone researches its records, then the web, before answering. Sources are listed under the answer.'
+        : `Halftone researches its records in rounds before answering, which can take a minute.${freshNote}`
       : web
         ? 'Web search is on: the records stay primary, the web fills gaps, sources are listed under the answer.'
-        : `Grounded in the Atlas records. Return sends, Shift-Return adds a line.${freshNote}`;
+        : `Grounded in the Halftone records. Return sends, Shift-Return adds a line.${freshNote}`;
 
   // The phone sheet's switches: the same controls the desktop chip row shows.
   const toolRows: ToolRow[] = [];
@@ -155,7 +155,7 @@ export default function AskComposer({
     toolRows.push({ key: 'enhance', label: 'Enhance before sending', note: 'Tidies the question and picks a model and plan, then sends', on: enhancePref, onToggle: () => setEnhancePref(!enhancePref) });
   }
   if (webAvailable && !fieldReport) {
-    toolRows.push({ key: 'web', label: 'Web search', note: 'Live web search on top of the Atlas records', on: web, disabled: streaming, onToggle: onToggleWeb });
+    toolRows.push({ key: 'web', label: 'Web search', note: 'Live web search on top of the Halftone records', on: web, disabled: streaming, onToggle: onToggleWeb });
   }
   if (fieldReportAvailable) {
     toolRows.push({ key: 'field-report', label: 'Field Report', note: 'An editable research plan first, then a longer cited report with a PDF', on: fieldReport, disabled: streaming, onToggle: onToggleFieldReport });
@@ -192,13 +192,13 @@ export default function AskComposer({
           className="ask-input"
           rows={1}
           role="combobox"
-          aria-label="Ask Atlas"
+          aria-label="Ask Halftone"
           aria-expanded={popOpen}
           aria-controls={popOpen ? 'ask-ac-list' : undefined}
           aria-activedescendant={popOpen ? `ask-ac-${activeIdx}` : undefined}
           aria-autocomplete="list"
           enterKeyHint="send"
-          placeholder={fieldReport ? 'Ask for a Field Report. Atlas drafts a research plan first.' : audience ? 'Ask Atlas. Type / for skills, @ for agents.' : 'Ask Atlas anything it tracks'}
+          placeholder={fieldReport ? 'Ask for a Field Report. Halftone drafts a research plan first.' : audience ? 'Ask Halftone. Type / for skills, @ for agents.' : 'Ask Halftone anything it tracks'}
           value={text}
           onChange={(e) => {
             setText(e.target.value);
@@ -258,7 +258,7 @@ export default function AskComposer({
           {/* Desktop: the modes as toggle chips inside the box. */}
           <div className="ask-bar-modes ask-desk">
             {webAvailable && !fieldReport && (
-              <button type="button" className="chip" aria-pressed={web} onClick={onToggleWeb} disabled={streaming} title="Add live web search on top of the Atlas records">
+              <button type="button" className="chip" aria-pressed={web} onClick={onToggleWeb} disabled={streaming} title="Add live web search on top of the Halftone records">
                 <Icon name="globe" size={14} /> Web Search
               </button>
             )}

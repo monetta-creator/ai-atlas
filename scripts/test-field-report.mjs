@@ -38,7 +38,7 @@ check('the step list grows for Full', () => {
   assert.deepEqual(fieldReportSteps('full').map((s) => s.key), ['atlas', 'web', 'write', 'editor', 'revise', 'figures', 'save']);
 });
 
-check('provenance: Atlas tags, web ids, both, and nothing', () => {
+check('provenance: Halftone tags, web ids, both, and nothing', () => {
   assert.equal(provenanceOf('Costs fell [signal S3].', false), 'atlas');
   assert.equal(provenanceOf('Costs fell [claim 3.1].', false), 'atlas');
   assert.equal(provenanceOf('A regulator said so [W2].', false), 'web');
@@ -148,7 +148,7 @@ check('Appendix A digests the log per sub-question, in plan order, the web last'
     { track: 'T1', tool: 'fetch_record', query: '[signal S1]', results: 1, round: 2 },
   ];
   const d = researchDigest(log, ['First?', 'Second?']);
-  assert.deepEqual(d.map((x) => x.label), ['First?', 'Second?', 'The web, for what the Atlas did not hold']);
+  assert.deepEqual(d.map((x) => x.label), ['First?', 'Second?', 'The web, for what Halftone did not hold']);
   assert.equal(d[0].searches, 2);
   assert.equal(d[0].reads, 1);
   assert.deepEqual(d[0].queries, ['a one'], 'queries dedupe case-insensitively');

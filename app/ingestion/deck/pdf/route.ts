@@ -16,7 +16,7 @@ export async function GET(): Promise<Response> {
   const deck = await buildStoryDeckData();
   const buf = await renderCostDeckPdf(deck, {
     footerLabel: 'THE 1000X QUESTION',
-    docTitle: 'The 1000x question, The AI Atlas',
+    docTitle: 'The 1000x question, Halftone',
   });
   return new Response(new Uint8Array(buf), {
     headers: {

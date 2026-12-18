@@ -22,8 +22,8 @@ export async function generateMetadata({
   params: Promise<{ day: string }>;
 }): Promise<Metadata> {
   const { day } = await params;
-  if (!isRealDay(day)) return { title: 'Daily edition · The AI Atlas' };
-  return { title: `Daily edition, ${dateLabel(day)} · The AI Atlas` };
+  if (!isRealDay(day)) return { title: 'Daily edition · Halftone' };
+  return { title: `Daily edition, ${dateLabel(day)} · Halftone` };
 }
 
 // The archive read of one day's edition. Public once published; admins (out

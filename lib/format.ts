@@ -259,7 +259,7 @@ const FEATURE_LABEL: Record<string, string> = {
   concept_gaps: 'Concept gap scan',
   signal_analysis: 'Signal briefing + counterpoint',
   signal_ask: 'Ask this signal',
-  ask: 'Ask the Atlas',
+  ask: 'Ask Halftone',
   ask_classify: 'Ask classifier',
   portal_ask: 'Ask · portal',
   portal_ask_classify: 'Ask classifier · portal',

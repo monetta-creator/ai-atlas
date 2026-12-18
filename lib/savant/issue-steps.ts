@@ -9,7 +9,7 @@ import type { StepSpec } from '../jobs/core';
 
 export const SAVANT_ISSUE_STEPS: StepSpec[] = [
   { key: 'pack', label: 'The week', running: 'Reading the week: the plan, the notebook, what moved, regulation, research, tools…' },
-  { key: 'research', label: 'Research', running: 'Investigating: searching the Atlas and the web, reading primary documents, grading the evidence…', features: ['savant_research', 'savant_research', 'savant_research', 'savant_research', 'savant_research', 'savant_research'] },
+  { key: 'research', label: 'Research', running: 'Investigating: searching Halftone and the web, reading primary documents, grading the evidence…', features: ['savant_research', 'savant_research', 'savant_research', 'savant_research', 'savant_research', 'savant_research'] },
   { key: 'write', label: 'Analysis and story', running: 'Weighing the explanations, stating the judgments, writing the story and choosing its exhibits…', features: ['savant_write'] },
   { key: 'editor', label: 'Standards editor', running: 'The standards editor is checking every source, number and judgment…', features: ['savant_editor'] },
   { key: 'revise', label: 'Revision', running: 'Revising what the editor ordered…', features: ['savant_revise'] },

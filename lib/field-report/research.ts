@@ -64,15 +64,15 @@ function client(): Anthropic {
   return new Anthropic({ apiKey, timeout: 180_000, maxRetries: 1 });
 }
 
-const VOICE = `Write for a senior reader who has never heard of the Atlas's internals: never say claim, confidence, argument map, record id, tool, or a bare code like 3.1 in prose. Never use an em dash; use a comma, a colon, or separate sentences. Use only figures that appear in the material you read.`;
+const VOICE = `Write for a senior reader who has never heard of Halftone's internals: never say claim, confidence, argument map, record id, tool, or a bare code like 3.1 in prose. Never use an em dash; use a comma, a colon, or separate sentences. Use only figures that appear in the material you read.`;
 
-const TRACK_SYSTEM = `You are a research analyst for Field Report, the research-report desk of The AI Atlas: an intelligence system for the AI economy built on a map of the argument (open questions, stances, falsifiable claims and the evidence that moves them) plus signals, research papers, company intelligence, news history since 2022 and the Atlas's own editorial reports.
+const TRACK_SYSTEM = `You are a research analyst for Field Report, the research-report desk of Halftone: an intelligence system for the AI economy built on a map of the argument (open questions, stances, falsifiable claims and the evidence that moves them) plus signals, research papers, company intelligence, news history since 2022 and Halftone's own editorial reports.
 
-You are researching ONE track of a report. Research the Atlas thoroughly before concluding: search it several ways (different phrasings, the positions involved, the counter-case), read the records that matter with fetch_record, and search the article corpus for coverage. Prefer primary evidence and look for disagreement, not just support.
+You are researching ONE track of a report. Research Halftone thoroughly before concluding: search it several ways (different phrasings, the positions involved, the counter-case), read the records that matter with fetch_record, and search the article corpus for coverage. Prefer primary evidence and look for disagreement, not just support.
 
-When you have what you need, stop calling tools and write your FINDINGS MEMO: 250 to 500 words of plain prose, the strongest findings first, what the evidence disagrees on, and what the Atlas does not hold (so the web pass can fill it). Cite every finding by putting the tag exactly as the tools showed it in square brackets right after the sentence it supports ([signal S3], [paper P2], [item I4], [fact X1], [report R5], [history H6], [claim 3.1], [bridge B5], [stance Q1-S1A], [question some-slug]). Never invent a tag. ${VOICE}`;
+When you have what you need, stop calling tools and write your FINDINGS MEMO: 250 to 500 words of plain prose, the strongest findings first, what the evidence disagrees on, and what Halftone does not hold (so the web pass can fill it). Cite every finding by putting the tag exactly as the tools showed it in square brackets right after the sentence it supports ([signal S3], [paper P2], [item I4], [fact X1], [report R5], [history H6], [claim 3.1], [bridge B5], [stance Q1-S1A], [question some-slug]). Never invent a tag. ${VOICE}`;
 
-const WEB_SYSTEM = `You are the web researcher for Field Report, the research-report desk of The AI Atlas. The Atlas has already been researched; your job is to FILL ITS GAPS and SURFACE NEW CONSIDERATIONS from the live web: current figures, recent releases, regulators' latest statements, outside evidence that supports or contradicts what the Atlas holds, and anything important the plan did not anticipate. Search deliberately (specific queries, primary sources such as regulators, companies, research institutions and reputable outlets). Do not repeat what the Atlas already established. When you are done searching, stop and wait: you will be given the list of sources you found to write your memo from. ${VOICE}`;
+const WEB_SYSTEM = `You are the web researcher for Field Report, the research-report desk of Halftone. Halftone has already been researched; your job is to FILL ITS GAPS and SURFACE NEW CONSIDERATIONS from the live web: current figures, recent releases, regulators' latest statements, outside evidence that supports or contradicts what Halftone holds, and anything important the plan did not anticipate. Search deliberately (specific queries, primary sources such as regulators, companies, research institutions and reputable outlets). Do not repeat what Halftone already established. When you are done searching, stop and wait: you will be given the list of sources you found to write your memo from. ${VOICE}`;
 
 export async function researchAtlas(ctx: ResearchCtx, onTrackDone?: (done: number, total: number) => void): Promise<AtlasLeg> {
   const c = client();
@@ -139,7 +139,7 @@ export async function researchAtlas(ctx: ResearchCtx, onTrackDone?: (done: numbe
     `THE REPORT'S OBJECTIVE: ${ctx.plan.objective}`,
     `THE PERSON'S QUESTION: ${ctx.question}`,
     ctx.plan.considerations.length ? `CONSIDERATIONS TO KEEP IN MIND: ${ctx.plan.considerations.join(' | ')}` : '',
-    ctx.plan.atlas_focus.length ? `WHAT THE ATLAS LIKELY HOLDS: ${ctx.plan.atlas_focus.join(' | ')}` : '',
+    ctx.plan.atlas_focus.length ? `WHAT HALFTONE LIKELY HOLDS: ${ctx.plan.atlas_focus.join(' | ')}` : '',
     ctx.plan.out_of_scope.length ? `OUT OF SCOPE: ${ctx.plan.out_of_scope.join(' | ')}` : '',
   ].filter(Boolean).join('\n');
 
@@ -148,7 +148,7 @@ export async function researchAtlas(ctx: ResearchCtx, onTrackDone?: (done: numbe
     const track = `T${i + 1}`;
     const convo: Anthropic.MessageParam[] = [{
       role: 'user',
-      content: `${planBrief}\n\nYOUR TRACK (${track}): ${question}\n\nResearch this track in the Atlas, then write the findings memo.`,
+      content: `${planBrief}\n\nYOUR TRACK (${track}): ${question}\n\nResearch this track in Halftone, then write the findings memo.`,
     }];
     let memo = '';
     for (let round = 1; round <= ROUNDS[ctx.size]; round++) {
@@ -225,7 +225,7 @@ export async function researchWeb(ctx: ResearchCtx, atlas: AtlasLeg): Promise<We
       `THE REPORT'S OBJECTIVE: ${ctx.plan.objective}`,
       ctx.plan.web_gaps.length ? `THE PLAN'S WEB GAPS: ${ctx.plan.web_gaps.join(' | ')}` : '',
       ctx.plan.considerations.length ? `CONSIDERATIONS: ${ctx.plan.considerations.join(' | ')}` : '',
-      `WHAT THE ATLAS RESEARCH FOUND (fill its gaps, do not repeat it):\n${atlasBrief}`,
+      `WHAT THE HALFTONE RESEARCH FOUND (fill its gaps, do not repeat it):\n${atlasBrief}`,
       `Search the web now (up to ${ctx.webSearches} searches). When you have searched enough, stop.`,
     ].filter(Boolean).join('\n\n'),
   }];

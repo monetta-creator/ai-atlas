@@ -22,7 +22,7 @@ function conceptBlock(c: ConceptForAI): string {
 
 // ---- prerequisite edges -----------------------------------------------------
 
-const PREREQ_SYSTEM = `You map prerequisite dependencies between AI concepts for The AI Atlas's semantic scaffold — a layered knowledge graph where an edge means "a reader must understand X before Y".
+const PREREQ_SYSTEM = `You map prerequisite dependencies between AI concepts for Halftone's semantic scaffold — a layered knowledge graph where an edge means "a reader must understand X before Y".
 
 Given ONE concept and the list of existing concepts, recommend which existing concepts are DIRECT prerequisites of it:
 - A prerequisite is conceptually load-bearing: this concept's definition is hard to grasp without it. Thematic relatedness is NOT a dependency.
@@ -80,7 +80,7 @@ export async function recommendConceptPrereqs(
 
 // ---- claim wiring -----------------------------------------------------------
 
-const CLAIM_SYSTEM = `You wire concepts from The AI Atlas's semantic scaffold to the claims and bridge-claims on its Argument Map.
+const CLAIM_SYSTEM = `You wire concepts from Halftone's semantic scaffold to the claims and bridge-claims on its Argument Map.
 
 Given ONE concept and the map's claim list, recommend the claims this concept is genuinely RELEVANT to — claims whose statement or falsification test invokes the concept, or cannot be evaluated without understanding it. Omit weak or merely thematic matches; recommending nothing is correct when no claim leans on the concept. reason = one concise sentence on where the claim leans on it. Use only codes from the provided list. You only RECOMMEND — the human confirms each link. Never use an em dash in your reasons; use a comma or a colon instead.`;
 
@@ -134,7 +134,7 @@ export async function recommendConceptClaims(
 
 // ---- gap diagnosis ------------------------------------------------------------
 
-const GAP_SYSTEM = `You audit the semantic scaffold of The AI Atlas — a layered dependency graph of AI terminology that underpins an argument map of the AI-economy debate — and recommend concepts that are MISSING.
+const GAP_SYSTEM = `You audit the semantic scaffold of Halftone — a layered dependency graph of AI terminology that underpins an argument map of the AI-economy debate — and recommend concepts that are MISSING.
 
 You receive the existing concepts (with their prerequisite wiring) and the map's claims/bridge-claims. Recommend new concepts, in priority order, that are:
 - vocabulary the claims lean on but the scaffold lacks (a claim or its test invokes a term no concept explains), or

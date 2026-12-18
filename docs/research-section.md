@@ -6,9 +6,9 @@ Status: design agreed 2026-07-09, pre-implementation. This doc is the source of 
 
 ## What it is
 
-A dedicated research surface (`/research`) that pulls recent AI papers from the arXiv API, triages them against the Atlas's argument graph, deep-analyzes only the ones the admin selects, and organizes the keepers into a compounding web of **research threads** (living synthesis pages, a wiki-garden pattern) linked to the existing **concepts** scaffold.
+A dedicated research surface (`/research`) that pulls recent AI papers from the arXiv API, triages them against Halftone's argument graph, deep-analyzes only the ones the admin selects, and organizes the keepers into a compounding web of **research threads** (living synthesis pages, a wiki-garden pattern) linked to the existing **concepts** scaffold.
 
-The differentiator is not summarization (alphaXiv, Emergent Mind, HF Daily Papers already do that). It is summarizing **against the Atlas**: what does this paper do to the tracked claims, bridges, and concepts — and what does this capability result imply for the economic claims in 12–24 months. The research section is the leading-indicator surface upstream of the Signal Board.
+The differentiator is not summarization (alphaXiv, Emergent Mind, HF Daily Papers already do that). It is summarizing **against Halftone**: what does this paper do to the tracked claims, bridges, and concepts — and what does this capability result imply for the economic claims in 12–24 months. The research section is the leading-indicator surface upstream of the Signal Board.
 
 ## Decisions (locked)
 

@@ -52,7 +52,8 @@ export function boldNodes(text: string, keyBase: string): ReactNode[] {
   return out;
 }
 
-const BEYOND_LABEL_RE = /^\s*From the (?:model's own knowledge|web), not the Atlas records[^\n]*\n*/;
+// Answers saved before 2026-12-18 carry the site's old name.
+const BEYOND_LABEL_RE = /^\s*From the (?:model's own knowledge|web), not the (?:Halftone|Atlas) records[^\n]*\n*/;
 function stripBeyondLabel(text: string): string {
   return text.replace(BEYOND_LABEL_RE, '');
 }
@@ -97,7 +98,7 @@ export function renderAnswer(
     }
     unverified += 1;
     return (
-      <mark key={key} style={CITE_BAD} title="This reference could not be verified against the Atlas.">
+      <mark key={key} style={CITE_BAD} title="This reference could not be verified against Halftone.">
         {label}
       </mark>
     );
@@ -192,8 +193,8 @@ export function renderAnswer(
     // The model opens the section with the exact label line the prompt
     // demands; the kicker already says it, so the body drops it.
     const kicker = opts.webSourced
-      ? 'Beyond the Atlas · from the web'
-      : "Beyond the Atlas · from the model's own knowledge, not current";
+      ? 'Beyond Halftone · from the web'
+      : "Beyond Halftone · from the model's own knowledge, not current";
     nodes.push(
       <aside key="beyond" className="ask-beyond" data-source={opts.webSourced ? 'web' : 'model'}>
         <p className="ask-beyond-kicker">{kicker}</p>

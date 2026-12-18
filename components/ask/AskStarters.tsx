@@ -14,7 +14,7 @@ export default function AskStarters({ greeting }: { greeting?: string }) {
   return (
     <div className="ask-hero">
       <span className="ask-hero-mark" aria-hidden="true"><Icon name="globe" size={20} /></span>
-      <h1>{greeting || 'Atlas'}</h1>
+      <h1>{greeting || 'Halftone'}</h1>
     </div>
   );
 }

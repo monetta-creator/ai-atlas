@@ -60,7 +60,7 @@ export async function buildStoryDeckData(): Promise<CostDeck> {
       kicker: 'Thought experiment',
       title: 'What if we 1000x external signal ingestion?',
       subtitle:
-        'The Atlas reads the outside world through one subsystem: continuous ingestion of news, filings, and regulatory data, structured on arrival. That piece is now built out and proven. This is what scaling it costs, and what every surface above it gets when the dial turns.',
+        'Halftone reads the outside world through one subsystem: continuous ingestion of news, filings, and regulatory data, structured on arrival. That piece is now built out and proven. This is what scaling it costs, and what every surface above it gets when the dial turns.',
       bigStat: { n: `~${BASELINE_ITEMS_PER_DAY}`, l: 'external documents discovered, fetched, and structured per day, today, unattended' },
       date: generatedOn,
     },
@@ -165,7 +165,7 @@ export async function buildStoryDeckData(): Promise<CostDeck> {
     {
       kind: 'stat-grid',
       kicker: 'Act 2 · what the app gets',
-      title: 'When the intake scales, the whole Atlas compounds',
+      title: 'When the intake scales, all of Halftone compounds',
       stats: [
         { n: 'Signal board', l: 'from a handful of drafts a day to a ranked stream', sub: 'the human gate stays; selection gets sharper' },
         { n: 'Argument map', l: 'claims accrue evidence faster; one-sided flags trip sooner', sub: 'confidence still moves only by hand, on more signal' },
@@ -175,13 +175,13 @@ export async function buildStoryDeckData(): Promise<CostDeck> {
         { n: 'The firewall feed', l: 'same schemas, same contracts, more rows', sub: 'downstream ingestion scales with zero changes' },
       ],
       note: 'Ingestion without retrieval is a landfill, and this is the point: every surface above the intake already exists, already cites the corpus, and grows richer with every document the intake adds. Nothing above it changes shape when it scales.',
-      takeaway: 'This build-out is one piece of the Atlas. Scaling it upgrades every surface above it, with zero redesign.',
+      takeaway: 'This build-out is one piece of Halftone. Scaling it upgrades every surface above it, with zero redesign.',
     },
     {
       kind: 'divider',
       kicker: 'The answer',
       title: '1000x is arithmetic.',
-      subtitle: 'The ingestion layer is one piece of the Atlas, built out and proven, with the scale dial priced per notch at worst-case retail. Turning it upgrades everything above it: the ontology keeps the reading navigable, the retrieval layers keep it answerable, and the gates keep it trustworthy at any volume.',
+      subtitle: 'The ingestion layer is one piece of Halftone, built out and proven, with the scale dial priced per notch at worst-case retail. Turning it upgrades everything above it: the ontology keeps the reading navigable, the retrieval layers keep it answerable, and the gates keep it trustworthy at any volume.',
     },
   ];
   return { generatedOn, slides };

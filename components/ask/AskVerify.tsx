@@ -50,7 +50,7 @@ export default function AskVerify({ report }: { report: VerifyReport }) {
               <li key={`f${i}`} className="ask-verify-flag">&ldquo;{f.excerpt}&rdquo;: {f.issue}</li>
             ))}
             {verdicts.map((v, i) => (
-              <li key={`v${i}`} className="ask-verify-flag">Verdict language (the Atlas maps the debate and the reader judges): &ldquo;{v}&rdquo;</li>
+              <li key={`v${i}`} className="ask-verify-flag">Verdict language (Halftone maps the debate and the reader judges): &ldquo;{v}&rdquo;</li>
             ))}
             {report.quotesMissing.map((t, i) => (
               <li key={`q${i}`} className={web ? 'ask-verify-soft' : 'ask-verify-flag'}>
@@ -66,7 +66,7 @@ export default function AskVerify({ report }: { report: VerifyReport }) {
         </details>
       ) : line}
       {report.beyondPresent && (
-        <p className="ask-verify-soft">The Beyond the Atlas section was not checked against the records.</p>
+        <p className="ask-verify-soft">The Beyond Halftone section was not checked against the records.</p>
       )}
     </div>
   );

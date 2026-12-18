@@ -20,7 +20,7 @@ const test = (name: string, fn: () => void) => { try { fn(); passed += 1; consol
 const corpus = new Map<string, CorpusEntry>([
   [normUrl('https://www.sec.gov/doc/10q.htm'), { url: 'https://www.sec.gov/doc/10q.htm', title: '10-Q', publisher: 'sec.gov', date: null, text: 'Noninterest expense rose to $4.2 billion in the quarter.', kind: 'web_fetch' }],
   [normUrl('https://example-news.com/story'), { url: 'https://example-news.com/story', title: 'A story', publisher: 'example-news.com', date: null, text: null, kind: 'web_search' }],
-  ['atlas:S3', { url: '/signals/abc', title: 'S3', publisher: 'The AI Atlas', date: null, text: null, kind: 'atlas' }],
+  ['atlas:S3', { url: '/signals/abc', title: 'S3', publisher: 'Halftone', date: null, text: null, kind: 'atlas' }],
 ]);
 const ictx = { prior: null, corpus, tagHrefs: new Map([['S3', '/signals/abc']]), codeHrefs: new Map([['3.5', '/claim/3.5']]), blockDomains: ['blocked.example'], target: 'Acme Bank', question: 'Did AI cut costs?', leg: 1 };
 
@@ -31,7 +31,7 @@ const raw = {
     { ref: 'https://sec.gov/doc/10q.htm', title: 'Acme 10-Q', publisher: 'SEC', type: 'primary', grade: 'A', date: '2026-11-05', quote: 'Noninterest expense rose to $4.2 billion in the quarter.' },
     { ref: 'https://example-news.com/story', title: 'Coverage', type: 'reporting', grade: 'A' },
     { ref: 'https://invented.example/x', title: 'Never found', type: 'reporting', grade: 'B' },
-    { ref: 'S3', title: 'Atlas signal', type: 'atlas', grade: 'A' },
+    { ref: 'S3', title: 'Halftone signal', type: 'atlas', grade: 'A' },
   ],
   evidence: [
     { text: 'Noninterest expense rose to $4.2 billion.', source_ref: 'https://www.sec.gov/doc/10q.htm', figures: [{ label: 'Noninterest expense', value: '$4.2 billion', unit: 'USD', date: '2026-09-30' }], bears: [{ h: 'h1', fit: -2 }, { h: 'h2', fit: 2 }] },
@@ -50,7 +50,7 @@ test('ingest keeps only sources the research captured and grades by host', () =>
   const news = dossier.sources.find((s) => s.url.includes('example-news'))!;
   assert.notEqual(news.grade, 'A', 'a non-official host cannot carry grade A');
   const atlas = dossier.sources.find((s) => s.url === '/signals/abc')!;
-  assert.ok(atlas.grade === 'B' || atlas.grade === 'C', 'an Atlas record is at most B');
+  assert.ok(atlas.grade === 'B' || atlas.grade === 'C', 'a Halftone record is at most B');
   assert.equal(dossier.evidence.length, 1, 'evidence on a dropped source is dropped');
   assert.ok(!/—/.test(dossier.summary));
   assert.deepEqual(dossier.sources.map((s) => s.id), ['d1', 'd2', 'd3']);

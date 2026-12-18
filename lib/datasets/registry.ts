@@ -77,7 +77,7 @@ const BASE: DatasetDef[] = [
       col('is_frame', 'Is frame', 'enum', 'yes for organizing frames (no test, no evidence), no otherwise.'),
       col('resolvability', 'Resolvability', 'enum', 'clean, slow, or qualitative: how decisively the test can settle.'),
       col('lens_tags', 'Lens tags', 'text', 'Argument-map lens tags, joined with a semicolon.'),
-      col('href', 'Link', 'text', 'Path of the node\'s public page on the Atlas.'),
+      col('href', 'Link', 'text', 'Path of the node\'s public page on Halftone.'),
     ],
     build: buildArgumentNodes,
   },
@@ -129,7 +129,7 @@ const BASE: DatasetDef[] = [
     slug: 'sources',
     title: 'Source bibliography',
     description:
-      'The bibliography behind the Atlas: every source that backs at least one evidence row or one published signal, with counts and a full-text availability flag.',
+      'The bibliography behind Halftone: every source that backs at least one evidence row or one published signal, with counts and a full-text availability flag.',
     methodology:
       'Unreferenced working uploads are excluded; a source appears once it is publicly cited. has_full_text says whether the articles-full-text dataset carries its text. Reliability priors and AI dossiers are the admin\'s personal layer and are absent.',
     category: 'sources',
@@ -415,7 +415,7 @@ const BASE: DatasetDef[] = [
     columns: [
       col('item_id', 'Item ID', 'text', 'The signal\'s stable UUID; the natural import key.'),
       col('run_day', 'Run day', 'date', 'The signal\'s editorial date (fallback: creation date). Not constant across the file, unlike the daily scan.'),
-      col('url', 'URL', 'text', 'The source article URL, or the signal\'s Atlas page when no source is linked.'),
+      col('url', 'URL', 'text', 'The source article URL, or the signal\'s Halftone page when no source is linked.'),
       col('normalized_url', 'Normalized URL', 'text', 'Canonical dedupe form, same normalization as the external scan. May repeat when two signals share one source.'),
       col('headline', 'Headline', 'text', 'The signal title.'),
       col('source_domain', 'Source domain', 'text', 'Hostname of the URL, www stripped.'),
@@ -442,7 +442,7 @@ const BASE: DatasetDef[] = [
       col('brief_why_it_matters', 'Why it matters', 'longtext', 'The stakes: what this changes.'),
       col('brief_whats_contested', 'What is contested', 'longtext', 'Where reasonable readers still disagree.'),
       col('counterpoint', 'Counterpoint', 'longtext', 'A steelman of the contrary reading.'),
-      col('atlas_url', 'Atlas URL', 'text', 'The signal\'s page on the Atlas.'),
+      col('atlas_url', 'Halftone URL', 'text', 'The signal\'s page on Halftone.'),
       col('source_title', 'Source title', 'text', 'Title of the underlying article, when one is linked.'),
       col('evidence_type', 'Evidence type', 'enum', 'What KIND of evidence this is, not what it is about: experiment, statistics, survey, projection, announcement, analysis, or other. Null when unclassified.'),
     ],
@@ -578,7 +578,7 @@ const BASE: DatasetDef[] = [
     slug: 'company-record',
     title: 'Intel Desk: the reader organization\'s public record',
     description:
-      'Everything public about the organization the Atlas is written for, since ChatGPT: its SEC filings and press releases, news, research papers, AI patents, comment letters and regulatory documents, plus the AI timeline and the cited profile built from them, in one row shape.',
+      'Everything public about the organization Halftone is written for, since ChatGPT: its SEC filings and press releases, news, research papers, AI patents, comment letters and regulatory documents, plus the AI timeline and the cited profile built from them, in one row shape.',
     methodology:
       'Built once on 2026-09-27 by a local backfill (docs/self-record.md) and refreshed when it is rerun. One row per document (record_type document), per AI timeline event (timeline_event) and per sentence of the cited profile (profile_sentence). Documents carry the AI paragraphs found in them and a text excerpt; events and profile sentences carry the ids of the documents they cite (cites) and those documents\' URLs (cite_urls). Public sources only; every event and sentence traces to a document row. With ?company=<slug> the same record is served for another tracked company, where one has been built. The engine\'s ongoing news, facts and metrics for the same organization are in intel-items, intel-facts and intel-metrics with ?company=<slug>. This is a working corpus, not a redistribution channel. Downloading requires an access key.',
     category: 'intel',
@@ -610,7 +610,7 @@ const BASE: DatasetDef[] = [
     slug: 'context-pack',
     title: 'Briefcase: company context packs',
     description:
-      'Everything public the Atlas holds about each tracked company, compiled for a model to read: a cited profile and timeline, public metrics, a peer table, extracted facts, recent developments and the public record, one row per section. The same content downloads as a base or brief markdown document per company.',
+      'Everything public Halftone holds about each tracked company, compiled for a model to read: a cited profile and timeline, public metrics, a peer table, extracted facts, recent developments and the public record, one row per section. The same content downloads as a base or brief markdown document per company.',
     methodology:
       'Rendered by code from public rows on every download (lib/context-pack): the company record, the Intel Desk\'s items and facts, and the curated metric series. Every figure comes from a public data series and every statement cites its source URL. Rows with provenance model are weekly section briefs written by a language model, gated so that every link is one of the section\'s own sources and every figure appears in the section; treat them as orientation and cite the record rows. Rows of kind check are questions with known answers for testing a model and never appear in a markdown document. in_base and in_brief say whether any part of a row appears in the 10,000-token base document or the 50,000-token brief document (?format=md&company=<slug>&size=base|brief). Section ids are stable; replace a company\'s rows on each load. Private registry fields are never read. Downloading requires an access key.',
     category: 'intel',
@@ -789,7 +789,7 @@ const CATALOG: DatasetDef = {
   slug: 'catalog',
   title: 'Dataset catalog',
   description:
-    'The portal\'s own schema, as data: one row per column of every dataset, with its type and definition. The machine-readable answer to what is in the Atlas.',
+    'The portal\'s own schema, as data: one row per column of every dataset, with its type and definition. The machine-readable answer to what is in Halftone.',
   methodology:
     'Generated from the dataset registry itself, so it can never drift from the real schema. Feed it to a script, a notebook, or a model to orient before querying.',
   category: 'meta',

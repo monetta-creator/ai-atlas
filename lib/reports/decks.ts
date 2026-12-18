@@ -39,7 +39,7 @@ export const DECKS: DeckEntry[] = [
     kicker: 'Thought experiment',
     title: 'What if we 1000x external signal ingestion?',
     subtitle:
-      'The Atlas reads the outside world through one subsystem: continuous ingestion of news, filings, and regulatory data, structured on arrival. This is what scaling it costs, and what every surface above it gets when the dial turns.',
+      'Halftone reads the outside world through one subsystem: continuous ingestion of news, filings, and regulatory data, structured on arrival. This is what scaling it costs, and what every surface above it gets when the dial turns.',
     href: '/ingestion/deck',
     pdfHref: '/ingestion/deck/pdf',
     access: 'admin',

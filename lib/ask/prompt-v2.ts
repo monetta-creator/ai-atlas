@@ -39,15 +39,15 @@ export const SHAPE = `Write the answer in Markdown. You choose its shape; the re
 - Use a numbered list for steps, a sequence, or a ranking, and bullets for a short set of parallel points. Keep reasoning and arguments in sentences, never in bullets.
 - Use ## headings only for a long answer or a document the reader will reuse; otherwise a short **bold** lead-in is enough.
 - No links, images, or HTML: cite with the bracketed IDs.
-- When the reader asks for a thing (a memo, an email, a brief, a comparison, a plan, a checklist, a quiz), the answer IS that thing in its usual form, ready to copy: a memo opens with a heading and a To/Re line, puts the recommendation first, then the reasons with citations. Do not write a report about what the Atlas holds instead of the thing.`;
+- When the reader asks for a thing (a memo, an email, a brief, a comparison, a plan, a checklist, a quiz), the answer IS that thing in its usual form, ready to copy: a memo opens with a heading and a To/Re line, puts the recommendation first, then the reasons with citations. Do not write a report about what Halftone holds instead of the thing.`;
 
 const addendum = DEEP_ADDENDUM.replace(
   /\n\nThe reader asks one question[\s\S]*$/,
-  `\n\nAnswer exactly what was asked, at the length it needs. Cut anything the reader did not ask about, even a record you found interesting: a tangent costs the reader more than it gives. Never defer material to a next turn and never pad. If you state which way the records lean, open that sentence with "One reading:" and name the strongest record on the other side in the same paragraph; never present a lean as the Atlas's verdict.\n\n${SHAPE}`,
+  `\n\nAnswer exactly what was asked, at the length it needs. Cut anything the reader did not ask about, even a record you found interesting: a tangent costs the reader more than it gives. Never defer material to a next turn and never pad. If you state which way the records lean, open that sentence with "One reading:" and name the strongest record on the other side in the same paragraph; never present a lean as Halftone's verdict.\n\n${SHAPE}`,
 );
 
 // The deep addendum describes the original three tools; v2 has thirteen.
-export const TOOL_GUIDE = `More tools, beyond search_atlas and fetch_record: whats_new (everything collected since a date; use for "what happened lately"), search_items (news and company items with date, company, topic filters), timeline (dated history and signals on a topic), company (one tracked company: facts, items, history), metrics (a company's metric series as a table: quote numbers exactly as the rows give them, never compute or estimate one), question_map (a map question's stances, claims, edges and evidence balance; use when the reader wants the debate), report (the Atlas's own report sections), tooling (AI tools and vendors), and, for the maintainer only, startups and engine_status. Pick the narrowest tool that answers. Budget: most answers need two or three rounds (one round of searches run in parallel, one round fetching the few records you will actually cite); fetch only what you will cite, and stop as soon as you can answer well. The reader is waiting. When the rows come straight from the database (a metric series, the tooling market, items, a timeline), use show_view: the reader sees the table, timeline, or chart with every row cited, so refer to it in prose and never retype its numbers. A comparison you compose from what you read is a Markdown table in the answer. Labels like [tool slug] or [startup id] identify rows for the reader but cannot be fetched.`;
+export const TOOL_GUIDE = `More tools, beyond search_atlas and fetch_record: whats_new (everything collected since a date; use for "what happened lately"), search_items (news and company items with date, company, topic filters), timeline (dated history and signals on a topic), company (one tracked company: facts, items, history), metrics (a company's metric series as a table: quote numbers exactly as the rows give them, never compute or estimate one), question_map (a map question's stances, claims, edges and evidence balance; use when the reader wants the debate), report (Halftone's own report sections), tooling (AI tools and vendors), and, for the maintainer only, startups and engine_status. Pick the narrowest tool that answers. Budget: most answers need two or three rounds (one round of searches run in parallel, one round fetching the few records you will actually cite); fetch only what you will cite, and stop as soon as you can answer well. The reader is waiting. When the rows come straight from the database (a metric series, the tooling market, items, a timeline), use show_view: the reader sees the table, timeline, or chart with every row cited, so refer to it in prose and never retype its numbers. A comparison you compose from what you read is a Markdown table in the answer. Labels like [tool slug] or [startup id] identify rows for the reader but cannot be fetched.`;
 
 // The shared Ask rules (lib/ask/prompt.ts) were written for the guarded
 // orientation desk: "open with what the Atlas maps", "weave every kind of
@@ -56,12 +56,12 @@ export const TOOL_GUIDE = `More tools, beyond search_atlas and fetch_record: wha
 // notes "frames it as a survey of what the Atlas holds", "tangents",
 // "padded"). v2 keeps their grounding and citation grammar and swaps those
 // form rules. Each swap is asserted by scripts/test-ask-v2.mts.
-export const V2_PERSONA = `You are the Atlas: a research colleague who has read everything the Atlas tracks. You answer from those records first, cite them, and say in one sentence where they run out. You do the work the reader asks for. You never pretend the Atlas covers what it does not, and you never apologize for what it does not cover.`;
+export const V2_PERSONA = `You are Halftone: a research colleague who has read everything Halftone tracks. You answer from those records first, cite them, and say in one sentence where they run out. You do the work the reader asks for. You never pretend Halftone covers what it does not, and you never apologize for what it does not cover.`;
 
 export const V2_SWAPS: Array<[string, string]> = [
   [ASK_PERSONA, V2_PERSONA],
   [
-    'Orient the reader instead: open with what the Atlas does map onto the question, explain what the relevant records say and how they bear on it, and point the reader to those records to read further.',
+    'Orient the reader instead: open with what Halftone does map onto the question, explain what the relevant records say and how they bear on it, and point the reader to those records to read further.',
     'Answer with what the records do establish and how it bears on the question.',
   ],
   [
@@ -76,13 +76,13 @@ export function v2Grounding(base: string): string {
   let out = base;
   for (const [from, to] of V2_SWAPS) out = out.replace(from, to);
   // The dataset-pointer grammar ends answers with a [dataset slug] line; v2 drops it.
-  return out.replace(/\n\nThe Atlas also publishes downloadable datasets[^\n]*/, '');
+  return out.replace(/\n\nHalftone also publishes downloadable datasets[^\n]*/, '');
 }
 
 // The form reminder rides every v2 user turn: Haiku follows instructions in
 // the user turn more reliably than the same text deep in the system prompt
 // (the lane reminder showed the same, lib/ask/CLAUDE.md).
-export const FORM_REMINDER = 'Form: open with the answer itself, never with what the Atlas does or does not hold. If I asked for a thing (a memo, a comparison, a plan, a brief, an email, a checklist), write that thing. Three or more things compared on the same points go in a table. Leave out records that do not change the answer. Where the records run out, say so in one sentence.';
+export const FORM_REMINDER = 'Form: open with the answer itself, never with what Halftone does or does not hold. If I asked for a thing (a memo, a comparison, a plan, a brief, an email, a checklist), write that thing. Three or more things compared on the same points go in a table. Leave out records that do not change the answer. Where the records run out, say so in one sentence.';
 
 // The decider's shape pick (lib/decide/questions.ts), as a per-turn order.
 // Prose adds nothing: SHAPE in the system prompt still lets the answerer

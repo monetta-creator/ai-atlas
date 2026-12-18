@@ -7,7 +7,7 @@ import { DATASETS } from '@/lib/datasets/registry';
 import AskWorkspace from '@/components/ask/AskWorkspace';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'The AI Atlas' };
+export const metadata = { title: 'Halftone' };
 
 // The home page IS the chat, named Atlas (2026-12-06; was the lobby, now
 // frozen at /lobby until 2026-12-20). One page for everyone, depth by auth:

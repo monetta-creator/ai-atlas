@@ -18,7 +18,7 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: Promise<{ day: string }> }): Promise<Metadata> {
   const { day } = await params;
-  return { title: `Company intel deck, ${dateLabel(day) ?? day} · The AI Atlas` };
+  return { title: `Company intel deck, ${dateLabel(day) ?? day} · Halftone` };
 }
 
 function Plate({ title, body, links }: { title: string; body: string; links: { href: string; label: string; primary?: boolean }[] }) {

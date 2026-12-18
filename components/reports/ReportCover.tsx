@@ -24,7 +24,7 @@ export default function ReportCover({ card }: { card: ReportCard }) {
       aria-hidden="true"
     >
       <div className="rp-cover-page">
-        <div className="rp-cover-wordmark">THE AI ATLAS</div>
+        <div className="rp-cover-wordmark">HALFTONE</div>
         <div className="rp-cover-rule">
           <i />
           <i />
@@ -38,7 +38,7 @@ export default function ReportCover({ card }: { card: ReportCard }) {
           ))}
         </div>
         <div className="rp-cover-foot">
-          Generated from the AI Atlas corpus: tracked signals, falsifiable
+          Generated from the Halftone corpus: tracked signals, falsifiable
           claims, and the evidence wiring them together. Every citation in this
           report resolves to a tracked record.
         </div>
@@ -59,7 +59,7 @@ function DeckCover({ card }: { card: ReportCard }) {
         <div className="rp-deck-title">{card.title}</div>
         <div className="rp-deck-subtitle">{card.subject}</div>
         <div className="rp-deck-foot">
-          <span>THE AI ATLAS</span>
+          <span>HALFTONE</span>
           <span>{card.metaLines[1]}</span>
         </div>
       </div>
@@ -82,7 +82,7 @@ function SavantCover({ card }: { card: ReportCard }) {
         <i className="rp-sv-arc rp-sv-arc-1" />
         <i className="rp-sv-arc rp-sv-arc-2" />
         <i className="rp-sv-arc rp-sv-arc-3" />
-        <div className="rp-sv-wordmark">THE AI ATLAS</div>
+        <div className="rp-sv-wordmark">HALFTONE</div>
         <div className={`rp-sv-signature ${sacramento.className}`}>Savant</div>
         <div className="rp-sv-strap">An autonomous research agent with an editorial point of view.</div>
         <div className="rp-sv-issue">
@@ -116,7 +116,7 @@ function FieldReportCover({ card }: { card: ReportCard }) {
             <path key={line.ring} d={line.d} fill="none" stroke="#1f6f4a" strokeWidth={1.2} strokeOpacity={0.12 + line.ring * 0.045} />
           ))}
         </svg>
-        <div className="rp-cover-wordmark">THE AI ATLAS</div>
+        <div className="rp-cover-wordmark">HALFTONE</div>
         <div className="rp-cover-rule"><i className="rp-field-rule" /><i className="rp-field-rule" /></div>
         <div className="rp-cover-kicker rp-field-kicker">Field Report</div>
         <div className="rp-cover-title">{card.title}</div>
@@ -127,7 +127,7 @@ function FieldReportCover({ card }: { card: ReportCard }) {
           ))}
         </div>
         <div className="rp-cover-foot">
-          Research the Atlas writes on request: the Atlas records first, then the web for gaps, every paragraph
+          Research Halftone writes on request: the Halftone records first, then the web for gaps, every paragraph
           labeled by where it came from.
         </div>
         {!card.isPublished && <div className="rp-cover-ribbon">Draft</div>}
@@ -158,7 +158,7 @@ function IntelDeckCover({ card }: { card: ReportCard }) {
           </div>
         </div>
         <div className="rp-intel-foot">
-          <span>THE AI ATLAS</span>
+          <span>HALFTONE</span>
           <span>Weekday deck</span>
         </div>
         {!card.isPublished && <div className="rp-cover-ribbon">Draft</div>}

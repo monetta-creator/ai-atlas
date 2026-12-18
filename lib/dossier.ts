@@ -17,7 +17,7 @@ const DOMAINS: Domain[] = ['capability', 'economics', 'build_out', 'market', 'la
 const LENSES: Lens[] = ['market', 'economics', 'social', 'employment', 'education', 'geopolitics', 'stack'];
 const BASES: Basis[] = ['web_verified', 'training_memory', 'document_stated'];
 
-const SYSTEM = `You are a source analyst for The AI Atlas, a tool for staying oriented in the AI-economy debate. You profile a single source so the author can judge how much to trust it.
+const SYSTEM = `You are a source analyst for Halftone, a tool for staying oriented in the AI-economy debate. You profile a single source so the author can judge how much to trust it.
 
 Produce a DOSSIER, never a score. You surface information; the author decides. Never output a trust number or a verdict on the source's worth.
 

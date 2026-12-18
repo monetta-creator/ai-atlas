@@ -36,9 +36,9 @@ runtime source of truth if the two ever disagree.
 
 ## 1. What this system is
 
-An arXiv research funnel runs INSIDE the Atlas, outside this firewall: a
+An arXiv research funnel runs INSIDE Halftone, outside this firewall: a
 daily pull from arXiv (cs.AI, cs.LG, cs.CL) is triaged for relevance against
-the Atlas argument map, a model agent proposes track / note / dismiss for the
+the Halftone argument map, a model agent proposes track / note / dismiss for the
 pending queue, and a deeper per-paper pass extracts a structured finding (a
 claim-shaped reading, not a summary) from the full text of every paper the
 agent recommends. Human review (track / note / dismiss) comes after, and a
@@ -51,12 +51,12 @@ The division of labor is deliberate:
 - Finding extraction: a bounded model read of the paper's full text, run on
   agent-recommended papers without waiting for a human.
 - The human review: the track / note / dismiss call, made after the fact and
-  sticky, with a private why that never leaves the Atlas (see review_note
+  sticky, with a private why that never leaves Halftone (see review_note
   below).
 
 This file is the finished output of that whole funnel: every paper currently
 on the reviewed shelf (tracked or noted), with its extraction and retained
-text. Papers never write evidence directly inside the Atlas; the only road
+text. Papers never write evidence directly inside Halftone; the only road
 from a paper into its own Argument Map is promotion to a Signal Board signal
 (promoted_signal_id, set when a human promotes the paper to a draft signal;
 that signal writes evidence only once it is published). Treat the
@@ -104,7 +104,7 @@ Additional guarantees:
   placements into a research thread; advisory_claim_touches is ADVISORY
   ONLY, never evidence.
 - review_note, the human reviewer's private why for the track/note decision,
-  is EXCLUDED from this file and every other Atlas dataset. rigor_prior (the
+  is EXCLUDED from this file and every other Halftone dataset. rigor_prior (the
   reviewer's own methodological-rigor number) rides only because this file
   requires an access key.
 
@@ -121,7 +121,7 @@ Additional guarantees:
 The funnel runs on its own daily cron independent of this export; re-download
 whenever you want the current state of the reviewed shelf. A parallel Friday
 cron additionally auto-publishes a guest-safe "weekly research roundup" on
-the Atlas itself (papers tracked/noted plus thread updates that week), which
+Halftone itself (papers tracked/noted plus thread updates that week), which
 is editorial narrative, not a machine feed: this file remains the only
 structured export of the research library. Scheduled activity: ${schedule}.
 
@@ -135,7 +135,7 @@ structured export of the research library. Scheduled activity: ${schedule}.
 - Ignore unknown row fields (the contract is additive: new columns may
   appear) and diff the envelope's dataset.columns against your expectations
   to detect schema drift early, loudly, and without failing the import.
-- Do not re-judge inside what the Atlas already encoded: store review_status,
+- Do not re-judge inside what Halftone already encoded: store review_status,
   rigor_prior, and the extraction fields verbatim as inputs to your own
   process, not as something to re-derive.
 - The CSV variant is the same contract flattened: identical keys as headers,

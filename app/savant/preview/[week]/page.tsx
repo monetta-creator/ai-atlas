@@ -8,7 +8,7 @@ import { SAVANT_STORY_FIXTURE } from '@/lib/savant/story-fixture';
 import type { SavedSavantIssue } from '@/lib/savant/types';
 
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: 'Savant preview · The AI Atlas', robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: 'Savant preview · Halftone', robots: { index: false, follow: false } };
 
 // Dev-only preview of the Savant 2 web story (2026-12-06), for the visual
 // test (scripts/shoot-savant.mjs) and for reading a draft before it saves.

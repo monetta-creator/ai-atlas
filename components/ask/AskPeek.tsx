@@ -224,7 +224,7 @@ export default function AskPeek({
               href={data.internal}
               prefetch={false}
             >
-              {data.kind === 'report' ? 'Open in the Report' : 'Open in the Atlas'} <Icon name="arrowR" size={14} />
+              {data.kind === 'report' ? 'Open in the Report' : 'Open in Halftone'} <Icon name="arrowR" size={14} />
             </Link>
           )}
         </>

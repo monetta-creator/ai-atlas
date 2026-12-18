@@ -38,7 +38,7 @@ function isValidToolingPack(pack: unknown): pack is ToolingPack {
 
 function budgetMessage(budget: { spentUsd: number; capUsd: number }): string {
   return `The team's daily research budget is spent for today ($${budget.spentUsd.toFixed(2)} of ` +
-    `$${budget.capUsd.toFixed(2)}). Try again tomorrow, or ask the Atlas owner to raise PORTAL_DAILY_BUDGET_USD.`;
+    `$${budget.capUsd.toFixed(2)}). Try again tomorrow, or ask the Halftone owner to raise PORTAL_DAILY_BUDGET_USD.`;
 }
 
 // A non-admin keyholder's model leg passes the portal-wide budget and, for a

@@ -113,7 +113,7 @@ export default function ThesisStatsView({ stats, delta }: { stats: ThesisStats; 
         <p className="rec-thstats__line">
           Share of that quarter&apos;s published signals:{' '}
           {recencyShare.map((r) => `${r.bucket} ${r.share === null ? '–' : `${Math.round(r.share * 100)}%`}`).join(', ')}
-          {' '}(the counts above follow how much the Atlas published that quarter, not just this thesis).
+          {' '}(the counts above follow how much Halftone published that quarter, not just this thesis).
         </p>
       )}
 

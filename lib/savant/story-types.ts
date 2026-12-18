@@ -44,7 +44,7 @@ export const GRADE_LABEL: Record<Grade, string> = {
 };
 export const SOURCE_TYPE_LABEL: Record<SourceType, string> = {
   primary: 'Primary document', company: 'Company statement', reporting: 'Reporting',
-  data: 'Data', research: 'Research paper', atlas: 'Atlas record',
+  data: 'Data', research: 'Research paper', atlas: 'Halftone record',
 };
 
 export interface StorySource {

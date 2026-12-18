@@ -54,7 +54,7 @@ export interface FieldReportStep { key: string; label: string; running: string; 
 
 export function fieldReportSteps(size: FieldReportSize): FieldReportStep[] {
   const steps: FieldReportStep[] = [
-    { key: 'atlas', label: 'Atlas research', running: 'Researching the Atlas records', features: ['field_report_research'] },
+    { key: 'atlas', label: 'Halftone research', running: 'Researching the Halftone records', features: ['field_report_research'] },
     { key: 'web', label: 'Web gap-fill', running: 'Searching the web for gaps and new angles', features: ['field_report_web'] },
     { key: 'write', label: 'Writing', running: 'Writing the report', features: ['field_report_write'] },
   ];
@@ -347,7 +347,7 @@ export function researchDigest(log: ResearchLogEntry[], subQuestions: string[], 
   for (const e of log) {
     const web = e.tool === 'web_search' || e.track === 'web';
     const n = /^T(\d+)$/.exec(e.track)?.[1];
-    const label = web ? 'The web, for what the Atlas did not hold' : (n && subQuestions[Number(n) - 1]) || e.track;
+    const label = web ? 'The web, for what Halftone did not hold' : (n && subQuestions[Number(n) - 1]) || e.track;
     const d = byTrack.get(label) ?? { label, searches: 0, reads: 0, queries: [] };
     if (e.tool === 'fetch_record') d.reads += 1;
     else {

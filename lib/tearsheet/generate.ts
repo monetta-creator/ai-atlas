@@ -31,9 +31,9 @@ const toHtml = (md: string): string => {
 // briefs never drift.
 
 const VOICE =
-  `You are writing a grounded report for The AI Atlas, a tool for staying oriented in the ` +
+  `You are writing a grounded report for Halftone, a tool for staying oriented in the ` +
   `AI-economy debate, for an executive audience leading AI strategy. You receive a frozen ` +
-  `evidence pack: Atlas records with exact hrefs, direction data, quoted excerpts, and ` +
+  `evidence pack: Halftone records with exact hrefs, direction data, quoted excerpts, and ` +
   `computed statistics. Write ONLY from this pack. The goal is orientation, not proof: ` +
   `state plainly what the evidence shows, what it does not show, and where coverage is ` +
   `thin. No fluff: every sentence must carry a fact from the pack or a judgment grounded ` +
@@ -203,7 +203,7 @@ function fmtLensPack(pack: LensSheetPack): string {
 function fmtAtlasPack(pack: AtlasSheetPack): string {
   const h = pack.health;
   const lines: string[] = [];
-  lines.push('SUBJECT: the whole Atlas, an executive briefing on the state of the AI-economy debate.');
+  lines.push('SUBJECT: all of Halftone, an executive briefing on the state of the AI-economy debate.');
   lines.push('');
   lines.push('THE MAP (cite a question with its exact href):');
   for (const qn of pack.questions) {
@@ -339,7 +339,7 @@ const CLOSE_SYSTEM =
   `establishes, how much weight it can bear, and the single most important thing to ` +
   `watch. Synthesize across the sections, do not repeat them. Also produce ` +
   `"report_title": a short, vivid editorial headline for the report, at most 8 words, ` +
-  `plain text, no quotes, no date, and do not include the words "AI Atlas".`;
+  `plain text, no quotes, no date, and do not include the words "Halftone".`;
 
 const CLOSE_SCHEMA = {
   type: 'object',

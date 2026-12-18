@@ -7,7 +7,7 @@ import PageTop from '@/components/PageTop';
 import SignalForm from '@/components/SignalForm';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'New signal · The AI Atlas' };
+export const metadata = { title: 'New signal · Halftone' };
 
 export default async function NewSignalPage() {
   const gate = await adminGate('/signals/new', 'New signal');

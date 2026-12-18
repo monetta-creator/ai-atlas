@@ -10,7 +10,7 @@ import PageTop from '@/components/PageTop';
 // story deck (app/ingestion/deck). No AI server action lives on this page, so
 // no maxDuration.
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Ingestion · The AI Atlas' };
+export const metadata = { title: 'Ingestion · Halftone' };
 
 const panel = { background: 'var(--surface)', borderColor: 'var(--line)' } as const;
 

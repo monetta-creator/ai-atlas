@@ -81,7 +81,7 @@ High-fit new entrants get an automatic deep dive (a further web-researched
 read: strengths, weaknesses, pricing detail, competitors, recent news); any
 product can get one on demand.
 
-The division of labor mirrors the Atlas's other collection engines:
+The division of labor mirrors Halftone's other collection engines:
 - OUTSIDE (this monitor): discovery, fetching, descriptive extraction, an
   advisory fit score. It makes no purchase or build-versus-buy decision.
 - INSIDE (the intake you are building and its downstream): validation,
@@ -189,7 +189,7 @@ ${fieldTable(catalog)}
 id (a UUID) is the stable spine across all four files: tooling-events.
 product_id and tooling-features.product_id both join tooling-products.id
 (and tooling-catalog.id for the cataloged subset). slug is the second
-stable identifier, used in the product's Atlas URL (/tooling/<slug>) and
+stable identifier, used in the product's Halftone URL (/tooling/<slug>) and
 denormalized onto tooling-events and tooling-features as product_slug for
 convenience; it changes only on a deliberate rename. url is NOT a stable
 identifier: it can change at any time without the product's identity

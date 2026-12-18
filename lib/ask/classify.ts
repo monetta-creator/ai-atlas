@@ -31,20 +31,20 @@ const SCHEMA = {
     },
     topic: {
       type: 'string',
-      description: 'A two or three word label for the question\'s subject, for use in a decline line. Empty string if the question is on the Atlas beat.',
+      description: 'A two or three word label for the question\'s subject, for use in a decline line. Empty string if the question is on the Halftone beat.',
     },
   },
   required: ['beat', 'fresh', 'topic'],
 };
 
 function classifySystem(beatDescription: string): string {
-  return `You classify a question against one Atlas's beat before it is answered. The Atlas is a tool for staying oriented in the debate about AI and the economy. Its beat:
+  return `You classify a question against one publication's beat before it is answered. Halftone is a tool for staying oriented in the debate about AI and the economy. Its beat:
 
 ${beatDescription}
 
 Classify the question's "beat" as exactly one of:
-- atlas: the question is inside that beat, something the Atlas tracks or argues about.
-- adjacent: the question is about AI, technology, finance, economics, business, or policy generally, but a subject the Atlas itself would not track (a different company's product, a general tech question, macro news outside AI).
+- atlas: the question is inside that beat, something Halftone tracks or argues about.
+- adjacent: the question is about AI, technology, finance, economics, business, or policy generally, but a subject Halftone itself would not track (a different company's product, a general tech question, macro news outside AI).
 - unrelated: anything else entirely (cooking, sports, personal advice, general coding help, trivia unrelated to AI or the economy).
 
 Also decide "fresh": true only if answering well requires knowing events or figures from the last few weeks (today's news, a current price, "latest", "this week"), false otherwise.

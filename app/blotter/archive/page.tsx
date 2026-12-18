@@ -6,7 +6,7 @@ import { dateLabel } from '@/lib/format';
 import PageTop from '@/components/PageTop';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Edition archive · The AI Atlas' };
+export const metadata = { title: 'Edition archive · Halftone' };
 
 // A month-grouped calendar of every past edition, newest first within each
 // month. Guests see published editions only; admins (out of preview) also

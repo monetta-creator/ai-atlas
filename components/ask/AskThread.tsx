@@ -41,7 +41,7 @@ function DecisionChip({ d }: { d: V2Decision }) {
   const cost = formatTurnCost(d.estUsd);
   const text = d.auto || d.recommended === d.model
     ? `${d.auto ? 'Auto' : 'You picked'} · ${d.label} · ${cost}`
-    : `You picked ${d.label} · Atlas recommends ${d.recommendedLabel}`;
+    : `You picked ${d.label} · Halftone recommends ${d.recommendedLabel}`;
   const tip = [d.reason, `web ${d.web ? 'on' : 'off'}`, d.budget?.message].filter(Boolean).join(' · ');
   return <span className="ask-decision" title={tip}>{text}</span>;
 }

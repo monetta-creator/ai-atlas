@@ -16,7 +16,7 @@ export default function SignInPanel({ keyState }: { keyState?: RenewalState | nu
   return (
     <div className="ask-signin">
       <p className="ask-signin-lede">
-        Sign in to chat with Atlas. Every answer is a live model call, so the chat is open to invited people.
+        Sign in to chat with Halftone. Every answer is a live model call, so the chat is open to invited people.
         The pages below stay open to everyone.
       </p>
       <div className="ask-signin-row">

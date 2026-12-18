@@ -4,7 +4,7 @@ import { readPendingCookie } from '@/lib/auth';
 import { CodeForm } from '@/components/accounts/SignInForms';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Verify · The AI Atlas', robots: { index: false, follow: false } };
+export const metadata = { title: 'Verify · Halftone', robots: { index: false, follow: false } };
 
 async function pendingValid(): Promise<boolean> {
   return verifyPending(deriveKey(process.env.AUTH_SECRET, KEY_LABELS.pending), await readPendingCookie(), Date.now()) !== null;

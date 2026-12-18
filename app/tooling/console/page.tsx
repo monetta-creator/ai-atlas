@@ -26,7 +26,7 @@ import { buildToolingHandoff } from '@/lib/tooling/handoff';
 export const dynamic = 'force-dynamic';
 // Hosts the tick action (at most one bounded work unit per call).
 export const maxDuration = 60;
-export const metadata = { title: 'Tooling console · The AI Atlas' };
+export const metadata = { title: 'Tooling console · Halftone' };
 
 const DATASET_SLUGS = ['tooling-products', 'tooling-events', 'tooling-features', 'tooling-catalog'] as const;
 const panel = { background: 'var(--surface)', borderColor: 'var(--line)' } as const;

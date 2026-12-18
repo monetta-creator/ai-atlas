@@ -14,7 +14,7 @@ import { Badge, Empty } from '@/components/ui';
 // once published, the same rule lib/data/field-reports.ts enforces on the
 // direct-by-id read).
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: 'Field Reports · The AI Atlas', description: descriptionFor('/field-reports') };
+export const metadata: Metadata = { title: 'Field Reports · Halftone', description: descriptionFor('/field-reports') };
 
 function LockPlate() {
   return (
@@ -22,8 +22,8 @@ function LockPlate() {
       <div className="frv-lockplate">
         <p className="frv-lock-head">Read with an access key</p>
         <p className="frv-lock-body">
-          Field Report is Ask&rsquo;s research-report mode: a person asks, the Atlas drafts an editable plan,
-          researches the Atlas records first, then the web for gaps, and writes a labeled, cited report. Reading one
+          Field Report is Ask&rsquo;s research-report mode: a person asks, Halftone drafts an editable plan,
+          researches the Halftone records first, then the web for gaps, and writes a labeled, cited report. Reading one
           needs an access key or the admin password.
         </p>
         <div className="frv-lock-actions">
@@ -57,7 +57,7 @@ export default async function FieldReportsIndexPage() {
 
       {reports.length === 0 ? (
         <Empty icon="flag" title="No Field Reports yet">
-          Turn on Field Report in the Atlas chat to start one.
+          Turn on Field Report in the Halftone chat to start one.
         </Empty>
       ) : (
         <ul className="frv-index">

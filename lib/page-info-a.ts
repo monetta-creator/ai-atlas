@@ -176,7 +176,7 @@ export const PAGE_INFO_A: Record<string, PageInfoContent> = {
       },
       {
         heading: 'The human gate',
-        body: 'A bridge-claim\'s confidence follows the same rule as a claim\'s: it never moved without a rationale and a snapshot of every confidence in the Atlas. The page editor was retired in December 2026; the recorded values stay.',
+        body: 'A bridge-claim\'s confidence follows the same rule as a claim\'s: it never moved without a rationale and a snapshot of every confidence in Halftone. The page editor was retired in December 2026; the recorded values stay.',
       },
     ],
   },
@@ -261,7 +261,7 @@ export const PAGE_INFO_A: Record<string, PageInfoContent> = {
     sections: [
       {
         heading: 'The spine',
-        body: 'Every bridge-claim in the Atlas, in one list, each with its confidence and the domains it links.',
+        body: 'Every bridge-claim in Halftone, in one list, each with its confidence and the domains it links.',
       },
       {
         heading: 'Cross-cutting positions',
@@ -359,7 +359,7 @@ export const PAGE_INFO_A: Record<string, PageInfoContent> = {
   '/theses': {
     title: 'The theses workflow',
     summary:
-      'Standing hypotheses tracked against the signal corpus. State a thesis, confirm which Atlas claims it bears on, and generate a deterministic, cited report to share.',
+      'Standing hypotheses tracked against the signal corpus. State a thesis, confirm which Halftone claims it bears on, and generate a deterministic, cited report to share.',
     sections: [
       {
         heading: 'Four steps',
@@ -374,7 +374,7 @@ export const PAGE_INFO_A: Record<string, PageInfoContent> = {
   '/theses/new': {
     title: 'Starting a thesis',
     summary:
-      'State the hypothesis in plain language, let the mapper propose the Atlas claims it bears on, and confirm the mapping. You commit; the model only recommends.',
+      'State the hypothesis in plain language, let the mapper propose Halftone claims it bears on, and confirm the mapping. You commit; the model only recommends.',
     sections: [
       {
         heading: 'What happens next',

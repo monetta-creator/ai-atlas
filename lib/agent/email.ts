@@ -68,7 +68,7 @@ export function renderBriefHtml(day: string, memo: BriefMemo, findings: AgentFin
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #f3f4f6; padding: 24px 0;">
     <tr><td align="center">
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background: #ffffff; border-radius: 8px; overflow: hidden;">
-        <tr><td style="padding: 20px 24px 4px; ${font} font-size: 12px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em;">Atlas Agent, ${esc(day)}</td></tr>
+        <tr><td style="padding: 20px 24px 4px; ${font} font-size: 12px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em;">Halftone Agent, ${esc(day)}</td></tr>
         <tr><td style="padding: 0 24px 16px; ${font} font-size: 20px; font-weight: 700; color: #111827;">${esc(memo.headline)}</td></tr>
         <tr><td style="padding: 0 24px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${sections}</table></td></tr>
         ${
@@ -86,7 +86,7 @@ export function renderBriefHtml(day: string, memo: BriefMemo, findings: AgentFin
         <tr><td style="padding: 20px 24px 8px; ${font} font-size: 14px; font-weight: 600; color: #111827;">Open findings</td></tr>
         <tr><td style="padding: 0 16px 20px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows || `<tr><td style="padding: 6px 8px; ${font} font-size: 13px; color: #6b7280;">Nothing open.</td></tr>`}</table></td></tr>
         <tr><td style="padding: 12px 24px; border-top: 1px solid #e5e7eb; ${font} font-size: 11px; color: #9ca3af;">
-          <a href="${base}/agent" style="color: #9ca3af;">Open the Atlas Agent</a>
+          <a href="${base}/agent" style="color: #9ca3af;">Open the Halftone Agent</a>
         </td></tr>
       </table>
     </td></tr>
@@ -97,11 +97,11 @@ export function renderBriefHtml(day: string, memo: BriefMemo, findings: AgentFin
 // Delegates to the shared sender (lib/email/resend.ts); kept as a named
 // export so the runner and the resend-on-demand action read the same.
 export async function sendBriefEmail(opts: { to: string; subject: string; html: string }): Promise<{ ok: boolean; id?: string; error?: string }> {
-  return sendEmail({ ...opts, from: process.env.AGENT_EMAIL_FROM || 'Atlas Agent <onboarding@resend.dev>' });
+  return sendEmail({ ...opts, from: process.env.AGENT_EMAIL_FROM || 'Halftone Agent <onboarding@resend.dev>' });
 }
 
 // Referenced by callers that want the brief's subject line consistent
 // everywhere (the runner, and any future resend-on-demand action).
 export function briefSubject(brief: Pick<AgentBrief, 'memo'>): string {
-  return `Atlas · ${brief.memo.headline || 'Daily brief'}`;
+  return `Halftone · ${brief.memo.headline || 'Daily brief'}`;
 }

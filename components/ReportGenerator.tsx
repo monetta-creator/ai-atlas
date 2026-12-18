@@ -191,7 +191,7 @@ export default function ReportGenerator({
         narrative: { macroSurvey: syn.macroSurvey, perLens, claimsRecap: syn.claimsRecap, callouts },
       });
       setSavedId(null);                       // a fresh generation is unsaved
-      setTitle(syn.title || `AI Atlas Report ${f} to ${t}`);   // editorial title from synthesis
+      setTitle(syn.title || `Halftone Report ${f} to ${t}`);   // editorial title from synthesis
       return { note: '✓ Report ready.' };
     },
   });

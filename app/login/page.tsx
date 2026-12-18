@@ -4,7 +4,7 @@ import { getSession, getIdleSession } from '@/lib/accounts/server';
 import { legacyAdminAllowed } from '@/lib/auth';
 import { safeNext } from '@/lib/accounts/core';
 import { LegacyAdminForm, ResumeForm, SignInForm } from '@/components/accounts/SignInForms';
-import { ATLAS_ONE_LINER } from '@/lib/brand';
+import { ONE_LINER } from '@/lib/brand';
 import { Icon } from '@/components/ui/icons';
 import AccessKeyForm from '@/components/accounts/AccessKeyForm';
 
@@ -34,8 +34,8 @@ export default async function LoginPage({
       <div className="acct-sheet">
         <header className="acct-brand">
           <span className="acct-mark" aria-hidden="true"><Icon name="globe" /></span>
-          <h1>The AI Atlas</h1>
-          <p>{ATLAS_ONE_LINER}</p>
+          <h1>Halftone</h1>
+          <p>{ONE_LINER}</p>
         </header>
 
         <div className="acct-card">
@@ -91,7 +91,7 @@ export default async function LoginPage({
           </div>
         )}
 
-        <p className="acct-foot"><Link href="/about">About the AI Atlas</Link></p>
+        <p className="acct-foot"><Link href="/about">About Halftone</Link></p>
       </div>
     </main>
   );

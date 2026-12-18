@@ -28,5 +28,5 @@ export async function fieldReportContextBlock(ids: unknown, who: { admin: boolea
     }).join('\n\n');
     return `FIELD REPORT "${r.title}" (the question: ${r.pack.question})\nSUMMARY:\n${summary}\n\n${sections}`.slice(0, 9000);
   });
-  return `A FIELD REPORT WAS WRITTEN EARLIER IN THIS CONVERSATION. The person may ask about it ("expand on section 2", "what did it say about..."). Answer from the report below together with the Atlas records; say "the report" when you draw on it, keep citing Atlas records by tag as usual, and never invent what the report said.\n\n${blocks.join('\n\n---\n\n')}`;
+  return `A FIELD REPORT WAS WRITTEN EARLIER IN THIS CONVERSATION. The person may ask about it ("expand on section 2", "what did it say about..."). Answer from the report below together with the Halftone records; say "the report" when you draw on it, keep citing Halftone records by tag as usual, and never invent what the report said.\n\n${blocks.join('\n\n---\n\n')}`;
 }

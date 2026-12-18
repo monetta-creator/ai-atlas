@@ -39,7 +39,7 @@ export async function POST(req: NextRequest): Promise<Response> {
     return Response.json(
       {
         error: 'budget_exceeded',
-        message: 'The Atlas has answered a lot of questions today and has reached its daily budget. It resets at midnight UTC.',
+        message: 'Halftone has answered a lot of questions today and has reached its daily budget. It resets at midnight UTC.',
       },
       { status: 429, headers: JSON_HEADERS }
     );

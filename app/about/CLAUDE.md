@@ -4,7 +4,7 @@ Seven public About pages, in `NAV_ISLAND` order. Shared bare `about/layout.tsx`;
 
 ## Pages
 - `about/page.tsx` What it is: the one-liner from `lib/brand.ts ATLAS_ONE_LINER`, a portal paragraph derived from `portalGroups()` + `DATASETS`, the story and the loop, hub cards.
-- `inside`: Inside the Atlas. One section per `portalGroups()` entry in rail order: page-info summary, hand-written `PORTAL_DOES` paragraph, the portal's visible pages as chips, one screen grab from `public/showcase/<key>.png`. Then Ask and Education.
+- `inside`: Inside Halftone. One section per `portalGroups()` entry in rail order: page-info summary, hand-written `PORTAL_DOES` paragraph, the portal's visible pages as chips, one screen grab from `public/showcase/<key>.png`. Then Ask and Education.
 - `how-it-works`: guardrails, ingestion, retrieval under anchors `#guardrails`/`#ingestion`/`#retrieval`, plus model runs and report passages.
 - `where-it-fails`: limitations, unreviewed auto-published outputs, retrieval misses, the guest name scrub, estimates.
 - `data-handling`: who runs it, sources by engine, third-party processors, what goes to model providers, what is stored (incl. `ui_jobs` and report embeddings), personal data, the three access tiers, which outputs are model-written and auto-published. Every count derives from `NAV_TREE`/`portalGroups()`/`DATASETS`.

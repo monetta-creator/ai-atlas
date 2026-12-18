@@ -6,7 +6,7 @@ import RequestAccessForm from '@/components/access/RequestAccessForm';
 import RenewalNotice from '@/components/portal/RenewalNotice';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Request access · The AI Atlas' };
+export const metadata = { title: 'Request access · Halftone' };
 
 // The public door to the key-gated tier: what an access key unlocks, who
 // approves it, and the form. Reader-facing copy: "access key" and "the
@@ -35,13 +35,13 @@ export default async function RequestAccessPage() {
         <div style={{ maxWidth: 640, marginBottom: 26 }}>
           <div className="section-label">What a key unlocks</div>
           <ul style={{ marginTop: 10, paddingLeft: 18, fontSize: 14, lineHeight: 1.7, color: 'var(--dim)' }}>
-            <li>The <Link href="/">chat</Link> on the home page: questions answered from the Atlas records with citations, a live model call per turn.</li>
+            <li>The <Link href="/">chat</Link> on the home page: questions answered from the Halftone records with citations, a live model call per turn.</li>
             <li>The key-gated exports on the <Link href="/datasets">Data Portal</Link>: retained article text and machine-extracted records, as CSV or JSON, in the browser or from a script.</li>
             <li>Generating <Link href="/tooling/reports">tooling reports</Link> and the Scout research tools.</li>
           </ul>
           <p style={{ fontSize: 13.5, lineHeight: 1.7, color: 'var(--dim)', margin: '12px 0 0' }}>
             Public datasets, the Signal Board, the News Blotter and the Argument Map need no key. A key adds no write access
-            and never shows the Atlas&apos;s personal layer (confidence values, rationales, source priors).
+            and never shows Halftone&apos;s personal layer (confidence values, rationales, source priors).
           </p>
         </div>
 

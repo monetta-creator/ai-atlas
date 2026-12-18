@@ -19,7 +19,7 @@ export const GROUP_LABELS: Record<SubsystemGroup, string> = {
   tooling: 'Tooling Monitor',
   portal: 'Data Portal access',
   accounts: 'Accounts and newsletters',
-  agent: 'Atlas Agent',
+  agent: 'Halftone Agent',
   reports: 'Reports',
   editions: 'Daily Edition',
   'prefs-and-meta': 'Prefs & site meta',

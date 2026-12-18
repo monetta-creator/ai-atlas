@@ -11,7 +11,7 @@
 
 ## Theses workflow
 - `theses/page.tsx` (admin index), `theses/new`, and `theses/[id]` (admin, `maxDuration = 60`), a four-step arc:
-  1. Edit the thesis: `ThesisForm`, "Map to Atlas claims" is recommend-only.
+  1. Edit the thesis: `ThesisForm`, "Map to Halftone claims" is recommend-only.
   2. Logic tree: `ThesisLogicTree` SVG (thesis, mapped claims/bridges with confidence bands, question chips; gap recs as dashed ghosts linking Start draft; narrow-screen list fallback). Data: `getThesisTreeData`.
   3. Thesis-scoped gap diagnosis: `theses.gap_scan` (mig `0036`); shared `ArgumentGapPanel` with `.bind(null, id)` actions. `diagnoseThesisGapsAction` grounds on `buildThesisPack` signals that touch no mapped claim. Gate: `validateGapRecommendations` in `lib/gaps-core.ts` with `requireRef: false`.
   4. Reports: `ThesisConsole`.

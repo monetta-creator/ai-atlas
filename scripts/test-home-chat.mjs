@@ -214,10 +214,10 @@ check('keyholders get the skills autocomplete (chatAudience), not null', () => {
   assert.match(read('components/ask/AskWorkspace.tsx'), /audience=\{chatAudience\(mode\)\}/);
 });
 
-check('the box is named Atlas in the UI', () => {
-  assert.match(read('components/ask/AskRail.tsx'), />Atlas</);
-  assert.match(read('components/ask/AskComposer.tsx'), /'Ask Atlas anything it tracks'/);
-  assert.match(read('components/ask/AskStarters.tsx'), /greeting \|\| 'Atlas'/);
+check('the box is named Halftone in the UI', () => {
+  assert.match(read('components/ask/AskRail.tsx'), />Halftone</);
+  assert.match(read('components/ask/AskComposer.tsx'), /'Ask Halftone anything it tracks'/);
+  assert.match(read('components/ask/AskStarters.tsx'), /greeting \|\| 'Halftone'/);
 });
 
 check('the installed web app opens on /', () => {

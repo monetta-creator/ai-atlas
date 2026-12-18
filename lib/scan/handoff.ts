@@ -225,11 +225,11 @@ source of truth if this document ever disagrees with it.
 
 ## 1. What this file is
 
-The complete corpus of PUBLISHED signals from the Atlas Signal Board: every
+The complete corpus of PUBLISHED signals from the Halftone Signal Board: every
 tracked development published by a human or, for high-significance pipeline
 drafts with a claim touch, by the 48-hour promotion policy (a human can
 archive the draft in that window; archiving vetoes the publish), with its
-editorial writeup and its links into the Atlas argument map. Where the daily
+editorial writeup and its links into the Halftone argument map. Where the daily
 external-scan file is raw discovery awaiting triage, these rows are the
 FINISHED product of that judgment on the outside. The intended flow inside:
 import every row through the same intake as the scan files, then promote
@@ -249,7 +249,7 @@ writeup gives you most of that work pre-done.
     replaces; upsert on item_id makes that idempotent.
   - item_id is the signal's UUID (stable forever). A signal EDITED after
     export keeps its item_id: a later re-import updates it in place.
-  - url falls back to the signal's Atlas page when no source article is
+  - url falls back to the signal's Halftone page when no source article is
     linked, so normalized_url MAY repeat when two signals share one source.
     Key on item_id, never normalized_url, for this file.
   - discovered_via is always atlas_signal; tags carries the signal's
@@ -291,7 +291,7 @@ resolved at export time. claim_touches is the same code list flattened with
   or deleted; treat your copy as historical rather than deleting, unless
   you mirror publication state.
 - The editorial judgments here (directions, reasons, significance) were
-  made for the Atlas argument map; treat them as strong drafts for your
+  made for the Halftone argument map; treat them as strong drafts for your
   internal promotion, not verdicts.
 
 ## 6. Transport

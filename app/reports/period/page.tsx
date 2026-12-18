@@ -12,7 +12,7 @@ import ReportPreview from '@/components/ReportPreview';
 export const dynamic = 'force-dynamic';
 // Hosts the report-generation server actions (data + per-lens legs + synthesis + save).
 export const maxDuration = 60;
-export const metadata = { title: 'Period report generator · The AI Atlas' };
+export const metadata = { title: 'Period report generator · Halftone' };
 
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}/;
 const dayString = (d: Date) => d.toISOString().slice(0, 10);

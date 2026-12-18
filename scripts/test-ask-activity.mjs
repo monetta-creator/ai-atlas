@@ -13,8 +13,8 @@ const ok = (cond, msg) => { assert.ok(cond, msg); n++; };
 const eq = (a, b, msg) => { assert.deepEqual(a, b, msg); n++; };
 
 // ---- labels and kinds (server side)
-eq(toolLabel('search_atlas', { query: 'agents in banks' }), 'Searching the Atlas for "agents in banks"', 'search label');
-eq(toolLabel('search_atlas', {}), 'Searching the Atlas for', 'search label without a query');
+eq(toolLabel('search_atlas', { query: 'agents in banks' }), 'Searching Halftone for "agents in banks"', 'search label');
+eq(toolLabel('search_atlas', {}), 'Searching Halftone for', 'search label without a query');
 eq(toolLabel('fetch_record', { kind: 'claim', id: '3.5' }), 'Opening claim 3.5', 'fetch label');
 eq(toolLabel('fetch_record', null), 'Opening a record', 'fetch label without input');
 eq(toolLabel('web_search', { query: 'OpenAI revenue' }), 'Searching the web for "OpenAI revenue"', 'web label');
@@ -33,16 +33,16 @@ eq(statusKindOf('Searching the web: banks'), 'web', 'web status');
 eq(statusKindOf('Writing the answer'), 'write', 'write status');
 eq(statusKindOf('Checking the answer against the records'), 'verify', 'verify status');
 eq(statusKindOf('Reading the question and the map'), 'plan', 'plan status');
-eq(statusKindOf('Searched the Atlas for "x": 3 records'), 'search', 'search status');
+eq(statusKindOf('Searched Halftone for "x": 3 records'), 'search', 'search status');
 eq(statusKindOf('Read [claim 3.5]'), 'read', 'read status');
 eq(statusKindOf('Budget is 80% used'), 'note', 'other status is a note');
 
 eq(readableStatus('Read [signal S22]'), 'Read signal S22', 'read line without the bracket token');
 eq(readableStatus('Read [Q unit-economics]'), 'Read question unit-economics', 'read line for a question');
 eq(readableStatus('Read [claim 3.5]'), 'Read claim 3.5', 'read line for a claim');
-eq(readableStatus('Searched the Atlas for "x": 3 records'), 'Searched the Atlas for "x": 3 records', 'other lines unchanged');
+eq(readableStatus('Searched Halftone for "x": 3 records'), 'Searched Halftone for "x": 3 records', 'other lines unchanged');
 
-eq(pastTense('Searching the Atlas for "x"'), 'Searched the Atlas for "x"', 'searching becomes searched');
+eq(pastTense('Searching Halftone for "x"'), 'Searched Halftone for "x"', 'searching becomes searched');
 eq(pastTense('Collecting what is new in the last 15 days'), 'Collected what is new in the last 15 days', 'collecting becomes collected');
 eq(pastTense('Looking up Cohere'), 'Looked up Cohere', 'looking up becomes looked up');
 eq(pastTense('Read signal S2'), 'Read signal S2', 'already past');
@@ -71,7 +71,7 @@ eq(a.steps.map((s) => s.kind), ['plan', 'think'], 'thinking opens one step');
 ok(a.steps[0].done, 'a new step closes the point step before it');
 eq(a.thinking, 'The person asks about banks.', 'thinking accumulates');
 eq(a.steps[1].thought, 'The person asks about banks.', 'the think step keeps its reasoning');
-step({ type: 'status', text: 'Searching the Atlas for "banks"', kind: 'search', id: 'c1' });
+step({ type: 'status', text: 'Searching Halftone for "banks"', kind: 'search', id: 'c1' });
 step({ type: 'status', text: 'Opening claim 3.5', kind: 'read', id: 'c2' });
 ok(a.steps[1].done, 'tool start closes the thinking step');
 ok(!a.steps[2].done && !a.steps[3].done, 'two tool calls run at once');
@@ -86,8 +86,8 @@ eq(a.steps[3].found?.map((f) => f.id), ['3.6', '3.5'], 'a step shows a record an
 eq(a.found.length, 3, 'the turn count stays deduped');
 step({ type: 'found', sources: [{ kind: 'claim', id: '3.7', title: 'Loose' }] });
 eq(a.steps[2].found?.length, 3, 'without an id, the newest search step takes them');
-step({ type: 'status', text: 'Searched the Atlas for "banks": 2 records', kind: 'search', id: 'c1', done: true });
-eq(a.steps[2].text, 'Searched the Atlas for "banks": 2 records', 'the done line replaces the start line');
+step({ type: 'status', text: 'Searched Halftone for "banks": 2 records', kind: 'search', id: 'c1', done: true });
+eq(a.steps[2].text, 'Searched Halftone for "banks": 2 records', 'the done line replaces the start line');
 ok(a.steps[2].done && a.steps[2].ok === true, 'the search is done');
 step({ type: 'tool_call', id: 'c2', ok: false });
 ok(a.steps[3].done && a.steps[3].ok === false, 'a failed call is marked');

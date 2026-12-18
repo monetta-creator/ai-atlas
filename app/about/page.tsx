@@ -6,12 +6,12 @@ import { getEditContext } from '@/lib/content';
 import { isAdmin } from '@/lib/auth';
 import { portalGroups } from '@/lib/nav';
 import { DATASETS } from '@/lib/datasets/registry';
-import { ATLAS_ONE_LINER } from '@/lib/brand';
+import { ONE_LINER } from '@/lib/brand';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'About · The AI Atlas',
-  description: 'An intelligence system for the AI economy, built on a map of the argument: what it is, how a week moves through it, and where it fails.',
+  title: 'About · Halftone',
+  description: `${ONE_LINER} What it is, how a week moves through it, and where it fails.`,
 };
 
 // The one-liner now lives in lib/brand.ts, imported above, so other pages
@@ -25,9 +25,9 @@ export const metadata = {
 const PORTAL_SENTENCES: Record<string, string> = {
   signals: 'the Signal Board files each tracked development under the audiences it matters to and the claims it bears on;',
   blotter: 'the News Blotter is the Daily Edition, a newspaper written each weekday from what the engines collected;',
-  savant: 'Savant is the Atlas’s own weekly research report, with a point of view and a ledger of open hypotheses;',
+  savant: 'Savant is Halftone’s own weekly research report, with a point of view and a ledger of open hypotheses;',
   map: 'Claims & Theses is the argument map itself;',
-  reports: 'the Report Portal holds every report the Atlas writes, each a cited PDF;',
+  reports: 'the Report Portal holds every report Halftone writes, each a cited PDF;',
   datasets: 'the Data Portal offers the corpus as datasets',
   research: 'Research carries Preprint, a short daily brief on new AI papers;',
   scout: 'Startup Scout follows young AI companies;',
@@ -48,14 +48,14 @@ function surfacesDefault(): string {
     return s;
   });
   const body = parts.join(' ').replace(/;\s*$/, '.');
-  return `The Atlas is ${numberWord(portals.length)} portals over one body of material: ${body.charAt(0).toLowerCase()}${body.slice(1)} Beside them, Ask answers questions over all of it with citations you can open, and Education keeps a shelf of guides.`;
+  return `Halftone is ${numberWord(portals.length)} portals over one body of material: ${body.charAt(0).toLowerCase()}${body.slice(1)} Beside them, Ask answers questions over all of it with citations you can open, and Education keeps a shelf of guides.`;
 }
 
 const OVERVIEW = [
   {
     id: 'what-it-is',
     heading: 'What it is',
-    body: 'The AI Atlas collects what happens in AI every weekday, from news wires, regulatory filings, research papers and the tool market, and places each development on a map of the open questions: what is being claimed, what would settle it, and which evidence moves it. Engines gather and structure the record; a daily edition and a weekly research report read it; Ask answers over the whole corpus with citations you can open. It is written for people carrying AI transformation inside regulated financial institutions, where a claim has to be checkable before anyone acts on it, and where the honest answer most weeks is that nothing settled.',
+    body: 'Halftone collects what happens in AI every weekday, from news wires, regulatory filings, research papers and the tool market, and places each development on a map of the open questions: what is being claimed, what would settle it, and which evidence moves it. Engines gather and structure the record; a daily edition and a weekly research report read it; Ask answers over the whole corpus with citations you can open. It is written for people carrying AI transformation inside regulated financial institutions, where a claim has to be checkable before anyone acts on it, and where the honest answer most weeks is that nothing settled.',
   },
   {
     id: 'the-map',
@@ -65,18 +65,18 @@ const OVERVIEW = [
   {
     id: 'the-loop',
     heading: 'How a week moves through it',
-    body: 'Collect: collection engines run on weekday schedules (a news scan, the Signal Board’s discovery pipeline, company intelligence, new research, and a weekly tooling scan), and every item is kept with its source. Structure: models turn raw text into records under written rules (a summary, tags, extracted facts, a relevance score, a source-reliability tier), and every record is indexed for search by words and by meaning. Place: a development becomes a signal that touches named claims; publishing it, by a person or by a 48-hour policy for high-significance drafts that nobody archived, is what writes its evidence onto the map. Read: the Daily Edition writes the day up each weekday afternoon; Preprint writes up the new research each weekday morning; on Fridays Savant writes the week, poses a new hypothesis and revisits the open ones. Ask: questions get answers drawn from the records and the Atlas’s own reports, each cited, with a line marking where an answer goes beyond what the Atlas holds. Decide: nothing the machines produce moves a confidence. A person moves it, and has to write down why.',
+    body: 'Collect: collection engines run on weekday schedules (a news scan, the Signal Board’s discovery pipeline, company intelligence, new research, and a weekly tooling scan), and every item is kept with its source. Structure: models turn raw text into records under written rules (a summary, tags, extracted facts, a relevance score, a source-reliability tier), and every record is indexed for search by words and by meaning. Place: a development becomes a signal that touches named claims; publishing it, by a person or by a 48-hour policy for high-significance drafts that nobody archived, is what writes its evidence onto the map. Read: the Daily Edition writes the day up each weekday afternoon; Preprint writes up the new research each weekday morning; on Fridays Savant writes the week, poses a new hypothesis and revisits the open ones. Ask: questions get answers drawn from the records and Halftone’s own reports, each cited, with a line marking where an answer goes beyond what Halftone holds. Decide: nothing the machines produce moves a confidence. A person moves it, and has to write down why.',
   },
   {
     id: 'why-it-matters',
     heading: 'What success looks like',
-    body: 'Most weeks nothing happens that should move the map, and the Atlas says so. Success is being able to place a new development in a minute and know what it touches, and to hand a colleague a report where every sentence opens onto its record.',
+    body: 'Most weeks nothing happens that should move the map, and Halftone says so. Success is being able to place a new development in a minute and know what it touches, and to hand a colleague a report where every sentence opens onto its record.',
   },
 ];
 
 // The six sub-pages. Architecture stays unlisted.
 const HUB = [
-  { id: 'inside', href: '/about/inside', index: '01', kind: 'the tour', title: 'Inside the Atlas', blurb: 'Every portal: what it does, what it looks like, and the pages inside it.' },
+  { id: 'inside', href: '/about/inside', index: '01', kind: 'the tour', title: 'Inside Halftone', blurb: 'Every portal: what it does, what it looks like, and the pages inside it.' },
   { id: 'how-it-works', href: '/about/how-it-works', index: '02', kind: 'the rules', title: 'How it works', blurb: 'The engines, the gates between a model and the public page, and how Ask finds things.' },
   { id: 'where-it-fails', href: '/about/where-it-fails', index: '03', kind: 'honest', title: 'Where it fails', blurb: 'What it does not do, what is not built, and the ways it can be wrong.' },
   { id: 'data-handling', href: '/about/data-handling', index: '04', kind: 'your data', title: 'Data handling', blurb: 'Where the data comes from, which services see it, what is stored, and who can read what.' },
@@ -100,13 +100,13 @@ export default async function AboutPage() {
           <Editable
             as="h1"
             k="about.overview.title"
-            value={txt('about.overview.title', 'About the AI Atlas')}
+            value={txt('about.overview.title', 'About Halftone')}
             editing={editing}
           />
         }
       />
 
-      <p className="about-oneliner">{ATLAS_ONE_LINER}</p>
+      <p className="about-oneliner">{ONE_LINER}</p>
 
       <Editable
         as="p"

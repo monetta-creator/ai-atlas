@@ -8,7 +8,7 @@ import PageTop from '@/components/PageTop';
 import TicketRow from '@/components/TicketRow';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Tickets · The AI Atlas' };
+export const metadata = { title: 'Tickets · Halftone' };
 
 const KINDS = new Set(['bug', 'feature']);
 const STATUSES = new Set(['open', 'in_progress', 'resolved', 'declined']);
@@ -69,7 +69,7 @@ export default async function TicketsPage({
 
         {tickets.length === 0 ? (
           <p className="text-sm" style={{ color: 'var(--faint-ink)' }}>
-            Nothing here. Either the Atlas is flawless or nobody has found the little bug button yet.
+            Nothing here. Either Halftone is flawless or nobody has found the little bug button yet.
           </p>
         ) : (
           <>

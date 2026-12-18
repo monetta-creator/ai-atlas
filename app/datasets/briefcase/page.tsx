@@ -22,7 +22,7 @@ import PackDownloads from '@/components/briefcase/PackDownloads';
 // never a company name. Nothing here calls a model; the sizes on each card
 // are rendered from the same rows the downloads serve.
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: 'Briefcase · Data Portal · The AI Atlas', description: descriptionFor('/datasets/briefcase') };
+export const metadata: Metadata = { title: 'Briefcase · Data Portal · Halftone', description: descriptionFor('/datasets/briefcase') };
 
 const TIER_LABEL: Record<string, string> = {
   self: 'Reader organization', card_issuer: 'Card issuers', consumer_bank: 'Consumer banks',
@@ -58,7 +58,7 @@ export default async function BriefcasePage() {
       <section className="wrap bc-page" style={{ paddingBottom: 100 }}>
         <PageTop pathname="/datasets/briefcase" label="Briefcase" viewer={viewer} title={<h1>Briefcase</h1>} />
         <p className="bc-lede">
-          Company context you can carry to a model that cannot reach the Atlas. Public records only, cited line by line.
+          Company context you can carry to a model that cannot reach Halftone. Public records only, cited line by line.
         </p>
         <Explainer />
         <div style={{ marginTop: 28 }}>
@@ -133,7 +133,7 @@ export default async function BriefcasePage() {
         ].filter(Boolean).join(' · ')}
       </PageTop>
       <p className="bc-lede">
-        Company context you can carry to a model that cannot reach the Atlas. Public records only, cited line by line.
+        Company context you can carry to a model that cannot reach Halftone. Public records only, cited line by line.
       </p>
       <Explainer />
 

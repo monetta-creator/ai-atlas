@@ -10,7 +10,7 @@ import BridgeForm, { type BridgeFeederInitial } from '@/components/BridgeForm';
 export const dynamic = 'force-dynamic';
 // Hosts the AI recommend-feeders action.
 export const maxDuration = 60;
-export const metadata = { title: 'New bridge-claim · The AI Atlas' };
+export const metadata = { title: 'New bridge-claim · Halftone' };
 
 export default async function NewBridgePage({
   searchParams,

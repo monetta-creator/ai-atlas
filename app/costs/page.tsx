@@ -13,7 +13,7 @@ import SpendForecast from '@/components/SpendForecast';
 // Admin-only AI cost console. force-dynamic (reads cookies + DB); no maxDuration needed —
 // the only server action it hosts (addRateCardAction) is a quick DB insert, not an AI call.
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'AI costs · The AI Atlas' };
+export const metadata = { title: 'AI costs · Halftone' };
 
 // Fixed platform subscriptions, NOT read off any bill: this is the config, edit it here
 // when a subscription changes. Paired at render time with the metered spend rolled up by

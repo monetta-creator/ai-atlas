@@ -1,4 +1,4 @@
-// Tests for the Atlas Agent's brain: transcript rendering + step parsing
+// Tests for the Halftone Agent's brain: transcript rendering + step parsing
 // (lib/agent/chat-core.ts), memo scrubbing/validation (lib/agent/brief-core.ts),
 // and the brief email render (lib/agent/email.ts). READ-ONLY, no DB needed:
 // every module under test has no lib/db import anywhere in its dependency

@@ -15,7 +15,7 @@ export interface WebToolContext extends ToolContext {
 export const webSearchTool: AtlasTool<{ query: string }> = {
   name: 'web_search',
   description:
-    'Search the live web for current news and pages. Use after the Atlas tools when a recent development or an outside figure would sharpen the answer, or when the records leave a gap. Attribute what you use in prose by naming the outlet.',
+    'Search the live web for current news and pages. Use after the Halftone tools when a recent development or an outside figure would sharpen the answer, or when the records leave a gap. Attribute what you use in prose by naming the outlet.',
   inputSchema: {
     type: 'object',
     properties: { query: { type: 'string', description: 'A focused search query.' } },
@@ -29,7 +29,7 @@ export const webSearchTool: AtlasTool<{ query: string }> = {
     return query ? { query } : 'web_search needs a non-empty query.';
   },
   async run(p, ctx: WebToolContext) {
-    if (!tavilyAvailable()) return { text: 'Web search is unavailable right now (search quota). Answer from the Atlas records.', isError: true };
+    if (!tavilyAvailable()) return { text: 'Web search is unavailable right now (search quota). Answer from the Halftone records.', isError: true };
     const t0 = Date.now();
     const results = await tavilyQuery({ query: p.query, topic: 'general', maxResults: 6 });
     await recordApiCall({ feature: 'ask_answer', model: 'tavily-search', usage: null, wallMs: Date.now() - t0, metadata: { web_search: true } });

@@ -26,7 +26,7 @@ function readableFor(identity: PortalIdentity): (def: DatasetDef) => boolean {
 }
 
 function nlSystem(catalog: string): string {
-  return `You translate a plain-language question into a filter over The AI Atlas's Data Portal. Below is the dataset catalog: one block per dataset, its slug and description, then its columns as "key type" with an enum column's closed value set shown in brackets.
+  return `You translate a plain-language question into a filter over Halftone's Data Portal. Below is the dataset catalog: one block per dataset, its slug and description, then its columns as "key type" with an enum column's closed value set shown in brackets.
 
 ${catalog}
 

@@ -8,7 +8,7 @@ import ThesisReportView from '@/components/ThesisReportView';
 import { Callout, Icon } from '@/components/ui';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Thesis report · The AI Atlas' };
+export const metadata = { title: 'Thesis report · Halftone' };
 
 const UUID_RE = /^[0-9a-f-]{36}$/i;
 
@@ -36,7 +36,7 @@ export default async function ThesisReportPage({ params }: { params: Promise<{ i
           <div className="rec-head">
             <p className="rec-kicker"><Icon name="flag" size={14} />Thesis report</p>
             <h1>{report.title}</h1>
-            <p className="rec-meta">Generated {when}, grounded only in the Atlas&apos;s tracked signals</p>
+            <p className="rec-meta">Generated {when}, grounded only in Halftone&apos;s tracked signals</p>
           </div>
         }
         action={

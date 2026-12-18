@@ -20,9 +20,9 @@ export default function AskTrending({
   const tab = tabs.find((t) => t.key === key) ?? tabs[0];
 
   return (
-    <section className="ask-trend" aria-label="Moving in the Atlas">
+    <section className="ask-trend" aria-label="Moving in Halftone">
       <div className="ask-trend-head">
-        <div className="ask-trend-tabs segmented" role="tablist" aria-label="Moving in the Atlas">
+        <div className="ask-trend-tabs segmented" role="tablist" aria-label="Moving in Halftone">
           {tabs.map((t) => (
             <button
               key={t.key}

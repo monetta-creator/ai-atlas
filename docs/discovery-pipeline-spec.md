@@ -1,6 +1,6 @@
 # Building a web intelligence pipeline
 
-### A technical spec of the AI Atlas discovery pipeline, plus a playbook for adapting it
+### A technical spec of Halftone discovery pipeline, plus a playbook for adapting it
 
 **Audience:** an engineering team that needs to keep a recurring deliverable current from public
 web sources, and has tried to get there with an AI assistant without success.
@@ -17,7 +17,7 @@ order, and prompts you can paste into Claude to get moving today.
 Part 7 lists what this system deliberately does **not** do, and what you must add before running
 anything like it inside a company.
 
-**Provenance.** This describes a real production system (the AI Atlas, a Next.js + TypeScript +
+**Provenance.** This describes a real production system (Halftone, a Next.js + TypeScript +
 Postgres app on Vercel). File paths and line numbers are cited so claims are checkable, but every
 explanation is written to stand on its own without repo access. Nothing here is specific to
 Next.js: the four stages, the failure taxonomy, and the checkpoint model port to Python, Go, a
@@ -111,7 +111,7 @@ for twelve minutes and I can watch it."
 
 ### Scope and honesty
 
-The Atlas is a single-user tool, run manually by its author, reading a few hundred public news
+Halftone is a single-user tool, run manually by its author, reading a few hundred public news
 URLs a week. It has no `robots.txt` handling, no per-host rate limiting, and no legal review of
 its target list. Those omissions are survivable at that scale under one person's own judgment.
 They are **not** survivable inside a company. Part 7 says exactly what is missing and what to add.
@@ -1143,7 +1143,7 @@ for the key far better than a proposal does.
 
 ## Part 7 · What a corporate deployment must add
 
-The Atlas is a single-user tool. Its author runs it manually, reads a few hundred public news
+Halftone is a single-user tool. Its author runs it manually, reads a few hundred public news
 URLs a week, and accepts the consequences personally. Inside a company, running against sources
 your organization may have commercial or regulatory relationships with, the risk surface is
 different and the following gaps are not acceptable.

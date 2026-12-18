@@ -14,7 +14,7 @@ import { Badge, Callout, DocSection } from '@/components/ui';
 export const dynamic = 'force-dynamic';
 // Hosts Run Now. One tick may write three papers before it can save any.
 export const maxDuration = 300;
-export const metadata = { title: 'Research settings · The AI Atlas' };
+export const metadata = { title: 'Research settings · Halftone' };
 
 const STATUS = {
   completed: { label: 'Done', tone: 'positive' },

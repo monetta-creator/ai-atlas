@@ -20,7 +20,7 @@ export default function SheetRow({ meta, admin }: { meta: GeneratedReportMeta; a
 
   const subjectLabel =
     meta.kind === 'lens' ? SIGNAL_LENS_LABEL[meta.subject as SignalLens] ?? meta.subject :
-    meta.kind === 'atlas' ? 'Whole Atlas' :
+    meta.kind === 'atlas' ? 'All of Halftone' :
     meta.kind === 'roundup'
       ? (meta.scope_from && meta.scope_to
           ? `Week of ${dateLabel(meta.scope_from)} to ${dateLabel(meta.scope_to)}`

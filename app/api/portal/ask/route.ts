@@ -58,7 +58,7 @@ export async function POST(req: Request): Promise<Response> {
   const budget = await checkPortalBudget();
   if (!budget.ok) {
     return new Response(
-      'The Atlas has answered a lot of questions today and has reached its daily budget. It resets at midnight UTC. Dataset downloads still work.',
+      'Halftone has answered a lot of questions today and has reached its daily budget. It resets at midnight UTC. Dataset downloads still work.',
       { headers: TEXT_HEADERS }
     );
   }

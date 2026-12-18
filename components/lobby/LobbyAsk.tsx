@@ -26,8 +26,8 @@ export default function LobbyAsk() {
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Ask the Atlas: cited answers over signals, claims, evidence, and theses"
-          aria-label="Ask the Atlas"
+          placeholder="Ask Halftone: cited answers over signals, claims, evidence, and theses"
+          aria-label="Ask Halftone"
         />
         <button type="submit" className="btn btn--primary">Ask</button>
         <StartHere variant="button" autoOpen />

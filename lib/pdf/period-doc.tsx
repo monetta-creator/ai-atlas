@@ -1,3 +1,4 @@
+import { isDefaultReportTitle } from '@/lib/brand';
 import { renderToBuffer } from '@react-pdf/renderer';
 import type { ReactNode } from 'react';
 import type { Report, SignalLens } from '@/lib/types';
@@ -89,7 +90,7 @@ function TouchedClaims({ report, origin }: { report: Report; origin: string }): 
       ))}
       {report.touches.length > shown.length && (
         <Text style={[s.note, { marginTop: 4 }]}>
-          And {report.touches.length - shown.length} more in the Atlas record.
+          And {report.touches.length - shown.length} more in the Halftone record.
         </Text>
       )}
     </View>
@@ -131,15 +132,15 @@ function PeriodPdf({ saved, origin }: { saved: SavedPeriodReport; origin: string
   const when = report.generatedAt.slice(0, 10);
   // Creative editorial titles lead; legacy auto-titles fall back to the plain name
   // (mirrors the ReportReadView headline logic).
-  const creative = saved.title && !saved.title.startsWith('AI Atlas') ? saved.title : '';
-  const title = creative || `AI Atlas Report - ${formatDateRange(range.from, range.to)}`;
+  const creative = saved.title && !isDefaultReportTitle(saved.title) ? saved.title : '';
+  const title = creative || `Halftone Report - ${formatDateRange(range.from, range.to)}`;
   const highCount = report.signals.filter((x) => x.significance === 'high').length;
   const counts = report.metrics.overall.counts;
-  const footerLabel = `${title} · The AI Atlas · ${when}`;
+  const footerLabel = `${title} · Halftone · ${when}`;
   const perLens = report.lenses.filter((l) => narrative.perLens[l]);
 
   return (
-    <Document title={title} author="The AI Atlas">
+    <Document title={title} author="Halftone">
       <PdfCover
         kindLabel="Period report"
         title={title}
@@ -195,5 +196,5 @@ export function renderPeriodPdf(saved: SavedPeriodReport, origin: string): Promi
 export function periodPdfFilename(saved: SavedPeriodReport): string {
   const base = ['period', saved.report.range.from, saved.report.range.to]
     .join('-').replace(/[^\w.-]+/g, '_');
-  return `ai-atlas-${base}.pdf`;
+  return `halftone-${base}.pdf`;
 }

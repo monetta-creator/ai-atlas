@@ -1,6 +1,6 @@
 # Savant
 
-Savant is the Atlas's autonomous weekly research report: one issue every Friday, key-gated, written for people doing AI transformation inside large regulated financial-services companies and read by their executives. It is branded as its own imprint under The AI Atlas. Strapline, every issue: *An autonomous research agent with an editorial point of view. Produced by The AI Atlas.*
+Savant is Halftone's autonomous weekly research report: one issue every Friday, key-gated, written for people doing AI transformation inside large regulated financial-services companies and read by their executives. It is branded as its own imprint under Halftone. Strapline, every issue: *An autonomous research agent with an editorial point of view. Produced by Halftone.*
 
 This document is the contract: what Savant reads, what it writes, and the rules that keep it publishable without a human in the loop.
 
@@ -16,7 +16,7 @@ The maintainer's brief: research at the level of the best independent investigat
 6. The hypothesis ledger gets horizons: every hypothesis is closed with a verdict or retired by its horizon.
 7. Prompts describe the qualities of good investigative work; they never name outlets.
 
-The pipeline: Monday plan (a target, a checkable key question, two to four competing explanations, leads) → Friday research passes (Atlas tools + web search + web fetch into a graded evidence file; only sources the research actually captured survive) → the story (judgments, a sourced narrative, exhibits chosen from a fixed kit and validated against the evidence file, the case against, what would change the view) → a standards editor against each cited source → one revision by patches that may not add numbers → briefs → hypothesis readings → publish. Files and landmines: `lib/savant/CLAUDE.md`. The sections below describe the v1 issue, which still renders every issue before 2026-12-11.
+The pipeline: Monday plan (a target, a checkable key question, two to four competing explanations, leads) → Friday research passes (Halftone tools + web search + web fetch into a graded evidence file; only sources the research actually captured survive) → the story (judgments, a sourced narrative, exhibits chosen from a fixed kit and validated against the evidence file, the case against, what would change the view) → a standards editor against each cited source → one revision by patches that may not add numbers → briefs → hypothesis readings → publish. Files and landmines: `lib/savant/CLAUDE.md`. The sections below describe the v1 issue, which still renders every issue before 2026-12-11.
 
 ## The rules
 

@@ -89,7 +89,7 @@ export async function POST(req: Request): Promise<Response> {
   // Keyholders pay from the portal's budgets, metered under its slug.
   if (!admin) {
     const day = await checkPortalBudget();
-    if (!day.ok) return new Response('The Atlas has reached its daily budget for keyholders. It resets at midnight UTC.', { status: 429 });
+    if (!day.ok) return new Response('Halftone has reached its daily budget for keyholders. It resets at midnight UTC.', { status: 429 });
     if (keyId) {
       const own = await checkKeyBudget(keyId);
       if (!own.ok) return new Response('Your access key has reached its daily Ask budget. It resets at midnight UTC.', { status: 429 });

@@ -14,7 +14,7 @@ import DraftQueue from '@/components/DraftQueue';
 export const dynamic = 'force-dynamic';
 // Hosts the "Scan for duplicates" AI action (a single non-web call); fits the 60s cap.
 export const maxDuration = 60;
-export const metadata = { title: 'Draft queue · The AI Atlas' };
+export const metadata = { title: 'Draft queue · Halftone' };
 
 // Admin-only working queue of UNPUBLISHED signals, with a manual duplicate scan. Separate
 // from the public published feed at /signals so neither page is one long scroll.

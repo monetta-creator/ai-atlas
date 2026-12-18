@@ -1,3 +1,4 @@
+import { isBrandName } from '@/lib/brand';
 import { renderToBuffer, StyleSheet, Svg, Path } from '@react-pdf/renderer';
 import {
   registerFonts, Html, PdfFooter, Document, Page, View, Text, Link,
@@ -62,7 +63,7 @@ const p = StyleSheet.create({
   sourcesUrl: { fontSize: 6, lineHeight: 1.3, color: FAINT, marginTop: 1.5, textDecoration: 'none' },
 });
 
-const PROV_LABEL: Record<string, string> = { atlas: 'ATLAS', web: 'WEB', mixed: 'MIXED', analysis: 'ANALYSIS' };
+const PROV_LABEL: Record<string, string> = { atlas: 'HALFTONE', web: 'WEB', mixed: 'MIXED', analysis: 'ANALYSIS' };
 function provChipStyle(prov: string) {
   if (prov === 'atlas') return p.provChipAtlas;
   if (prov === 'web') return p.provChipWeb;
@@ -118,11 +119,11 @@ export async function renderFieldReportPdf(saved: SavedFieldReport, origin: stri
   const absolute = (href: string) => (href.startsWith('/') ? `${origin}${href}` : href);
 
   return renderToBuffer(
-    <Document title={`Field Report: ${pack.question}`} author="The AI Atlas">
+    <Document title={`Field Report: ${pack.question}`} author="Halftone">
       <Page size="LETTER" style={p.cover}>
         <CoverArt id={saved.id} />
         <View style={p.coverMast}>
-          <Text style={p.coverWordmark}>THE AI ATLAS</Text>
+          <Text style={p.coverWordmark}>HALFTONE</Text>
           <Text style={p.coverProduct}>Field Report</Text>
           <Text style={p.coverKicker}>{`FIELD REPORT · ${pack.size.toUpperCase()} · ${dateStr}`}</Text>
           <Text style={p.coverQuestion}>{glyphs(pack.question)}</Text>
@@ -133,7 +134,7 @@ export async function renderFieldReportPdf(saved: SavedFieldReport, origin: stri
           <Text style={p.coverMeta}>
             {narrative.editor ? `Reviewed by ${narrative.editor.name} (${pack.models.editor})` : 'A Brief run, no editor review'}
           </Text>
-          <Text style={p.coverMeta}>Every citation resolves to an Atlas record or a public web source.</Text>
+          <Text style={p.coverMeta}>Every citation resolves to a Halftone record or a public web source.</Text>
         </View>
       </Page>
 
@@ -210,7 +211,7 @@ export async function renderFieldReportPdf(saved: SavedFieldReport, origin: stri
               <View style={{ flex: 1 }}>
                 <Link src={absolute(src.href)} style={p.sourcesLabel}>{src.label}</Link>
                 <Link src={absolute(src.href)} style={p.sourcesUrl}>
-                  {breakableUrl(src.host === 'The AI Atlas' ? `The AI Atlas · ${src.href}` : displayUrl(src.href))}
+                  {breakableUrl(isBrandName(src.host) ? `Halftone · ${src.href}` : displayUrl(src.href))}
                 </Link>
               </View>
             </View>
@@ -219,13 +220,13 @@ export async function renderFieldReportPdf(saved: SavedFieldReport, origin: stri
 
         <View wrap={false} style={{ marginTop: 22, borderTopWidth: 1, borderTopColor: LINE, paddingTop: 8 }}>
           <Text style={s.disclaimer}>
-            {`Method: an AI research agent (${pack.models.research}) read the AI Atlas's own records first, then searched the web for what they did not hold; a writer model (${pack.models.writer}) drafted the report from those notes. Every paragraph is labeled by where it came from: Atlas records, web sources, both, or the Atlas's own analysis, which covers any paragraph without a citation. A citation gate removed any link the research did not turn up. Generated ${saved.generated_at.slice(0, 10)}.`}
+            {`Method: an AI research agent (${pack.models.research}) read Halftone's own records first, then searched the web for what they did not hold; a writer model (${pack.models.writer}) drafted the report from those notes. Every paragraph is labeled by where it came from: Halftone records, web sources, both, or Halftone's own analysis, which covers any paragraph without a citation. A citation gate removed any link the research did not turn up. Generated ${saved.generated_at.slice(0, 10)}.`}
           </Text>
           <Text style={s.disclaimer}>
-            The AI Atlas is an orientation tool, not a research product. Nothing here is investment, legal, or professional advice.
+            Halftone is an orientation tool, not a research product. Nothing here is investment, legal, or professional advice.
           </Text>
         </View>
-        <PdfFooter label={`FIELD REPORT · ${dateStr} · THE AI ATLAS`} />
+        <PdfFooter label={`FIELD REPORT · ${dateStr} · HALFTONE`} />
       </Page>
     </Document>
   );

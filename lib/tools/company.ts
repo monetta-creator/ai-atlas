@@ -27,7 +27,7 @@ const COLS = 'slug, name, tier::text as tier, niche, ticker, domain, aliases, ac
 export const companyTool: AtlasTool<CompanyInput> = {
   name: 'company',
   description:
-    'Look up one tracked company (a bank, fintech, or vendor in the Atlas intel registry) by slug or name: its registry profile, the most recent extracted facts, the most recent news items, and a short dated timeline of history mentions. Use before answering questions about a specific company. Facts and items carry citation tags.',
+    'Look up one tracked company (a bank, fintech, or vendor in the Halftone intel registry) by slug or name: its registry profile, the most recent extracted facts, the most recent news items, and a short dated timeline of history mentions. Use before answering questions about a specific company. Facts and items carry citation tags.',
   inputSchema: {
     type: 'object',
     properties: {

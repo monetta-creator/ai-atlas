@@ -73,7 +73,7 @@ function Brief({ t }: { t: EditionThing }) {
       <span className="ed-brief-meta">
         <span className="ed-brief-domain">{t.domain}</span>
         <TierBadge tier={t.tier} />
-        {inAtlas && <span className="ed-inatlas">In Atlas</span>}
+        {inAtlas && <span className="ed-inatlas">In Halftone</span>}
       </span>
     </li>
   );

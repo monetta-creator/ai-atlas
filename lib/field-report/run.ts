@@ -59,7 +59,7 @@ export async function runFieldReport(runId: string, opts: { deadlineMs: number }
     // 1. Atlas research, one track per sub-question.
     let atlas = legs.atlas as AtlasLeg | undefined;
     if (!atlas) {
-      if (!timeFor('atlas')) return await pause('Out of time before the Atlas research; resume to continue.');
+      if (!timeFor('atlas')) return await pause('Out of time before the Halftone research; resume to continue.');
       await step('atlas', 'running');
       atlas = await researchAtlas(
         { ...ctx, model: models.research, deadline: deadline - FLOOR_MS.draft - (size === 'full' ? FLOOR_MS.web : 30_000) },

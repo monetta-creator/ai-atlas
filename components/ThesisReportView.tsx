@@ -110,7 +110,7 @@ export default function ThesisReportView({ report }: { report: SavedThesisReport
       {notes.length > 0 && <p className="rec-warning rec-section">{notes.join(' ')}</p>}
 
       <p className="rec-footnote">
-        Orientation, not proof. Every statistic in this report is computed directly from the Atlas&apos;s
+        Orientation, not proof. Every statistic in this report is computed directly from Halftone&apos;s
         signal corpus; the narrative, where present, is AI-written over that frozen evidence only, and
         every link is checked against it. Coverage limits are stated above; absence of evidence here is
         not evidence of absence.

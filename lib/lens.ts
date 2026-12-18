@@ -7,7 +7,7 @@ import type { Lens } from './types';
 
 const LENSES: Lens[] = ['market', 'economics', 'social', 'employment', 'education', 'geopolitics', 'stack'];
 
-const SYSTEM = `You assign cross-cutting LENSES to a single statement from The AI Atlas, a map of the AI-economy debate. A lens is an angle for entering the map, not a topic the statement is "about" in passing:
+const SYSTEM = `You assign cross-cutting LENSES to a single statement from Halftone, a map of the AI-economy debate. A lens is an angle for entering the map, not a topic the statement is "about" in passing:
 - market: pricing, valuation, where value accrues, competition for rents.
 - economics: unit economics, business viability, cost/revenue.
 - social: effects on people, culture, behavior, institutions.

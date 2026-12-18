@@ -25,7 +25,7 @@ type Kind = 'claim' | 'lens' | 'atlas';
 const CARDS: { kind: Kind | 'period' | 'thesis'; name: string; desc: string; href?: string; cta?: string }[] = [
   { kind: 'claim', name: 'Claim tear sheet', desc: 'One claim or bridge-claim: the evidence, the signals, the connections, and what would move it.' },
   { kind: 'lens', name: 'Lens deep report', desc: 'One audience lens: its signals, the claims they touch, and the cross-claim read.' },
-  { kind: 'atlas', name: 'Executive briefing', desc: 'The whole Atlas: where the debate stands, what moved, and what to watch.' },
+  { kind: 'atlas', name: 'Executive briefing', desc: 'All of Halftone: where the debate stands, what moved, and what to watch.' },
   { kind: 'period', name: 'Period report', desc: 'A date range across every lens: the narrative, the callouts, and the claims recap, hand-edited before saving.', href: '/reports/period', cta: 'Open the period console' },
   { kind: 'thesis', name: 'Thesis report', desc: 'A standing thesis re-run against the corpus. Generated from the Theses console.', href: '/theses', cta: 'Open the theses console' },
 ];
@@ -33,7 +33,7 @@ const CARDS: { kind: Kind | 'period' | 'thesis'; name: string; desc: string; hre
 // The chain, declared once: the panel's stepper, its running sentences, and
 // the ai_cost_log features whose history gives the usual time and cost.
 const STEPS: StepSpec[] = [
-  { key: 'pack', label: 'Evidence pack', running: 'Gathering the evidence, signals and connections from the Atlas…' },
+  { key: 'pack', label: 'Evidence pack', running: 'Gathering the evidence, signals and connections from Halftone…' },
   { key: 'sections', label: 'Cited narrative', running: 'Writing the cited narrative (the longest step)…', features: ['tearsheet_sections'] },
   { key: 'close', label: 'Bottom line', running: 'Writing the bottom line and the title…', features: ['tearsheet_close'] },
   { key: 'save', label: 'Saved as a draft', running: 'Saving the draft…' },
@@ -186,7 +186,7 @@ export default function SheetConsole({
           <label htmlFor="sheet-scope">Scope</label>
           <select id="sheet-scope" className="input" value={scopeMode}
             onChange={(e) => setScopeMode(e.target.value as 'all' | 'window')}>
-            <option value="all">Everything in the Atlas</option>
+            <option value="all">Everything in Halftone</option>
             <option value="window">Time window</option>
           </select>
         </div>

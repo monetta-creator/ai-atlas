@@ -146,7 +146,7 @@ function FrontCell({ item, side }: { item: PaperFront; side: 'left' | 'right' | 
 }
 
 function BriefRow({ b }: { b: PaperBrief }): ReactNode {
-  const meta = [b.domain, b.tier != null ? `T${b.tier}` : null, b.inAtlas ? 'in Atlas' : null].filter(Boolean).join(' · ');
+  const meta = [b.domain, b.tier != null ? `T${b.tier}` : null, b.inAtlas ? 'in Halftone' : null].filter(Boolean).join(' · ');
   return (
     <View style={p.brief}>
       <Link src={b.href} style={p.briefHed}>{b.headline}</Link>
@@ -181,7 +181,7 @@ function KickerLine({ kicker }: { kicker: string }): ReactNode {
 
 function Paper({ m, docTitle }: { m: PaperModel; docTitle: string }): ReactNode {
   return (
-    <Document title={docTitle} author="The AI Atlas">
+    <Document title={docTitle} author="Halftone">
       <Page size="LETTER" style={p.page}>
         <View style={p.masthead}>
           <View>
@@ -368,7 +368,7 @@ function Paper({ m, docTitle }: { m: PaperModel; docTitle: string }): ReactNode 
         )}
 
         <Text style={p.footerNote}>{m.footer}</Text>
-        <PdfFooter label={`THE AI ATLAS · DAILY EDITION · ${m.masthead.dateLabel}`} />
+        <PdfFooter label={`HALFTONE · DAILY EDITION · ${m.masthead.dateLabel}`} />
       </Page>
     </Document>
   );

@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { BRAND_NAME, ONE_LINER } from '@/lib/brand';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -7,7 +8,7 @@ import { join } from 'node:path';
 // grid the site itself sits on. Fonts are the PDF kit's bundled TTFs
 // (lib/pdf/fonts, traced for this route in next.config.ts).
 
-export const alt = 'The AI Atlas: an intelligence system for the AI economy, built on a map of the argument.';
+export const alt = `${BRAND_NAME}. ${ONE_LINER}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -29,12 +30,12 @@ export default async function OpengraphImage() {
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
           <div style={{ width: 18, height: 18, borderRadius: 999, border: '3px solid #2d5bff', display: 'flex' }} />
-          <div style={{ fontFamily: 'JetBrains', fontSize: 22, letterSpacing: 6, color: '#5b6675' }}>THE AI ATLAS</div>
+          <div style={{ fontFamily: 'JetBrains', fontSize: 22, letterSpacing: 6, color: '#5b6675' }}>HALFTONE</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ width: 96, height: 8, background: '#2d5bff', marginBottom: 34, display: 'flex' }} />
           <div style={{ fontFamily: 'Anton', fontSize: 92, lineHeight: 1.02, letterSpacing: -1, maxWidth: 1000 }}>
-            An intelligence system for the AI economy, built on a map of the argument.
+            {ONE_LINER}
           </div>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'Schibsted', fontSize: 26, color: '#5b6675' }}>

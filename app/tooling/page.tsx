@@ -14,7 +14,7 @@ import ProductLogo from '@/components/tooling/ProductLogo';
 import type { ToolingViewer } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'AI Tooling Monitor · The AI Atlas', description: descriptionFor('/tooling') };
+export const metadata = { title: 'AI Tooling Monitor · Halftone', description: descriptionFor('/tooling') };
 
 const MATURITIES = new Set([
   'startup_early', 'startup_growth', 'scaleup', 'incumbent', 'big_tech', 'open_source_project', 'unknown',

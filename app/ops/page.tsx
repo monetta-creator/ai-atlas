@@ -7,7 +7,7 @@ import CustomizeWidgets from '@/components/lobby/CustomizeWidgets';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
-export const metadata = { title: 'Operations · The AI Atlas' };
+export const metadata = { title: 'Operations · Halftone' };
 
 // The one authoritative view of everything that runs in the background,
 // now a customizable widget board (2026-09-27): every section that used to

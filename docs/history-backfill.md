@@ -1,6 +1,6 @@
 # The backfill since ChatGPT
 
-A one-time job (2026-09-27) that gives the Atlas a history before its engines existed: what happened in AI from ChatGPT's launch (2022-11-30) to the day the daily engines started (2026-08-28). It runs locally from `scripts/history-backfill.mts`; it is not a cron and not an engine.
+A one-time job (2026-09-27) that gives Halftone a history before its engines existed: what happened in AI from ChatGPT's launch (2022-11-30) to the day the daily engines started (2026-08-28). It runs locally from `scripts/history-backfill.mts`; it is not a cron and not an engine.
 
 ## Why it is a script and not the engines
 

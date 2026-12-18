@@ -11,7 +11,7 @@ import DatasetCatalog from '@/components/datasets/DatasetCatalog';
 
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Data Portal · The AI Atlas', description: descriptionFor('/datasets') };
+export const metadata = { title: 'Data Portal · Halftone', description: descriptionFor('/datasets') };
 
 // The public Datasets portal hub: a filterable, searchable card grid over the
 // catalog of downloadable datasets (public ones guest-safe, the key-gated
@@ -59,7 +59,7 @@ export default async function DatasetsPage({
           action={
             <>
               {!portal && <Link href="/datasets/request" className="btn btn--ghost">Request Access</Link>}
-              <Link href="/" className="btn btn--primary">Chat with Atlas</Link>
+              <Link href="/" className="btn btn--primary">Chat with Halftone</Link>
             </>
           }
         />
@@ -73,7 +73,7 @@ export default async function DatasetsPage({
         />
 
         <p style={{ fontSize: 12.5, color: 'var(--faint-ink)', lineHeight: 1.7, maxWidth: 640, marginTop: 40 }}>
-          Public datasets carry only the published layer of the Atlas. The key-gated exports add
+          Public datasets carry only the published layer of Halftone. The key-gated exports add
           retained article text and machine-extracted records; the argument map&apos;s personal layer
           (confidence values, rationales, source reliability priors) never enters any download, and
           the one reviewer-set value that does ship, the research export&apos;s rigor prior, rides only

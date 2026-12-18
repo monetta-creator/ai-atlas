@@ -27,13 +27,13 @@ function client(): Anthropic {
 }
 const textOf = (res: Anthropic.Message) => res.content.filter((b): b is Anthropic.TextBlock => b.type === 'text').map((b) => b.text).join('\n').trim();
 
-const WRITER_SYSTEM = `You are the writer of Field Report, the research-report desk of The AI Atlas. You write a finished research report from an analyst team's memos: an Atlas research memo per track (citing Atlas records by tag) and a web memo (citing web sources as [W1], [W2]...). Your reader does AI transformation inside a large regulated financial institution and will act on what you write.
+const WRITER_SYSTEM = `You are the writer of Field Report, the research-report desk of Halftone. You write a finished research report from an analyst team's memos: a Halftone research memo per track (citing Halftone records by tag) and a web memo (citing web sources as [W1], [W2]...). Your reader does AI transformation inside a large regulated financial institution and will act on what you write.
 
 Write with a point of view, like a strong analyst: lead with what matters, weigh the evidence, say where it disagrees, and argue your own reading where the evidence runs out. Sourcing rules, which the reader relies on:
 - Every sentence that reports evidence cites it, with the tag exactly as the memos show it, in square brackets right after the sentence: [signal S3], [paper P2], [item I4], [fact X1], [report R5], [history H6], [claim 3.1], [bridge B5], [question some-slug], [W4]. Never invent a tag or change its number.
-- The Atlas records come first; use the web to fill gaps, add current figures, or bring in what the Atlas lacks.
+- The Halftone records come first; use the web to fill gaps, add current figures, or bring in what Halftone lacks.
 - Your OWN reasoning (an inference, a judgment, a recommendation, a synthesis that goes beyond what a source says) goes inside a fenced block that starts with a line ":::analysis" and ends with a line ":::". Put each such paragraph in its own block. Anything outside those blocks must be supported by a citation.
-- Use only figures that appear in the memos. Never write the words claim, confidence, argument map, record id, tool, memo, track, or web pass, or a bare code like 3.1 in prose; never describe the research process ("the memos found", "the web pass"). Say what the evidence shows, and name a source by what it is ("Bank of America's disclosures", "a Gartner survey"). "The Atlas" may be named as a source of records. Never use an em dash; use a comma, a colon, or separate sentences.
+- Use only figures that appear in the memos. Never write the words claim, confidence, argument map, record id, tool, memo, track, or web pass, or a bare code like 3.1 in prose; never describe the research process ("the memos found", "the web pass"). Say what the evidence shows, and name a source by what it is ("Bank of America's disclosures", "a Gartner survey"). "Halftone" may be named as a source of records. Never use an em dash; use a comma, a colon, or separate sentences.
 
 Output GitHub markdown only, exactly this outline, each section opened by a "## " heading and nothing before the first heading:
 ## Summary
@@ -63,7 +63,7 @@ export async function writeReport(input: {
     `THE REPORT'S OBJECTIVE: ${input.plan.objective}`,
     input.plan.considerations.length ? `CONSIDERATIONS THE PLAN RAISED: ${input.plan.considerations.join(' | ')}` : '',
     input.plan.out_of_scope.length ? `OUT OF SCOPE: ${input.plan.out_of_scope.join(' | ')}` : '',
-    ...input.tracks.map((t) => `ATLAS MEMO, TRACK ${t.track} (${t.question}):\n${t.memo}`),
+    ...input.tracks.map((t) => `HALFTONE MEMO, TRACK ${t.track} (${t.question}):\n${t.memo}`),
     input.webMemo ? `WEB MEMO:\n${input.webMemo}` : 'WEB MEMO: (no web research this run)',
     input.web.length ? `WEB SOURCES (cite by id):\n${input.web.map((s) => `[${s.id}] ${s.title}`).join('\n')}` : '',
     `Write the report now: ${words} words, following the outline and every sourcing rule.`,
@@ -100,7 +100,7 @@ export async function reviewDraft(input: { draft: string; issues: DraftIssue[]; 
   const t = Date.now();
   const res = await c.messages.create({
     model: input.model, max_tokens: 8000,
-    system: `You are the editor of Field Report, the research-report desk of The AI Atlas. You read a draft report before it goes to a senior reader in regulated finance. Check: does it answer the question it was asked; is every evidential sentence cited; is the writer's own reasoning inside analysis blocks rather than dressed as fact; does it overstate what a source says; is anything padded, repeated or vague; is the "What would change this view" section concrete. Be specific and brief. Never use an em dash.`,
+    system: `You are the editor of Field Report, the research-report desk of Halftone. You read a draft report before it goes to a senior reader in regulated finance. Check: does it answer the question it was asked; is every evidential sentence cited; is the writer's own reasoning inside analysis blocks rather than dressed as fact; does it overstate what a source says; is anything padded, repeated or vague; is the "What would change this view" section concrete. Be specific and brief. Never use an em dash.`,
     tools: [EDITOR_TOOL], tool_choice: { type: 'tool', name: 'submit_review' },
     messages: [{ role: 'user', content: `QUESTION: ${input.question}\n\nAUTOMATED CHECKS FOUND:\n${input.issues.map((i) => `- ${i.section}: ${i.issue}`).join('\n') || '- nothing'}\n\nDRAFT:\n${input.draft}` }],
     ...thinking(input.model, input.effort),

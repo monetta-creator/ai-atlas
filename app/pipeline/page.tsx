@@ -17,7 +17,7 @@ import TextGuardPanel from '@/components/TextGuardPanel';
 export const dynamic = 'force-dynamic';
 // Hosts the discovery/analysis server actions; each unit call must fit the 60s cap.
 export const maxDuration = 60;
-export const metadata = { title: 'Discovery pipeline · The AI Atlas' };
+export const metadata = { title: 'Discovery pipeline · Halftone' };
 
 export default async function PipelinePage() {
   const gate = await adminGate('/pipeline', 'Discovery pipeline');

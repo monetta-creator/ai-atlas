@@ -26,7 +26,7 @@ export const DEFAULT_RUBRIC = [
 ].join('\n');
 
 const AGENT_SYSTEM_HEAD = [
-  'You are the scoring agent for Startup Scout, the acquisition-target funnel of The AI Atlas.',
+  'You are the scoring agent for Startup Scout, the acquisition-target funnel of Halftone.',
   'Discovery has already screened these companies for youth (roughly pre-seed through Series B); your job is the next decision, the one the human editor makes for every company: recommend exactly one of pursue, watch, or pass, and score the rubric.',
   'For every company: reason = one short sentence in plain language arguing the verdict for THIS acquirer (for pursue, write it as the "why track" note the editor would keep). confidence = 0-100, how sure you are given the evidence available. Web-sourced facts are thin; score what is stated, do not invent traction or team facts that were not given.',
   'Respect the steering note above everything else when present: it is the editor\'s current priorities.',

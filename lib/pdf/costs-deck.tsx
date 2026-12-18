@@ -758,7 +758,7 @@ function SlideForKind({ slide }: { slide: DeckSlide }): ReactNode {
 
 function CostDeckPdf({ deck, docTitle }: { deck: CostDeck; docTitle: string }): ReactNode {
   return (
-    <Document title={docTitle} author="The AI Atlas">
+    <Document title={docTitle} author="Halftone">
       {deck.slides.map((slide, i) => <SlideForKind key={i} slide={slide} />)}
     </Document>
   );
@@ -772,7 +772,7 @@ export function renderCostDeckPdf(
     currentFooterLabel = opts.footerLabel ?? 'COST REPORT';
     registerFonts();
     return renderToBuffer(
-      <CostDeckPdf deck={deck} docTitle={opts.docTitle ?? 'Cost report, The AI Atlas'} />
+      <CostDeckPdf deck={deck} docTitle={opts.docTitle ?? 'Cost report, Halftone'} />
     );
   });
   renderChain = run.catch(() => {});

@@ -7,7 +7,7 @@ import Editable from '@/components/Editable';
 import PageTop from '@/components/PageTop';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Theses · The AI Atlas' };
+export const metadata = { title: 'Theses · Halftone' };
 
 // Admin hub for standing theses: the claim-in, cited-report-out surface. Each
 // thesis links to its run console (/theses/[id]); saved runs get public

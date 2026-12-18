@@ -1,3 +1,4 @@
+import { isDefaultReportTitle } from '@/lib/brand';
 import Link from 'next/link';
 import { SIGNAL_LENS_LABEL, formatDateRange } from '@/lib/format';
 import type { Report } from '@/lib/types';
@@ -22,10 +23,10 @@ export default function ReportReadView({ title, report }: { title: string; repor
   // Creative editorial title leads (large); the report name + date + generated go in the
   // byline beneath. Legacy auto-titles ("AI Atlas <range>") fall back to the name as the
   // headline so older reports still read cleanly.
-  const creative = title && !title.startsWith('AI Atlas') ? title : '';
-  const headline = creative || `AI Atlas Report, ${formatDateRange(range.from, range.to)}`;
+  const creative = title && !isDefaultReportTitle(title) ? title : '';
+  const headline = creative || `Halftone Report, ${formatDateRange(range.from, range.to)}`;
   const byline = creative
-    ? `AI Atlas Report for ${formatDateRange(range.from, range.to)}, generated ${when}.`
+    ? `Halftone Report for ${formatDateRange(range.from, range.to)}, generated ${when}.`
     : `Generated ${when}.`;
 
   return (

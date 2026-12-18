@@ -66,7 +66,7 @@ async function issueAndNotify(input: {
   if (input.email && emailConfigured()) {
     const res = await sendEmail({
       to: input.email,
-      subject: 'Your access key to the AI Atlas',
+      subject: 'Your access key to Halftone',
       html: renderKeyIssuedHtml({ name: input.name, link, expiresAt: issued.expiresAt, host: base }),
     });
     if (res.ok) emailedTo = input.email;

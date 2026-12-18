@@ -201,7 +201,7 @@ export default function FieldReportPlanCard({
         placeholder="An angle worth checking"
       />
       <EditableList
-        label="Atlas focus"
+        label="Halftone focus"
         items={atlasFocus}
         onChange={setAtlasFocus}
         max={PLAN_LIMITS.listMax}

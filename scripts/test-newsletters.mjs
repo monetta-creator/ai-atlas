@@ -42,13 +42,13 @@ check('cleanName collapses space, caps length, empties to null', () => {
 check('emailSetup: the shared onboarding address is not a sending domain', () => {
   assert.deepEqual(emailSetup({}), { key: false, domain: false });
   assert.deepEqual(emailSetup({ RESEND_API_KEY: ' ' }), { key: false, domain: false });
-  assert.deepEqual(emailSetup({ RESEND_API_KEY: 'k', AGENT_EMAIL_FROM: 'Atlas <onboarding@resend.dev>' }), { key: true, domain: false });
+  assert.deepEqual(emailSetup({ RESEND_API_KEY: 'k', AGENT_EMAIL_FROM: 'Halftone <onboarding@resend.dev>' }), { key: true, domain: false });
   assert.deepEqual(emailSetup({ RESEND_API_KEY: 'k', NEWSLETTER_FROM: 'news@mail.example.com' }), { key: true, domain: true });
 });
 check('fromFor: NEWSLETTER_FROM first, a bare address gets the newsletter name, a named one is kept', () => {
-  assert.equal(fromFor('preprint', { NEWSLETTER_FROM: 'news@mail.example.com', AGENT_EMAIL_FROM: 'x@y.com' }), 'Preprint from The AI Atlas <news@mail.example.com>');
-  assert.equal(fromFor('savant', { NEWSLETTER_FROM: 'Atlas <news@mail.example.com>' }), 'Atlas <news@mail.example.com>');
-  assert.equal(fromFor('edition', { AGENT_EMAIL_FROM: 'Atlas Agent <a@example.com>' }), 'Atlas Agent <a@example.com>');
+  assert.equal(fromFor('preprint', { NEWSLETTER_FROM: 'news@mail.example.com', AGENT_EMAIL_FROM: 'x@y.com' }), 'Preprint from Halftone <news@mail.example.com>');
+  assert.equal(fromFor('savant', { NEWSLETTER_FROM: 'Halftone <news@mail.example.com>' }), 'Halftone <news@mail.example.com>');
+  assert.equal(fromFor('edition', { AGENT_EMAIL_FROM: 'Halftone Agent <a@example.com>' }), 'Halftone Agent <a@example.com>');
   assert.equal(fromFor('edition', {}), undefined);
 });
 check('originFrom drops trailing slashes and falls back', () => {

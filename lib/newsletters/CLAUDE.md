@@ -1,6 +1,6 @@
 # Newsletters (migration `0090`)
 
-Who gets Atlas email and how an issue is sent. Three newsletters, keys in `types.ts`: `preprint`, `edition`, `savant` (the same three are a CHECK in the migration).
+Who gets Halftone email and how an issue is sent. Three newsletters, keys in `types.ts`: `preprint`, `edition`, `savant` (the same three are a CHECK in the migration).
 
 ## Files
 - `types.ts` (keys, `NewsletterMail`, `UNSUBSCRIBE_SLOT`), `core.ts` (addresses, From line, setup state, retry rules), `layout.ts` (the shared email look), `art.ts` + `letters.ts` (the pictures, as SVG), `sql.ts` (who is due, the claim): all plain-Node loadable.
@@ -15,10 +15,11 @@ Who gets Atlas email and how an issue is sent. Three newsletters, keys in `types
 - **Never put a person's link in shared HTML.** A renderer writes `UNSUBSCRIBE_SLOT` once in the HTML and once in the text; the sender fills it per person.
 - **Only a POST unsubscribes.** Mail scanners open every link. GET on the API route redirects to `/unsubscribe/[token]`, which never touches the database; its button and a mail client's one-click both POST. A made-up token gets the same answer as a real one.
 - **An unsubscribe sticks.** Adding the address again reports it and changes nothing; Resubscribe is a separate, confirmed move. Remove deletes the person and their delivery log.
-- **Full content in the email.** The Atlas may be blocked on a work network: link out to the source (arXiv, the outlet), not only to an Atlas page.
+- **Full content in the email.** Halftone may be blocked on a work network: link out to the source (arXiv, the outlet), not only to a Halftone page.
 - **Tables and inline styles** (Outlook on Windows). One `<style>` block holds phone sizes and nothing may depend on it. No flex, grid, CSS variables, or images fetched from a server.
 - **The picture is the day's own data and travels inside the message** (`cid:`, `NewsletterMail.images`): a linked image would be blocked with the site on a work network, and hidden by mail programs until clicked. Preprint (blue): one dot per paper scored that week, strongest at the centre, the picks in yellow; the Research page draws the same dots. Daily Edition (yellow): a month of the market strip on one percent scale. The sentence under the date explains the picture, so it may only mention it when there is one. Never swap in stock or generated art.
 - The product's name in email comes from `BRAND_NAME` (`lib/brand.ts`).
+- **Reload `/newsletters` after a deploy before pressing Send Test.** The host pins an open tab to the version it was loaded from, so an old tab sends the old email (2026-12-18: three tests went out in the old look nine minutes after the new one was live). Scheduled sends are not affected.
 - Look at a change before shipping it: `npx -y tsx scripts/render-newsletter.mts [dir]` writes both latest emails to HTML files and sends nothing.
 - Savant's older list (`savant_prefs.email_enabled`, `portal_keys.savant_email`) skips every address on `/newsletters`, so the panel's switch is the only answer for anyone on it.
 - The repo is public: no real address or sending domain in code, tests or docs. Tests use `example.invalid`.

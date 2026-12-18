@@ -32,7 +32,7 @@ import type { IntelTier } from '@/lib/types';
 export const dynamic = 'force-dynamic';
 // Hosts the intel tick action (at most one bounded work unit per call).
 export const maxDuration = 60;
-export const metadata = { title: 'Intel desk · The AI Atlas' };
+export const metadata = { title: 'Intel desk · Halftone' };
 
 const DATASET_SLUGS = ['intel-items', 'intel-companies', 'intel-facts', 'intel-metrics'] as const;
 const panel = {

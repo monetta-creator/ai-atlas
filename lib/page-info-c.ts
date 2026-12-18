@@ -6,7 +6,7 @@ export const PAGE_INFO_C: Record<string, PageInfoContent> = {
   '/blotter': {
     title: 'How the daily edition works',
     summary:
-      'The AI Atlas written up as a paper: the day\'s most significant developments, a column that ' +
+      'Halftone written up as a paper: the day\'s most significant developments, a column that ' +
       'connects them to the claims on the Argument Map, and everything else worth a line. It writes ' +
       'itself on weekday afternoons from what the engines already tracked.',
     sections: [
@@ -66,7 +66,7 @@ export const PAGE_INFO_C: Record<string, PageInfoContent> = {
   '/portals': {
     title: 'The portals',
     summary:
-      'Every public surface of the Atlas in one place: what each portal is for and the pages inside it. ' +
+      'Every public surface of Halftone in one place: what each portal is for and the pages inside it. ' +
       'The left rail lists the same portals under one entry; a portal\'s own pages appear as tabs at the top of that portal.',
     sections: [
       {
@@ -78,17 +78,17 @@ export const PAGE_INFO_C: Record<string, PageInfoContent> = {
   '/savant': {
     title: 'How Savant works',
     summary:
-      'Savant is the Atlas\'s autonomous weekly investigation: one issue every Friday, written for people ' +
+      'Savant is Halftone\'s autonomous weekly investigation: one issue every Friday, written for people ' +
       'leading AI adoption inside large regulated financial institutions and the executives they report to. ' +
-      'It is its own imprint under The AI Atlas, and it needs an access key.',
+      'It is its own imprint under Halftone, and it needs an access key.',
     sections: [
       {
         heading: 'Public sources, graded',
-        body: 'Savant reads what the Atlas\'s engines collect from public sources and searches and reads the public web for the week\'s investigation: filings, regulator documents, official data, company statements and reporting. Every source is graded, from A (a primary document or official data) to D (unverified), and every figure and link in an issue traces to a source the research actually read. It never reads admin notes or free text.',
+        body: 'Savant reads what Halftone\'s engines collect from public sources and searches and reads the public web for the week\'s investigation: filings, regulator documents, official data, company statements and reporting. Every source is graded, from A (a primary document or official data) to D (unverified), and every figure and link in an issue traces to a source the research actually read. It never reads admin notes or free text.',
       },
       {
         heading: 'Who can read it',
-        body: 'An access key. The public page shows an issue\'s title and table of contents only, because an issue can name the companies the Atlas\'s intelligence registry tracks.',
+        body: 'An access key. The public page shows an issue\'s title and table of contents only, because an issue can name the companies Halftone\'s intelligence registry tracks.',
       },
       {
         heading: 'The editorial rules',
@@ -160,16 +160,16 @@ export const PAGE_INFO_C: Record<string, PageInfoContent> = {
   '/field-reports': {
     title: 'How Field Report works',
     summary:
-      'Research reports the Atlas writes on request: it drafts a plan you edit, researches the Atlas records ' +
+      'Research reports Halftone writes on request: it drafts a plan you edit, researches the Halftone records ' +
       'first, then the web for gaps, and labels every paragraph by where it came from.',
     sections: [
       {
         heading: 'Starting one',
-        body: 'Field Report is a mode of the Ask workspace: ask a question, pick Brief (a few minutes, under a dollar) or Full (longer, an editor review and figures), edit the plan the Atlas proposes, then run it. The run happens in the background, so closing the tab does not lose it.',
+        body: 'Field Report is a mode of the Ask workspace: ask a question, pick Brief (a few minutes, under a dollar) or Full (longer, an editor review and figures), edit the plan Halftone proposes, then run it. The run happens in the background, so closing the tab does not lose it.',
       },
       {
         heading: 'Sourcing and labeling',
-        body: 'Every paragraph is marked Atlas, Web, Mixed, or the Atlas\'s own analysis, both inline and in the provenance bar at the top of the report, so a reader always knows where a claim came from.',
+        body: 'Every paragraph is marked Halftone, Web, Mixed, or Halftone\'s own analysis, both inline and in the provenance bar at the top of the report, so a reader always knows where a claim came from.',
       },
       {
         heading: 'Who can read one',
@@ -199,7 +199,7 @@ export const PAGE_INFO_C: Record<string, PageInfoContent> = {
     sections: [
       {
         heading: 'Provenance',
-        body: 'Atlas means the paragraph rests on a tracked record; Web means a public source the run found while filling a gap; Mixed draws on both; Analysis is the Atlas\'s own reasoning, never presented as sourced.',
+        body: 'Halftone means the paragraph rests on a tracked record; Web means a public source the run found while filling a gap; Mixed draws on both; Analysis is Halftone\'s own reasoning, never presented as sourced.',
       },
       {
         heading: 'Appendices',
@@ -209,7 +209,7 @@ export const PAGE_INFO_C: Record<string, PageInfoContent> = {
   },
   '/capabilities': {
     title: 'What the bar can do',
-    summary: 'Every skill, agent, and tool behind Atlas, the chat, generated from the capability manifests so it never drifts from what the chat actually does.',
+    summary: 'Every skill, agent, and tool behind Halftone, the chat, generated from the capability manifests so it never drifts from what the chat actually does.',
     sections: [
       {
         heading: 'Skills and agents',

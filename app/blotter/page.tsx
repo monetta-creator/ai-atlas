@@ -10,7 +10,7 @@ import RunEditionButton from '@/components/edition/RunEditionButton';
 import EditionPdfButton from '@/components/edition/EditionPdfButton';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Daily edition · The AI Atlas', description: descriptionFor('/blotter') };
+export const metadata = { title: 'Daily edition · Halftone', description: descriptionFor('/blotter') };
 
 // The News Blotter is now the daily edition (2026-09-23): the public read
 // view of the latest SavedEdition, built by the cron-driven two-model-leg

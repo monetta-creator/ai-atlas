@@ -47,7 +47,7 @@ export default function AskCost({ cost }: { cost: AskCostStored }) {
         and generated {fmtTokens(cost.output_tokens)} output tokens.
         {cachedShare > 0 && ` About ${cachedShare}% of the input was re-read from cache at a reduced rate.`}
         {cost.searches > 0 && ` Each web search adds a flat charge on top of the tokens.`}{' '}
-        The dollar figure uses the per-million-token rates frozen at call time on the Atlas rate card.
+        The dollar figure uses the per-million-token rates frozen at call time on the Halftone rate card.
       </p>
     </details>
   );

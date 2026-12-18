@@ -6,8 +6,8 @@ import { isAdmin } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'Where it fails · The AI Atlas',
-  description: 'What the Atlas does not do, what is not built yet, and the honest ways it can still be wrong.',
+  title: 'Where it fails · Halftone',
+  description: 'What Halftone does not do, what is not built yet, and the honest ways it can still be wrong.',
 };
 
 // Where it fails (2026-09-27): the old Limitations page, verbatim, plus four
@@ -30,7 +30,7 @@ const SECTIONS = [
   {
     id: 'no-browse',
     heading: 'The AI mostly works from given text',
-    body: 'The recommend-only AI works from the text it is handed: a grounded call is auditable and its inputs are on the record. The live web reaches the system in two ways. The collection engines’ search legs run mostly on Tavily, a model-free search API, beside RSS feeds and primary sources (SEC EDGAR, FDIC, CFPB, arXiv, GitHub, Hacker News). Anthropic’s web_search, which lets the model search for itself, runs in a few bounded features: Scout’s company discovery, competitor scan, and intel sweeps, the Tooling Monitor’s deep dives and its big-pull category enumeration, and the Ask workspace’s web toggle, which lets an answer fill gaps the records leave, with the sources listed and no faithfulness guarantee on the web half; the collection engines fall back to it only when their model-free providers are not configured. With that toggle off, deep research searches the Atlas corpus, with one exception: a fresh question the records do not cover turns web search on for that turn, and the answer says so. A dossier or a draft is only as good as the text behind it and can be wrong or out of date.',
+    body: 'The recommend-only AI works from the text it is handed: a grounded call is auditable and its inputs are on the record. The live web reaches the system in two ways. The collection engines’ search legs run mostly on Tavily, a model-free search API, beside RSS feeds and primary sources (SEC EDGAR, FDIC, CFPB, arXiv, GitHub, Hacker News). Anthropic’s web_search, which lets the model search for itself, runs in a few bounded features: Scout’s company discovery, competitor scan, and intel sweeps, the Tooling Monitor’s deep dives and its big-pull category enumeration, and the Ask workspace’s web toggle, which lets an answer fill gaps the records leave, with the sources listed and no faithfulness guarantee on the web half; the collection engines fall back to it only when their model-free providers are not configured. With that toggle off, deep research searches the Halftone corpus, with one exception: a fresh question the records do not cover turns web search on for that turn, and the answer says so. A dossier or a draft is only as good as the text behind it and can be wrong or out of date.',
   },
   {
     id: 'retained-text',
@@ -49,7 +49,7 @@ const SECTIONS = [
       <ul>
         <li>A propose-queue-accept flow for the argument map itself (the extraction_queue table is scaffolded, not wired). On the map the tool only recommends; the desks (signals, research, scout, tooling) already queue and accept.</li>
         <li>A retention policy. Collected text is kept indefinitely; there is no deletion job, and archiving a row never deletes it.</li>
-        <li>The signal digest sender. The Signal Board’s digest view renders and its audit table exists, but nothing emails it. (The Atlas Agent’s daily brief is the one thing that emails, through Resend, when the maintainer configures it.)</li>
+        <li>The signal digest sender. The Signal Board’s digest view renders and its audit table exists, but nothing emails it. (The Halftone Agent’s daily brief is the one thing that emails, through Resend, when the maintainer configures it.)</li>
         <li>File storage for uploads. An uploaded PDF is read for its text in the browser and the file is discarded; the extracted text is what gets stored and sent to the model.</li>
         <li>Generated PDFs carry no page numbers; a rendering-stack limitation, worked around with static footers.</li>
       </ul>
@@ -68,7 +68,7 @@ const SECTIONS = [
   {
     id: 'retrieval-misses',
     heading: 'Search misses things',
-    body: 'Ask finds records by their words and by their meaning. On a set of forty test questions, the right record lands in the top ten about 86 percent of the time, so roughly one question in seven misses something it should have found. An answer that says the Atlas does not track a topic can be wrong.',
+    body: 'Ask finds records by their words and by their meaning. On a set of forty test questions, the right record lands in the top ten about 86 percent of the time, so roughly one question in seven misses something it should have found. An answer that says Halftone does not track a topic can be wrong.',
   },
   {
     id: 'scrub',

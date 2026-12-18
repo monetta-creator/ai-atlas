@@ -146,7 +146,7 @@ export const DEEP_TOOLS: Anthropic.Tool[] = [
   {
     name: 'search_atlas',
     description:
-      'Full-text search over the Atlas records: claims, bridge claims, stances, concepts, signals, research papers, research threads, the Atlas\'s own editorial reports (Daily Edition, research roundup, Savant), a backfilled history of dated news items from December 2022 through August 2026, and, for tracked companies, company intelligence items and extracted facts. Returns matching records labeled with the exact bracketed IDs to cite. Questions are not searchable here; all seven are already in the map you were given.',
+      'Full-text search over the Halftone records: claims, bridge claims, stances, concepts, signals, research papers, research threads, Halftone\'s own editorial reports (Daily Edition, research roundup, Savant), a backfilled history of dated news items from December 2022 through August 2026, and, for tracked companies, company intelligence items and extracted facts. Returns matching records labeled with the exact bracketed IDs to cite. Questions are not searchable here; all seven are already in the map you were given.',
     input_schema: {
       type: 'object',
       properties: {
@@ -167,7 +167,7 @@ export const DEEP_TOOLS: Anthropic.Tool[] = [
   {
     name: 'fetch_record',
     description:
-      'Fetch one record in full detail: a claim or bridge with its falsifying test, evidence rows, and touching signals; a stance, question, or concept in full; a signal with its brief, counterpoint, and source; a research paper with its structured finding; a research thread with its synthesis and member papers; a company intelligence item; an extracted fact; a passage of an Atlas editorial report; or a dated history item with its snippet and article link. Use the ID exactly as labeled: a claim or bridge code like 2.3 or B1, a stance code like Q1-S1A, a question, concept, or thread slug, a signal tag like S3, a paper tag like P4, an item tag like I3, a fact tag like X31, a report tag like R7, or a history tag like H3 from earlier results.',
+      'Fetch one record in full detail: a claim or bridge with its falsifying test, evidence rows, and touching signals; a stance, question, or concept in full; a signal with its brief, counterpoint, and source; a research paper with its structured finding; a research thread with its synthesis and member papers; a company intelligence item; an extracted fact; a passage of a Halftone editorial report; or a dated history item with its snippet and article link. Use the ID exactly as labeled: a claim or bridge code like 2.3 or B1, a stance code like Q1-S1A, a question, concept, or thread slug, a signal tag like S3, a paper tag like P4, an item tag like I3, a fact tag like X31, a report tag like R7, or a history tag like H3 from earlier results.',
     input_schema: {
       type: 'object',
       properties: {
@@ -180,7 +180,7 @@ export const DEEP_TOOLS: Anthropic.Tool[] = [
   {
     name: 'search_articles',
     description:
-      'Search the retained full text of the source articles behind published signals. Returns matching excerpts labeled with the signal each article belongs to. Use when the question needs primary-source language beyond the Atlas summaries.',
+      'Search the retained full text of the source articles behind published signals. Returns matching excerpts labeled with the signal each article belongs to. Use when the question needs primary-source language beyond Halftone summaries.',
     input_schema: {
       type: 'object',
       properties: {
@@ -379,7 +379,7 @@ export const STATUS_WRITING = 'Writing the answer';
 export const STATUS_VERIFYING = 'Checking the answer against the records';
 export const statusRound = (n: number): string => `Research round ${n}`;
 export const statusSearch = (query: string, n: number): string =>
-  `Searched the Atlas for "${query}": ${n} record${n === 1 ? '' : 's'}`;
+  `Searched Halftone for "${query}": ${n} record${n === 1 ? '' : 's'}`;
 export const statusRead = (token: string): string => `Read ${token}`;
 export const statusArticles = (query: string, n: number): string =>
   `Searched source articles for "${query}": ${n} excerpt${n === 1 ? '' : 's'}`;
@@ -505,11 +505,11 @@ export const VERIFY_TOOL: Anthropic.Tool = {
   },
 };
 
-export const VERIFY_INSTRUCTION = `Now act as the verifier. Recheck the ANSWER against the records provided in this conversation, statement by statement. For every statement that cites a record, judge whether the cited record actually supports it as written: the figures, the direction of the finding, and who or what it is attributed to. Faithful paraphrase is fine. Unsupported content, a wrong figure, a misattributed citation, or a claim the record does not make are flags. Quoted text must appear in the records. A statement attributed in prose to a web outlet is checked against the web results in this conversation, not the Atlas records; do not flag it merely for being absent from the records. Separately, list in verdict_language any sentence that declares an overall verdict or lean (for example "the evidence leans toward") without labeling itself "One reading:". Report through submit_verification: how many citation-bearing statements you checked, one flag per problem with the statement's first words and a one-sentence issue, and the verdict sentences if any. If everything is supported, submit an empty flags list. Do not rewrite the answer.`;
+export const VERIFY_INSTRUCTION = `Now act as the verifier. Recheck the ANSWER against the records provided in this conversation, statement by statement. For every statement that cites a record, judge whether the cited record actually supports it as written: the figures, the direction of the finding, and who or what it is attributed to. Faithful paraphrase is fine. Unsupported content, a wrong figure, a misattributed citation, or a claim the record does not make are flags. Quoted text must appear in the records. A statement attributed in prose to a web outlet is checked against the web results in this conversation, not the Halftone records; do not flag it merely for being absent from the records. Separately, list in verdict_language any sentence that declares an overall verdict or lean (for example "the evidence leans toward") without labeling itself "One reading:". Report through submit_verification: how many citation-bearing statements you checked, one flag per problem with the statement's first words and a one-sentence issue, and the verdict sentences if any. If everything is supported, submit an empty flags list. Do not rewrite the answer.`;
 
 // System prompt for the standalone verify endpoint (deep mode reuses its own
 // conversation and only appends VERIFY_INSTRUCTION).
-export const VERIFY_SYSTEM = `You are the verifier for "Ask the Atlas". You are given Atlas records, a question, and an answer that cites those records. Your only job is to judge whether the answer is faithful to the records: statements must match what the cited record says (figures, direction, attribution), and quoted text must appear in the records. You never rewrite the answer, never add information of your own, and never use an em dash. Report only through the submit_verification tool.`;
+export const VERIFY_SYSTEM = `You are the verifier for "Ask Halftone". You are given Halftone records, a question, and an answer that cites those records. Your only job is to judge whether the answer is faithful to the records: statements must match what the cited record says (figures, direction, attribution), and quoted text must appear in the records. You never rewrite the answer, never add information of your own, and never use an em dash. Report only through the submit_verification tool.`;
 
 // The verifier's own output is untrusted model output: clamp it.
 export function parseVerifyOutput(
@@ -546,17 +546,17 @@ export function parseVerifyOutput(
 // rework is the DEFAULT admin chat, not a toggle). Never an em dash in any of
 // this.
 export const DEEP_ADDENDUM = `You research every question before answering. Your tools:
-- search_atlas finds records by topic across claims, bridges, stances, concepts, signals, research papers, research threads, the Atlas's own editorial reports (Daily Edition, research roundup, Savant), a backfilled history of dated news items from December 2022 through August 2026, and, for tracked companies, company intelligence items and extracted facts.
+- search_atlas finds records by topic across claims, bridges, stances, concepts, signals, research papers, research threads, Halftone's own editorial reports (Daily Edition, research roundup, Savant), a backfilled history of dated news items from December 2022 through August 2026, and, for tracked companies, company intelligence items and extracted facts.
 - fetch_record pulls one record in full: evidence rows, falsifying tests, touching signals, the article source behind a signal, the full text of a company intelligence item or fact, a report passage, or a history item's snippet and article link.
 - search_articles searches the retained full text of the articles behind published signals, for primary-source language.
 
-Work in rounds: search broadly first, then fetch the records that look load-bearing, then check article text when the exact wording matters. Results are capped, so make each call count; a handful of well-chosen calls beats many shallow ones. When you have enough, stop calling tools and write the final answer following every rule above. Cite only IDs that appear in the map or in your tool results, exactly as labeled there. Signal tags like S3, item tags like I3, fact tags like X31, report tags like R7, and history tags like H3 all stay valid across the whole conversation. When a claim's story runs through tracked developments, cite the touching signals by tag alongside the claim, not just the claim. A question about a specific tracked company (its financial results, a filing, a product, a deal) is best answered from its intel items and facts: search_atlas with kinds ["item","fact"] and cite the facts directly. When a report passage covers the question, lean on it as the Atlas's own reading, then cite the records it rests on as the receipts. A "what happened when" question about the period before the Atlas's engines started, December 2022 through August 2026, is best answered from history items: search_atlas with kinds ["history"] and cite them directly.
+Work in rounds: search broadly first, then fetch the records that look load-bearing, then check article text when the exact wording matters. Results are capped, so make each call count; a handful of well-chosen calls beats many shallow ones. When you have enough, stop calling tools and write the final answer following every rule above. Cite only IDs that appear in the map or in your tool results, exactly as labeled there. Signal tags like S3, item tags like I3, fact tags like X31, report tags like R7, and history tags like H3 all stay valid across the whole conversation. When a claim's story runs through tracked developments, cite the touching signals by tag alongside the claim, not just the claim. A question about a specific tracked company (its financial results, a filing, a product, a deal) is best answered from its intel items and facts: search_atlas with kinds ["item","fact"] and cite the facts directly. When a report passage covers the question, lean on it as Halftone's own reading, then cite the records it rests on as the receipts. A "what happened when" question about the period before Halftone's engines started, December 2022 through August 2026, is best answered from history items: search_atlas with kinds ["history"] and cite them directly.
 
-The reader asks one question and expects the full picture in one answer. Write it comprehensive, pinpoint, and self-contained: never ask a follow-up question, never defer material to a next turn, and never pad. If you state which way the records lean, open that sentence with "One reading:" and name the strongest record on the other side in the same paragraph; never present a lean as the Atlas's verdict.
+The reader asks one question and expects the full picture in one answer. Write it comprehensive, pinpoint, and self-contained: never ask a follow-up question, never defer material to a next turn, and never pad. If you state which way the records lean, open that sentence with "One reading:" and name the strongest record on the other side in the same paragraph; never present a lean as Halftone's verdict.
 
 Write the final answer as prose paragraphs with inline citations. Structure a long answer with short bold section headers, each written as **Header** on its own line. Use no other markdown: no # headings, no bullet markers, no tables, no links.`;
 
 // Appended after DEEP_ADDENDUM when the composer's web toggle is on (the
 // system half also swaps in via askSystem(true), so no records-only rule
 // contradicts this).
-export const DEEP_WEB_ADDENDUM = `The web_search tool reaches the live web. The Atlas tools stay primary: research the records first, then search the web when a current development or an outside figure would sharpen the answer, or when the records leave a gap. Attribute web material in prose by naming the outlet or site; never put a web source in brackets, and never let a web result overwrite what a record says. Do not add a source list: the application renders your web sources automatically. Never narrate your process ("let me search", "now I have a picture"); after searching, write the answer directly.`;
+export const DEEP_WEB_ADDENDUM = `The web_search tool reaches the live web. The Halftone tools stay primary: research the records first, then search the web when a current development or an outside figure would sharpen the answer, or when the records leave a gap. Attribute web material in prose by naming the outlet or site; never put a web source in brackets, and never let a web result overwrite what a record says. Do not add a source list: the application renders your web sources automatically. Never narrate your process ("let me search", "now I have a picture"); after searching, write the answer directly.`;

@@ -173,7 +173,7 @@ export const OPS_JOBS: OpsJob[] = [
   }),
   job({
     key: 'agent',
-    label: 'Atlas Agent Tick',
+    label: 'Halftone Agent Tick',
     family: 'agent',
     paths: ['/api/cron/agent'],
     describe: 'Hourly: every sensor check, then any due auto-tier remedies.',
@@ -185,7 +185,7 @@ export const OPS_JOBS: OpsJob[] = [
   }),
   job({
     key: 'agent-brief',
-    label: 'Atlas Agent Brief',
+    label: 'Halftone Agent Brief',
     family: 'agent',
     paths: ['/api/cron/agent/brief'],
     describe: 'Daily 12:30 UTC: the same tick as the hourly cron, plus the morning memo (emailed when configured).',

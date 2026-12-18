@@ -3,7 +3,7 @@ import PageTop from '@/components/PageTop';
 import KitView from '@/components/kit/KitView';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Design kit · The AI Atlas', robots: { index: false, follow: false } };
+export const metadata = { title: 'Design kit · Halftone', robots: { index: false, follow: false } };
 
 // The design kit (Native, 2026-12-06): every token and every primitive in
 // every state, rendered by the real components so it can never drift from

@@ -5,7 +5,7 @@ import WidgetBoard from '@/components/lobby/WidgetBoard';
 import CustomizeWidgets from '@/components/lobby/CustomizeWidgets';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'The AI Atlas · Lobby', robots: { index: false, follow: true } };
+export const metadata = { title: 'Halftone · Lobby', robots: { index: false, follow: true } };
 
 // FROZEN 2026-12-06, delete after 2026-12-20 (with a /lobby -> / redirect,
 // the widget board code, LobbyAsk and board_prefs 'home'): the chat became
@@ -55,7 +55,7 @@ export default async function Lobby() {
       <section className="wrap lobby-wrap" style={{ maxWidth: 1080 }}>
         <div className="lobby-hero">
           <h1 className="lobby-greeting">{greeting()}</h1>
-          <p className="lobby-sub">Start with a question, or explore the Atlas below.</p>
+          <p className="lobby-sub">Start with a question, or explore Halftone below.</p>
           <LobbyAsk />
         </div>
 

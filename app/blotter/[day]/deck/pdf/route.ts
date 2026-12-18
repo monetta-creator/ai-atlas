@@ -28,13 +28,13 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ day: string
   const deck = buildEditionDeck(edition, origin);
   const buf = await renderCostDeckPdf(deck, {
     footerLabel: `DAILY EDITION · ${dateLabel(day)}`,
-    docTitle: `Daily edition deck, ${dateLabel(day)}, The AI Atlas`,
+    docTitle: `Daily edition deck, ${dateLabel(day)}, Halftone`,
   });
 
   return new Response(new Uint8Array(buf), {
     headers: {
       'content-type': 'application/pdf',
-      'content-disposition': `attachment; filename="atlas-edition-deck-${day}.pdf"`,
+      'content-disposition': `attachment; filename="halftone-edition-deck-${day}.pdf"`,
       'cache-control': 'no-store',
     },
   });

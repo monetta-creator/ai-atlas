@@ -8,7 +8,7 @@ import { eventWords, stamp } from '@/lib/accounts/labels';
 import { ChangePasswordForm, RecoveryCodesForm, SignOutOthersForm } from '@/components/accounts/AccountForms';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Your account · The AI Atlas', robots: { index: false, follow: false } };
+export const metadata = { title: 'Your account · Halftone', robots: { index: false, follow: false } };
 
 function keyValid(key: { expiresAt: string; revoked: boolean } | null): boolean {
   return Boolean(key && !key.revoked && new Date(key.expiresAt).getTime() > Date.now());
@@ -29,8 +29,8 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             {keyOnly ? (
               <>
                 <p className="acct-title">You are using an access key.</p>
-                <p className="acct-text">An access key opens the chat and the key-gated data, but it has no account page. Accounts (email, password and an authenticator app) are set up by the Atlas&apos;s admin.</p>
-                <Link href="/" className="btn btn--primary acct-full">Back to Atlas</Link>
+                <p className="acct-text">An access key opens the chat and the key-gated data, but it has no account page. Accounts (email, password and an authenticator app) are set up by Halftone&apos;s admin.</p>
+                <Link href="/" className="btn btn--primary acct-full">Back to Halftone</Link>
                 <Link href="/login?next=/account" className="btn acct-full">Sign In With an Account</Link>
               </>
             ) : (

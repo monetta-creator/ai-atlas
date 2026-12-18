@@ -1,6 +1,6 @@
 # The design system's stylesheets (app/styles)
 
-The Atlas's look is the **Native** design system (2026-12-06): the site as a first-party Mac app. How to build a screen is `docs/design-system.md`; the live reference is `/kit`. The stylesheets are the contract.
+Halftone's look is the **Native** design system (2026-12-06): the site as a first-party Mac app. How to build a screen is `docs/design-system.md`; the live reference is `/kit`. The stylesheets are the contract.
 
 ## Cascade
 - Imported IN ORDER from `app/globals.css`, which then re-bases Tailwind's `@theme` colours and fonts onto the tokens. The ORDER is the cascade.

@@ -6,7 +6,7 @@ import { dateLabel } from '@/lib/format';
 // repeats the publisher ("sec.gov · sec.gov").
 
 export function hostOf(url: string): string {
-  if (url.startsWith('/')) return 'The AI Atlas';
+  if (url.startsWith('/')) return 'Halftone';
   try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
 }
 

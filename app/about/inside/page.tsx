@@ -12,8 +12,8 @@ import { DATASETS } from '@/lib/datasets/registry';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'Inside the Atlas · The AI Atlas',
-  description: 'A tour of every portal in the AI Atlas: what each does, what it looks like, and the pages inside it.',
+  title: 'Inside Halftone · Halftone',
+  description: 'A tour of every portal in Halftone: what each does, what it looks like, and the pages inside it.',
 };
 
 // The tour (2026-09-27): one section per portal, in the rail's order
@@ -31,15 +31,15 @@ const PORTAL_DOES: Record<string, string> = {
   blotter:
     'The Daily Edition, written each weekday afternoon from what the engines already collected that day, never from a new search: a front page of the biggest AI stories with why each matters and the numbers behind it, a column that ties the day to the open arguments, one-line briefs by desk, the research worth reading, what builders are reading, and every source. It also comes as a two-to-three-page newspaper PDF, and the archive keeps every edition.',
   savant:
-    'Savant is the Atlas’s own weekly investigation, written every Friday by an autonomous research agent and checked by a second model acting as its standards editor. Each issue picks one target, reads the primary documents (filings, regulator orders, official data) as well as the Atlas’s records, grades every source, tests competing explanations against each other, and states its judgments with a likelihood and a confidence. The web edition tells the story with interactive exhibits drawn only from the evidence; short briefs cover the rest of the week, and a ledger tracks each falsifiable hypothesis until it is closed or retired. Anyone can see an issue’s title and contents; reading it needs an access key.',
+    'Savant is Halftone’s own weekly investigation, written every Friday by an autonomous research agent and checked by a second model acting as its standards editor. Each issue picks one target, reads the primary documents (filings, regulator orders, official data) as well as Halftone’s records, grades every source, tests competing explanations against each other, and states its judgments with a likelihood and a confidence. The web edition tells the story with interactive exhibits drawn only from the evidence; short briefs cover the rest of the week, and a ledger tracks each falsifiable hypothesis until it is closed or retired. Anyone can see an issue’s title and contents; reading it needs an access key.',
   map:
     'The argument map itself: the open questions about AI and the economy, the stances people take on each, the falsifiable claims those stances rest on (each with the test that would settle it), the bridge-claims that connect one domain to another, and the evidence for and against. Standing theses are tested against the map and published as reports, and a gap diagnosis proposes the claims the map is missing; a person decides whether to add them.',
   reports:
-    'Every report the Atlas writes, as a grid of cover pages: claim and lens tear sheets, the executive briefing, the Daily Edition, Savant, the tooling reports, period reports and thesis reports, plus the weekday company intel deck for access-key holders. Every citation in a report resolves to a record, and every report downloads as a PDF.',
+    'Every report Halftone writes, as a grid of cover pages: claim and lens tear sheets, the executive briefing, the Daily Edition, Savant, the tooling reports, period reports and thesis reports, plus the weekday company intel deck for access-key holders. Every citation in a report resolves to a record, and every report downloads as a PDF.',
   datasets:
     `The corpus as data: ${DATASETS.length} datasets (${GATED} of them behind an access key), each with a schema page, a query builder that filters, sorts and projects without writing code, CSV and JSON downloads, saved views to share with a team, and a box that turns a plain-language request into a filter. Everything a report cites can be pulled here.`,
   research:
-    'Preprint, a daily brief on the AI papers worth knowing about. Every weekday the Atlas reads the titles and abstracts of new work on arXiv, scores each paper for someone who builds AI products, and writes up about five in three bullets each: the takeaway, why it matters, and the best reason to doubt it. Behind the brief sit a page for every paper, topic notes on what the evidence says now, and every past issue.',
+    'Preprint, a daily brief on the AI papers worth knowing about. Every weekday Halftone reads the titles and abstracts of new work on arXiv, scores each paper for someone who builds AI products, and writes up about five in three bullets each: the takeaway, why it matters, and the best reason to doubt it. Behind the brief sit a page for every paper, topic notes on what the evidence says now, and every past issue.',
   scout:
     'Young AI companies followed as possible acquisition targets: discovered by vertical, profiled with what the company does and the AI underneath it, scored against a rubric by an agent a person reviews, and followed through a running timeline of news and events. Access-key holders can add targets and run a web sweep or read an uploaded document about a company.',
   tooling:
@@ -70,10 +70,10 @@ export default async function InsidePage() {
     <>
       <PageTop
         pathname="/about/inside"
-        label="Inside the Atlas"
+        label="Inside Halftone"
         viewer={viewer}
         title={
-          <Editable as="h1" k="about.inside.title" value={txt('about.inside.title', 'Inside the Atlas')} editing={editing} />
+          <Editable as="h1" k="about.inside.title" value={txt('about.inside.title', 'Inside Halftone')} editing={editing} />
         }
       />
 
@@ -129,7 +129,7 @@ export default async function InsidePage() {
                 <Link href={ask.href}>{ask.label}</Link>
               </h2>
               <Editable as="p" multiline k="about.inside.sec.ask.body" editing={editing} className="tour-body" value={txt('about.inside.sec.ask.body',
-                'Ask answers questions over the whole corpus: the map, the signals, the research, the company intelligence, and the Atlas’s own reports, which it prefers when one already covers the question, citing the records the report rests on. Every citation opens its record, a verification pass flags figures the records do not support, and a marked line separates what the Atlas holds from anything drawn from the web or general knowledge. Asking needs an access key.')} />
+                'Ask answers questions over the whole corpus: the map, the signals, the research, the company intelligence, and Halftone’s own reports, which it prefers when one already covers the question, citing the records the report rests on. Every citation opens its record, a verification pass flags figures the records do not support, and a marked line separates what Halftone holds from anything drawn from the web or general knowledge. Asking needs an access key.')} />
             </div>
             <Link href="/" className="tour-grab" aria-label="Open the chat">
               <Image src="/showcase/ask.png" alt="Ask, as it looks today" width={1440} height={900} sizes="(max-width: 900px) 100vw, 520px" loading="lazy" />

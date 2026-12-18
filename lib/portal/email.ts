@@ -34,7 +34,7 @@ function row(label: string, value: string): string {
 }
 
 export function accessRequestSubject(name: string): string {
-  return `Atlas access request: ${name}`;
+  return `Halftone access request: ${name}`;
 }
 
 // To the maintainer: someone filled in the public request form. The console
@@ -50,7 +50,7 @@ export function renderAccessRequestHtml(input: { name: string; email: string; re
         <tr><td style="padding: 20px 0 8px;">
           <a href="${console}" style="display: inline-block; padding: 10px 16px; background: #111827; color: #ffffff; border-radius: 6px; ${FONT} font-size: 14px; font-weight: 600; text-decoration: none;">Review on the access desk</a>
         </td></tr>`;
-  return shell('The AI Atlas, access request', `${esc(input.name)} asked for an access key`, body, `<a href="${console}" style="color: #9ca3af;">${console}</a>`);
+  return shell('Halftone, access request', `${esc(input.name)} asked for an access key`, body, `<a href="${console}" style="color: #9ca3af;">${console}</a>`);
 }
 
 // To the person: their key was issued. The link carries the key once; the
@@ -62,12 +62,12 @@ export function renderKeyIssuedHtml(input: { name: string; link: string; expires
   const day = new Date(input.expiresAt);
   const expires = Number.isFinite(day.getTime()) ? day.toISOString().slice(0, 10) : String(input.expiresAt);
   const body = `
-        <tr><td style="padding: 0 0 12px; ${FONT} font-size: 14px; line-height: 1.5; color: #374151;">Hello ${esc(input.name)}, your access key to the AI Atlas is ready. Open the link below once in your browser and it signs you in on ${host}; the Ask workspace and the key-gated datasets unlock from there.</td></tr>
+        <tr><td style="padding: 0 0 12px; ${FONT} font-size: 14px; line-height: 1.5; color: #374151;">Hello ${esc(input.name)}, your access key to Halftone is ready. Open the link below once in your browser and it signs you in on ${host}; the Ask workspace and the key-gated datasets unlock from there.</td></tr>
         <tr><td style="padding: 8px 0 16px;">
-          <a href="${link}" style="display: inline-block; padding: 10px 16px; background: #111827; color: #ffffff; border-radius: 6px; ${FONT} font-size: 14px; font-weight: 600; text-decoration: none;">Open the Atlas</a>
+          <a href="${link}" style="display: inline-block; padding: 10px 16px; background: #111827; color: #ffffff; border-radius: 6px; ${FONT} font-size: 14px; font-weight: 600; text-decoration: none;">Open Halftone</a>
         </td></tr>
         <tr><td style="padding: 0 0 12px; ${FONT} font-size: 13px; line-height: 1.5; color: #374151;">If the button does not work, paste this address into your browser:<br><a href="${link}" style="color: #111827; word-break: break-all;">${link}</a></td></tr>
         <tr><td style="padding: 0 0 12px; ${FONT} font-size: 13px; line-height: 1.5; color: #374151;">The key expires on ${esc(expires)}. Ask the maintainer to renew it when it does; your saved views are kept. Keep this email to yourself: the link is your key, and it is not stored anywhere else.</td></tr>
         <tr><td style="padding: 0 0 8px; ${FONT} font-size: 13px; line-height: 1.5; color: #6b7280;">Scripts can send the same key as a header instead of a cookie: <code style="font-size: 12px;">Authorization: Bearer atlas_...</code> or <code style="font-size: 12px;">X-Atlas-Key</code>.</td></tr>`;
-  return shell('The AI Atlas, access key', 'Your access key', body, `Sent by the maintainer of the AI Atlas at <a href="https://${host}" style="color: #9ca3af;">${host}</a>`);
+  return shell('Halftone, access key', 'Your access key', body, `Sent by the maintainer of Halftone at <a href="https://${host}" style="color: #9ca3af;">${host}</a>`);
 }

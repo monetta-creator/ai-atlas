@@ -38,7 +38,7 @@ export async function sendEmail(opts: OutgoingEmail): Promise<{ ok: boolean; id?
         ...(opts.idempotencyKey ? { 'Idempotency-Key': opts.idempotencyKey } : {}),
       },
       body: JSON.stringify({
-        from: opts.from || process.env.AGENT_EMAIL_FROM || 'The AI Atlas <onboarding@resend.dev>',
+        from: opts.from || process.env.AGENT_EMAIL_FROM || 'Halftone <onboarding@resend.dev>',
         to: [opts.to],
         subject: opts.subject,
         html: opts.html,

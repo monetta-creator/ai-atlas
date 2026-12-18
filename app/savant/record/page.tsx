@@ -15,7 +15,7 @@ import SavantMasthead from '@/components/savant/SavantMasthead';
 // Savant pages use, never the company's name or record list.
 export const dynamic = 'force-dynamic';
 const EXPORT_URL = '/api/datasets/company-record';
-export const metadata: Metadata = { title: 'Company record · Savant · The AI Atlas', description: descriptionFor('/savant/record') };
+export const metadata: Metadata = { title: 'Company record · Savant · Halftone', description: descriptionFor('/savant/record') };
 
 function LockPlate() {
   return (

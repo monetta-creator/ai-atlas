@@ -104,8 +104,8 @@ export type RelevanceScorer = (
 ) => Promise<RelevanceScore[]>;
 
 const RELEVANCE_SYSTEM =
-  `You judge relevance for a thesis report in The AI Atlas. You receive a THESIS ` +
-  `STATEMENT and a batch of Atlas signals that already matched it through its mapped ` +
+  `You judge relevance for a thesis report in Halftone. You receive a THESIS ` +
+  `STATEMENT and a batch of Halftone signals that already matched it through its mapped ` +
   `claim or a text search, but a claim can be broader than the thesis wording itself, ` +
   `so a matched signal is not automatically on topic. Score each signal for how ` +
   `DIRECTLY it bears on the thesis as written, not on the general subject of the claim ` +
@@ -178,7 +178,7 @@ function corpusNoteFor(
 ): string {
   const parts: string[] = [];
   parts.push(
-    `${s.matched} of ${s.scanned} published signals in the Atlas matched this thesis ` +
+    `${s.matched} of ${s.scanned} published signals in Halftone matched this thesis ` +
     `(${s.byMatch.claim + s.byMatch.both} via mapped claims, ${s.byMatch.text} via text match only).`
   );
   if (relevanceApplied) {
@@ -189,7 +189,7 @@ function corpusNoteFor(
   }
   if (!hasCodes) {
     parts.push(
-      'This thesis is not yet mapped to any Atlas claim, so no direction data is available; matches are text-based only.'
+      'This thesis is not yet mapped to any Halftone claim, so no direction data is available; matches are text-based only.'
     );
   } else {
     const typed = s.matched - s.stances.untyped;

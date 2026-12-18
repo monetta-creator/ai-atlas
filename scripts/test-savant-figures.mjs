@@ -127,7 +127,7 @@ test('appendix B lists cited links once, in reading order, only when the gate al
   const out = collectCitedSources(narrative, allowed);
   assert.deepEqual(out.map((o) => o.href), ['https://www.anthropic.com/claude-opus-5-5', 'https://arxiv.org/abs/2609.30058', '/signals/abc', 'https://github.com/truefoundry']);
   assert.equal(out[0].label, 'Opus 5.5');
-  assert.equal(out[2].host, 'The AI Atlas');
+  assert.equal(out[2].host, 'Halftone');
   assert.equal(out[3].label, 'github.com/truefoundry', 'a bare-URL label falls back to the readable URL');
   assert.equal(hostOf('https://www.cnbc.com/2026/09/22/x.html'), 'cnbc.com');
 });

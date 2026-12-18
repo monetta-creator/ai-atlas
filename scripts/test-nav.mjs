@@ -100,7 +100,7 @@ check("groupFor('/about/data-handling').key === 'about' and the leaf is a public
   assert.ok(!tabs.includes('/about/architecture'), 'architecture stays hidden');
 });
 
-check("About's tabs are Overview, Inside the Atlas, How it works, Where it fails, Data handling, Glossary, Why bespoke, in that order, and the four retired leaves are gone", () => {
+check("About's tabs are Overview, Inside Halftone, How it works, Where it fails, Data handling, Glossary, Why bespoke, in that order, and the four retired leaves are gone", () => {
   assert.equal(groupFor('/about/inside')?.key, 'about');
   const tabs = tabsFor('/about', guest).map((l) => l.href);
   assert.deepEqual(tabs, [
@@ -221,7 +221,7 @@ check("Savant is its own group: /savant/<week> belongs to it, tabs are Latest is
   assert.ok(!tabsFor('/blotter', admin).some((l) => l.href === '/savant/desk'), 'the News Blotter no longer carries the desk');
 });
 
-check('the rail is Atlas (the chat home), one Portals folder holding every portal, Education; /portals is its own page', () => {
+check('the rail is Halftone (the chat home), one Portals folder holding every portal, Education; /portals is its own page', () => {
   const entries = railEntries();
   assert.deepEqual(entries.map((e) => (e.kind === 'folder' ? 'folder:' + e.key : e.group.key)), ['home', 'folder:portals', 'education']);
   const folder = entries.find((e) => e.kind === 'folder');
@@ -256,11 +256,11 @@ check("pathwayFor('/datasets/schema', 'Schema map') = Data Portal(link), Schema 
 // The chat home and the freeze (2026-12-06).
 const ALL = [...(await import('../lib/nav.ts')).ALL_GROUPS];
 
-check('the home group is the chat, labelled Atlas, at /', () => {
+check('the home group is the chat, labelled Halftone, at /', () => {
   const home = groupFor('/');
   assert.equal(home?.key, 'home');
   assert.equal(home?.href, '/');
-  assert.equal(home?.label, 'Atlas');
+  assert.equal(home?.label, 'Halftone');
   assert.equal(home?.icon, 'ask');
 });
 
@@ -301,7 +301,7 @@ check('/lobby (frozen) belongs to no group and gets a Home parent', () => {
   assert.equal(publicParentFor('/lobby').href, '/');
 });
 
-check('isActiveGroup marks the Atlas entry only on / itself', () => {
+check('isActiveGroup marks Halftone entry only on / itself', () => {
   const home = groupFor('/');
   assert.equal(isActiveGroup('/', home), true);
   assert.equal(isActiveGroup('/lobby', home), false);

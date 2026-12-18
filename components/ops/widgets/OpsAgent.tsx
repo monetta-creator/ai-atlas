@@ -20,7 +20,7 @@ export default async function OpsAgent() {
 
   return (
     <>
-      <div className="lw-head">Atlas Agent</div>
+      <div className="lw-head">Halftone Agent</div>
       <div className="lw-big">{open.length}</div>
       <div className="lw-sub">
         open finding{open.length === 1 ? '' : 's'}
@@ -40,7 +40,7 @@ export default async function OpsAgent() {
           Latest brief ({brief.day}): {brief.memo?.headline ?? '–'}
         </div>
       )}
-      <Link href="/agent" className="lw-foot">Atlas Agent →</Link>
+      <Link href="/agent" className="lw-foot">Halftone Agent →</Link>
     </>
   );
 }

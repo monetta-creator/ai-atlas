@@ -12,7 +12,7 @@ to reach its destination; this page does the same for a prompt.
 
 ## The premise
 
-The Atlas explains the AI economy in argument form: claims, evidence, confidence, supply-chain
+Halftone explains the AI economy in argument form: claims, evidence, confidence, supply-chain
 dependencies. Every other public surface is text or a 2D diagram. A reader can follow the entire
 debate about compute without ever picturing what compute *is*, where it sits, what it costs to
 run, or what happens when it runs.

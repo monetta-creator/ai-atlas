@@ -122,7 +122,7 @@ export default function SheetReadView({
       )}
 
       <p className="rp-doc-foot">
-        The data half of this report is computed from the Atlas database; the narrative half is
+        The data half of this report is computed from the Halftone database; the narrative half is
         model-drafted over that frozen pack and passed through a citation gate, so every link
         resolves to a tracked record. The PDF carries the full evidence ledger.
       </p>
@@ -212,7 +212,7 @@ function RoundupReadView({ saved, pack }: { saved: SavedSheet; pack: RoundupPack
       )}
 
       <p className="rp-doc-foot">
-        The data half of this roundup is computed from the Atlas database; the narrative half is
+        The data half of this roundup is computed from the Halftone database; the narrative half is
         model-drafted over that frozen weekly pack and passed through a citation gate, so every link
         resolves to a tracked record. The roundup publishes automatically on generation.
       </p>

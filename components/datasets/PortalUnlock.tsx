@@ -21,7 +21,7 @@ export default function PortalUnlock({ keyState }: { keyState?: RenewalState | n
       <div className="plate" style={{ padding: 'var(--card-pad)' }}>
         <div className="section-label">Access key</div>
         <p style={{ fontSize: 14, lineHeight: 1.65, color: 'var(--dim)', margin: '10px 0 14px' }}>
-          Asking the Atlas runs a live model call, so it sits behind an access key. Paste the key once
+          Asking Halftone runs a live model call, so it sits behind an access key. Paste the key once
           and this browser stays unlocked until the key expires. Public datasets remain downloadable
           without it; the key-gated exports need it.
         </p>

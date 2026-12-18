@@ -5,7 +5,7 @@ import type { FieldReportCard as FieldReportCardData, ProvenanceShare } from '@/
 import { publishFieldReportAction } from '@/lib/actions';
 
 const PROV_LABEL: Record<keyof ProvenanceShare, string> = {
-  atlas: 'Atlas records', web: 'Web sources', mixed: 'Mixed', analysis: 'Analysis',
+  atlas: 'Halftone records', web: 'Web sources', mixed: 'Mixed', analysis: 'Analysis',
 };
 const PROV_ORDER: (keyof ProvenanceShare)[] = ['atlas', 'web', 'mixed', 'analysis'];
 

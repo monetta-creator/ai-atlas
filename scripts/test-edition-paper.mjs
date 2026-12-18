@@ -206,7 +206,7 @@ check('an empty column yields null; filename is day-keyed', () => {
   const ed = fixture();
   ed.narrative.column.html = '';
   assert.equal(buildEditionPaper(ed, ORIGIN).column, null);
-  assert.equal(editionPaperFilename('2026-09-25'), 'atlas-edition-2026-09-25.pdf');
+  assert.equal(editionPaperFilename('2026-09-25'), 'halftone-edition-2026-09-25.pdf');
 });
 
 console.log(`\n${pass} passed, ${fail} failed`);

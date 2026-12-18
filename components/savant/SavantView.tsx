@@ -104,7 +104,7 @@ function collectHrefs(html: string | null): string[] {
 }
 
 function hostOf(href: string): string {
-  if (isInternal(href)) return 'The AI Atlas (in-app record)';
+  if (isInternal(href)) return 'Halftone (in-app record)';
   try {
     return new URL(href).hostname.replace(/^www\./, '');
   } catch {
@@ -248,7 +248,7 @@ export default function SavantView({ saved, admin = false }: { saved: SavedSavan
           </div>
         ))}
         <p className="sv-attest">
-          Every link above resolves to a public record or a stored Atlas record. Savant reads no private data.
+          Every link above resolves to a public record or a stored Halftone record. Savant reads no private data.
         </p>
       </section>
 
@@ -264,7 +264,7 @@ export default function SavantView({ saved, admin = false }: { saved: SavedSavan
       <p className="sv-colophon">
         Issue No. {pack.issueNumber}, researched {dateLabel(pack.windowFrom)} to {dateLabel(pack.windowTo)}. Written by
         Savant ({narrative.models.writer}) and reviewed by {narrative.editor?.name ?? 'the editor'} ({narrative.models.editor}).
-        Produced by The AI Atlas.
+        Produced by Halftone.
       </p>
     </div>
   );

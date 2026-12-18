@@ -6,7 +6,7 @@ import { isAdmin } from '@/lib/auth';
 import vercelConfig from '@/vercel.json';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Architecture · The AI Atlas' };
+export const metadata = { title: 'Architecture · Halftone' };
 
 // The cron count is read from the deploy config (as /scan does) so this page cannot drift from it.
 const CRON_COUNT = (vercelConfig as { crons: { path: string; schedule: string }[] }).crons.length;
@@ -80,7 +80,7 @@ const SECTIONS = [
           <li><strong>Startup Scout</strong>: <code>companies</code> (library and funnel state on one row), <code>scout_verticals</code> (the vertical registry, discovery query templates included), <code>company_events</code>, <code>company_documents</code> (retained text of uploaded documents; the file is never stored), <code>scout_runs</code>, <code>scout_prefs</code> (the editable acquisition rubric and steering note).</li>
           <li><strong>Collection engines</strong>: <code>scan_topics</code>, <code>scan_runs</code>, <code>scan_items</code> (the news scan); <code>intel_companies</code>, <code>intel_runs</code>, <code>intel_items</code>, <code>intel_facts</code>, <code>intel_metrics</code> (company intel and its metrics warehouse); <code>tooling_categories</code>, <code>tooling_runs</code>, <code>tooling_products</code>, <code>tooling_events</code> (the Tooling Monitor); <code>source_tiers</code> (the model-rated long tail of the source-reliability map). Each engine’s day-keyed run row is its resumable checkpoint.</li>
           <li><strong>Reports</strong>: <code>reports</code> (period reports, public on save), <code>generated_reports</code> (tear sheets, briefings, the daily edition, and tooling reports; content is never edited after generation, visibility rides an <code>is_published</code> gate the admin can flip or the row can be deleted: the edition and the Monday tooling entrants report publish on schedule, the rest by hand), <code>theses</code> and <code>thesis_reports</code>.</li>
-          <li><strong>The Atlas Agent</strong>: <code>agent_findings</code>, <code>agent_actions</code>, <code>agent_briefs</code>, <code>agent_prefs</code>: the resident operator’s sensors, its logged remedies, and its daily brief.</li>
+          <li><strong>The Halftone Agent</strong>: <code>agent_findings</code>, <code>agent_actions</code>, <code>agent_briefs</code>, <code>agent_prefs</code>: the resident operator’s sensors, its logged remedies, and its daily brief.</li>
           <li><strong>Costs</strong>: <code>ai_rate_cards</code> and <code>ai_cost_log</code> price and record every model call (Anthropic and OpenRouter) and every Tavily search, rate frozen at call time.</li>
           <li><strong>The personal layer</strong>: <code>rationales</code> (append-only confidence-move log), <code>snapshots</code> (full confidence freezes), <code>positions_crosscutting</code> + <code>position_components</code>, <code>question_summaries</code>.</li>
           <li><strong>Support</strong>: <code>content_blocks</code> (copy overrides), <code>tickets</code> + <code>ticket_images</code> (the feedback box), full-text search columns over the retained article text, papers, and threads.</li>
@@ -133,7 +133,7 @@ const SECTIONS = [
   {
     id: 'deploy',
     heading: 'Deploy and connection',
-    body: `Vercel against Supabase Postgres, connected through the IPv4 pooler (the direct host is IPv6-only and unreachable from serverless), with the pool held to one connection per instance in production (DB_POOL_MAX=1; the code default is three). AUTH_SECRET must be at least 32 characters or every session check throws (the gate fails closed rather than falling back to a public secret). Routes hosting AI calls declare a 60 second budget (120 on the two tooling pages that run a 90 second Sonnet leg) and keep each unit of work short (resumable, cheaply retried); deep research uses a measured 300 second budget; the engine cron routes declare 800 seconds and stop new work at 700. ${numberWord(CRON_COUNT)} cron entries in vercel.json drive the engines on weekdays, the tooling scan on Mondays, and the Atlas Agent hourly.`,
+    body: `Vercel against Supabase Postgres, connected through the IPv4 pooler (the direct host is IPv6-only and unreachable from serverless), with the pool held to one connection per instance in production (DB_POOL_MAX=1; the code default is three). AUTH_SECRET must be at least 32 characters or every session check throws (the gate fails closed rather than falling back to a public secret). Routes hosting AI calls declare a 60 second budget (120 on the two tooling pages that run a 90 second Sonnet leg) and keep each unit of work short (resumable, cheaply retried); deep research uses a measured 300 second budget; the engine cron routes declare 800 seconds and stop new work at 700. ${numberWord(CRON_COUNT)} cron entries in vercel.json drive the engines on weekdays, the tooling scan on Mondays, and the Halftone Agent hourly.`,
   },
 ];
 

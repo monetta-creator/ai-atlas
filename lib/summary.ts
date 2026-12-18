@@ -27,7 +27,7 @@ import type { SummaryInput } from './data';
 // independent speed). Both calls see the full question context, so every section is
 // still written against the whole.
 
-const SYSTEM_INTRO = `You write part of a structured one-page summary of the CURRENT STATE of one question in The AI Atlas — a map of where the AI-economy debate stands. You are given the question, its candidate stances, the claims (and bridge-claims linking domains) that hang off them, the relationship graph between them, per-item evidence counts, and precomputed metrics.
+const SYSTEM_INTRO = `You write part of a structured one-page summary of the CURRENT STATE of one question in Halftone — a map of where the AI-economy debate stands. You are given the question, its candidate stances, the claims (and bridge-claims linking domains) that hang off them, the relationship graph between them, per-item evidence counts, and precomputed metrics.
 
 Confidence labels mean: settled (high), leaning, contested (genuinely open), thin (little to go on). "Resolved" ≈ settled; "contested" ≈ contested/thin.`;
 

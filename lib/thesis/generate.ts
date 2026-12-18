@@ -36,9 +36,9 @@ const toHtml = (md: string): string => {
 };
 
 const VOICE =
-  `You are writing a grounded thesis report for The AI Atlas, a tool for staying oriented ` +
+  `You are writing a grounded thesis report for Halftone, a tool for staying oriented ` +
   `in the AI-economy debate. You receive ONE user thesis and a frozen evidence pack: the ` +
-  `Atlas signals (tracked developments) that matched it, the argument-map claims it maps ` +
+  `Halftone signals (tracked developments) that matched it, the argument-map claims it maps ` +
   `to, direction data, quoted excerpts, and computed statistics. Write ONLY from this ` +
   `pack. The goal is orientation, not proof: state plainly what the evidence shows, what ` +
   `it does not show, and where coverage is thin. Never invent a development, number, ` +
@@ -74,7 +74,7 @@ function fmtPack(pack: ThesisPack): string {
       );
     }
   } else {
-    lines.push('MAPPED CLAIMS: none. This thesis maps to no Atlas claim yet; matches are text-based only.');
+    lines.push('MAPPED CLAIMS: none. This thesis maps to no Halftone claim yet; matches are text-based only.');
   }
   lines.push('');
   lines.push('STATISTICS (authoritative, computed in code; use these exact numbers):');
@@ -199,7 +199,7 @@ const BOTTOM_SYSTEM =
   `leaves this thesis, how much weight it can bear, and what to watch next. Synthesize ` +
   `across the sections, do not repeat them. Also produce "report_title": a short, vivid ` +
   `editorial headline for the report, at most 8 words, plain text, no quotes, no date, ` +
-  `and do not include the words "AI Atlas".`;
+  `and do not include the words "Halftone".`;
 
 const BOTTOM_SCHEMA = {
   type: 'object',

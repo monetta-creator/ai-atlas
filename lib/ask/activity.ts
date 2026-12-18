@@ -68,7 +68,7 @@ const quoted = (s: string) => (s ? ` "${s}"` : '');
 export function toolLabel(name: string, input: unknown): string {
   const o = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>;
   switch (name) {
-    case 'search_atlas': return `Searching the Atlas for${quoted(str(o, 'query'))}`;
+    case 'search_atlas': return `Searching Halftone for${quoted(str(o, 'query'))}`;
     case 'search_articles': return `Searching source articles for${quoted(str(o, 'query'))}`;
     case 'search_items': return `Searching news items for${quoted(str(o, 'query'))}`;
     case 'fetch_record': {
@@ -85,7 +85,7 @@ export function toolLabel(name: string, input: unknown): string {
     case 'engine_status': return 'Checking the engines';
     case 'tooling': return `Searching the tooling market${quoted(str(o, 'query'))}`;
     case 'startups': return `Searching startups${quoted(str(o, 'query'))}`;
-    case 'report': return `Reading the ${str(o, 'kind').replace(/_/g, ' ') || 'Atlas'} report`;
+    case 'report': return `Reading the ${str(o, 'kind').replace(/_/g, ' ') || 'Halftone'} report`;
     case 'show_view': return `Drawing a ${str(o, 'kind') || 'view'}`;
     default: return `Using ${name.replace(/_/g, ' ')}`;
   }

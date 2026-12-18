@@ -14,7 +14,7 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 export const whatsNewTool: AtlasTool<In> = {
   name: 'whats_new',
   description:
-    'Everything the Atlas collected since a date, grouped by engine: newly published signals (high significance first), analyzed research papers, company intelligence items and extracted facts, external scan items, and tooling products first seen. About 6 per group, ranked. Use it for "what happened this week" questions, then open rows with fetch_record using the bracketed tag. Optional topic text filters every group. Tooling rows are labeled [tool slug] and cannot be opened by fetch_record yet.',
+    'Everything Halftone collected since a date, grouped by engine: newly published signals (high significance first), analyzed research papers, company intelligence items and extracted facts, external scan items, and tooling products first seen. About 6 per group, ranked. Use it for "what happened this week" questions, then open rows with fetch_record using the bracketed tag. Optional topic text filters every group. Tooling rows are labeled [tool slug] and cannot be opened by fetch_record yet.',
   inputSchema: {
     type: 'object',
     properties: {

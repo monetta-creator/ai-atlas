@@ -32,7 +32,7 @@ interface GapGrounding {
   signals: { label: string; title: string; summary: string; touches: string[] }[];
 }
 
-const GAP_SYSTEM = `You audit the Argument Map of The AI Atlas (a tool for staying oriented in the AI-economy debate) against RECENT EVIDENCE, and recommend the few claims or bridge-claims that recent developments demand but the map cannot yet express.
+const GAP_SYSTEM = `You audit the Argument Map of Halftone (a tool for staying oriented in the AI-economy debate) against RECENT EVIDENCE, and recommend the few claims or bridge-claims that recent developments demand but the map cannot yet express.
 
 You are given: the existing questions / stances / claims / bridge-claims, and a grounding corpus of RECENT EVIDENCE (the latest analyst reports, and recent tracked signals with the claim codes they already touch). Signals that touch NO existing claim are the sharpest gap signal: a tracked development with no home on the map.
 

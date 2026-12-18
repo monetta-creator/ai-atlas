@@ -768,7 +768,7 @@ export async function vectorSearchExact(qvec: number[], admin: boolean): Promise
           or (kind = 'paper' and exists (
             select 1 from papers p where p.id = record_id::uuid and p.triage_status = 'kept' and p.review_status <> 'dismissed'))
           or kind in ('scan_item', 'intel_item', 'intel_fact', 'history_item', 'claim', 'bridge', 'stance', 'concept', 'thread')
-          -- The Atlas's published editorial reports, per section. Savant's
+          -- Halftone's published editorial reports, per section. Savant's
           -- peer watch section is included: buildAskContext only ever runs for
           -- the admin or a keyholder, who may read it.
           or (kind = 'report' and exists (

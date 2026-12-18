@@ -372,4 +372,4 @@ export const SAVANT_PDF_TOC_V2: { key: string; title: string }[] = [
 export const tocFor = (n: Pick<SavantNarrative, 'version'>, medium: 'web' | 'pdf'): { key: string; title: string }[] =>
   n.version === 2 ? (medium === 'web' ? SAVANT_TOC : SAVANT_PDF_TOC_V2) : SAVANT_TOC_V1;
 
-export const SAVANT_STRAPLINE = 'An autonomous research agent with an editorial point of view. Produced by The AI Atlas.';
+export const SAVANT_STRAPLINE = 'An autonomous research agent with an editorial point of view. Produced by Halftone.';

@@ -123,7 +123,7 @@ check('retrievalQuery: latest plus prior user turn, capped', () => {
   const long = retrievalQuery([{ role: 'user', content: 'x'.repeat(3000) }]);
   assert.ok(long.length <= 1200);
 });
-check('expandVocabulary: street terms gain Atlas terms, direct hits pass through', () => {
+check('expandVocabulary: street terms gain Halftone terms, direct hits pass through', () => {
   const q = expandVocabulary('are frontier models still beating open source?');
   assert.ok(q.includes('parity'), 'beating -> parity');
   assert.ok(q.includes('open-weight'), 'open source -> open-weight');

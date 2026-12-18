@@ -14,8 +14,8 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: Promise<{ week: string }> }): Promise<Metadata> {
   const { week } = await params;
-  if (!isRealDay(week)) return { title: 'Savant · The AI Atlas' };
-  return { title: `Savant, week ending ${dateLabel(week) ?? week} · The AI Atlas` };
+  if (!isRealDay(week)) return { title: 'Savant · Halftone' };
+  return { title: `Savant, week ending ${dateLabel(week) ?? week} · Halftone` };
 }
 
 // One archived issue, exactly as it published. Same key gate as /savant;

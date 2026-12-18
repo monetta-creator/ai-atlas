@@ -15,7 +15,7 @@ interface ClaimEdgeRec {
   reason: string;
 }
 
-const CLAIM_EDGE_SYSTEM = `You wire a NEW claim into The AI Atlas argument map. Given the draft claim and the host question's stances (plus the map's bridge-claims), recommend which stances the claim bears on and how, and which bridge-claims it feeds.
+const CLAIM_EDGE_SYSTEM = `You wire a NEW claim into the Halftone argument map. Given the draft claim and the host question's stances (plus the map's bridge-claims), recommend which stances the claim bears on and how, and which bridge-claims it feeds.
 - relation: supports (the claim is evidence FOR the stance / bridge), contradicts (evidence AGAINST), or depends_on (the stance's or bridge's truth hinges on the claim).
 - A claim usually bears on 1 to 3 stances. Recommend only genuine bearings; omit weak or tangential ones. Bridge links are optional.
 - reason: one concise sentence on where it bears.
@@ -83,7 +83,7 @@ interface BridgeFeederRec {
   reason: string;
 }
 
-const BRIDGE_FEEDER_SYSTEM = `You wire a NEW bridge-claim into The AI Atlas argument map. A bridge-claim links two domains; it is FED by claims whose truth bears on it. Given the draft bridge-claim and the map's claims, recommend which claims feed it and how (supports / contradicts / depends_on). Usually 1 to 4. Recommend only genuine bearings. reason: one concise sentence. Use only codes from the provided list. You only RECOMMEND, the human confirms each. Never use an em dash; use a comma or a colon instead.`;
+const BRIDGE_FEEDER_SYSTEM = `You wire a NEW bridge-claim into the Halftone argument map. A bridge-claim links two domains; it is FED by claims whose truth bears on it. Given the draft bridge-claim and the map's claims, recommend which claims feed it and how (supports / contradicts / depends_on). Usually 1 to 4. Recommend only genuine bearings. reason: one concise sentence. Use only codes from the provided list. You only RECOMMEND, the human confirms each. Never use an em dash; use a comma or a colon instead.`;
 
 export async function recommendBridgeFeeders(
   draft: { statement: string; test: string },

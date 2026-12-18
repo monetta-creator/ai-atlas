@@ -44,7 +44,7 @@ const CORE: Record<string, PageInfoContent> = {
   '/datasets': {
     title: 'How the Data Portal works',
     summary:
-      'The Atlas as data: every published signal, claim, evidence row, concept, and report, downloadable as CSV or JSON with a documented schema. Built for analysts: filter and group in the browser, pull a file into Sheets or a notebook, or ask in plain language and get a cited answer with the right dataset attached.',
+      'Halftone as data: every published signal, claim, evidence row, concept, and report, downloadable as CSV or JSON with a documented schema. Built for analysts: filter and group in the browser, pull a file into Sheets or a notebook, or ask in plain language and get a cited answer with the right dataset attached.',
     sections: [
       {
         heading: 'What is here',

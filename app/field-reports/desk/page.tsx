@@ -13,7 +13,7 @@ import { SAVANT_MODEL_OPTIONS, fmtUsd } from '@/lib/savant/cost-model';
 // any option), effort, web searches, both daily caps, a live estimate, and
 // the last 30 runs. docs/field-report.md.
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Field Report desk · The AI Atlas' };
+export const metadata = { title: 'Field Report desk · Halftone' };
 
 const STATUS_LABEL: Record<string, string> = {
   planned: 'Planned', running: 'Running', paused: 'Paused', done: 'Done', failed: 'Failed',
@@ -65,7 +65,7 @@ export default async function FieldReportDeskPage() {
         <section className="sv-section">
           <h2 className="sv-h2">Recent runs</h2>
           {runs.length === 0 ? (
-            <p className="sv-empty">No runs yet. Start one from the Atlas chat with Field Report on.</p>
+            <p className="sv-empty">No runs yet. Start one from the Halftone chat with Field Report on.</p>
           ) : (
             <table className="sv-table">
               <thead>

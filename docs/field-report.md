@@ -1,11 +1,11 @@
 # Field Report
 
-Field Report is Ask's research-report mode (2026-09-28): an imprint under The AI Atlas that turns a question into a researched, cited, labeled report. It is the deep research of other platforms rebuilt on the Atlas: it reads the Atlas's own records first, goes to the web for what the Atlas does not hold, and says in every paragraph where the words came from.
+Field Report is Ask's research-report mode (2026-09-28): an imprint under Halftone that turns a question into a researched, cited, labeled report. It is the deep research of other platforms rebuilt on Halftone: it reads Halftone's own records first, goes to the web for what Halftone does not hold, and says in every paragraph where the words came from.
 
 ## The flow
 
 1. **Ask with Field Report on.** A toggle in the Ask composer (admin and per-person access keys; the legacy shared key cannot, because caps and ownership hang off the key id).
-2. **The plan** (`POST /api/field-report/plan`, `lib/field-report/plan.ts`). One structured call, after a quick Atlas scan so the plan names what the Atlas actually holds, returns a title, a sharpened objective, 3 to 5 sub-questions, considerations the person did not raise, the Atlas material it will read, the web gaps it will search, what is out of scope, a recommended size, and an estimate for both sizes. The person edits any line and presses Run.
+2. **The plan** (`POST /api/field-report/plan`, `lib/field-report/plan.ts`). One structured call, after a quick Halftone scan so the plan names what Halftone actually holds, returns a title, a sharpened objective, 3 to 5 sub-questions, considerations the person did not raise, Halftone material it will read, the web gaps it will search, what is out of scope, a recommended size, and an estimate for both sizes. The person edits any line and presses Run.
 3. **The run** (`POST /api/field-report/run`, `lib/field-report/run.ts`). The route answers at once with a job id and runs in `after()`, which Next keeps alive for the route's `maxDuration` (800 s on Vercel Pro). Progress is a `ui_jobs` row of kind `field_report`, so the Ask card, the rail indicator and the completion toast all follow it, and it survives a closed tab. Each finished leg is parked in `field_report_runs.legs`; a run that nears its deadline pauses, and the same route resumes it from the next leg.
 4. **The report** is saved as `generated_reports` kind `field_report` (draft, `created_by` set), shown as a card in the Ask thread, read at `/field-reports/<id>`, and downloaded as a PDF at `/field-reports/<id>/pdf`.
 
@@ -13,8 +13,8 @@ Field Report is Ask's research-report mode (2026-09-28): an imprint under The AI
 
 | Leg | What it does | Feature slug |
 |---|---|---|
-| atlas | one research track per sub-question with the Ask tools (search the Atlas, read records, search the article corpus); adaptive thinking; Full runs three tracks at a time; each track ends in a findings memo citing records by tag | `field_report_research` |
-| web | one gap-fill pass with `web_search` (Brief 4, Full 12) aimed at the plan's web gaps and what the Atlas tracks found thin; every result URL is captured as W1, W2...; then a web memo citing those ids, with a "New considerations" paragraph | `field_report_web` |
+| atlas | one research track per sub-question with the Ask tools (search Halftone, read records, search the article corpus); adaptive thinking; Full runs three tracks at a time; each track ends in a findings memo citing records by tag | `field_report_research` |
+| web | one gap-fill pass with `web_search` (Brief 4, Full 12) aimed at the plan's web gaps and what Halftone tracks found thin; every result URL is captured as W1, W2...; then a web memo citing those ids, with a "New considerations" paragraph | `field_report_web` |
 | write | the writer turns the memos into the fixed outline (Summary, one section per track, New considerations, Where the evidence disagrees, What would change this view, Open questions); its own reasoning goes in `:::analysis` fences | `field_report_write` |
 | editor (Full) | deterministic checks, then an editor review (verdict, required edits, cuts, a signed note) | `field_report_editor` |
 | revise (Full) | one revision applying the edits; a revision that adds a number the draft never stated is thrown out | `field_report_revise` |
@@ -26,10 +26,10 @@ Thinking: the Claude 5 models take `thinking: {type: 'adaptive'}` plus `output_c
 ## Provenance
 
 Every paragraph carries one of four labels, shown as a chip and summed into a bar across the report:
-- **Atlas**: cites Atlas records only.
+- **Halftone**: cites Halftone records only.
 - **Web**: cites web sources only.
 - **Mixed**: cites both.
-- **Analysis**: the Atlas's own reasoning. This covers anything the writer fenced as analysis, and also any paragraph with no citation at all, so nothing unsourced ever reads as sourced.
+- **Analysis**: Halftone's own reasoning. This covers anything the writer fenced as analysis, and also any paragraph with no citation at all, so nothing unsourced ever reads as sourced.
 
 ## Access and money
 

@@ -11,7 +11,7 @@ export default function AddDocument({ personal }: { personal: boolean }) {
         <span className="lobby-tile-name">Add a document</span>
       </span>
       {personal ? (
-        <Link href="/ingest" className="btn btn--ghost">Add a document to the Atlas</Link>
+        <Link href="/ingest" className="btn btn--ghost">Add a document to Halftone</Link>
       ) : (
         <span
           className="btn btn--ghost"
@@ -19,7 +19,7 @@ export default function AddDocument({ personal }: { personal: boolean }) {
           title="Admin only"
           style={{ opacity: 0.45, cursor: 'not-allowed', pointerEvents: 'none' }}
         >
-          Add a document to the Atlas · Admin only
+          Add a document to Halftone · Admin only
         </span>
       )}
       <p className="lobby-upload-note">

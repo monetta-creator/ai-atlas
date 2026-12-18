@@ -11,7 +11,7 @@ export default function AdminOnly({ pathname, title }: { pathname: string; title
     <div className="wrap admin-only">
       <Empty
         icon="key"
-        title={`${title} is for the Atlas's admins`}
+        title={`${title} is for Halftone's admins`}
         action={
           <div className="admin-only__actions">
             <ButtonLink href={parent.href} variant="primary">Back to {parent.label}</ButtonLink>

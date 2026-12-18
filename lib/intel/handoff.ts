@@ -95,7 +95,7 @@ document). A separate, LLM-free leg pulls quarterly METRICS directly from
 public structured APIs (SEC EDGAR XBRL, FDIC, CFPB): no model ever touches
 that table.
 
-The division of labor mirrors the Atlas's External Scan:
+The division of labor mirrors Halftone's External Scan:
 - OUTSIDE (this desk): discovery, fetching, light annotation, fact
   extraction. It makes NO investment or acquisition judgment.
 - INSIDE (the intake you are building and its downstream): validation,

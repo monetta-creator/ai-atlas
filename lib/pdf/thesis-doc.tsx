@@ -32,9 +32,9 @@ function ThesisPdf({ report, narrative, origin }: {
 }): ReactNode {
   const pack = report.pack;
   const st = pack.stats;
-  const footerLabel = `${report.title} · The AI Atlas · ${report.generated_at.slice(0, 10)}`;
+  const footerLabel = `${report.title} · Halftone · ${report.generated_at.slice(0, 10)}`;
   return (
-    <Document title={report.title} author="The AI Atlas">
+    <Document title={report.title} author="Halftone">
       <PdfCover
         kindLabel="Thesis report"
         title={report.title}
@@ -112,7 +112,7 @@ function ThesisPdf({ report, narrative, origin }: {
             ))}
             {pack.signals.length > DISPLAY_SIGNALS && (
               <Text style={[s.note, { marginTop: 4 }]}>
-                And {pack.signals.length - DISPLAY_SIGNALS} more signals in the Atlas record.
+                And {pack.signals.length - DISPLAY_SIGNALS} more signals in the Halftone record.
               </Text>
             )}
           </View>
@@ -133,5 +133,5 @@ export function renderThesisPdf(
 }
 
 export function thesisPdfFilename(report: SavedThesisReport): string {
-  return `ai-atlas-thesis-${report.generated_at.slice(0, 10)}-${report.id.slice(0, 8)}.pdf`;
+  return `halftone-thesis-${report.generated_at.slice(0, 10)}-${report.id.slice(0, 8)}.pdf`;
 }

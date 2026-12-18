@@ -19,7 +19,7 @@ import OpenQuestions from '@/components/research/OpenQuestions';
 import ReadingPane from '@/components/research/ReadingPane';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Research · The AI Atlas', description: descriptionFor('/research') };
+export const metadata = { title: 'Research · Halftone', description: descriptionFor('/research') };
 
 const FIELD_DAYS = 28;
 const DAY_MS = 86_400_000;

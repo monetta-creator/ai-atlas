@@ -14,7 +14,7 @@ const isDay = (s: string) => DAY_RE.test(s) && !Number.isNaN(Date.parse(`${s}T00
 
 export async function generateMetadata({ params }: { params: Promise<{ day: string }> }) {
   const { day } = await params;
-  return { title: `Preprint${isDay(day) ? `, ${dateLabel(day)}` : ''} · The AI Atlas` };
+  return { title: `Preprint${isDay(day) ? `, ${dateLabel(day)}` : ''} · Halftone` };
 }
 
 // One past issue of Preprint.

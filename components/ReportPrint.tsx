@@ -1,5 +1,6 @@
 'use client';
 
+import { isDefaultReportTitle } from '@/lib/brand';
 import { createPortal } from 'react-dom';
 import { SIGNAL_LENS_LABEL, formatDateRange } from '@/lib/format';
 import type { Report } from '@/lib/types';
@@ -36,13 +37,13 @@ export default function ReportPrint({ report, title }: { report: Report; title: 
   const { narrative, range, lenses, generatedAt, metrics, touches, signals } = report;
   const when = `${generatedAt.slice(0, 10)} ${generatedAt.slice(11, 16)} UTC`;
   const dateRange = formatDateRange(range.from, range.to);
-  const creative = title && !title.startsWith('AI Atlas') ? title : '';
-  const headline = creative || `AI Atlas Report - ${dateRange}`;
+  const creative = title && !isDefaultReportTitle(title) ? title : '';
+  const headline = creative || `Halftone Report - ${dateRange}`;
   const lensCount = `${lenses.length} lens${lenses.length === 1 ? '' : 'es'}`;
   const subText = creative
-    ? `AI Atlas Report · ${dateRange} · ${lensCount} · generated ${when}`
+    ? `Halftone Report · ${dateRange} · ${lensCount} · generated ${when}`
     : `${lensCount} · generated ${when}`;
-  const footer = `AI Atlas Report · ${dateRange} · generated ${when}`;
+  const footer = `Halftone Report · ${dateRange} · generated ${when}`;
 
   const lensesWithContent = lenses.filter((l) => narrative.perLens[l]);
   const hasPipeline = metrics.overall.counts.candidates > 0;

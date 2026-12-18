@@ -52,7 +52,7 @@ export function renderSavantEmail(issue: SavedSavantIssue, origin: string): { su
   const subject = `Savant No. ${pack.issueNumber}: ${narrative.title}`;
   const html =
     `<div style="font-family:Helvetica,Arial,sans-serif;color:#0f172a;max-width:640px;margin:0 auto;padding:24px">` +
-    `<p style="font-size:12px;letter-spacing:2px;color:#5b6675;margin:0">THE AI ATLAS</p>` +
+    `<p style="font-size:12px;letter-spacing:2px;color:#5b6675;margin:0">HALFTONE</p>` +
     `<h1 style="font-family:Georgia,serif;font-style:italic;font-size:40px;margin:4px 0 2px;color:#2d5bff">Savant</h1>` +
     `<p style="font-size:12px;color:#5b6675;margin:0 0 18px">${SAVANT_STRAPLINE}</p>` +
     `<p style="font-size:12px;color:#677282;margin:0 0 6px">Issue No. ${pack.issueNumber} · week ending ${dateLabel(issue.week_end)}</p>` +

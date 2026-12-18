@@ -49,7 +49,7 @@ const COPY: Record<TicketKind, {
     doneSub: 'It joins the queue on the admin desk. If we need more, we will write to your email.',
   },
   feature: {
-    title: 'What should the Atlas do next?',
+    title: 'What should Halftone do next?',
     sub: 'Describe the feature and what it would help you do. Sketches welcome.',
     nameLabel: 'Name the idea',
     namePh: 'e.g. Weekly digest email of new signals',

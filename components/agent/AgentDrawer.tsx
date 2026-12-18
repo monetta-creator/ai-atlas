@@ -366,10 +366,10 @@ export default function AgentDrawer({
   return (
     <>
       <div className="ag-backdrop" onClick={onClose} aria-hidden="true" />
-      <div className="ag-drawer" role="dialog" aria-modal="true" aria-label="Atlas Agent">
+      <div className="ag-drawer" role="dialog" aria-modal="true" aria-label="Halftone Agent">
         <div className="ag-head">
           <div className="ag-head-title">
-            <span className="ag-head-name">Atlas Agent</span>
+            <span className="ag-head-name">Halftone Agent</span>
             <span className="ag-head-status">
               {pulse?.briefHeadline ?? 'No brief yet'}
             </span>

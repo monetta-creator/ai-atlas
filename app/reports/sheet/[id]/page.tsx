@@ -7,7 +7,7 @@ import SheetReadView from '@/components/reports/SheetReadView';
 import SheetActions from './SheetActions';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Report · The AI Atlas' };
+export const metadata = { title: 'Report · Halftone' };
 
 const UUID_RE = /^[0-9a-f-]{36}$/i;
 

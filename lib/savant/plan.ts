@@ -30,7 +30,7 @@ const SKEPTICISM = [
 ];
 
 const planSystem = (skepticism: number, audience: string) =>
-  `You are Savant, the investigations desk of The AI Atlas, an independent publication about the AI economy. ` +
+  `You are Savant, the investigations desk of Halftone, an independent publication about the AI economy. ` +
   `Readers: ${audience} ` +
   `Every Monday you choose ONE investigation for the week, the way the best independent investigative ` +
   `research shops do: a specific target (a company, a product, a deal, a regulator's action, a market or a ` +

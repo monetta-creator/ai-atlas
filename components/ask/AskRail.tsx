@@ -15,13 +15,13 @@ export default function AskRail({
 }) {
   return (
     <>
-      <div className="ask-rail-brand">Atlas</div>
+      <div className="ask-rail-brand">Halftone</div>
       <button type="button" className="btn btn--ghost btn--sm" onClick={onNew} style={{ marginBottom: 10 }}>
         + New chat
       </button>
       {convos.length === 0 && (
         <p style={{ fontSize: 12, color: 'var(--faint-ink)', padding: '4px 8px', lineHeight: 1.6 }}>
-          Conversations are saved in this browser and on the Atlas’s server, so they follow you to another device.
+          Conversations are saved in this browser and on Halftone’s server, so they follow you to another device.
         </p>
       )}
       {convos.map((c) => (

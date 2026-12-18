@@ -6,7 +6,7 @@ import PageTop from '@/components/PageTop';
 import SchemaMap from '@/components/schema/SchemaMap';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Schema map · The AI Atlas' };
+export const metadata = { title: 'Schema map · Halftone' };
 
 // The Data Portal's Schema map: a live, cached read of the public schema
 // (lib/schema/introspect.ts, never a row of application data) laid out by

@@ -28,7 +28,7 @@ export default function ModelSelect({
       onChange={(e) => onModel(e.target.value)}
       disabled={disabled}
       aria-label="Answer model"
-      title="Auto lets the Atlas pick a model for each question; a manual pick uses the v2 chat"
+      title="Auto lets Halftone pick a model for each question; a manual pick uses the v2 chat"
     >
       <option value="auto">Auto</option>
       {(['claude', 'open-weight'] as const).map((fam) => (

@@ -71,14 +71,14 @@ export default function AgentOrb({
     }
   }
 
-  const label = unread > 0 ? `Atlas Agent, ${unread} to look at` : 'Atlas Agent';
+  const label = unread > 0 ? `Halftone Agent, ${unread} to look at` : 'Halftone Agent';
 
   return (
     <>
       {variant === 'sidebar' && (
         <button type="button" className="row--nav" aria-label={label} onClick={openDrawer}>
           <Icon name="agent" />
-          <span className="row__title">Atlas Agent</span>
+          <span className="row__title">Halftone Agent</span>
           {unread > 0 && (
             <span className={high > 0 ? 'badge badge--critical' : 'badge badge--accent'}>{unread > 99 ? '99+' : unread}</span>
           )}

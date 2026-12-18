@@ -6,7 +6,7 @@ import { isAdmin } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'How it works · The AI Atlas',
+  title: 'How it works · Halftone',
   description: 'The rules between a model and the page, how material comes in, and how Ask finds things, in one page.',
 };
 
@@ -20,7 +20,7 @@ const GUARDRAILS_SECTIONS = [
   {
     id: 'test',
     heading: 'Every claim carries a test',
-    body: 'A claim only counts if it says what would make it false. The schema enforces this: a claim must have a test unless it is tagged a frame. A statement with no test is not a claim. It gets stored as a frame and cannot collect supporting evidence. Without it, the Atlas would become a board where nothing can ever be wrong.',
+    body: 'A claim only counts if it says what would make it false. The schema enforces this: a claim must have a test unless it is tagged a frame. A statement with no test is not a claim. It gets stored as a frame and cannot collect supporting evidence. Without it, Halftone would become a board where nothing can ever be wrong.',
   },
   {
     id: 'firewall',
@@ -76,7 +76,7 @@ const GUARDRAILS_SECTIONS = [
   {
     id: 'verification',
     heading: 'Answers are checked against the record',
-    body: 'Deep-research answers get a two-layer faithfulness check before they finish: a deterministic pass (quoted spans and figures must literally appear in the gathered material) and a model pass judging each statement against the same material. Quick answers get the same check on demand. Problems are flagged to the reader, never silently corrected. Web-informed answers are the exception: their web facts sit outside the corpus, so they carry their sources instead of the Atlas check.',
+    body: 'Deep-research answers get a two-layer faithfulness check before they finish: a deterministic pass (quoted spans and figures must literally appear in the gathered material) and a model pass judging each statement against the same material. Quick answers get the same check on demand. Problems are flagged to the reader, never silently corrected. Web-informed answers are the exception: their web facts sit outside the corpus, so they carry their sources instead of the Halftone check.',
   },
   {
     id: 'defaults',
@@ -138,7 +138,7 @@ const RETRIEVAL_SECTIONS = [
     body: (
       <>
         <p>
-          Ask does not answer from memory. Every question first goes looking for records the Atlas already
+          Ask does not answer from memory. Every question first goes looking for records Halftone already
           holds: claims and the stances they bear on, concepts, research threads, published signals, the
           articles behind them, papers, and, for access-key holders, the company intelligence items and
           extracted facts. The model is then handed those records and told to answer only from them, citing
@@ -157,7 +157,7 @@ const RETRIEVAL_SECTIONS = [
         <p>
           The two result lists are merged so that a record found by both, or found high by either, comes
           first. A budget of about eleven thousand characters decides how much record text the model actually
-          sees. A separate small model reads the question and decides whether it is on the Atlas beat at all;
+          sees. A separate small model reads the question and decides whether it is on the Halftone beat at all;
           combined with how strong the best matches were, that sets the lane: covered (answer from the
           records), thin or adjacent (orient from the records, then say plainly where they stop), or unrelated
           (a polite decline with no model call). After the answer is written, every citation is checked against
@@ -193,7 +193,7 @@ const RETRIEVAL_SECTIONS = [
           <strong>Lexical leg.</strong> Postgres full-text search. Each retrievable table carries a generated
           <code>search_tsv</code> column (a <code>tsvector</code> over its text fields, GIN indexed). The question
           becomes a <code>tsquery</code> of OR-joined terms after a vocabulary expansion step that maps street
-          terms to Atlas terms (open source to open-weight, beating to parity). Ranking uses <code>ts_rank</code>,
+          terms to Halftone terms (open source to open-weight, beating to parity). Ranking uses <code>ts_rank</code>,
           length-normalized on the long-document legs (signals with retained article text, papers, evidence) so
           a long article does not outrank a short claim on word count alone. Codes, slugs and tickers named in
           the question resolve to exact records before any search runs; those questions stay lexically ordered.
@@ -219,9 +219,9 @@ const RETRIEVAL_SECTIONS = [
         <p>
           <strong>Lanes.</strong> Two measurements come out of retrieval: the best <code>ts_rank</code> and the best
           cosine similarity. On the gold set, covered questions averaged a similarity of 0.67 with a floor of
-          0.47; questions the Atlas only brushes against averaged 0.54; unrelated questions topped out at 0.37.
+          0.47; questions Halftone only brushes against averaged 0.54; unrelated questions topped out at 0.37.
           The bars are therefore 0.55 (covered on similarity alone), 0.45 (covered when the classifier also puts
-          the question on the Atlas beat), and 0.42 (below it, with a weak lexical rank and an off-beat
+          the question on the Halftone beat), and 0.42 (below it, with a weak lexical rank and an off-beat
           classification, the question is declined). The lexical bars measured the same way in the previous
           week are 0.06, 0.03 and 0.02. These are provisional: forty questions, re-measured whenever the gold set
           grows.
@@ -239,8 +239,8 @@ const RETRIEVAL_SECTIONS = [
   },
   {
     id: 'reports',
-    heading: "Ask reads the Atlas's own reports",
-    body: 'Ask also reads what the Atlas writes: the Daily Edition from the last ninety days and every Savant issue, each cut into sections and indexed the same two ways as the records. When a report passage covers the question, Ask leans on it, since it is already argued and checked, and then cites the records the passage rests on as the receipts. Savant’s peer and market watch is read only for access-key holders. A passage shown to someone without a key has every sentence naming a tracked company removed first.',
+    heading: "Ask reads Halftone's own reports",
+    body: 'Ask also reads what Halftone writes: the Daily Edition from the last ninety days and every Savant issue, each cut into sections and indexed the same two ways as the records. When a report passage covers the question, Ask leans on it, since it is already argued and checked, and then cites the records the passage rests on as the receipts. Savant’s peer and market watch is read only for access-key holders. A passage shown to someone without a key has every sentence naming a tracked company removed first.',
   },
 ];
 

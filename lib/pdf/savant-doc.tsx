@@ -1,3 +1,4 @@
+import { isBrandName } from '@/lib/brand';
 import { renderToBuffer, StyleSheet, Svg, Circle, Rect } from '@react-pdf/renderer';
 import {
   registerFonts, Html, PdfFooter, Callout, Disclaimer, Document, Page, View, Text, Link,
@@ -155,13 +156,13 @@ export async function renderSavantPdf(saved: SavedSavantIssue, origin: string): 
   for (const [key, html] of deptDetail) if (!(key in tocDetail)) tocDetail[key] = firstSentence(html);
 
   return renderToBuffer(
-    <Document title={`Savant, week ending ${dateLabel(pack.weekEnd)}`} author="The AI Atlas">
+    <Document title={`Savant, week ending ${dateLabel(pack.weekEnd)}`} author="Halftone">
       <Page size="LETTER" style={p.cover}>
         <CoverArt />
         <View style={p.coverMast}>
-          <Text style={p.coverWordmark}>THE AI ATLAS</Text>
+          <Text style={p.coverWordmark}>HALFTONE</Text>
           <Text style={p.signature}>Savant</Text>
-          <Text style={p.coverStrap}>An autonomous research agent with an editorial point of view. Produced by The AI Atlas.</Text>
+          <Text style={p.coverStrap}>An autonomous research agent with an editorial point of view. Produced by Halftone.</Text>
         </View>
 
         <View style={p.coverIssueBlock}>
@@ -182,7 +183,7 @@ export async function renderSavantPdf(saved: SavedSavantIssue, origin: string): 
         <View style={p.coverBand}>
           <Text style={p.coverBandText}>
             Written by Savant ({narrative.models.writer}), reviewed by {narrative.editor?.name ?? 'the editor'} ({narrative.models.editor}),
-            no human in the loop. Every figure links to a public record or a stored Atlas record. For access-key holders.
+            no human in the loop. Every figure links to a public record or a stored Halftone record. For access-key holders.
           </Text>
           <View>
             <Text style={p.coverBandMeta}>{`${sourceCount} SOURCES`}</Text>
@@ -295,14 +296,14 @@ export async function renderSavantPdf(saved: SavedSavantIssue, origin: string): 
               <View style={{ flex: 1 }}>
                 <Link src={absolute(src.href)} style={p.sourcesLabel}>{src.label}</Link>
                 <Link src={absolute(src.href)} style={p.sourcesUrl}>
-                  {breakableUrl(src.host === 'The AI Atlas' ? `The AI Atlas · ${src.href}` : displayUrl(src.href))}
+                  {breakableUrl(isBrandName(src.host) ? `Halftone · ${src.href}` : displayUrl(src.href))}
                 </Link>
               </View>
             </View>
           ))}
         </View>
         <Text style={s.small}>
-          Every link above resolves to a public record or a stored Atlas record. Savant reads no private data.
+          Every link above resolves to a public record or a stored Halftone record. Savant reads no private data.
         </Text>
 
         {narrative.editor && (
@@ -314,7 +315,7 @@ export async function renderSavantPdf(saved: SavedSavantIssue, origin: string): 
         )}
 
         <Disclaimer generatedAt={saved.generated_at} />
-        <PdfFooter label={`SAVANT · WEEK ENDING ${dateLabel(pack.weekEnd)} · THE AI ATLAS`} />
+        <PdfFooter label={`SAVANT · WEEK ENDING ${dateLabel(pack.weekEnd)} · HALFTONE`} />
       </Page>
     </Document>
   );

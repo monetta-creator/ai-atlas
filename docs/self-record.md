@@ -1,6 +1,6 @@
 # The reader organization's public record
 
-The Atlas is written for people doing AI transformation inside one regulated financial institution: the intel registry's `self` tier. Its name comes from the database and never appears in code, docs or public copy. This record, built once on 2026-09-27 by `scripts/history-backfill.mts` (Part B), gathers what is publicly available about that organization since ChatGPT's launch (2022-11-30), so Savant and its readers can talk about it from cited public sources rather than a one-line description.
+Halftone is written for people doing AI transformation inside one regulated financial institution: the intel registry's `self` tier. Its name comes from the database and never appears in code, docs or public copy. This record, built once on 2026-09-27 by `scripts/history-backfill.mts` (Part B), gathers what is publicly available about that organization since ChatGPT's launch (2022-11-30), so Savant and its readers can talk about it from cited public sources rather than a one-line description.
 
 **Public data only.** Every row links a public document. Nothing internal, licensed or confidential enters it, and every sentence built from it must cite a row.
 
@@ -37,7 +37,7 @@ The Atlas is written for people doing AI transformation inside one regulated fin
 | `intel_companies.dossier` | a model-written summary, refreshed Mondays | admin and the key-gated intel dataset only, never in a prompt; `public_profile` is the cited successor for prompts |
 | Savant | the peer table and the reader-organization context in its prompts | reads the profile and the latest timeline events; its citation allow-list admits every record URL, so a sentence about the organization can link its source (which the editor check already requires) |
 | The Daily Edition, Ask | self news via the intel engine | unchanged; the record is not embedded for Ask |
-| Datasets (the firewall export) | the key-gated `company-record` dataset: every document, timeline event and profile sentence in one row shape (`record_type`), events and sentences carrying the ids and URLs they cite | together with `intel-items`, `intel-facts` and `intel-metrics` filtered `?company=<slug>` and the self row in `intel-companies`, this is everything the Atlas holds about the organization |
+| Datasets (the firewall export) | the key-gated `company-record` dataset: every document, timeline event and profile sentence in one row shape (`record_type`), events and sentences carrying the ids and URLs they cite | together with `intel-items`, `intel-facts` and `intel-metrics` filtered `?company=<slug>` and the self row in `intel-companies`, this is everything Halftone holds about the organization |
 
 ## Rebuilding
 

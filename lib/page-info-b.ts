@@ -1,3 +1,4 @@
+import { ONE_LINER } from '@/lib/brand';
 import type { PageInfoContent } from './page-info';
 
 // Page explainer slice B (see lib/page-info.ts for the contract and voice).
@@ -8,11 +9,11 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
   '/reports': {
     title: 'How the Report Portal works',
     summary:
-      'Grounded reports from the Atlas corpus at claim, lens, thesis, and whole-Atlas granularity: cited, synthesized, and downloadable as branded PDFs.',
+      'Grounded reports from the Halftone corpus at claim, lens, thesis, and whole-corpus granularity: cited, synthesized, and downloadable as branded PDFs.',
     sections: [
       {
         heading: 'Five report families',
-        body: 'Generated sheets cover one claim, one lens, or the whole Atlas, drafted on demand from the console below. Period reports compile a date range across the Signal Board. Thesis reports track one investment thesis against the map. The Daily Edition, the Monday tooling entrants report, and the weekday company intel deck are the four kinds that auto-publish; the intel deck stays access-key holders and admin only, since it names tracked companies. Period reports are public on save; everything else is a human publish.',
+        body: 'Generated sheets cover one claim, one lens, or all of Halftone, drafted on demand from the console below. Period reports compile a date range across the Signal Board. Thesis reports track one investment thesis against the map. The Daily Edition, the Monday tooling entrants report, and the weekday company intel deck are the four kinds that auto-publish; the intel deck stays access-key holders and admin only, since it names tracked companies. Period reports are public on save; everything else is a human publish.',
       },
       {
         heading: 'The citation gate',
@@ -61,7 +62,7 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
     sections: [
       {
         heading: 'How papers are chosen',
-        body: 'Every weekday the Atlas reads the titles and abstracts of new AI papers on arXiv, across language, learning and vision. A model scores each one for a single reader: someone who builds AI products at a financial firm and does not read papers. About five make the brief, never more than two on one topic.',
+        body: 'Every weekday Halftone reads the titles and abstracts of new AI papers on arXiv, across language, learning and vision. A model scores each one for a single reader: someone who builds AI products at a financial firm and does not read papers. About five make the brief, never more than two on one topic.',
       },
       {
         heading: 'How an item is written',
@@ -158,7 +159,7 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
   },
   '/about': {
     title: 'How the About section works',
-    summary: 'An intelligence system for the AI economy, built on a map of the argument.',
+    summary: ONE_LINER,
     sections: [
       {
         heading: 'The map’s shape',
@@ -166,12 +167,12 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
       },
       {
         heading: 'What the rest of this section covers',
-        body: 'Inside the Atlas tours every portal. How it works covers the schema rules that enforce falsifiability, how material comes in, and how Ask finds things. Where it fails is an honest account of what the tool does not do. Data handling says where the data comes from, which outside services process it, what is stored, and who can see what. Glossary defines every term, and Why bespoke makes the case for a purpose-built system over a general chatbot or a commercial platform.',
+        body: 'Inside Halftone tours every portal. How it works covers the schema rules that enforce falsifiability, how material comes in, and how Ask finds things. Where it fails is an honest account of what the tool does not do. Data handling says where the data comes from, which outside services process it, what is stored, and who can see what. Glossary defines every term, and Why bespoke makes the case for a purpose-built system over a general chatbot or a commercial platform.',
       },
     ],
   },
   '/about/inside': {
-    title: 'About: Inside the Atlas',
+    title: 'About: Inside Halftone',
     summary: 'A tour of every portal: what each does, what it looks like, and the pages inside it.',
     sections: [
       {
@@ -194,7 +195,7 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
       },
       {
         heading: 'How Ask finds things',
-        body: 'A word search and a meaning search over the records, merged and budgeted, a lane decision, and a citation check; Ask also reads the Atlas’s own reports when one already covers the question.',
+        body: 'A word search and a meaning search over the records, merged and budgeted, a lane decision, and a citation check; Ask also reads Halftone’s own reports when one already covers the question.',
       },
     ],
   },
@@ -370,7 +371,7 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
   },
   '/newsletters': {
     title: 'How newsletters work',
-    summary: 'Who gets Atlas email, which newsletters each person gets, and whether the last one arrived.',
+    summary: 'Who gets Halftone email, which newsletters each person gets, and whether the last one arrived.',
     sections: [
       {
         heading: 'People',
@@ -393,7 +394,7 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
   '/datasets/briefcase': {
     title: 'How the Briefcase works',
     summary:
-      'Company context you can carry to a model that cannot reach the Atlas: everything public the Atlas holds about a tracked company, compiled into markdown a model can read and rows a search index can load. Grab a competitor\'s pack before a working session in Claude or Gemini and the model starts with the record instead of its memory.',
+      'Company context you can carry to a model that cannot reach Halftone: everything public Halftone holds about a tracked company, compiled into markdown a model can read and rows a search index can load. Grab a competitor\'s pack before a working session in Claude or Gemini and the model starts with the record instead of its memory.',
     sections: [
       {
         heading: 'How to use a pack',
@@ -421,7 +422,7 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
       },
       {
         heading: 'Public records only',
-        body: 'Everything in a pack comes from public sources with its URL. Nothing confidential enters the Atlas, and a pack is not a substitute for the primary document: when a pack and a filing disagree, the filing is right.',
+        body: 'Everything in a pack comes from public sources with its URL. Nothing confidential enters Halftone, and a pack is not a substitute for the primary document: when a pack and a filing disagree, the filing is right.',
       },
     ],
   },
@@ -444,7 +445,7 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
     ],
   },
   '/agent': {
-    title: 'How the Atlas Agent works',
+    title: 'How the Halftone Agent works',
     summary: 'The resident operator: what is slipping, what it did, what needs your tap.',
     sections: [
       {
@@ -463,7 +464,7 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
     sections: [
       {
         heading: 'A board, like the lobby',
-        body: 'Today’s timeline, the job cards by family, the 14-day history grid, background work, the Atlas Agent, Savant’s week, spend by feature, and the model-run registry are each a widget. Customize reorders, adds, or removes them the same way the lobby board does; the layout is saved per board, not per visit.',
+        body: 'Today’s timeline, the job cards by family, the 14-day history grid, background work, the Halftone Agent, Savant’s week, spend by feature, and the model-run registry are each a widget. Customize reorders, adds, or removes them the same way the lobby board does; the layout is saved per board, not per visit.',
       },
       {
         heading: 'One registry, every cron',
@@ -487,7 +488,7 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
   },
   '/reports/sheet/[id]': {
     title: 'About this generated report',
-    summary: 'A generated report: one claim, one lens, the whole Atlas, one of the four tooling reports (landscape, build-vs-buy brief, new entrants, features), citation-gated against the live corpus.',
+    summary: 'A generated report: one claim, one lens, all of Halftone, one of the four tooling reports (landscape, build-vs-buy brief, new entrants, features), citation-gated against the live corpus.',
     sections: [
       {
         heading: 'Draft until published',
@@ -527,7 +528,7 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
       },
       {
         heading: 'On the Argument Map',
-        body: 'Where a paper bears on a claim the Atlas follows, the link is at the bottom. It is a pointer only: a paper never counts as evidence on the map by itself.',
+        body: 'Where a paper bears on a claim Halftone follows, the link is at the bottom. It is a pointer only: a paper never counts as evidence on the map by itself.',
       },
     ],
   },

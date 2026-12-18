@@ -23,7 +23,7 @@ type Status = 'idle' | 'streaming' | 'done' | 'error';
 export default function AskAtlas({
   validIds,
   endpoint = '/api/ask',
-  placeholder = 'Ask about the Atlas, for example: what is the evidence against the unit-economics bull case?',
+  placeholder = 'Ask about Halftone, for example: what is the evidence against the unit-economics bull case?',
   datasets,
 }: {
   validIds: ValidIdsPlain;
@@ -172,7 +172,7 @@ export default function AskAtlas({
 
       {status === 'done' && unverified > 0 && (
         <p style={{ marginTop: 8, fontSize: 12, color: 'var(--heat-4-text)' }}>
-          {unverified} reference{unverified === 1 ? '' : 's'} could not be verified against the Atlas and {unverified === 1 ? 'is' : 'are'} flagged above.
+          {unverified} reference{unverified === 1 ? '' : 's'} could not be verified against Halftone and {unverified === 1 ? 'is' : 'are'} flagged above.
         </p>
       )}
     </div>

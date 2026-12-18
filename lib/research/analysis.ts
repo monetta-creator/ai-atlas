@@ -67,7 +67,7 @@ export async function hydratePaper(paperId: string): Promise<HydrateResult> {
 // ---- analyze ----------------------------------------------------------------
 
 const ANALYSIS_SYSTEM = [
-  'You analyze one research paper for The AI Atlas, a tool for staying oriented in the AI-economy debate. Produce a structured FINDING, not a summary: a claim-shaped reading the author can test.',
+  'You analyze one research paper for Halftone, a tool for staying oriented in the AI-economy debate. Produce a structured FINDING, not a summary: a claim-shaped reading the author can test.',
   'headline_claim: what the paper actually asserts, one falsifiable sentence in plain language.',
   'the_test: what was actually measured, on what data or systems, at what scale.',
   'effect_size: how big the result is and where it holds or breaks (scope conditions). Use the paper\'s own numbers.',

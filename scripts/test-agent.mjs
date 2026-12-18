@@ -1,4 +1,4 @@
-// Tests for the Atlas Agent's pure core: the blackout/weekday/week-key date
+// Tests for the Halftone Agent's pure core: the blackout/weekday/week-key date
 // helpers (lib/agent/time.ts) and the finding-reconciliation planner
 // (lib/agent/reconcile.ts's reconcileFindings, the pure decision function
 // lib/mutations/agent.ts's upsertFindings executes against the DB).

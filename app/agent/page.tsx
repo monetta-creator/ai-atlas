@@ -11,7 +11,7 @@ import { AgentPanel } from '@/components/agent/AgentDrawer';
 // spend against the cap, and the briefs archive). adminGate first, per
 // house convention for every admin-only route.
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Atlas Agent · The AI Atlas' };
+export const metadata = { title: 'Halftone Agent · Halftone' };
 
 function fmtDay(iso: string): string {
   return new Date(iso.length <= 10 ? `${iso}T00:00:00Z` : iso).toLocaleDateString('en-US', {
@@ -20,7 +20,7 @@ function fmtDay(iso: string): string {
 }
 
 export default async function AgentPage() {
-  const gate = await adminGate('/agent', 'Atlas Agent');
+  const gate = await adminGate('/agent', 'Halftone Agent');
   if (gate) return gate;
   const admin = true as const;
   const capUsd = agentCapUsd();
@@ -40,7 +40,7 @@ export default async function AgentPage() {
       <section className="wrap" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname="/agent"
-          label="Atlas Agent"
+          label="Halftone Agent"
           viewer={{ admin, portal: admin }}
           counts={counts}
         >

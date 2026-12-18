@@ -10,7 +10,7 @@ import ConceptForm from '@/components/ConceptForm';
 export const dynamic = 'force-dynamic';
 // Hosts the AI recommend actions (prerequisites + claim wiring).
 export const maxDuration = 60;
-export const metadata = { title: 'New concept · The AI Atlas' };
+export const metadata = { title: 'New concept · Halftone' };
 
 export default async function NewConceptPage({
   searchParams,

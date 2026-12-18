@@ -11,7 +11,7 @@ import { pageInfoFor, descriptionFor } from '@/lib/page-info';
 // the name, the portal's own one-line summary (lib/page-info), and its pages
 // as chips, filtered to what this viewer can open. Pure over lib/nav; no DB.
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Portals · The AI Atlas', description: descriptionFor('/portals') };
+export const metadata = { title: 'Portals · Halftone', description: descriptionFor('/portals') };
 
 export default async function PortalsPage() {
   const identity = await getPortalIdentity();

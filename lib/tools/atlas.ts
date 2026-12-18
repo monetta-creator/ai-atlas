@@ -46,7 +46,7 @@ type FetchIn = Exclude<ReturnType<typeof parseFetchRecordInput>, string>;
 export const searchAtlasTool: AtlasTool<SearchIn> = {
   name: 'search_atlas',
   description:
-    'Full-text and semantic search over the Atlas records: claims, bridge claims, stances, concepts, signals, research papers, research threads, the Atlas\'s own editorial reports (Daily Edition, research roundup, Savant), a backfilled history of dated news items from December 2022 through August 2026, and, for tracked companies, company intelligence items and extracted facts. Returns matching records labeled with the exact bracketed IDs to cite.',
+    'Full-text and semantic search over the Halftone records: claims, bridge claims, stances, concepts, signals, research papers, research threads, Halftone\'s own editorial reports (Daily Edition, research roundup, Savant), a backfilled history of dated news items from December 2022 through August 2026, and, for tracked companies, company intelligence items and extracted facts. Returns matching records labeled with the exact bracketed IDs to cite.',
   inputSchema: {
     type: 'object',
     properties: {
@@ -83,7 +83,7 @@ export const searchAtlasTool: AtlasTool<SearchIn> = {
 export const fetchRecordTool: AtlasTool<FetchIn> = {
   name: 'fetch_record',
   description:
-    'Fetch one record in full detail: a claim or bridge with its falsifying test, evidence rows, and touching signals; a stance, question, or concept in full; a signal with its brief, counterpoint, and source; a research paper with its structured finding; a research thread; a company intelligence item; an extracted fact; a passage of an Atlas editorial report; or a dated history item. Use the ID exactly as labeled: a claim or bridge code like 2.3 or B1, a stance code like Q1-S1A, a question, concept, or thread slug, or a tag like S3, P4, I3, X31, R7, H3 from earlier results.',
+    'Fetch one record in full detail: a claim or bridge with its falsifying test, evidence rows, and touching signals; a stance, question, or concept in full; a signal with its brief, counterpoint, and source; a research paper with its structured finding; a research thread; a company intelligence item; an extracted fact; a passage of a Halftone editorial report; or a dated history item. Use the ID exactly as labeled: a claim or bridge code like 2.3 or B1, a stance code like Q1-S1A, a question, concept, or thread slug, or a tag like S3, P4, I3, X31, R7, H3 from earlier results.',
   inputSchema: {
     type: 'object',
     properties: {
@@ -125,7 +125,7 @@ export const fetchRecordTool: AtlasTool<FetchIn> = {
 export const searchArticlesTool: AtlasTool<{ query: string }> = {
   name: 'search_articles',
   description:
-    'Search the retained full text of the source articles behind published signals. Returns matching excerpts labeled with the signal each article belongs to. Use when the question needs primary-source language beyond the Atlas summaries.',
+    'Search the retained full text of the source articles behind published signals. Returns matching excerpts labeled with the signal each article belongs to. Use when the question needs primary-source language beyond Halftone summaries.',
   inputSchema: {
     type: 'object',
     properties: { query: { type: 'string', description: 'Search terms, plain words.' } },

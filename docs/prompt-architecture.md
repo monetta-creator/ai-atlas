@@ -4,7 +4,7 @@ An answer to "what do the prompts look like?", from the 30-second version to the
 byte layout of a request.
 
 The short version: **there is one call shape, and prose is never parsed.** Every
-model call in the Atlas is a forced tool call against a strict JSON schema, with
+model call in Halftone is a forced tool call against a strict JSON schema, with
 the payload ordered by how often each block changes so the stable prefix caches.
 The model's output is treated as a proposal and passes a post-filter before it can
 reach the database.

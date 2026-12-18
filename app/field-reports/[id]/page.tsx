@@ -15,7 +15,7 @@ import FieldReportView from '@/components/field-report/FieldReportView';
 // guest, the same discipline app/savant/record/page.tsx uses for its
 // keyholders-only plate).
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: 'Field Report · The AI Atlas', description: descriptionFor('/field-reports/[id]') };
+export const metadata: Metadata = { title: 'Field Report · Halftone', description: descriptionFor('/field-reports/[id]') };
 
 const UUID_RE = /^[0-9a-f-]{36}$/i;
 

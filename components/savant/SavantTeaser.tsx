@@ -26,7 +26,7 @@ export default function SavantTeaser({ title, v2 = false }: { title: string; v2?
       <div className="sv-lockplate">
         <p className="sv-lock-head">Read with an access key</p>
         <p className="sv-lock-body">
-          Savant can name the companies the Atlas&apos;s intelligence registry tracks, so the full issue needs an access
+          Savant can name the companies Halftone&apos;s intelligence registry tracks, so the full issue needs an access
           key. Request one, or see what else the Report Portal has published without a key.
         </p>
         <div className="sv-lock-actions">

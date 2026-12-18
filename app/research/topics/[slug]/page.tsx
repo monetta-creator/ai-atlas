@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const t = topicOf((await params).slug);
-  return { title: `${t ? t.label : 'Topic'} · Research · The AI Atlas`, description: t?.about };
+  return { title: `${t ? t.label : 'Topic'} · Research · Halftone`, description: t?.about };
 }
 
 // One topic: what we know now, then the papers behind it.

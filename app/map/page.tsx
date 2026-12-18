@@ -22,7 +22,7 @@ import { ButtonLink } from '@/components/ui';
 export const dynamic = 'force-dynamic';
 // Hosts the AI gap-diagnosis action (admin).
 export const maxDuration = 60;
-export const metadata = { title: 'Claims & Theses · The AI Atlas', description: descriptionFor('/map') };
+export const metadata = { title: 'Claims & Theses · Halftone', description: descriptionFor('/map') };
 
 // Claims & Theses, layered as the deal workflow reads: the standing THESES
 // first (the entry: how a strategist thinks), the CLAIMS ledger beneath them

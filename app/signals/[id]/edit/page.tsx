@@ -8,7 +8,7 @@ import PageTop from '@/components/PageTop';
 import SignalForm from '@/components/SignalForm';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Edit signal · The AI Atlas' };
+export const metadata = { title: 'Edit signal · Halftone' };
 
 export default async function EditSignalPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

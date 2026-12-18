@@ -199,7 +199,7 @@ function guideBlock(input: PackInput): Block {
     has(input.items.length, 'tracked news items'), has(input.metrics.length, 'metric series'),
   ].filter(Boolean).join(', ');
   const lines = [
-    `This file describes ${c.name} from public records only, as of ${input.asOf}. It was compiled by The AI Atlas. It holds ${holds || 'no records yet'}.`,
+    `This file describes ${c.name} from public records only, as of ${input.asOf}. It was compiled by Halftone. It holds ${holds || 'no records yet'}.`,
     'Every statement ends with numbered references like [3]. The Sources section at the end maps each number to a public URL.',
     'Every figure was rendered by code from a public data series. Dollar figures are in US dollars. Series marked "year to date or mixed periods" must not be differenced quarter to quarter.',
     `Paragraphs under the line "${BRIEF_LABEL}" were written by a language model from the records in that section. Treat them as orientation. Quote and cite the records, not the brief.`,
@@ -485,7 +485,7 @@ function headerFor(input: PackInput, size: PackSize, tokens: number): string {
       `about ${tokens.toLocaleString('en-US')} tokens (estimate: characters / 4 x 1.3)`,
     ].join(' · '),
     '',
-    'Compiled by The AI Atlas from public records.',
+    'Compiled by Halftone from public records.',
   ].join('\n');
 }
 

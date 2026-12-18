@@ -28,7 +28,7 @@ import {
 } from '../mutations/accounts';
 import { clearPendingCookie, readPendingCookie, setAccountSessionCookie, setPendingCookie } from '../auth';
 
-const ISSUER = 'The AI Atlas';
+const ISSUER = 'Halftone';
 const MSG = {
   generic: 'That email and password did not match.',
   locked: 'Too many attempts. Wait 15 minutes and try again, or ask the maintainer to unlock the account.',
@@ -275,7 +275,7 @@ export async function setupConfirmAction(token: string, code: string): Promise<{
     const v = key ? verifyTotp(key, code, Date.now(), null) : { ok: false as const };
     if (!account || !v.ok) {
       await recordAuthEvent({ event: 'setup_failed', ok: false, accountId: t.accountId, email: t.email, ip: meta.ip, ua: meta.ua, detail: { reason: 'code' } });
-      return { ok: false, error: 'That code did not match. Check that the authenticator entry says "The AI Atlas" and type the newest code.' };
+      return { ok: false, error: 'That code did not match. Open this site\u2019s entry in your authenticator app and type the newest code.' };
     }
     codes = newRecoveryCodes();
     const done = await setupComplete(sha256Hex(token), account.id, v.step, codes.map((c) => hashRecoveryCode(normalizeRecoveryCode(c)!)));

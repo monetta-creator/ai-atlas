@@ -268,7 +268,7 @@ function describeCall(tool: string, args: Record<string, unknown>): string {
     case 'queue_counts': return 'Checking queue counts';
     case 'spend': return 'Checking spend';
     case 'budget': return 'Checking budget';
-    case 'search_atlas': return `Searching the Atlas for "${str(args, 'q') || str(args, 'query')}"`;
+    case 'search_atlas': return `Searching Halftone for "${str(args, 'q') || str(args, 'query')}"`;
     case 'recent_actions': return 'Reading recent actions';
     case 'run_remedy': return `Running the remedy for ${str(args, 'findingKey') || '?'}`;
     default: return `Calling ${tool}`;

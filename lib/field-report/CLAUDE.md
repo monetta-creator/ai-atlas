@@ -1,6 +1,6 @@
 # Field Report (/field-reports/*)
 
-Ask's research-report mode, an imprint under The AI Atlas, toggled in the Ask composer. For the admin and per-person keyholders. Migs `0078`-`0079`.
+Ask's research-report mode, an imprint under Halftone, toggled in the Ask composer. For the admin and per-person keyholders. Migs `0078`-`0079`.
 Full write-up: docs/field-report.md
 
 ## Access & guest safety
@@ -10,7 +10,7 @@ Full write-up: docs/field-report.md
 - Caps: $5 a key a day, $20 across keys (`field_report_prefs`, summed from `ai_cost_log` `field_report_%` rows); admin uncapped.
 
 ## Flow
-- Composer toggle → `POST /api/field-report/plan` (`lib/field-report/plan.ts`): a quick Atlas scan, then one structured call returns an editable plan (title, objective, 3-5 sub-questions, considerations, Atlas focus, web gaps, out of scope, recommended size, Brief/Full estimate).
+- Composer toggle → `POST /api/field-report/plan` (`lib/field-report/plan.ts`): a quick Halftone scan, then one structured call returns an editable plan (title, objective, 3-5 sub-questions, considerations, Halftone focus, web gaps, out of scope, recommended size, Brief/Full estimate).
 - Run → `POST /api/field-report/run`: answers at once and works in `after()`, `maxDuration = 800`. Progress on a `ui_jobs` row of kind `field_report` that the thread card polls.
 - Each leg parks in `field_report_runs.legs`; a run near its deadline pauses and resumes.
 - Legs in `lib/field-report/run.ts`:
@@ -20,7 +20,7 @@ Full write-up: docs/field-report.md
   - Full only: editor → one revise → figures.
   - save: `generated_reports` kind `field_report`, a draft with `created_by` (mig `0079`).
 - Figures (`lib/field-report/figures.ts`): Savant's figure vocabulary; `validateFigures` is given this report's section keys. A compare chart must take every bar from one source and each number must sit in that source's footnote span (`checkCompares` in the pure core).
-- Every paragraph carries a provenance label (Atlas / Web / Mixed / Analysis); any uncited paragraph is Analysis.
+- Every paragraph carries a provenance label (Halftone / Web / Mixed / Analysis); any uncited paragraph is Analysis.
 - Follow-ups in the same conversation send `fieldReportIds`; the Ask routes add the report as context (`lib/field-report/followup.ts`).
 
 ## Reading
