@@ -2,6 +2,8 @@ import type { NextRequest } from 'next/server';
 import { cronGate, pingDeadman } from '@/lib/cron/shared';
 import { runSavantIssueJob } from '@/lib/savant/issue-job';
 import { weekEndFor } from '@/lib/savant/week';
+import { sendSavantNewsletter } from '@/lib/savant/email';
+import { getSavantIssue } from '@/lib/data/savant-issues';
 
 // Savant's Friday issue: 20:00 UTC (vercel.json), with sweeps at 20:20 and
 // 20:40 that call the same runner (app/api/cron/savant/issue/sweep*/route.ts):
@@ -23,6 +25,15 @@ export async function handleIssueCron(req: NextRequest): Promise<Response> {
     // writes, and a sweep window resumes the same row a parked call left.
     const result = await runSavantIssueJob(weekEnd, { deadlineMs: 740_000, force, origin: req.nextUrl.origin || process.env.APP_BASE_URL, actor: 'cron' });
     if ('id' in result) pingDeadman(process.env.HC_PING_URL_SAVANT_ISSUE);
+    // A sweep that finds the issue already published mails anyone the first
+    // window did not reach (one per person, newsletter_sends). Never a backfill.
+    if (!raw && 'skipped' in result) {
+      const issue = await getSavantIssue(weekEnd);
+      if (issue?.is_published) {
+        await sendSavantNewsletter(issue, process.env.APP_BASE_URL || req.nextUrl.origin, Date.now() + 120_000)
+          .catch((e) => console.error(`[savant] newsletter sweep: ${e instanceof Error ? e.message : 'email error'}`));
+      }
+    }
     return Response.json(result);
   } catch (e) {
     return Response.json({ error: e instanceof Error ? e.message : 'savant issue error' });

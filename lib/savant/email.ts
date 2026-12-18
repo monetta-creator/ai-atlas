@@ -5,13 +5,21 @@ import { allowlistForSavant } from './allowlist';
 import { SAVANT_STRAPLINE, tocFor } from './types';
 import type { SavedSavantIssue } from './types';
 import { dateLabel } from '../format';
+import { getLatestSavantIssue } from '../data/savant-issues';
+import { newsletterAddresses } from '../data/newsletters';
+import { footerBlock, footerText } from '../newsletters/layout';
+import { sendNewsletterIssue, type NewsletterSendResult } from '../newsletters/send';
+import type { NewsletterMail } from '../newsletters/types';
 
 // Savant's Friday email (Phase 3): the executive summary and the table of
-// contents with a link to the issue, to the admin and to every active key
-// holder who opted in (portal_keys.savant_email). One send per recipient
-// (lib/email/resend.ts is single-recipient). Without a verified Resend
-// sending domain only the account owner receives mail; the run records who
-// was skipped rather than failing.
+// contents with a link to the issue. Two lists: people subscribed on
+// /newsletters (always, deduped per issue by newsletter_sends), and the older
+// list, the admin plus every active key holder who opted in
+// (portal_keys.savant_email), which runs only while savant_prefs.email_enabled
+// is on. An address known to /newsletters is never mailed from the older list,
+// whatever its state there: no one gets two copies, and switching Savant off
+// or unsubscribing holds. Without a verified sending domain only the account
+// owner receives mail; the run records who failed rather than failing.
 
 interface Recipient { email: string; who: string }
 
@@ -58,8 +66,34 @@ export function renderSavantEmail(issue: SavedSavantIssue, origin: string): { su
   return { subject, html };
 }
 
+// The same email as a newsletter issue: the renderer's HTML with the
+// unsubscribe footer inside its wrapper, plus a plain-text part.
+export function savantMail(issue: SavedSavantIssue, origin: string): NewsletterMail {
+  const { subject, html } = renderSavantEmail(issue, origin);
+  // A bare footnote number means nothing once its link is gone.
+  const plain = (h: string) => h.replace(/\s*<a [^>]*>\s*\d+\s*<\/a>/g, '').replace(/<[^>]+>/g, '').replace(/&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/ ([.,;:])/g, '$1').trim();
+  const allow = allowlistForSavant(issue.pack, issue.narrative);
+  const bullets = issue.narrative.summary.map((s) => plain(enforceCitations(s, allow).html ?? '')).filter(Boolean);
+  const text = [
+    `Savant No. ${issue.pack.issueNumber}, week ending ${dateLabel(issue.week_end)}`, issue.narrative.title, '',
+    ...bullets.map((b, i) => `${i + 1}. ${b}`), '',
+    `Read the issue: ${origin}/savant/${issue.week_end}`, '', footerText(),
+  ].join('\n');
+  return { issueKey: issue.week_end, subject, html: html.replace(/<\/div>$/, `${footerBlock()}</div>`), text };
+}
+
+export async function latestSavantMail(origin: string): Promise<NewsletterMail | null> {
+  const issue = await getLatestSavantIssue(true);
+  return issue ? savantMail(issue, origin) : null;
+}
+
+export async function sendSavantNewsletter(issue: SavedSavantIssue, origin: string, deadlineAt?: number): Promise<NewsletterSendResult> {
+  return sendNewsletterIssue('savant', savantMail(issue, origin), { deadlineAt });
+}
+
 export async function sendSavantIssue(issue: SavedSavantIssue, origin: string): Promise<{ sent: string[]; failed: { email: string; error: string }[] }> {
-  const recipients = await savantRecipients();
+  const governed = await newsletterAddresses();
+  const recipients = (await savantRecipients()).filter((r) => !governed.has(r.email.trim().toLowerCase()));
   const { subject, html } = renderSavantEmail(issue, origin);
   const sent: string[] = [];
   const failed: { email: string; error: string }[] = [];

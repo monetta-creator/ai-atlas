@@ -30,10 +30,11 @@ const TERMS: { id: string; term: string; def: string }[] = [
   { id: 'touch', term: 'Touch', def: 'The link between a signal and a claim or bridge, with a direction and reason. Becomes one evidence row on publish.' },
   { id: 'concept', term: 'Concept', def: 'One term in the AI vocabulary, marked settled or contested, wired into an acyclic prerequisite graph: understand the lower ones first.' },
   { id: 'thread', term: 'Research thread', def: 'A living synthesis of what the recent literature says on one question, revised as tracked papers land.' },
-  { id: 'paper', term: 'Paper', def: 'One item in the research library, staged through triage and review. Paper findings are advisory; they never write evidence.' },
+  { id: 'paper', term: 'Paper', def: 'One item in the research library, scored for how much a builder of AI products would want to know it. A paper never counts as evidence on the map by itself.' },
+  { id: 'preprint', term: 'Preprint', def: 'The Atlas’s daily research brief: about five new AI papers, three bullets each. The word itself means a paper posted before other researchers have reviewed it.' },
   { id: 'scout', term: 'Startup Scout', def: 'The funnel of tracked young AI companies: discovered by vertical, scored recommend-only against an editable rubric, and tracked by the maintainer. Verdicts and scores are private.' },
   { id: 'vertical', term: 'Vertical', def: 'One slice of the scout’s search (fintech, enterprise workflows, process automation, ...), carrying its own discovery queries.' },
-  { id: 'report', term: 'Report', def: 'A generated, citation-gated document: a period report, tear sheet, briefing, roundup, tooling report, thesis report, or the daily edition, downloadable as a PDF. Most publish by hand; the daily edition, the Friday research roundup, and the Monday tooling entrants report publish on schedule.' },
+  { id: 'report', term: 'Report', def: 'A generated, citation-gated document: a period report, tear sheet, briefing, tooling report, thesis report, or the daily edition, downloadable as a PDF. Most publish by hand; the daily edition and the Monday tooling entrants report publish on schedule.' },
   { id: 'citation-gate', term: 'Citation gate', def: 'The check that strips any generated citation the underlying data pack cannot vouch for. Runs at generation, save, and render.' },
   { id: 'human-gate', term: 'Human gate', def: 'The rule that no confidence changes without a person: confidences move by hand with a reason, recommendations are accepted by hand, and signal drafts publish by hand or, for high-significance pipeline drafts that touch a claim, by the promotion policy after its 48-hour veto window.' },
   { id: 'access-key', term: 'Access key', def: 'The per-person key, issued by the maintainer on request and expiring after 90 days, that unlocks the portal tier: Ask, the key-gated datasets with retained text and machine-extracted records, tooling reports, and Scout’s research tools. Guests without one see the public layer.' },
@@ -44,7 +45,7 @@ const TERMS: { id: string; term: string; def: string }[] = [
   { id: 'tooling-monitor', term: 'Tooling Monitor', def: 'The weekly scan of the market for AI tools: discovery by category, enrichment, a rubric score, and a catalog of the tools that clear it.' },
   { id: 'portals', term: 'Portals', def: 'The Atlas’s product surfaces, listed together under Portals in the navigation. Each is one way into the same body of material.' },
   { id: 'figures', term: 'Exhibits', def: 'The charts and diagrams in a Savant issue (key numbers, timelines, a matrix of competing explanations, comparisons, line charts from the metrics warehouse, networks, document excerpts). The agent chooses them and the Atlas draws them; a number stays only when it traces to a graded source in the issue, and a quoted passage only when the research actually read it.' },
-  { id: 'report-passage', term: 'Report passage', def: 'A section of one of the Atlas’s own reports (an edition, a roundup, a Savant issue) that Ask can retrieve and cite as [report R7], beside the records the report rests on.' },
+  { id: 'report-passage', term: 'Report passage', def: 'A section of one of the Atlas’s own reports (an edition, a Savant issue) that Ask can retrieve and cite as [report R7], beside the records the report rests on.' },
   { id: 'model-run', term: 'Model run', def: 'Any action that calls a model. Its button shows the steps, the usual time and cost, and a link to the result, and the run keeps going if you leave the page.' },
 ];
 

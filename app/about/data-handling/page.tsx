@@ -59,7 +59,7 @@ const SECTIONS = [
   {
     id: 'stored',
     heading: 'What is stored and for how long',
-    body: 'The database keeps the full text of every collected article, filing, and paper; the text extracted in the browser from uploaded documents; the facts, tags, scores, and summaries the models produce; and the data packs behind every generated report, including the tooling report’s context field. The Atlas’s own reports (the Daily Edition, the research roundup, Savant) are cut into passages and indexed for Ask the same two ways as the records, so an answer can cite a report passage beside the records under it. The one-time history since November 2022 is stored apart from the daily collections and keyed on each article’s own date, so none of it appears as today’s news; its drafts reach the map only when the maintainer publishes them. Ask conversations started by the maintainer or an access key (never a guest) are kept in the database under their owner, the maintainer or the access key by its id, so a thread follows its owner between devices; deleting one in Ask archives it rather than erasing it. Everything is kept indefinitely. There is no retention limit and no deletion job today. Archiving a signal or a draft hides it from the public surfaces; it does not delete the row. Every model run started from a button (a report, a diagnosis, an AI suggestion) leaves a small record: its steps, how long it took, what it cost, and who started it, the maintainer or an access key by its id, never a name; that record is what lets a run continue after its page is closed. Uploaded documents are never stored as files: the browser extracts the text, sends the text, and discards the file. The one exception is the feedback box, whose screenshots are stored in the database and are visible only to the maintainer. The Data Portal’s schema map (/datasets/schema) shows the shape of every table this stores, grouped by subsystem, with no row of data ever shown.',
+    body: 'The database keeps the full text of every collected article, filing, and paper; the text extracted in the browser from uploaded documents; the facts, tags, scores, and summaries the models produce; and the data packs behind every generated report, including the tooling report’s context field. The Atlas’s own reports (the Daily Edition, Savant) are cut into passages and indexed for Ask the same two ways as the records, so an answer can cite a report passage beside the records under it. The one-time history since November 2022 is stored apart from the daily collections and keyed on each article’s own date, so none of it appears as today’s news; its drafts reach the map only when the maintainer publishes them. Ask conversations started by the maintainer or an access key (never a guest) are kept in the database under their owner, the maintainer or the access key by its id, so a thread follows its owner between devices; deleting one in Ask archives it rather than erasing it. Everything is kept indefinitely. There is no retention limit and no deletion job today. Archiving a signal or a draft hides it from the public surfaces; it does not delete the row. Every model run started from a button (a report, a diagnosis, an AI suggestion) leaves a small record: its steps, how long it took, what it cost, and who started it, the maintainer or an access key by its id, never a name; that record is what lets a run continue after its page is closed. Uploaded documents are never stored as files: the browser extracts the text, sends the text, and discards the file. The one exception is the feedback box, whose screenshots are stored in the database and are visible only to the maintainer. The Data Portal’s schema map (/datasets/schema) shows the shape of every table this stores, grouped by subsystem, with no row of data ever shown.',
   },
   {
     id: 'personal-data',
@@ -81,7 +81,15 @@ const SECTIONS = [
           attempt, success or failure, is logged with the email typed, the time, the network address, and the
           user-agent, for security review and to lock out password guessing; the log is visible only to the maintainer,
           and your own recent activity is listed on your account page. The robot check on the sign-in form runs in your
-          browser and is checked on this server. Sign-in sends nothing to any outside service, and no email is sent.
+          browser and is checked on this server. Sign-in sends nothing to any outside service, and it sends no email.
+        </p>
+        <p>
+          The newsletters go only to people the maintainer adds by email. For each person the database keeps the
+          address, an optional name, which newsletters they get, and a delivery log: which issue went out, when, and
+          whether it was accepted. Only the maintainer can read the list. Resend, an email delivery service, receives
+          the address and the message in order to deliver it. The emails carry no tracking pixel. Every one has an
+          unsubscribe link that works without signing in; after that the address stays on file only so it is not mailed
+          again, and the maintainer can delete it, delivery log included, on request.
         </p>
         <p>
           Do not enter confidential information into the chat, a document upload, or any form on this site. Everything you
@@ -101,12 +109,13 @@ const SECTIONS = [
     body: (
       <>
         <p>
-          Most of what the models produce is a proposal a human then commits or discards. Eight things publish without
-          a human step, and a ninth is handed to access-key holders unreviewed:
+          Most of what the models produce is a proposal a human then commits or discards. Nine things publish without
+          a human step, and a tenth is handed to access-key holders unreviewed:
         </p>
         <ul>
           <li>The Daily Edition, written each weekday from what the engines already stored, by default by a GLM model via OpenRouter (the model is a setting).</li>
-          <li>The Friday research roundup and the Monday tooling entrants report, both written by Claude Sonnet.</li>
+          <li>Preprint, the weekday research brief: a model scores new arXiv papers, a Claude Haiku model reads the chosen ones in full and writes each item, and a second pass checks it against the paper. The topic notes on the Research pages are written the same way.</li>
+          <li>The Monday tooling entrants report, written by Claude Sonnet.</li>
           <li>The weekday company intel deck, written from the Intel Desk’s collected items, extracted facts, filings, and metric moves; it goes out to access-key holders and the admin only, never guests, since it names the companies the desk tracks.</li>
           <li>Savant, a weekly research report written from the same public engine data, researched from public documents and the web, drafted and checked by two separate model personas (a writer and a standards editor); it also goes out to access-key holders and the admin only, since it can name the companies the intelligence registry tracks.</li>
           <li>High-significance pipeline signal drafts that touch at least one claim, published after a veto window (48 hours by default) unless a human archives them first.</li>
@@ -123,7 +132,7 @@ const SECTIONS = [
           and are never added to Ask&rsquo;s shared corpus. Each access key has a daily spending allowance for them.
         </p>
         <p>
-          The Daily Edition, the research roundup, the tooling reports, the generated sheets, the thesis reports, Savant,
+          The Daily Edition, the tooling reports, the generated sheets, the thesis reports, Savant,
           Field Reports, the Briefcase&rsquo;s briefs, and the company intel deck pass a citation gate, so a link the records cannot vouch for is stripped. Period
           reports are edited by the admin before saving; a signal draft’s claim touches are checked against live claim
           codes but its text is not link-gated. A confidence on the argument map never moves without a human-written

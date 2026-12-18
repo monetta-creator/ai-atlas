@@ -32,7 +32,7 @@ function readResearch(p: ResearchTick): TickRead {
   return {
     step: p.step,
     notes: p.notes,
-    line: `  ${p.step} · scanned ${c.scanned} · pulled ${c.pulled} · kept ${c.kept} · rejected ${c.rejected} · agent ${c.agentProcessed} · analyzed ${c.analyzed}`,
+    line: `  ${p.step} · ${c.scanned} scanned · ${c.pulled} new · ${c.kept} worth listing · ${c.analyzed} findings`,
     busy: p.busy,
     done: p.done,
   };
@@ -47,16 +47,16 @@ export default function ResearchEnginePanel() {
     start: startOrResumeResearch,
     tick: tickResearch,
     read: readResearch,
-    doneLine: '✓ Research run complete for today.',
+    doneLine: 'Today’s run is done.',
     onSettled,
   });
 
   return (
     <TickLoopPanel
       loop={loop}
-      startLabel="▶ Run / resume today"
-      meta="pull → triage → agent → analyze, checkpointed per unit"
-      subtitle={<>Runs (or resumes) today&apos;s engine run: arXiv pull, triage against the Atlas, the recommend-only queue agent, and per-paper finding extraction under the daily budget cap. The two daily crons normally do all of this; this button finishes a day they could not.</>}
+      startLabel="Run Now"
+      meta="Picks up wherever today’s run stopped"
+      subtitle={<>The morning run does all of this on its own: gets new papers, scores them, writes and emails the brief, then adds the detail. Use this only to finish a day it could not.</>}
     />
   );
 }

@@ -18,7 +18,7 @@ export const GROUP_LABELS: Record<SubsystemGroup, string> = {
   intel: 'Intel Desk',
   tooling: 'Tooling Monitor',
   portal: 'Data Portal access',
-  accounts: 'Sign-in accounts',
+  accounts: 'Accounts and newsletters',
   agent: 'Atlas Agent',
   reports: 'Reports',
   editions: 'Daily Edition',
@@ -57,6 +57,7 @@ export const SUBSYSTEMS: Record<string, SubsystemGroup> = {
   research_threads: 'research', thread_papers: 'research', thread_revisions: 'research',
   research_thread_scan: 'research', research_runs: 'research',
   research_prefs: 'research', research_agent_prefs: 'research',
+  preprint_issues: 'research', preprint_items: 'research', preprint_topic_notes: 'research',
 
   // ---- scout --------------------------------------------------------------
   companies: 'scout', company_events: 'scout', company_documents: 'scout',
@@ -111,6 +112,7 @@ export const SUBSYSTEMS: Record<string, SubsystemGroup> = {
   embeddings: 'prefs-and-meta', ask_prefs: 'prefs-and-meta',
   conversations: 'prefs-and-meta', conversation_messages: 'prefs-and-meta',
   // ---- sign-in accounts -----------------------------------------------------
+  newsletter_recipients: 'accounts', newsletter_subscriptions: 'accounts', newsletter_sends: 'accounts',
   accounts: 'accounts', account_sessions: 'accounts', account_setup_tokens: 'accounts',
   account_recovery_codes: 'accounts', auth_events: 'accounts', auth_pow_spent: 'accounts',
 };
@@ -169,7 +171,10 @@ export const ACCESS_TIER: Record<string, TierInfo> = {
   research_thread_scan: { tier: 'admin', reason: 'internal bookkeeping for the fortnightly revision digest' },
   research_runs: { tier: 'admin', reason: 'internal engine checkpoint state' },
   research_prefs: { tier: 'admin', reason: 'the research engine config singleton' },
-  research_agent_prefs: { tier: 'admin', reason: 'the queue agent steering-note singleton' },
+  research_agent_prefs: { tier: 'admin', reason: 'the note that steers what Preprint looks for' },
+  preprint_issues: { tier: 'public', reason: 'published issues are public; one still being built is not shown' },
+  preprint_items: { tier: 'public', reason: 'the brief itself; the writer notes behind an item are never sent' },
+  preprint_topic_notes: { tier: 'public', reason: 'the topic pages' },
 
   // scout
   companies: { tier: 'public', reason: 'the scout-companies dataset ships tracked companies only; queued rows never leave the server' },
@@ -251,6 +256,9 @@ export const ACCESS_TIER: Record<string, TierInfo> = {
   account_recovery_codes: { tier: 'admin', reason: 'hashed recovery codes; server-side only' },
   auth_events: { tier: 'admin', reason: 'the sign-in audit log, reviewed only at /access' },
   auth_pow_spent: { tier: 'admin', reason: 'spent robot-check challenges; server-side bookkeeping' },
+  newsletter_recipients: { tier: 'admin', reason: 'the email addresses newsletters go to; never public' },
+  newsletter_subscriptions: { tier: 'admin', reason: 'who gets which newsletter' },
+  newsletter_sends: { tier: 'admin', reason: 'the delivery log, with addresses' },
 };
 
 // Dataset slug -> the tables its builder reads, derived by hand from

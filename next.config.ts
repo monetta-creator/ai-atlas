@@ -31,7 +31,14 @@ const nextConfig: NextConfig = {
   // string across, so /ask?q=... still seeds a first turn. 307, not 308, so
   // browsers do not cache it forever while the home settles.
   async redirects() {
-    return [{ source: "/ask", destination: "/", permanent: false }];
+    return [
+      { source: "/ask", destination: "/", permanent: false },
+      // The review desk, console and digest went on 2026-12-18: Preprint
+      // publishes on its own and the switches moved to Settings.
+      { source: "/research/queue", destination: "/research", permanent: false },
+      { source: "/research/digest", destination: "/research", permanent: false },
+      { source: "/research/console", destination: "/research/settings", permanent: false },
+    ];
   },
   // The PDF routes read the embedded font binaries at runtime (Font.register with
   // fs paths); the tracer can't see through that, so include them explicitly.
@@ -49,9 +56,9 @@ const nextConfig: NextConfig = {
     "/field-reports/[id]/pdf": ["./lib/pdf/fonts/*.ttf"],
     "/opengraph-image": ["./lib/pdf/fonts/*.ttf"],
     "/twitter-image": ["./lib/pdf/fonts/*.ttf"],
-    // The review desk's "Apply pending migrations" button reads these files
-    // at run time (lib/migrations.ts).
-    "/research/queue": ["./supabase/migrations/*.sql"],
+    // The "Apply pending migrations" button reads these files at run time
+    // (lib/migrations.ts).
+    "/research/settings": ["./supabase/migrations/*.sql"],
   },
 };
 

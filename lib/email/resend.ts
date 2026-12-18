@@ -4,12 +4,26 @@
 // only to the account owner's address, which is exactly who these notices go
 // to; AGENT_EMAIL_FROM overrides the onboarding sender once a domain exists.
 // Returns a result instead of throwing so callers can note and move on.
+// Newsletters (lib/newsletters/send.ts) add a text part, List-Unsubscribe
+// headers and an idempotency key: the provider drops a repeat of the same key,
+// so retrying after a timeout cannot deliver the same email twice.
 
 export function emailConfigured(): boolean {
   return Boolean(process.env.RESEND_API_KEY);
 }
 
-export async function sendEmail(opts: { to: string; subject: string; html: string; from?: string }): Promise<{ ok: boolean; id?: string; error?: string }> {
+export interface OutgoingEmail {
+  to: string;
+  subject: string;
+  html: string;
+  from?: string;
+  text?: string;
+  replyTo?: string;
+  headers?: Record<string, string>;
+  idempotencyKey?: string;
+}
+
+export async function sendEmail(opts: OutgoingEmail): Promise<{ ok: boolean; id?: string; error?: string }> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey || !opts.to?.trim()) return { ok: false, error: 'Resend not configured' };
   const controller = new AbortController();
@@ -17,12 +31,19 @@ export async function sendEmail(opts: { to: string; subject: string; html: strin
   try {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+        ...(opts.idempotencyKey ? { 'Idempotency-Key': opts.idempotencyKey } : {}),
+      },
       body: JSON.stringify({
         from: opts.from || process.env.AGENT_EMAIL_FROM || 'The AI Atlas <onboarding@resend.dev>',
         to: [opts.to],
         subject: opts.subject,
         html: opts.html,
+        ...(opts.text ? { text: opts.text } : {}),
+        ...(opts.replyTo ? { reply_to: opts.replyTo } : {}),
+        ...(opts.headers ? { headers: opts.headers } : {}),
       }),
       signal: controller.signal,
     });

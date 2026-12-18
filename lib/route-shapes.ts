@@ -24,7 +24,7 @@ const DAY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 // that live next to [id] (they must never be judged as ids).
 const UUID_ROUTES: { prefix: string; statics: string[] }[] = [
   { prefix: '/signals', statics: ['new', 'drafts', 'digest'] },
-  { prefix: '/research', statics: ['console', 'digest', 'queue', 'threads'] },
+  { prefix: '/research', statics: ['brief', 'settings', 'threads', 'topics'] },
   { prefix: '/scout', statics: ['console'] },
   { prefix: '/source', statics: [] },
   { prefix: '/theses', statics: ['new'] },
@@ -87,6 +87,9 @@ export const PUBLIC_API_PATHS: readonly string[] = [
   '/api/nav/viewer',
   '/api/tickets',
   '/api/access/request',
+  // Leaving the newsletters: opened from an inbox with no session. The token
+  // in the link is the proof and only a POST changes anything.
+  '/api/newsletters/unsubscribe',
   // The redo's one chat box (admin + keyholders), its conversations, and the
   // MCP door (Bearer token, no atlas_* cookie): each gates in-route
   // (isAdmin/identityFromRequest, chatIdentity, mcpIdentity).

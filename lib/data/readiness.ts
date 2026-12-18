@@ -241,7 +241,7 @@ async function readDailyJobStatus(): Promise<DailyJobStatus> {
     resolveJob('scan', 'External scan', '/scan', scanRow, scanDetail, scanPrefs.enabled, weekend, isIncomplete(scanYRow)),
     resolveJob('pipeline', 'Discovery pipeline', '/pipeline', pipelineRow, pipelineDetail, pipelinePrefs.enabled, weekend, isIncomplete(pipelineYRow)),
     resolveJob('intel', 'Intel desk', '/intel', intelRow, intelDetail, intelPrefs.enabled, weekend, isIncomplete(intelYRow)),
-    resolveJob('research', 'Research pull', '/research/console', researchRow, researchDetail, researchPrefs.enabled, weekend, isIncomplete(researchYRow)),
+    resolveJob('research', 'Research pull', '/research/settings', researchRow, researchDetail, researchPrefs.enabled, weekend, isIncomplete(researchYRow)),
   ];
 
   const considered = jobs.filter((j) => j.state !== 'off' && j.state !== 'paused');

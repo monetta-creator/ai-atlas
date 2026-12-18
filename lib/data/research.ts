@@ -1,9 +1,7 @@
 import { q, one } from '../db';
 import type {
-  Paper, ResearchRun, ResearchEngineRun, ResearchPrefs, ResearchThread, ThreadPaperRow, ResearchThreadScan,
-  WatchlistRow, RisingReject, RecentThreadRevision, RoundupPaper, ResearchHealth, ResearchModelStat,
-  SprintPaper, ResearchQueueStats, } from '../types';
-import { QUEUE_DEFAULTS } from '../research/queue-core';
+  Paper, ResearchRun, ResearchEngineRun, ResearchPrefs, ResearchThread, ThreadPaperRow, WatchlistRow, ResearchHealth, } from '../types';
+import { RESEARCH_FEATURES } from '../research/budget';
 
 // ===== Research section (migration 0023) =====================================
 // Admin-first surface: no personal-layer stripping yet — every getter here is
@@ -30,14 +28,6 @@ export async function getResearchRuns(limit = 15): Promise<ResearchRun[]> {
        from research_runs order by triggered_at desc limit $1`,
     [limit]
   );
-}
-
-export async function getLastResearchRunAt(): Promise<string | null> {
-  const row = await one<{ triggered_at: string }>(
-    `select triggered_at::text as triggered_at from research_runs
-      where status = 'completed' order by triggered_at desc limit 1`
-  );
-  return row?.triggered_at ?? null;
 }
 
 // ---- Research engine (migration 0046) ---------------------------------------
@@ -71,56 +61,29 @@ export async function getResearchRunByDay(day?: string): Promise<ResearchEngineR
 // getIntelPrefs idiom): the singleton is created lazily by the first toggle
 // or picker save.
 export async function getResearchPrefs(): Promise<ResearchPrefs> {
-  const row = await one<{
-    enabled: boolean; triage_model: string | null; analysis_models: string[];
-    auto_dismiss: boolean; auto_dismiss_min_confidence: number; stale_days: number;
-  }>(
-    `select enabled, triage_model, analysis_models,
-            auto_dismiss, auto_dismiss_min_confidence, stale_days
-       from research_prefs where id = true`
+  const row = await one<ResearchPrefs>(
+    `select enabled, triage_model, analysis_models from research_prefs where id = true`
   );
-  return {
-    enabled: row?.enabled ?? true,
-    triage_model: row?.triage_model ?? null,
-    analysis_models: row?.analysis_models ?? [],
-    auto_dismiss: row?.auto_dismiss ?? QUEUE_DEFAULTS.autoDismiss,
-    auto_dismiss_min_confidence: row?.auto_dismiss_min_confidence ?? QUEUE_DEFAULTS.minConfidence,
-    stale_days: row?.stale_days ?? QUEUE_DEFAULTS.staleDays,
-  };
+  return row ?? { enabled: true, triage_model: null, analysis_models: [] };
 }
 
-// The engine's 'agent' step feed: kept, pending-review papers the queue agent
-// has not yet recommended on, oldest-untouched-first isn't needed here
-// (published_at desc matches the console's own queue order). Distinct from
-// getAllPendingPaperIds (the console's full-refresh "Run" button, which
-// re-processes already-recommended rows too): the engine advances past a
-// paper once it has been recommended, so a resumed invocation never repeats it.
-export async function getUnrecommendedPaperIds(limit = 12): Promise<string[]> {
-  const rows = await q<{ id: string }>(
-    `select id from papers
-      where triage_status = 'kept' and review_status = 'pending' and agent_recommendation is null
-      order by published_at desc nulls last
-      limit $1`,
-    [limit]
-  );
-  return rows.map((r) => r.id);
-}
-
-// The engine's 'analyze' step feed: the next batch of papers worth the model
-// spend (ANALYZE_POOL-wide, lib/research/engine.ts), agent-recommended
-// (tracked or noted) and not yet analyzed. excludeIds keeps one invocation
-// from retrying the same broken paper on a later unit after its
-// hydrate/analyze call fails.
-export async function getNextAnalysisCandidates(excludeIds: string[], limit: number): Promise<{ id: string }[]> {
+// The engine's 'analyze' step feed: the day's Preprint papers first, then the
+// best-scored recent papers, until `cap` findings exist for the day. excludeIds
+// keeps one invocation from retrying a paper that just failed.
+export async function getNextAnalysisCandidates(day: string, excludeIds: string[], limit: number, cap: number): Promise<{ id: string }[]> {
   return q<{ id: string }>(
-    `select id::text as id from papers
-      where triage_status = 'kept' and review_status = 'pending'
-        and agent_recommendation in ('tracked', 'noted')
-        and extraction is null
-        and not (id = any($1::uuid[]))
-      order by agent_confidence desc nulls last
-      limit $2`,
-    [excludeIds, limit]
+    `select p.id::text as id from papers p
+       left join preprint_items i on i.paper_id = p.id
+      where p.extraction is null and p.triage_status = 'kept' and p.origin = 'arxiv'
+        and (i.id is not null or (p.brief_score >= 75 and p.brief_topic <> 'other'))
+        and p.published_at >= $1::date - 8
+        and not (p.review_status = 'dismissed' and p.review_basis is null)
+        and not (p.id = any($2::uuid[]))
+      order by (i.id is not null) desc, p.brief_score desc, p.published_at desc
+      limit least($3::int, greatest(0, $4::int - (
+        select count(*)::int from ai_cost_log
+         where feature = 'research_analysis' and created_at >= date_trunc('day', now() at time zone 'utc'))))`,
+    [day, excludeIds, limit, cap]
   );
 }
 
@@ -133,17 +96,6 @@ export async function countPendingPapers(): Promise<number> {
     `select count(*)::text as n from papers where triage_status = 'pending'`
   );
   return Number(row?.n ?? 0);
-}
-
-// The review queue: triage-kept papers awaiting the human decision, newest first.
-export async function getReviewQueuePapers(limit = 100): Promise<Paper[]> {
-  return q<Paper>(
-    `select ${PAPER_LIST_COLUMNS} from papers
-      where triage_status = 'kept' and review_status = 'pending'
-      order by published_at desc nulls last, created_at desc
-      limit $1`,
-    [limit]
-  );
 }
 
 export async function getPaper(id: string): Promise<Paper | null> {
@@ -160,15 +112,6 @@ export async function getConceptDigest(): Promise<{ slug: string; name: string; 
 
 export async function getThreadDigest(): Promise<{ slug: string; title: string; question: string }[]> {
   return q(`select slug, title, question from research_threads where status = 'open' order by slug`);
-}
-
-export async function getResearchThreads(): Promise<ResearchThread[]> {
-  return q<ResearchThread>(
-    `select t.id, t.slug, t.title, t.question, t.synthesis, t.status, t.created_at, t.updated_at,
-            (select count(*)::int from thread_papers tp where tp.thread_id = t.id) as paper_count
-       from research_threads t
-      order by t.status = 'open' desc, t.title`
-  );
 }
 
 // Phase 2 getters: the analysis path + the paper detail page.
@@ -192,19 +135,6 @@ export async function getPaperConcepts(
        left join concepts c on c.slug = pc.concept_slug
       where pc.paper_id = $1
       order by pc.created_at`,
-    [paperId]
-  );
-}
-
-export async function getPaperThreads(
-  paperId: string
-): Promise<{ slug: string; title: string; relation: string; why: string | null; status: string }[]> {
-  return q(
-    `select t.slug, t.title, tp.relation, tp.why, tp.status
-       from thread_papers tp
-       join research_threads t on t.id = tp.thread_id
-      where tp.paper_id = $1
-      order by tp.created_at`,
     [paperId]
   );
 }
@@ -262,53 +192,7 @@ export async function getPapersForConcept(
   );
 }
 
-// The thread-scan singleton, reconciled on read: a recommendation whose slug now
-// exists as a live thread is dropped (it has been created since the scan).
-export async function getThreadScan(): Promise<ResearchThreadScan | null> {
-  const row = await one<{ recommendation: ResearchThreadScan }>(
-    `select recommendation from research_thread_scan where id = true`
-  );
-  return row?.recommendation ?? null;
-}
-
-export function reconcileThreadScan(
-  scan: ResearchThreadScan | null, liveSlugs: Set<string>
-): ResearchThreadScan | null {
-  if (!scan) return null;
-  const recommendations = scan.recommendations.filter((r) => !liveSlugs.has(r.slug));
-  return recommendations.length ? { ...scan, recommendations } : null;
-}
-
 // Phase 4: the watchlist + the citation self-correction surface.
-
-export async function getWatchlist(limit = 60): Promise<WatchlistRow[]> {
-  return q<WatchlistRow>(
-    `select id, title, arxiv_id, url,
-            to_char(published_at, 'YYYY-MM-DD') as published_at,
-            review_note, reviewed_at::text as reviewed_at,
-            extraction->>'headline_claim' as headline,
-            citation_count, citations_checked_at::text as citations_checked_at, author_hindex, signal_id
-       from papers
-      where review_status = 'tracked'
-      order by reviewed_at desc nulls last
-      limit $1`,
-    [limit]
-  );
-}
-
-export async function getRisingRejects(minCitations = 5, limit = 12): Promise<RisingReject[]> {
-  return q<RisingReject>(
-    `select id, title, arxiv_id, url,
-            to_char(published_at, 'YYYY-MM-DD') as published_at,
-            triage_reason, review_status, citation_count
-       from papers
-      where citation_count >= $1
-        and (triage_status = 'rejected' or review_status = 'dismissed')
-      order by citation_count desc
-      limit $2`,
-    [minCitations, limit]
-  );
-}
 
 // The research digest's two halves: papers tracked in the window, threads whose
 // synthesis moved in the window.
@@ -324,33 +208,6 @@ export async function getTrackedSince(sinceISO: string | null): Promise<Watchlis
         and reviewed_at >= coalesce($1::date, (now() - interval '14 days')::date)
       order by reviewed_at desc`,
     [sinceISO]
-  );
-}
-
-export async function getThreadsUpdatedSince(sinceISO: string | null): Promise<ResearchThread[]> {
-  return q<ResearchThread>(
-    `select t.id, t.slug, t.title, t.question, t.synthesis, t.status, t.created_at, t.updated_at,
-            (select count(*)::int from thread_papers tp where tp.thread_id = t.id) as paper_count
-       from research_threads t
-      where t.synthesis is not null
-        and t.updated_at >= coalesce($1::date, (now() - interval '14 days')::date)
-      order by t.updated_at desc`,
-    [sinceISO]
-  );
-}
-
-// The portal's "what's new" strip: synthesis revisions in the window, with the
-// trigger note as the human-readable delta. Public (trigger notes are editorial).
-export async function getRecentThreadRevisions(sinceISO: string | null, limit = 8): Promise<RecentThreadRevision[]> {
-  return q<RecentThreadRevision>(
-    `select r.id, t.slug as thread_slug, t.title as thread_title,
-            r.trigger_note, r.created_at::text as created_at
-       from thread_revisions r
-       join research_threads t on t.id = r.thread_id
-      where r.created_at >= coalesce($1::date, (now() - interval '14 days')::date)
-      order by r.created_at desc
-      limit $2`,
-    [sinceISO, limit]
   );
 }
 
@@ -371,282 +228,20 @@ export async function getPapersForTarget(code: string, limit = 6): Promise<
   );
 }
 
-// The portal's map rollup: which claims/bridges the reviewed shelf bears on,
-// resolved to statements (dangling codes keep a null href and read as drift).
-export async function getResearchTouchRollup(limit = 10): Promise<
-  { code: string; statement: string | null; href: string | null; paper_count: number }[]
-> {
-  return q(
-    `with touches as (
-       select unnest(claim_touches) as code
-         from papers
-        where triage_status = 'kept' and review_status in ('tracked', 'noted')
-     )
-     select t.code,
-            coalesce(c.statement, b.statement) as statement,
-            case when c.id is not null then '/claim/' || t.code
-                 when b.id is not null then '/bridge/' || t.code
-                 else null end as href,
-            count(*)::int as paper_count
-       from touches t
-       left join claims c on c.code = t.code
-       left join bridge_claims b on b.code = t.code
-      group by t.code, c.id, b.id, c.statement, b.statement
-      order by count(*) desc, t.code
-      limit $1`,
-    [limit]
-  );
-}
-
-// Findings coverage over the reviewed shelf (tracked + noted). The portal leads
-// with findings now, so the console surfaces which reviewed papers still lack one;
-// the panel batch-analyzes them, keeping the human in front of the spend.
-export async function getFindingCoverage(): Promise<{
-  reviewed: number; withFinding: number; missing: { id: string; title: string }[];
-}> {
-  const counts = await one<{ reviewed: number; with_finding: number }>(
-    `select count(*)::int as reviewed, count(extraction)::int as with_finding
-       from papers
-      where triage_status = 'kept' and review_status in ('tracked', 'noted')`
-  );
-  const missing = await q<{ id: string; title: string }>(
-    `select id, title from papers
-      where triage_status = 'kept' and review_status in ('tracked', 'noted')
-        and extraction is null
-      order by (review_status = 'tracked') desc, reviewed_at desc nulls last`
-  );
-  return { reviewed: counts?.reviewed ?? 0, withFinding: counts?.with_finding ?? 0, missing };
-}
-
-// Noted papers, fetched directly (the old route filtered getReviewedPapers' merged
-// tracked+noted list, which silently emptied Noted once tracked rows hit the cap).
-export async function getNotedPapers(limit = 60): Promise<Paper[]> {
-  return q<Paper>(
-    `select ${PAPER_LIST_COLUMNS} from papers
-      where review_status = 'noted'
-      order by reviewed_at desc nulls last
-      limit $1`,
-    [limit]
-  );
-}
-
 // ---- Queue agent (migration 0033) -------------------------------------------
 // Readers for the research console's recommend-only queue agent.
 
-// The run button processes ALL pending papers each time (already-recommended
-// rows are refreshed too), so editing the steering note and re-running never
-// leaves stale recommendations behind. Idempotent; a full pass costs cents.
-// unread = the agent has never recommended on it (the "Read the unread" pass).
-export async function getAllPendingPaperIds(limit = 3000): Promise<{ id: string; title: string; unread: boolean }[]> {
-  return q<{ id: string; title: string; unread: boolean }>(
-    `select id, title, agent_recommendation is null as unread from papers
-      where triage_status = 'kept' and review_status = 'pending'
-      order by (agent_recommendation is null) desc, published_at desc nulls last
-      limit $1`,
-    [limit]
-  );
-}
-
-// Counts per agent recommendation over the pending queue, for the panel's
-// summary strip and bulk buttons ('none' = not yet processed).
-export async function getAgentQueueSummary(): Promise<Record<string, number>> {
-  const rows = await q<{ rec: string; n: number }>(
-    `select coalesce(agent_recommendation::text, 'none') as rec, count(*)::int as n
-       from papers
-      where triage_status = 'kept' and review_status = 'pending'
-      group by 1`
-  );
-  const out: Record<string, number> = { tracked: 0, noted: 0, dismissed: 0, none: 0 };
-  for (const r of rows) out[r.rec] = r.n;
-  return out;
-}
-
 // ---- The review desk (/research/queue, migration 0082) ----------------------
-
-// The sprint's feed: the whole pending queue, agent track picks first, then
-// notes, then papers the agent has not read, then its dismissals; most
-// confident first inside each group. Carries the finding when the engine has
-// already analyzed the paper.
-export async function getSprintPapers(limit = 400): Promise<SprintPaper[]> {
-  return q<SprintPaper>(
-    `select ${PAPER_LIST_COLUMNS}, extraction from papers
-      where triage_status = 'kept' and review_status = 'pending'
-      order by case agent_recommendation
-                 when 'tracked' then 0 when 'noted' then 1 when 'dismissed' then 3 else 2 end,
-               agent_confidence desc nulls last,
-               published_at desc nulls last, created_at desc
-      limit $1`,
-    [limit]
-  );
-}
-
-// The backlog bar's numbers in two reads: the queue's shape now, and the
-// trailing 90 days of paper-by-paper human calls against what the agent said.
-export async function getResearchQueueStats(
-  prefs: Pick<ResearchPrefs, 'auto_dismiss_min_confidence' | 'stale_days'>
-): Promise<ResearchQueueStats> {
-  const [shape, calls] = await Promise.all([
-    one<{
-      pending: number; tracked: number; noted: number; dismissed: number; none: number;
-      policy_due: number; stale: number; oldest_days: number | null; auto_30d: number;
-    }>(
-      `select count(*) filter (where review_status = 'pending')::int as pending,
-              count(*) filter (where review_status = 'pending' and agent_recommendation = 'tracked')::int as tracked,
-              count(*) filter (where review_status = 'pending' and agent_recommendation = 'noted')::int as noted,
-              count(*) filter (where review_status = 'pending' and agent_recommendation = 'dismissed')::int as dismissed,
-              count(*) filter (where review_status = 'pending' and agent_recommendation is null)::int as none,
-              count(*) filter (where review_status = 'pending' and agent_recommendation = 'dismissed'
-                                 and agent_confidence >= $1)::int as policy_due,
-              count(*) filter (where review_status = 'pending'
-                                 and created_at < now() - make_interval(days => $2)
-                                 and agent_recommendation is distinct from 'tracked')::int as stale,
-              (extract(day from now() - min(created_at) filter (where review_status = 'pending')))::int as oldest_days,
-              count(*) filter (where review_basis = 'agent_policy'
-                                 and reviewed_at > now() - interval '30 days')::int as auto_30d
-         from papers
-        where triage_status = 'kept'`,
-      [prefs.auto_dismiss_min_confidence, prefs.stale_days]
-    ),
-    q<{ rec: 'tracked' | 'noted' | 'dismissed'; floor: number; n: number; agreed: number }>(
-      `select agent_recommendation::text as rec,
-              least(90, (agent_confidence / 10) * 10)::int as floor,
-              count(*)::int as n,
-              count(*) filter (where review_status = agent_recommendation)::int as agreed
-         from papers
-        where triage_status = 'kept' and review_status <> 'pending'
-          and review_basis is null and agent_recommendation is not null
-          and agent_confidence is not null
-          and reviewed_at > now() - interval '90 days'
-        group by 1, 2`
-    ),
-  ]);
-  const agreement = {
-    tracked: { n: 0, agreed: 0 }, noted: { n: 0, agreed: 0 }, dismissed: { n: 0, agreed: 0 },
-  };
-  for (const c of calls) {
-    agreement[c.rec].n += c.n;
-    agreement[c.rec].agreed += c.agreed;
-  }
-  return {
-    pending: shape?.pending ?? 0,
-    byRec: {
-      tracked: shape?.tracked ?? 0, noted: shape?.noted ?? 0,
-      dismissed: shape?.dismissed ?? 0, none: shape?.none ?? 0,
-    },
-    policyDue: shape?.policy_due ?? 0,
-    stale: shape?.stale ?? 0,
-    oldestDays: shape?.oldest_days ?? null,
-    autoDismissed30d: shape?.auto_30d ?? 0,
-    agreement,
-    dismissBands: calls
-      .filter((c) => c.rec === 'dismissed')
-      .map((c) => ({ floor: c.floor, n: c.n, agreed: c.agreed })),
-  };
-}
 
 export async function getSteeringNote(): Promise<string | null> {
   const row = await one<{ steering: string | null }>(`select steering from research_agent_prefs where id = true`);
   return row?.steering ?? null;
 }
 
-// The admin's revealed preferences, digested for the agent prompt: what got
-// tracked (with the human why), noted, and dismissed. Taste without training.
-export async function getReviewTasteDigest(): Promise<{
-  tracked: { title: string; note: string | null }[];
-  noted: string[];
-  dismissed: string[];
-}> {
-  const [tracked, noted, dismissed] = await Promise.all([
-    q<{ title: string; note: string | null }>(
-      `select title, review_note as note from papers
-        where review_status = 'tracked' and review_basis is null
-        order by reviewed_at desc nulls last limit 25`
-    ),
-    q<{ title: string }>(
-      `select title from papers where review_status = 'noted' and review_basis is null
-        order by reviewed_at desc nulls last limit 15`
-    ),
-    q<{ title: string }>(
-      `select title from papers where review_status = 'dismissed' and review_basis is null
-        order by reviewed_at desc nulls last limit 25`
-    ),
-  ]);
-  return { tracked, noted: noted.map((r) => r.title), dismissed: dismissed.map((r) => r.title) };
-}
-
 // ---- Weekly research roundup (lib/research/roundup.ts) ---------------------
 // Add-only readers for the Friday cron's pack builder. Public columns only:
 // review_note and raw_content never appear here (the roundup auto-publishes,
 // so its pack must be guest-safe from the start).
-
-// Tracked+noted papers reviewed within [sinceISO, toISO], with their extraction
-// fields flattened and confirmed thread placements resolved. reviewed_at (not
-// published_at) bounds the window, matching getTrackedSince's convention.
-export async function getReviewedSince(sinceISO: string, toISO: string): Promise<RoundupPaper[]> {
-  return q<RoundupPaper>(
-    `select p.id, p.title, p.arxiv_id, p.url,
-            to_char(p.published_at, 'YYYY-MM-DD') as published_on,
-            p.review_status, p.rigor_prior, p.citation_count,
-            p.extraction->>'headline_claim' as headline_claim,
-            p.extraction->>'effect_size' as effect_size,
-            p.extraction->>'econ_implication' as econ_implication,
-            p.claim_touches,
-            coalesce((
-              select array_agg(t.slug order by t.slug)
-                from thread_papers tp
-                join research_threads t on t.id = tp.thread_id
-               where tp.paper_id = p.id and tp.status = 'confirmed'
-            ), '{}') as thread_slugs
-       from papers p
-      where p.review_status in ('tracked', 'noted')
-        -- A bulk note (the desk's "note what the agent would note") is shelf
-        -- memory, not the week's reading: it would flood the roundup pack.
-        and (p.review_status = 'tracked' or p.review_basis is null)
-        and p.reviewed_at >= $1::date and p.reviewed_at < ($2::date + 1)
-      order by p.reviewed_at desc, p.id`,
-    [sinceISO, toISO]
-  );
-}
-
-// Threads that gained a confirmed thread_papers row within the window, with the
-// count (the roundup's auto-refresh candidate list, and the per-thread
-// "papers added this week" figure in the pack).
-export async function getThreadsWithNewPapersSince(
-  sinceISO: string, toISO: string
-): Promise<{ slug: string; new_papers: number }[]> {
-  return q<{ slug: string; new_papers: number }>(
-    `select t.slug, count(*)::int as new_papers
-       from thread_papers tp
-       join research_threads t on t.id = tp.thread_id
-      where tp.status = 'confirmed'
-        and tp.created_at >= $1::date and tp.created_at < ($2::date + 1)
-      group by t.slug
-      order by count(*) desc, t.slug`,
-    [sinceISO, toISO]
-  );
-}
-
-// The week's discovery-engine activity: completed day-keyed runs (migration
-// 0046) in range, summed. Context for the roundup's narrative, not a gate.
-export async function getResearchRunStatsSince(
-  sinceISO: string, toISO: string
-): Promise<{ runsCompleted: number; papersPulled: number; papersKept: number }> {
-  const row = await one<{ runs: number; pulled: number; kept: number }>(
-    `select count(*)::int as runs,
-            coalesce(sum(pulled_count), 0)::int as pulled,
-            coalesce(sum(kept_count), 0)::int as kept
-       from research_runs
-      where day is not null and status = 'completed'
-        and day >= $1::date and day <= $2::date`,
-    [sinceISO, toISO]
-  );
-  return { runsCompleted: row?.runs ?? 0, papersPulled: row?.pulled ?? 0, papersKept: row?.kept ?? 0 };
-}
-
-// ---- /research/console operations (the getScanHealth shape applied here) ---
-// Every read below is day-keyed-only (research_runs.day is not null): the OLD
-// manual console flow's since_date-only rows never enter these aggregates.
-const RESEARCH_FEATURES = ['research_triage', 'research_analysis', 'research_agent', 'research_synthesis'];
 
 export async function getResearchHealth(days = 30): Promise<ResearchHealth> {
   const interval = `${Math.max(1, Math.round(days))} days`;
@@ -742,51 +337,4 @@ export async function getResearchHealth(days = 30): Promise<ResearchHealth> {
     spendUsd: spend?.usd ?? 0,
     issues: issueRows,
   };
-}
-
-// The /research/console Model A/B table: per analyzing model over the window,
-// volume, what the human did with the paper afterward (review_status), and
-// cost/latency from the cost log (feature research_analysis). Mirrors
-// getAnalysisModelStats (pipeline) / getEnrichModelStats (scan). analyzed_by
-// has no clean "when analyzed" timestamp of its own (it rides updated_at,
-// which also moves on unrelated edits), so this reads cumulative state
-// rather than a days-window slice; only the cost-log half is windowed.
-export async function getResearchModelAB(days = 30): Promise<ResearchModelStat[]> {
-  const interval = `${Math.max(1, Math.round(days))} days`;
-  const rows = await q<{
-    model: string; analyzed: number; tracked: number; noted: number; dismissed: number;
-    avg_agent_confidence: number | null;
-    avg_wall_ms: number | null; cost_usd: number | null; calls: number | null;
-  }>(
-    `select p.analyzed_by as model,
-            count(*)::int as analyzed,
-            count(*) filter (where p.review_status = 'tracked')::int as tracked,
-            count(*) filter (where p.review_status = 'noted')::int as noted,
-            count(*) filter (where p.review_status = 'dismissed')::int as dismissed,
-            round(avg(p.agent_confidence)::numeric, 1) as avg_agent_confidence,
-            l.avg_wall_ms, l.cost_usd, l.calls
-       from papers p
-       left join (
-         select model, round(avg(wall_ms))::int as avg_wall_ms,
-                sum(cost_usd)::numeric as cost_usd, count(*)::int as calls
-           from ai_cost_log
-          where feature = 'research_analysis' and created_at > now() - $1::interval
-          group by model
-       ) l on l.model = p.analyzed_by
-      where p.analyzed_by is not null
-      group by p.analyzed_by, l.avg_wall_ms, l.cost_usd, l.calls
-      order by analyzed desc, p.analyzed_by`,
-    [interval]
-  );
-  return rows.map((r) => ({
-    model: r.model,
-    analyzed: r.analyzed,
-    tracked: r.tracked,
-    noted: r.noted,
-    dismissed: r.dismissed,
-    avgAgentConfidence: r.avg_agent_confidence === null ? null : Number(r.avg_agent_confidence),
-    avgWallMs: r.avg_wall_ms,
-    costUsd: r.cost_usd ?? 0,
-    costPerPaper: r.calls ? Number(((r.cost_usd ?? 0) / r.calls).toFixed(4)) : null,
-  }));
 }

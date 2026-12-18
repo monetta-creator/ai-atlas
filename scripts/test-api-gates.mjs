@@ -26,6 +26,7 @@ const EXEMPT = {
   '/api/nav/viewer': "returns only the caller's own session flags (getChromeViewer), nothing else",
   '/api/tickets': 'public validated write; every field is checked and capped in-route (mirrors /api/access/request)',
   '/api/access/request': 'public validated write; every field is checked and capped in-route',
+  '/api/newsletters/unsubscribe': 'proof is the 256-bit token from the email; only POST writes, it can only unsubscribe, and the answer never depends on the token',
 };
 
 // chatIdentity (lib/ask/identity.ts) and mcpIdentity (lib/mcp/auth.ts) resolve

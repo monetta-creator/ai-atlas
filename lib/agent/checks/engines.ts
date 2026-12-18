@@ -1,7 +1,7 @@
 import { one, q as dbQuery } from '../../db';
 import {
   getDailyJobStatus, getScanHealth, getIntelHealth, getResearchHealth, getToolingHealth,
-  getTavilyQuota, getTextCoverage, getZeroYieldDomains, getRoundupForWeek, getToolingReportForWeek,
+  getTavilyQuota, getTextCoverage, getZeroYieldDomains, getToolingReportForWeek,
   getIntelPrefs,
 } from '../../data';
 import { getIntelDeckForDay } from '../../data/intel-deck';
@@ -12,7 +12,7 @@ import { checkResearchBudget } from '../../research/budget';
 import { countMissingEmbeddings } from '../../embed/sources';
 import { embedModel } from '../../embed/client';
 import { remedyRef } from '../remedies';
-import { daysSince, mondayUtc, lastFridayUtc } from '../time';
+import { daysSince, mondayUtc } from '../time';
 import { JOB_KEYS, type AgentCheck, type FindingInput, type JobKey, type Severity } from '../types';
 
 // Engine checks (the plan's Engines table): the four daily jobs' run health
@@ -22,7 +22,7 @@ import { JOB_KEYS, type AgentCheck, type FindingInput, type JobKey, type Severit
 // caught and recorded by runChecks; its findings are kept.
 
 const CONSOLE: Record<JobKey, string> = {
-  scan: '/scan', pipeline: '/pipeline', intel: '/intel', research: '/research/console', tooling: '/tooling/console',
+  scan: '/scan', pipeline: '/pipeline', intel: '/intel', research: '/research/settings', tooling: '/tooling/console',
 };
 const PREFS_TABLE: Record<JobKey, string> = {
   scan: 'scan_prefs', pipeline: 'pipeline_prefs', intel: 'intel_prefs', research: 'research_prefs', tooling: 'tooling_prefs',
@@ -205,28 +205,6 @@ const pipelineZeroYield: AgentCheck = {
   },
 };
 
-const reportsRoundupMissing: AgentCheck = {
-  key: 'reports.roundup_missing',
-  title: 'Weekly research roundup',
-  domain: 'engines',
-  run: async (ctx) => {
-    const dow = ctx.now.getUTCDay(); // 0 Sun .. 6 Sat
-    const fridayLate = dow === 5 && ctx.now.getUTCHours() >= 22;
-    const weekendOrMonday = dow === 0 || dow === 6 || dow === 1;
-    if (!fridayLate && !weekendOrMonday) return [];
-    const weekEnd = lastFridayUtc(ctx.now);
-    const existing = await getRoundupForWeek(weekEnd);
-    if (existing) return [];
-    return [{
-      key: 'reports.roundup_missing', checkKey: 'reports.roundup_missing', severity: 'warn',
-      title: `Weekly roundup missing for the week ending ${weekEnd}`,
-      detail: `No research roundup exists for the week ending ${weekEnd} yet. It should have generated Friday 21:00 UTC.`,
-      metric: { weekEnd }, href: '/research/console',
-      remedy: remedyRef('reports.roundup', 'Generate the weekly research roundup'),
-    }];
-  },
-};
-
 const reportsEntrantsMissing: AgentCheck = {
   key: 'reports.entrants_missing',
   title: 'Weekly tooling entrants report',
@@ -284,7 +262,7 @@ const notesErrors: AgentCheck = {
     const sources: { job: string; href: string; issues: { day: string; note: string }[] }[] = [
       { job: 'scan', href: '/scan', issues: scan.issues },
       { job: 'intel', href: '/intel', issues: intel.issues },
-      { job: 'research', href: '/research/console', issues: research.issues },
+      { job: 'research', href: '/research/settings', issues: research.issues },
       { job: 'tooling', href: '/tooling/console', issues: tooling.issues },
     ];
     const out: FindingInput[] = [];
@@ -338,7 +316,6 @@ export const ENGINE_CHECKS: AgentCheck[] = [
   tavilyQuota,
   textCoverage,
   pipelineZeroYield,
-  reportsRoundupMissing,
   reportsEntrantsMissing,
   reportsIntelDeckMissing,
   notesErrors,

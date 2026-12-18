@@ -240,7 +240,7 @@ const RETRIEVAL_SECTIONS = [
   {
     id: 'reports',
     heading: "Ask reads the Atlas's own reports",
-    body: 'Ask also reads what the Atlas writes: the Daily Edition from the last ninety days, every research roundup, and every Savant issue, each cut into sections and indexed the same two ways as the records. When a report passage covers the question, Ask leans on it, since it is already argued and checked, and then cites the records the passage rests on as the receipts. Savant’s peer and market watch is read only for access-key holders. A passage shown to someone without a key has every sentence naming a tracked company removed first.',
+    body: 'Ask also reads what the Atlas writes: the Daily Edition from the last ninety days and every Savant issue, each cut into sections and indexed the same two ways as the records. When a report passage covers the question, Ask leans on it, since it is already argued and checked, and then cites the records the passage rests on as the receipts. Savant’s peer and market watch is read only for access-key holders. A passage shown to someone without a key has every sentence naming a tracked company removed first.',
   },
 ];
 

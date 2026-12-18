@@ -7,22 +7,22 @@ Every `/api/cron/*` route gates on `CRON_SECRET`, not the admin cookie. Tavily/O
 - `pingDeadman` (same file) sends the optional `HC_PING_URL_*` dead-man ping (e.g. `HC_PING_URL_TOOLING`). Tested by `scripts/test-cron-gate.mjs`.
 - Never add a public API route without a gate marker or a `scripts/test-api-gates.mjs` EXEMPT entry.
 
-## Schedule (`vercel.json`, 31 entries)
+## Schedule (`vercel.json`, 30 entries)
 - Engines (scan, pipeline, intel, research), each with `/sweep` + `/sweep2` siblings and a 15:xx `/sweep3`: four weekday windows per engine.
-- Single-shot Friday `roundup` (`/api/cron/roundup`, Fri 21:00 UTC).
+- The first research window (10:00 UTC) also writes and emails Preprint; later windows retry failed addresses.
 - Tooling trio, Monday only: `/api/cron/tooling` 07:00, `/sweep` 08:20, `/sweep2` 17:00 UTC; `?kind=pull` advances a console-started pull headlessly.
 - `/api/cron/context-pack` Mondays 17:40 UTC.
 - `/api/cron/savant` weekdays 17:15 UTC; Friday `/api/cron/savant/issue` + `/sweep` .. `/sweep4` at 20:00 / 20:20 / 20:40 / 21:00 / 21:20 UTC (Savant 2: every route `maxDuration = 800`, calls run 740s).
 - `/api/cron/agent` hourly (`45 * * * *`); `/api/cron/agent/brief` 12:30 UTC.
 - `/api/cron/edition` 16:45 UTC weekdays; `/api/cron/feeds` 20:30 UTC weekdays; `/api/cron/intel-deck` 16:20 UTC weekdays.
-- The sixteen engine/roundup routes run weekday-daily; the tooling three run Monday-only.
+- The sixteen engine routes run weekday-daily; the tooling three run Monday-only.
 - Registry of jobs: `lib/ops/registry.ts` derives from a bundled `vercel.json` import; `scripts/test-ops-registry.mjs` fails when a cron path is unlisted.
 
 ## Why four windows per engine
 - 2 x 700s of function time is the real daily budget, not dollar caps. Scan and research overran two windows on ordinary volume (a Wednesday), and the Monday 3-day lookback overran earlier ones. Don't cut windows to save invocations.
 
 ## Durations and budgets
-- Engine cron routes declare `maxDuration = 800` with a 700s work budget; agent/brief/edition/feeds/roundup routes 300. Scan route `maxDuration = 300`. Most other routes keep `maxDuration = 60`.
+- Engine cron routes declare `maxDuration = 800` with a 700s work budget; agent/brief/edition/feeds routes 300. Scan route `maxDuration = 300`. Most other routes keep `maxDuration = 60`.
 - Hosting is Vercel Pro: up to 40 crons, 800s fluid-duration ceiling.
 - Env vars: `CRON_SECRET` (required for all cron subsystems); `SCAN_DAILY_BUDGET_USD` (default 1.50; past the cap the run completes unenriched); `RESEARCH_DAILY_BUDGET_USD` (default 1.00); `TOOLING_WEEKLY_BUDGET_USD` (default 4); `TOOLING_PULL_BUDGET_USD` (default 12); optional `PRODUCTHUNT_TOKEN` (API terms restrict commercial use; unset = source skipped); optional `GITHUB_TOKEN` (raises search rate limit); optional `HC_PING_URL_TOOLING`.
 

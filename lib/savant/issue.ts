@@ -10,7 +10,8 @@ import { md2html } from './write';
 import { allowlistForSavant } from './allowlist';
 import { checkSavantBudget } from './budget';
 import { addWeeks, makeMondayPlan, hypothesisExistsForWeek } from './plan';
-import { sendSavantIssue } from './email';
+import { sendSavantIssue, sendSavantNewsletter } from './email';
+import { isCurrentIssue } from '../newsletters/core';
 import { researchLeg } from './research';
 import { writeStory } from './story';
 import { resolveSeries, trackedForCharts } from './series';
@@ -429,10 +430,16 @@ export async function runSavantIssue(weekEnd: string, opts: IssueRunOpts = {}): 
     await updateHypothesis(r.id, { week: weekEnd, direction, note: r.note, hrefs, moved: Boolean(r.moved) }, status, r.verdict, r.horizon ?? null);
   }
 
+  const saved: SavedSavantIssue = { id, week_end: weekEnd, pack, narrative, is_published: true, generated_at: pack.generatedAt };
+  // People subscribed on /newsletters get this week's issue; the older list
+  // below still follows prefs.email_enabled.
+  if (opts.email !== false && isCurrentIssue(weekEnd, new Date())) {
+    await sendSavantNewsletter(saved, opts.origin ?? process.env.APP_BASE_URL ?? '', deadline + 40_000)
+      .catch((e) => console.error(`[savant] newsletter: ${e instanceof Error ? e.message : 'email error'}`));
+  }
   const wantEmail = opts.email ?? prefs.email_enabled;
   let sent: string[] | undefined; let failed: { email: string; error: string }[] | undefined;
   if (wantEmail) {
-    const saved: SavedSavantIssue = { id, week_end: weekEnd, pack, narrative, is_published: true, generated_at: pack.generatedAt };
     const r = await sendSavantIssue(saved, opts.origin ?? process.env.APP_BASE_URL ?? '').catch((e) => ({ sent: [], failed: [{ email: '*', error: e instanceof Error ? e.message : 'email error' }] }));
     sent = r.sent; failed = r.failed;
   }

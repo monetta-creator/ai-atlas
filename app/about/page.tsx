@@ -29,7 +29,7 @@ const PORTAL_SENTENCES: Record<string, string> = {
   map: 'Claims & Theses is the argument map itself;',
   reports: 'the Report Portal holds every report the Atlas writes, each a cited PDF;',
   datasets: 'the Data Portal offers the corpus as datasets',
-  research: 'the Research Portal reads new AI research against the map;',
+  research: 'Research carries Preprint, a short daily brief on new AI papers;',
   scout: 'Startup Scout follows young AI companies;',
   tooling: 'and the Tooling Monitor scans the market for AI tools each week.',
 };
@@ -65,7 +65,7 @@ const OVERVIEW = [
   {
     id: 'the-loop',
     heading: 'How a week moves through it',
-    body: 'Collect: collection engines run on weekday schedules (a news scan, the Signal Board’s discovery pipeline, company intelligence, new research, and a weekly tooling scan), and every item is kept with its source. Structure: models turn raw text into records under written rules (a summary, tags, extracted facts, a relevance score, a source-reliability tier), and every record is indexed for search by words and by meaning. Place: a development becomes a signal that touches named claims; publishing it, by a person or by a 48-hour policy for high-significance drafts that nobody archived, is what writes its evidence onto the map. Read: the Daily Edition writes the day up each weekday afternoon; on Fridays the research roundup and Savant write the week, and Savant poses a new hypothesis and revisits the open ones. Ask: questions get answers drawn from the records and the Atlas’s own reports, each cited, with a line marking where an answer goes beyond what the Atlas holds. Decide: nothing the machines produce moves a confidence. A person moves it, and has to write down why.',
+    body: 'Collect: collection engines run on weekday schedules (a news scan, the Signal Board’s discovery pipeline, company intelligence, new research, and a weekly tooling scan), and every item is kept with its source. Structure: models turn raw text into records under written rules (a summary, tags, extracted facts, a relevance score, a source-reliability tier), and every record is indexed for search by words and by meaning. Place: a development becomes a signal that touches named claims; publishing it, by a person or by a 48-hour policy for high-significance drafts that nobody archived, is what writes its evidence onto the map. Read: the Daily Edition writes the day up each weekday afternoon; Preprint writes up the new research each weekday morning; on Fridays Savant writes the week, poses a new hypothesis and revisits the open ones. Ask: questions get answers drawn from the records and the Atlas’s own reports, each cited, with a line marking where an answer goes beyond what the Atlas holds. Decide: nothing the machines produce moves a confidence. A person moves it, and has to write down why.',
   },
   {
     id: 'why-it-matters',

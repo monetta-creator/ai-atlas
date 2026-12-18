@@ -146,35 +146,6 @@ const scoutQueue: AgentCheck = {
   },
 };
 
-async function researchReviewStats(): Promise<{ count: number; oldestDays: number | null }> {
-  const row = await one<{ n: number; oldest_h: number | null }>(
-    `select count(*)::int as n, extract(epoch from (now() - min(created_at))) / 3600 as oldest_h
-       from papers where triage_status = 'kept' and review_status = 'pending'`
-  );
-  return { count: row?.n ?? 0, oldestDays: row?.oldest_h != null ? row.oldest_h / 24 : null };
-}
-
-const researchReview: AgentCheck = {
-  key: 'research.review',
-  title: 'Research review queue',
-  domain: 'queues',
-  run: async () => {
-    const { count, oldestDays } = await researchReviewStats();
-    const oldest = oldestDays != null ? Math.floor(oldestDays) : 0;
-    if (count <= 30 && oldest <= 14) return [];
-    return [{
-      key: 'research.review',
-      checkKey: 'research.review',
-      severity: 'warn',
-      title: `Research review queue: ${count} papers, oldest ${oldest} day${oldest === 1 ? '' : 's'}`,
-      detail: `${count} kept papers are waiting on a track/note/dismiss decision, the oldest ${oldest} day${oldest === 1 ? '' : 's'}. The queue agent can recommend the next chunk, or work it in the review desk's sprint.`,
-      metric: { count, oldestDays: oldest },
-      href: '/research/queue',
-      remedy: remedyRef('research.agent_chunk', 'Recommend the next chunk of the review queue'),
-    }];
-  },
-};
-
 const ticketsOpen: AgentCheck = {
   key: 'tickets.open',
   title: 'Open tickets',
@@ -353,7 +324,6 @@ export const QUEUE_CHECKS: AgentCheck[] = [
   draftsDedupePending,
   toolingHeld,
   scoutQueue,
-  researchReview,
   ticketsOpen,
   reportsUnpublished,
   gapsStaleRecs,

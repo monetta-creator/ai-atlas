@@ -63,7 +63,7 @@ const SECTIONS = [
   {
     id: 'unreviewed',
     heading: 'Some writing publishes with no one reading it first',
-    body: 'The Daily Edition, the research roundup, Savant, the weekly tooling entrants report and the company intel deck publish on a schedule without a person reading them first. Every one passes a citation gate (a link that does not resolve to a record is removed) and Savant also passes an editor model, but a gate strips a bad link; it does not repair a bad argument.',
+    body: 'The Daily Edition, Preprint (the daily research brief), Savant, the weekly tooling entrants report and the company intel deck publish on a schedule without a person reading them first. Every one passes a citation gate (a link that does not resolve to a record is removed) and Savant also passes an editor model, but a gate strips a bad link; it does not repair a bad argument. Preprint is checked against the paper it describes, and code rejects a number the paper does not contain, but a fair number in the wrong sentence can still get through. Open the paper before you rely on it.',
   },
   {
     id: 'retrieval-misses',

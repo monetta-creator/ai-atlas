@@ -12,7 +12,7 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
     sections: [
       {
         heading: 'Five report families',
-        body: 'Generated sheets cover one claim, one lens, or the whole Atlas, drafted on demand from the console below. Period reports compile a date range across the Signal Board. Thesis reports track one investment thesis against the map. The Daily Edition, the Friday research roundup, the Monday tooling entrants report, and the weekday company intel deck are the four kinds that auto-publish; the intel deck stays access-key holders and admin only, since it names tracked companies. Period reports are public on save; everything else is a human publish.',
+        body: 'Generated sheets cover one claim, one lens, or the whole Atlas, drafted on demand from the console below. Period reports compile a date range across the Signal Board. Thesis reports track one investment thesis against the map. The Daily Edition, the Monday tooling entrants report, and the weekday company intel deck are the four kinds that auto-publish; the intel deck stays access-key holders and admin only, since it names tracked companies. Period reports are public on save; everything else is a human publish.',
       },
       {
         heading: 'The citation gate',
@@ -20,7 +20,7 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
       },
       {
         heading: 'Publishing is the gate',
-        body: 'A generated sheet is a draft until an admin publishes it, except the four auto-publishing kinds (the Daily Edition, the Friday research roundup, the Monday tooling entrants report, and the weekday company intel deck), which go public when they run. The intel deck still stays behind an access key or the admin session even once published, since it names tracked companies. Guests see published reports only; admins and, for the four tooling report kinds, portal keyholders can read a draft. Each row expands to a preview (a text abstract plus deterministic stats) before committing to the full read.',
+        body: 'A generated sheet is a draft until an admin publishes it, except the three auto-publishing kinds (the Daily Edition, the Monday tooling entrants report, and the weekday company intel deck), which go public when they run. The intel deck still stays behind an access key or the admin session even once published, since it names tracked companies. Guests see published reports only; admins and, for the four tooling report kinds, portal keyholders can read a draft. Each row expands to a preview (a text abstract plus deterministic stats) before committing to the full read.',
       },
     ],
   },
@@ -55,63 +55,25 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
     ],
   },
   '/research': {
-    title: 'How the Research Portal works',
+    title: 'How Research works',
     summary:
-      "What the recent AI literature says, and what it changes: living syntheses by question, a tracked watchlist, and every paper's finding one click away.",
+      'Preprint, a short daily brief on the AI papers worth knowing about, with every paper, topic and past issue behind it.',
     sections: [
       {
-        heading: 'The daily engine',
-        body: 'A day-keyed engine pulls and triages arXiv papers on four weekday cron windows, scores the pending queue with a steering-aware agent, and auto-hydrates and extracts the findings it is most confident about. The triage charter defines keep-worthiness by the argument graph, not by taste, and is regression-tested against a hand-labeled gold set.',
+        heading: 'How papers are chosen',
+        body: 'Every weekday the Atlas reads the titles and abstracts of new AI papers on arXiv, across language, learning and vision. A model scores each one for a single reader: someone who builds AI products at a financial firm and does not read papers. About five make the brief, never more than two on one topic.',
       },
       {
-        heading: 'Threads are the spine',
-        body: 'A thread is a living synthesis of what the literature says on one frontier question, revised as tracked papers land. Papers group under a thread by relation: supports, contradicts, complicates, or context. The synthesis is public; the revision trail and placement rationales stay admin.',
+        heading: 'How an item is written',
+        body: 'A model reads the full paper, takes notes, and writes three bullets: the takeaway, why it matters, and the best reason to doubt it. A second pass checks the bullets against the paper, and code rejects any number the paper does not contain. No person reviews an item before it is published, so open the paper before you rely on it.',
       },
       {
-        heading: 'The three review decisions',
-        body: 'Track joins the watchlist and requires a one-line why. Note files a paper as worth remembering with no active attention. Dismiss leaves the queue but keeps the row, so rising citations can resurface it later. Nothing here writes evidence: promoting a paper to a signal, and publishing it, is the only road onto the Argument Map.',
-      },
-    ],
-  },
-  '/research/console': {
-    title: 'How the research console works',
-    summary:
-      'The working side of the Research Portal: the daily engine, the review queue, manual adds, thread tools, citation self-correction, and run history.',
-    sections: [
-      {
-        heading: 'Engine and models',
-        body: "Today's run status, the crons on/off toggle, and the model pickers for triage and analysis. No frontier model runs anywhere in the loop; every step routes through a cheap model chosen by measurement.",
+        heading: 'Preprints are early',
+        body: 'A preprint is a paper posted before other researchers have reviewed it. Many are later changed, and some turn out to be wrong. The third bullet is there to help you judge how far to trust each one.',
       },
       {
-        heading: 'Findings and the queue',
-        body: 'The finding-coverage strip flags reviewed papers with no structured extraction yet and can batch-analyze them. The review queue itself lives on the review desk, one tab over.',
-      },
-      {
-        heading: 'Health and exports',
-        body: 'Run health over the trailing 30 days, a model A/B table comparing triage and analysis models, and the research-export and research-papers datasets with their importer handoff doc.',
-      },
-    ],
-  },
-  '/research/queue': {
-    title: 'How the review desk works',
-    summary:
-      'Where kept papers get their decision: a backlog bar that clears what needs no reading, then a sprint through the rest one paper at a time.',
-    sections: [
-      {
-        heading: 'The agent reads first',
-        body: 'Every engine run, a cheap model reads each kept paper and recommends track, note, or dismiss with a confidence and a one-line reason. It only recommends; nothing changes until a decision is committed.',
-      },
-      {
-        heading: 'Auto-dismiss',
-        body: 'When the policy is on, agent dismissals at or above the confidence bar are committed after each engine run. A dismissed paper keeps its row, can be revived from its library page, and resurfaces on its own if citations climb. Track and note always stay human, since both put a paper on a public shelf.',
-      },
-      {
-        heading: 'Agreement',
-        body: 'The bar shows how often your own paper-by-paper calls matched the agent over 90 days, and suggests the lowest bar where its dismissals held at 95% or better. Bulk cuts and auto-dismissals never count, so the agent never learns from its own calls.',
-      },
-      {
-        heading: 'The sprint',
-        body: 'Agent track picks come first, then notes, unread papers, and dismissals, most confident first. T opens the track why (prefilled with the agent’s reason when it recommended tracking), N notes, D dismisses, S skips, the left arrow goes back, O opens the paper.',
+        heading: 'Topics',
+        body: 'Each topic page opens with a short note on what the recent evidence says, rewritten about once a week, with links to the papers behind each point.',
       },
     ],
   },
@@ -402,6 +364,28 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
       },
     ],
   },
+  '/newsletters': {
+    title: 'How newsletters work',
+    summary: 'Who gets Atlas email, which newsletters each person gets, and whether the last one arrived.',
+    sections: [
+      {
+        heading: 'People',
+        body: 'Only the admin adds someone. Each person has a switch per newsletter: Preprint on weekday mornings, the Daily Edition on weekdays at midday, Savant on Fridays. Pause stops everything for one person without losing their choices. Remove forgets them, deliveries included.',
+      },
+      {
+        heading: 'Sending',
+        body: 'Each newsletter sends itself when its issue is published, one email per person and never the same issue twice. A failed delivery is tried again when the issue next runs, up to three times. Send Test mails the latest issue to one person right away.',
+      },
+      {
+        heading: 'Unsubscribing',
+        body: 'Every email carries an unsubscribe link and works with the button most mail apps show. Opening the link changes nothing until the person confirms, because some mail scanners open every link. Someone who unsubscribed stays off the list even if their address is added again; Resubscribe is there for when they ask to come back.',
+      },
+      {
+        heading: 'Setup',
+        body: 'Sending needs an email service key and a sending domain verified with that service. Until the domain is verified, only the owner of the email account can receive anything.',
+      },
+    ],
+  },
   '/datasets/briefcase': {
     title: 'How the Briefcase works',
     summary:
@@ -499,11 +483,11 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
   },
   '/reports/sheet/[id]': {
     title: 'About this generated report',
-    summary: 'A generated report: one claim, one lens, the whole Atlas, one of the four tooling reports (landscape, build-vs-buy brief, new entrants, features), or the Friday research roundup, citation-gated against the live corpus.',
+    summary: 'A generated report: one claim, one lens, the whole Atlas, one of the four tooling reports (landscape, build-vs-buy brief, new entrants, features), citation-gated against the live corpus.',
     sections: [
       {
         heading: 'Draft until published',
-        body: 'Public once published, admin-only as a draft. The tooling entrants report and the research roundup publish on their own when they run. The four tooling report kinds add one exception: a portal keyholder may also read a draft, since that console never auto-publishes a landscape, brief, or features report.',
+        body: 'Public once published, admin-only as a draft. The tooling entrants report publishes on its own when it runs. The four tooling report kinds add one exception: a portal keyholder may also read a draft, since that console never auto-publishes a landscape, brief, or features report.',
       },
       {
         heading: 'The citation gate',
@@ -511,17 +495,35 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
       },
     ],
   },
-  '/research/[id]': {
-    title: 'About a paper page',
-    summary: 'One item in the research library: the structured finding, advisory Argument Map touches, and links to concepts and threads.',
+  '/research/settings': {
+    title: 'How research settings work',
+    summary: 'What the daily brief looks for, whether it runs, and what the last runs did.',
     sections: [
       {
-        heading: 'The finding is public',
-        body: 'The structured finding (headline claim, the test, effect size, limitations, counterpoint, economy implication) is editorial content, like a signal brief, and is public once extracted. Review controls, the review note, rigor, promotion, and cached full text stay admin.',
+        heading: 'What it looks for',
+        body: 'Say in plain words what you want more or less of. The model that picks the day\u2019s papers reads it along with its standing instructions.',
       },
       {
-        heading: 'Advisory, never evidence',
-        body: 'Claim touches show what this paper bears on, but a paper never writes evidence directly: promoting it to a signal and publishing that signal is the only road onto the Argument Map.',
+        heading: 'The daily run',
+        body: 'On weekday mornings the engine pulls new papers, scores them, writes and emails the brief, and then adds full findings for the best ones. If arXiv refuses, it tries again at the next window, and the next run reaches back over anything missed.',
+      },
+    ],
+  },
+  '/research/[id]': {
+    title: 'How a paper page works',
+    summary: 'One paper, plainest first: the short version, then the detail, then the authors\u2019 own abstract.',
+    sections: [
+      {
+        heading: 'The short version',
+        body: 'Papers that made the daily brief carry its three bullets. Others show one plain sentence written from the abstract.',
+      },
+      {
+        heading: 'The detail',
+        body: 'What was tested, how big the effect is, what the authors concede, and what a skeptic would say, written by a model from the paper\u2019s text. Not every paper has it.',
+      },
+      {
+        heading: 'On the Argument Map',
+        body: 'Where a paper bears on a claim the Atlas follows, the link is at the bottom. It is a pointer only: a paper never counts as evidence on the map by itself.',
       },
     ],
   },

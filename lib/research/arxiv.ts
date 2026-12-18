@@ -1,10 +1,8 @@
-// arXiv Atom API client — the Research section's intake (docs/research-section.md).
-// One HTTP call per invocation (the console drives pages one checkpointed server
-// action at a time), which also satisfies arXiv's ~1 request / 3s politeness rule.
-// No AI cost anywhere in this file: listing a day's submissions is plain XML.
+// arXiv Atom API client, the Research section's intake. No AI cost anywhere in
+// this file: listing a day's submissions is plain XML.
 
-const ARXIV_CATEGORIES = ['cs.AI', 'cs.LG', 'cs.CL'];
-const ARXIV_PAGE_SIZE = 100;
+export const ARXIV_CATEGORIES = ['cs.AI', 'cs.LG', 'cs.CL', 'cs.CV'];
+export const ARXIV_PAGE_SIZE = 200;
 
 export interface ArxivEntry {
   arxiv_id: string;        // versionless, e.g. '2607.07708'
@@ -101,36 +99,50 @@ function parseFeed(xml: string): ArxivPage {
   return { entries, totalResults };
 }
 
-async function fetchFeed(qs: string, timeoutMs = 25_000): Promise<ArxivPage> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(`https://export.arxiv.org/api/query?${qs}`, {
-      signal: controller.signal,
-      // arXiv asks API clients to identify themselves with a contact address.
-      headers: {
-        'User-Agent': `AIAtlasResearch/1.0${process.env.RESEARCH_CONTACT_EMAIL ? ` (mailto:${process.env.RESEARCH_CONTACT_EMAIL})` : ''}`,
-      },
-    });
-    if (!res.ok) throw new Error(`arXiv API HTTP ${res.status}`);
-    return parseFeed(await res.text());
-  } catch (e) {
-    const aborted = (e as Error)?.name === 'AbortError';
-    throw new Error(aborted ? 'arXiv API timed out' : `arXiv API: ${(e as Error)?.message ?? 'fetch failed'}`);
-  } finally {
-    clearTimeout(timer);
+// arXiv answers bursts with 429 or 503 and asks for roughly one request every
+// three seconds. Waits between tries; a Retry-After header wins when longer.
+const RETRY_WAITS_MS = [5_000, 15_000, 30_000];
+
+async function fetchFeed(qs: string, timeoutMs = 40_000): Promise<ArxivPage> {
+  for (let attempt = 0; ; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    let wait: number | null = RETRY_WAITS_MS[attempt] ?? null;
+    let failure: string;
+    try {
+      const res = await fetch(`https://export.arxiv.org/api/query?${qs}`, {
+        signal: controller.signal,
+        // arXiv asks API clients to identify themselves with a contact address.
+        headers: {
+          'User-Agent': `AIAtlasResearch/1.0${process.env.RESEARCH_CONTACT_EMAIL ? ` (mailto:${process.env.RESEARCH_CONTACT_EMAIL})` : ''}`,
+        },
+      });
+      if (res.ok) return parseFeed(await res.text());
+      failure = `arXiv API HTTP ${res.status}`;
+      if (res.status !== 429 && res.status < 500) wait = null;
+      const after = Number(res.headers.get('retry-after'));
+      if (wait != null && Number.isFinite(after) && after > 0) wait = Math.min(60_000, Math.max(wait, after * 1000));
+    } catch (e) {
+      failure = (e as Error)?.name === 'AbortError' ? 'arXiv API timed out' : `arXiv API: ${(e as Error)?.message ?? 'fetch failed'}`;
+    } finally {
+      clearTimeout(timer);
+    }
+    if (wait == null) throw new Error(failure);
+    await new Promise((resolve) => setTimeout(resolve, wait));
   }
 }
 
-// One page of the newest submissions across the tracked categories, newest first.
-// `start` is the arXiv result offset — the console pages through until the window
-// (since_date) is exhausted.
-export async function fetchArxivPage(start: number, pageSize = ARXIV_PAGE_SIZE): Promise<ArxivPage> {
-  const search = ARXIV_CATEGORIES.map((c) => `cat:${c}`).join(' OR ');
+// One page of a submission-date window across the tracked categories, OLDEST
+// first: papers that land while a run is paging append at the end instead of
+// shifting every later page. `start` is the arXiv result offset and
+// totalResults is exact for the window, so paging ends where the window does.
+export async function fetchArxivWindow(sinceISO: string, untilISO: string, start: number, pageSize = ARXIV_PAGE_SIZE): Promise<ArxivPage> {
+  const cats = ARXIV_CATEGORIES.map((c) => `cat:${c}`).join(' OR ');
+  const compact = (iso: string) => iso.replace(/-/g, '');
   const qs = new URLSearchParams({
-    search_query: search,
+    search_query: `(${cats}) AND submittedDate:[${compact(sinceISO)}0000 TO ${compact(untilISO)}2359]`,
     sortBy: 'submittedDate',
-    sortOrder: 'descending',
+    sortOrder: 'ascending',
     start: String(start),
     max_results: String(pageSize),
   }).toString();

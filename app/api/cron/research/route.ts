@@ -1,11 +1,11 @@
 import type { NextRequest } from 'next/server';
 import { cronGate, pingDeadman } from '@/lib/cron/shared';
-import { getOrCreateTodayResearchRun, claimResearchRun, advanceResearchRun } from '@/lib/research/engine';
+import { getOrCreateTodayResearchRun, claimResearchRun, advanceResearchRun, deliverPreprint } from '@/lib/research/engine';
 import { getResearchRun, getResearchPrefs } from '@/lib/data/research';
 import { failResearchRun } from '@/lib/mutations/research';
 
 // The research engine's cron driver: one run per UTC weekday through the
-// checkpointed engine (pull, triage, agent, analyze). Same gate as every cron
+// checkpointed engine (pull, score, brief, findings, topics). Same gate as every cron
 // route: Bearer CRON_SECRET, failing closed when unset; allow-listed in
 // proxy.ts via the shared /api/cron/* prefix. The /sweep sibling is the
 // second daily invocation that resumes whatever this one's budget could not
@@ -20,7 +20,7 @@ export async function GET(req: NextRequest): Promise<Response> {
   if (denied) return denied;
 
   if (!(await getResearchPrefs()).enabled) {
-    return Response.json({ done: true, skipped: 'research paused (the /research/console toggle re-enables it)' });
+    return Response.json({ done: true, skipped: 'research paused (the switch on /research/settings turns it back on)' });
   }
   const deadlineAt = Date.now() + WORK_BUDGET_MS;
   const { runId, day } = await getOrCreateTodayResearchRun();
@@ -29,7 +29,9 @@ export async function GET(req: NextRequest): Promise<Response> {
   // COMPLETED (fresh or alreadyComplete), never on busy/error/paused.
   if (existing?.status === 'completed') {
     pingDeadman(process.env.HC_PING_URL_RESEARCH);
-    return Response.json({ day, done: true, alreadyComplete: true });
+    // A later window retries any address the morning send could not reach.
+    const email = await deliverPreprint(day, deadlineAt).catch(() => null);
+    return Response.json({ day, done: true, alreadyComplete: true, email });
   }
   if (!(await claimResearchRun(runId))) return Response.json({ day, done: false, busy: true });
   try {

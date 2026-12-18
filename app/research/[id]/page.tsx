@@ -1,20 +1,15 @@
 import Link from 'next/link';
-import { Icon } from '@/components/ui';
 import { notFound } from 'next/navigation';
 import { isAdmin } from '@/lib/auth';
-import {
-  getPaper, getPaperConcepts, getPaperThreads, getConceptDigest, getThreadDigest,
-  getTargets,
-} from '@/lib/data';
-import { setPaperRigorAction } from '@/lib/actions';
-import { SIGNAL_LENS_LABEL } from '@/lib/format';
+import { getPaper, getPaperBrief, getPaperConcepts, getPreprintItemForPaper, getConceptDigest, getTargets } from '@/lib/data';
+import { dateLabel } from '@/lib/format';
+import { paperLinks } from '@/lib/research/preprint/core';
+import { isTopicSlug } from '@/lib/research/preprint/topics';
 import PageTop from '@/components/PageTop';
-import PaperAnalysisButton from '@/components/PaperAnalysisButton';
 import PaperReader from '@/components/PaperReader';
-import PaperReviewControls from '@/components/PaperReviewControls';
-import PaperLinksPanel, { type SuggestedThreadPlacement } from '@/components/PaperLinksPanel';
+import PaperAnalysisButton from '@/components/PaperAnalysisButton';
 import PromotePaperButton from '@/components/PromotePaperButton';
-import type { SignalLens, ThreadRelation } from '@/lib/types';
+import { BriefFoot, BriefPoints } from '@/components/research/Brief';
 
 export const dynamic = 'force-dynamic';
 // Hosts the hydrate/analyze/promotion server actions; each must fit the 60s cap.
@@ -23,259 +18,108 @@ export const metadata = { title: 'Paper · The AI Atlas' };
 
 const UUID_RE = /^[0-9a-f-]{36}$/i;
 
-// The paper page: bibliographic header, the structured FINDING (a claim-shaped
-// reading, not a summary), advisory touches, concept/thread links (model proposes,
-// human commits), rigor prior (the human's number), and promotion to the Signal
-// Board. Public read-only since the lobby redesign; the FINDING went public on
-// 2026-08-14 (it is editorial content, like signal briefs). The personal layer
-// (review controls, review notes, rigor, promotion, cached full text, the
-// model-suggested rigor) stays admin and is never rendered for guests.
+// One paper, plainest first: the brief's three bullets (or one plain line),
+// the detail from the full text, then the abstract, and last, folded, where
+// it touches the Argument Map. The maintainer's marks, rigor prior, notes and
+// cached full text are never sent to anyone else.
 export default async function PaperPage({ params }: { params: Promise<{ id: string }> }) {
-  const personal = await isAdmin();
-
   const { id } = await params;
   if (!UUID_RE.test(id)) notFound();
-  const paper = await getPaper(id);
-  if (!paper) notFound();
-  if (!personal && (paper.triage_status !== 'kept' || paper.review_status === 'dismissed')) notFound();
+  const [admin, paper, brief] = await Promise.all([isAdmin(), getPaper(id), getPaperBrief(id)]);
+  if (!paper || !brief) notFound();
+  const { hidden, line } = brief;
+  if (!admin && (paper.triage_status !== 'kept' || hidden)) notFound();
 
-  const [concepts, threads, conceptDigest, threadDigest, targets] = await Promise.all([
-    getPaperConcepts(id), getPaperThreads(id), getConceptDigest(), getThreadDigest(), getTargets(),
+  const [item, concepts, digest, targets] = await Promise.all([
+    getPreprintItemForPaper(id), getPaperConcepts(id), getConceptDigest(), getTargets(),
   ]);
-
-  const conceptName = new Map(conceptDigest.map((c) => [c.slug, c.name]));
-  const threadTitle = new Map(threadDigest.map((t) => [t.slug, t.title]));
-  const statementByCode = new Map(
-    [...targets.claims, ...targets.bridges].map((t) => [t.code, t.statement])
-  );
-  const hrefByCode = new Map<string, string>([
-    ...targets.claims.map((t) => [t.code, `/claim/${t.code}`] as const),
-    ...targets.bridges.map((t) => [t.code, `/bridge/${t.code}`] as const),
-  ]);
-
-  const confirmedConceptSlugs = new Set(concepts.map((c) => c.slug));
-  const suggestedConcepts = paper.suggested_concepts
-    .filter((s) => !confirmedConceptSlugs.has(s) && conceptName.has(s))
-    .map((s) => ({ slug: s, name: conceptName.get(s)! }));
-
-  const confirmedThreadSlugs = new Set(threads.map((t) => t.slug));
-  const placements = paper.extraction?.thread_placements ?? [];
-  const placementBySlug = new Map(placements.map((p) => [p.slug, p]));
-  const suggestedThreads: SuggestedThreadPlacement[] = paper.suggested_threads
-    .filter((s) => !confirmedThreadSlugs.has(s) && threadTitle.has(s))
-    .map((s) => ({
-      slug: s,
-      title: threadTitle.get(s)!,
-      relation: (placementBySlug.get(s)?.relation ?? 'context') as ThreadRelation,
-      why: placementBySlug.get(s)?.why ?? '',
-    }));
 
   const x = paper.extraction;
-  const findingRows: { label: string; value: string }[] = x
+  const detail = x
     ? [
-        { label: 'Headline claim', value: x.headline_claim },
-        { label: 'The test', value: x.the_test },
-        { label: 'Effect size & scope', value: x.effect_size },
-        { label: 'Limitations', value: x.limitations },
-        { label: 'Counterpoint', value: x.counterpoint },
-        { label: 'Economy implication', value: x.econ_implication },
-      ].filter((r) => r.value)
+        { label: 'What they claim', text: x.headline_claim },
+        { label: 'What they tested', text: x.the_test },
+        { label: 'How big the effect is', text: x.effect_size },
+        { label: 'What the authors concede', text: x.limitations },
+        { label: 'What a skeptic would say', text: x.counterpoint },
+        { label: 'What it means for the business of AI', text: x.econ_implication },
+      ].filter((r) => r.text)
     : [];
 
+  const onMap = [...targets.claims.map((t) => ({ ...t, href: `/claim/${t.code}` })), ...targets.bridges.map((t) => ({ ...t, href: `/bridge/${t.code}` }))]
+    .filter((t) => paper.claim_touches.includes(t.code));
+  const nameBySlug = new Map(digest.map((c) => [c.slug, c.name]));
+  const terms = [...new Set([...concepts.map((c) => c.slug), ...paper.suggested_concepts])].filter((s) => nameBySlug.has(s)).slice(0, 6);
+  const authors = paper.authors.length > 8 ? `${paper.authors.slice(0, 8).join(', ')} and ${paper.authors.length - 8} more` : paper.authors.join(', ');
+
   return (
-    <>
-      <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
-        <PageTop
-          pathname={`/research/${paper.id}`}
-          label={paper.title.slice(0, 60)}
-          compact
-          title={<h1>{paper.title}</h1>}
-          viewer={{ admin: personal, portal: personal }}
-          infoKey="/research/[id]"
-          action={<PaperReader arxivId={paper.arxiv_id} url={paper.url} title={paper.title} />}
-        >
-          <a href={paper.url} target="_blank" rel="noopener noreferrer" className="hover:underline">
-            {paper.arxiv_id ?? paper.url} <Icon name="open" size={12} />
-          </a>
-          {paper.published_at && ` · ${paper.published_at}`}
-          {paper.categories.length > 0 && ` · ${paper.categories.join(', ')}`}
-          {paper.author_hindex != null && ` · h-max ${paper.author_hindex}`}
-          {paper.citation_count != null && ` · ${paper.citation_count} citations`}
-          {personal && paper.rigor_prior != null && ` · rigor ${paper.rigor_prior}/100`}
-        </PageTop>
+    <section className="wrap" style={{ paddingBottom: 100 }}>
+      <PageTop
+        pathname={`/research/${paper.id}`}
+        label={(item?.headline ?? paper.title).slice(0, 60)}
+        compact
+        title={<h1>{item?.headline ?? paper.title}</h1>}
+        viewer={{ admin, portal: admin }}
+        infoKey="/research/[id]"
+        action={<PaperReader arxivId={paper.arxiv_id} url={paper.url} title={paper.title} />}
+      >
+        {[item ? paper.title : null, paper.published_at ? dateLabel(paper.published_at) : null].filter(Boolean).join(' · ')}
+      </PageTop>
 
-        {paper.authors.length > 0 && (
-          <p className="text-xs" style={{ color: 'var(--dim)', marginBottom: 12 }}>
-            {paper.authors.slice(0, 12).join(', ')}{paper.authors.length > 12 ? ` +${paper.authors.length - 12}` : ''}
-          </p>
-        )}
-        {paper.comments && (
-          <p className="text-xs" style={{ color: 'var(--heat-2-text)', marginBottom: 12 }}>{paper.comments}</p>
-        )}
-        {paper.signal_id && (
-          <p className="text-xs" style={{ marginBottom: 12 }}>
-            <Link href={`/signals/${paper.signal_id}`} className="hover:underline" style={{ color: 'var(--supports-text)' }}>
-              Promoted to a signal
-            </Link>
-          </p>
-        )}
-
-        {personal && (
-          <div className="eng-card p-[var(--card-pad)]"
-            style={{ marginBottom: 8 }}>
-            <PaperReviewControls paperId={paper.id} current={paper.review_status} note={paper.review_note} />
-          </div>
-        )}
-
-        <section style={{ marginTop: 8 }}>
-          <div className="section-label">The finding</div>
-          <div className="eng-card p-[var(--card-pad)]">
-            {personal && <PaperAnalysisButton paperId={paper.id} hasExtraction={!!x} />}
-            {!x && !personal && !(paper.triage_summary || paper.triage_reason) && (
-              <p className="text-sm" style={{ color: 'var(--faint-ink)', margin: 0 }}>
-                No structured finding yet for this paper.
-              </p>
-            )}
-            {!x && (paper.triage_summary || paper.triage_reason) && (
-              <div style={{ marginTop: 10 }}>
-                {paper.triage_summary && (
-                  <p className="text-sm" style={{ color: 'var(--dim)', margin: 0 }}>{paper.triage_summary}</p>
-                )}
-                {paper.triage_reason && (
-                  <p className="text-xs" style={{ color: 'var(--faint-ink)', margin: '4px 0 0' }}>
-                    Why it&rsquo;s here: {paper.triage_reason}
-                  </p>
-                )}
-              </div>
-            )}
-            {findingRows.length > 0 && (
-              <div className="flex flex-col gap-3" style={{ marginTop: 16 }}>
-                {findingRows.map((r) => (
-                  <div key={r.label}>
-                    <div className="lbl" style={{ marginBottom: 2 }}>{r.label}</div>
-                    <p className="text-sm" style={{ color: 'var(--ink)', margin: 0 }}>{r.value}</p>
-                  </div>
-                ))}
-                {(x?.who_cares?.length ?? 0) > 0 && (
-                  <div>
-                    <div className="lbl" style={{ marginBottom: 2 }}>Who this matters for</div>
-                    {x!.who_cares.map((w) => (
-                      <p key={w.lens} className="text-sm" style={{ color: 'var(--ink)', margin: '2px 0' }}>
-                        <span style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>
-                          {SIGNAL_LENS_LABEL[w.lens as SignalLens] ?? w.lens}:
-                        </span>{' '}
-                        {w.note}
-                      </p>
-                    ))}
-                  </div>
-                )}
-                {personal && x?.proposed_rigor != null && (
-                  <p className="text-xs" style={{ color: 'var(--faint-ink)', margin: 0 }}>
-                    Model-suggested rigor: {x.proposed_rigor}/100 (a suggestion only, set the prior below)
-                  </p>
-                )}
-              </div>
-            )}
-          </div>
+      <div className="pp">
+        <section style={{ marginBottom: 'var(--space-7)' }}>
+          {item ? <BriefPoints item={item} /> : line && <ul className="pp-points"><li><b>The takeaway:</b> {line}</li></ul>}
+          <BriefFoot
+            links={item?.links ?? paperLinks(paper.arxiv_id, paper.url)}
+            topics={item?.topics ?? (isTopicSlug(brief.topic) ? [brief.topic] : [])}
+            paperId={paper.id}
+            mark={admin ? (hidden ? 'hidden' : paper.review_status === 'tracked' ? 'saved' : null) : undefined}
+          />
         </section>
 
-        {paper.claim_touches.length > 0 && (
-          <section style={{ marginTop: 8 }}>
-            <div className="section-label">Bears on (advisory · papers never write evidence)</div>
-            <div className="flex flex-col gap-1">
-              {paper.claim_touches.map((code) => {
-                const href = hrefByCode.get(code);
-                return (
-                  <div key={code} className="eng-card text-sm p-2.5">
-                    {href ? (
-                      <Link href={href} className="hover:underline" style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent-text)' }}>
-                        [{code}]
-                      </Link>
-                    ) : (
-                      <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>[{code}]</span>
-                    )}{' '}
-                    <span style={{ color: 'var(--dim)' }}>{statementByCode.get(code) ?? 'no longer on the map'}</span>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
+        {detail.length > 0 && (
+          <details className="pp-fold" open={!item}>
+            <summary className="disclosure">The detail</summary>
+            <dl className="pp-detail">
+              {detail.map((r) => <div key={r.label}><dt>{r.label}</dt><dd>{r.text}</dd></div>)}
+            </dl>
+          </details>
         )}
 
-        {personal ? (
-          <section style={{ marginTop: 8 }}>
-            <div className="section-label">Links (model proposes · you commit)</div>
-            <div className="eng-card p-[var(--card-pad)]">
-              <PaperLinksPanel
-                paperId={paper.id}
-                suggestedConcepts={suggestedConcepts}
-                confirmedConcepts={concepts.map((c) => ({ slug: c.slug, name: c.name }))}
-                suggestedThreads={suggestedThreads}
-                confirmedThreads={threads}
-                allThreads={threadDigest.map((t) => ({ slug: t.slug, title: t.title }))}
-              />
-            </div>
-          </section>
-        ) : (concepts.length > 0 || threads.length > 0) && (
-          <section style={{ marginTop: 8 }}>
-            <div className="section-label">In the Atlas</div>
-            <div className="flex flex-col gap-1">
-              {threads.map((t) => (
-                <Link key={t.slug} href={`/research/threads/${t.slug}`}
-                  className="eng-card text-sm p-2.5 hover:underline"
-                  style={{ color: 'var(--ink)' }}>
-                  <span style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums', fontSize: 11 }}>thread</span>{' '}
-                  {t.title}
-                </Link>
-              ))}
-              {concepts.filter((c) => c.name).map((c) => (
-                <Link key={c.slug} href={`/concepts/${c.slug}`}
-                  className="eng-card text-sm p-2.5 hover:underline"
-                  style={{ color: 'var(--ink)' }}>
-                  <span style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums', fontSize: 11 }}>concept</span>{' '}
-                  {c.name}
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {personal && (
-        <section style={{ marginTop: 8 }}>
-          <div className="section-label">Rigor prior · Signal Board</div>
-          <div className="eng-card p-[var(--card-pad)] flex flex-col gap-4">
-            <form action={setPaperRigorAction} className="flex items-end gap-3 flex-wrap">
-              <input type="hidden" name="paper_id" value={paper.id} />
-              <div className="field" style={{ maxWidth: 140 }}>
-                <label htmlFor="rigor">Rigor prior (0–100)</label>
-                <input id="rigor" name="rigor_prior" className="input" type="number" min={0} max={100}
-                  defaultValue={paper.rigor_prior ?? ''} />
-              </div>
-              <button type="submit" className="btn btn--ghost btn--sm">Save</button>
-              <span className="text-xs" style={{ color: 'var(--faint-ink)' }}>
-                Your number: methodological trust, never set by the model.
-              </span>
-            </form>
-            <PromotePaperButton paperId={paper.id} />
-          </div>
-        </section>
+        {terms.length > 0 && (
+          <details className="pp-fold">
+            <summary className="disclosure">Terms, explained</summary>
+            <p>{terms.map((s, i) => <span key={s}>{i > 0 && ' · '}<Link href={`/concepts/${s}`}>{nameBySlug.get(s)}</Link></span>)}</p>
+          </details>
         )}
 
         {paper.abstract && (
-          <section style={{ marginTop: 8 }}>
-            <div className="section-label">Abstract</div>
-            <div className="eng-card p-[var(--card-pad)] text-sm"
-              style={{ color: 'var(--dim)' }}>
-              {paper.abstract}
-              {personal && paper.raw_content && (
-                <p className="text-xs" style={{ color: 'var(--faint-ink)', marginTop: 10, marginBottom: 0 }}>
-                  Full text cached ({Math.round(paper.raw_content.length / 1000)}k chars, via {paper.fetched_via ?? '?'}).
-                </p>
-              )}
-            </div>
-          </section>
+          <details className="pp-fold" open={!item && !detail.length}>
+            <summary className="disclosure">The authors&rsquo; abstract</summary>
+            <p>{paper.abstract}</p>
+            {authors && <p className="pp-line__meta">{authors}</p>}
+          </details>
         )}
-      </section>
-    </>
+
+        {onMap.length > 0 && (
+          <details className="pp-fold">
+            <summary className="disclosure">On the Argument Map</summary>
+            <ul className="pp-points">
+              {onMap.map((t) => <li key={t.code}><Link href={t.href}>{t.statement}</Link></li>)}
+            </ul>
+          </details>
+        )}
+
+        {admin && (
+          <details className="pp-fold">
+            <summary className="disclosure">Maintainer tools</summary>
+            <div style={{ display: 'grid', gap: 'var(--space-4)' }}>
+              <PaperAnalysisButton paperId={paper.id} hasExtraction={!!x} />
+              {paper.signal_id ? <Link href={`/signals/${paper.signal_id}`}>Open its signal</Link> : <PromotePaperButton paperId={paper.id} />}
+            </div>
+          </details>
+        )}
+      </div>
+    </section>
   );
 }

@@ -116,13 +116,11 @@ export const NAV_TREE: NavGroup[] = [
     ],
   },
   {
-    key: 'research', href: '/research', label: 'Research Portal', icon: 'research', access: 'public',
+    key: 'research', href: '/research', label: 'Research', icon: 'research', access: 'public',
     detailPrefixes: ['/research/'],
     children: [
-      { href: '/research', label: 'Portal', access: 'public' },
-      { href: '/research/queue', label: 'Review desk', access: 'admin', badge: 'papers' },
-      { href: '/research/console', label: 'Console', access: 'admin' },
-      { href: '/research/digest', label: 'Digest', access: 'admin' },
+      { href: '/research', label: 'Preprint', access: 'public' },
+      { href: '/research/settings', label: 'Settings', access: 'admin' },
     ],
   },
   {
@@ -177,6 +175,7 @@ export const NAV_ISLAND: NavGroup[] = [
       { href: '/agent', label: 'Atlas Agent', access: 'admin', badge: 'agent' },
       { href: '/tickets', label: 'Tickets', access: 'admin', badge: 'tickets' },
       { href: '/access', label: 'Access', access: 'admin', badge: 'access' },
+      { href: '/newsletters', label: 'Newsletters', access: 'admin' },
       { href: '/costs', label: 'Costs', access: 'admin', also: ['/costs/'] },
       { href: '/showcase', label: 'Showcase', access: 'admin', hidden: true },
     ],
@@ -323,8 +322,8 @@ export type NavCounts = Record<Exclude<BadgeKey, 'agent'>, number>;
 // page, so the rail remounted and lost its hover/pin/accordion state on each
 // click); ChromeGate hides it on these paths: the login card, the unlisted
 // showcase deck, the 16:9 deck stages, and the print digests.
-const CHROMELESS_EXACT = new Set(['/login', '/showcase', '/costs/deck', '/ingestion/deck', '/research/digest', '/signals/digest']);
-const CHROMELESS_RE = [/^\/education\/[^/]+\/deck\/?$/, /^\/intel\/deck\/(\d{4}-\d{2}-\d{2}|none)\/?$/];
+const CHROMELESS_EXACT = new Set(['/login', '/showcase', '/costs/deck', '/ingestion/deck', '/signals/digest']);
+const CHROMELESS_RE = [/^\/unsubscribe(\/[^/]*)?$/, /^\/education\/[^/]+\/deck\/?$/, /^\/intel\/deck\/(\d{4}-\d{2}-\d{2}|none)\/?$/];
 
 export function isChromeless(pathname: string): boolean {
   const p = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;

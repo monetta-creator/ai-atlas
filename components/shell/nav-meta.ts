@@ -33,6 +33,7 @@ export const LEAF_ICON: Record<string, IconName> = {
   '/agent': 'agent',
   '/tickets': 'ticket',
   '/access': 'key',
+  '/newsletters': 'envelope',
   '/costs': 'dollar',
   '/kit': 'palette',
 };

@@ -2,12 +2,12 @@ import { one, q } from '../db';
 import * as m from '../mutations';
 import {
   getPipelinePrefs, getDedupeScan,
-  getScoutQueueIds, getUnrecommendedPaperIds, getQuestionSummaryInput,
+  getScoutQueueIds, getQuestionSummaryInput,
   getAllDomainRows, getRecentReports, getSignals, getConceptGraph, getTargets,
   getToolingRunByKey, getToolingPrefs,
 } from '../data';
 import { getFindingByKey } from '../data/agent';
-import { isBlackout, hoursSince, mondayUtc, isWeekdayUtc, lastFridayUtc } from './time';
+import { isBlackout, hoursSince, mondayUtc, isWeekdayUtc } from './time';
 import { checkAgentBudget } from './budget';
 import type { Actor, JobKey, RemedyResult, RemedyRef, RemedyTier } from './types';
 import { JOB_KEYS } from './types';
@@ -21,14 +21,12 @@ import { getOrCreateTodayIntelRun as intelGetOrCreate, claimIntelRun, advanceInt
 import { getOrCreateTodayResearchRun as researchGetOrCreate, claimResearchRun, advanceResearchRun } from '../research/engine';
 import { getOrCreateToolingRun as toolingGetOrCreate, claimToolingRun, advanceToolingRun } from '../tooling/engine';
 
-import { runWeeklyRoundup } from '../research/roundup';
 import { runWeeklyEntrantsReport } from '../tooling/reports';
 import { runIntelDeck } from '../intel/deck-run';
 import { generateQuestionSummary } from '../summary';
 import { diagnoseArgumentGaps, htmlToText } from '../argument-gaps';
 import { validateGapRecommendations } from '../gaps-core';
 import { diagnoseConceptGaps } from '../concepts';
-import { recommendQueueChunk } from '../research/queue-agent';
 import { scoreScoutChunk } from '../scout/agent';
 import { countMissingEmbeddings, type EmbedKind } from '../embed/sources';
 import { embedModel } from '../embed/client';
@@ -312,21 +310,6 @@ export const REMEDIES: Record<string, Remedy> = {
     },
   },
 
-  'reports.roundup': {
-    key: 'reports.roundup',
-    label: 'Generate the weekly research roundup',
-    tier: 'propose', costsModel: true, reversible: false, createsRun: false,
-    run: async () => {
-      // Key the roundup to the Friday the reports.roundup_missing finding asks
-      // for, so a weekend tap fills that week instead of a Saturday-keyed one.
-      const { value, costUsd } = await measureCost(['roundup_sections', 'roundup_close'], () =>
-        runWeeklyRoundup(lastFridayUtc(new Date()))
-      );
-      if ('skipped' in value) return { ok: true, result: { skipped: value.skipped }, summary: `Skipped: ${value.skipped}.` };
-      return { ok: true, result: { reportId: value.reportId, costUsd }, summary: 'Generated the weekly research roundup.' };
-    },
-  },
-
   'reports.entrants': {
     key: 'reports.entrants',
     label: "Generate this week's tooling entrants report",
@@ -489,18 +472,6 @@ export const REMEDIES: Record<string, Remedy> = {
         ok: true, result: { recommendations: recommendations.length, costUsd },
         summary: `Found ${recommendations.length} concept gap recommendation${recommendations.length === 1 ? '' : 's'}.`,
       };
-    },
-  },
-
-  'research.agent_chunk': {
-    key: 'research.agent_chunk',
-    label: 'Score the next chunk of the research review queue',
-    tier: 'propose', costsModel: true, reversible: false, createsRun: false,
-    run: async () => {
-      const ids = await getUnrecommendedPaperIds(12);
-      if (!ids.length) return { ok: true, result: { processed: 0 }, summary: 'Nothing unrecommended in the review queue.' };
-      const { value, costUsd } = await measureCost(['research_agent'], () => recommendQueueChunk(ids));
-      return { ok: true, result: { ...value, costUsd }, summary: `Recommended ${value.processed} paper${value.processed === 1 ? '' : 's'} in the review queue.` };
     },
   },
 

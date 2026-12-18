@@ -15,6 +15,10 @@ import type { Paper, PaperExtraction, SignalLens, ThreadRelation } from '../type
 // admin clicks Analyze per paper; nothing here runs unattended, and nothing here
 // writes evidence or the rigor prior (model proposes, human commits).
 
+// Most papers whole. At the old 24,000 characters a finding was written from
+// the first third of the paper and said so in its own limitations.
+const PAPER_TEXT_CHARS = 60_000;
+
 const THREAD_RELATIONS: ThreadRelation[] = ['supports', 'complicates', 'contradicts', 'context'];
 
 // ---- hydrate ----------------------------------------------------------------
@@ -44,13 +48,13 @@ export async function hydratePaper(paperId: string): Promise<HydrateResult> {
 
   if (p.arxiv_id) {
     try {
-      const html = await fetchCandidateText(`https://arxiv.org/html/${p.arxiv_id}`, { allowFallback: false });
+      const html = await fetchCandidateText(`https://arxiv.org/html/${p.arxiv_id}`, { allowFallback: false, maxChars: PAPER_TEXT_CHARS });
       await m.setPaperRawContent(paperId, html.text, 'html');
       return { via: 'html' };
     } catch {
       // older papers have no HTML render — the PDF path below is the normal fallback
     }
-    const pdf = await fetchCandidateText(`https://arxiv.org/pdf/${p.arxiv_id}`, {});
+    const pdf = await fetchCandidateText(`https://arxiv.org/pdf/${p.arxiv_id}`, { maxChars: PAPER_TEXT_CHARS });
     await m.setPaperRawContent(paperId, pdf.text, pdf.via);
     return { via: pdf.via };
   }
@@ -189,7 +193,7 @@ export async function analyzePaper(paperId: string): Promise<AnalyzePaperResult>
       `\nCONCEPTS (use ONLY these slugs):\n${conceptList || '(none)'}`,
       `\nRESEARCH THREADS (use ONLY these slugs):\n${threadList || '(none)'}`,
     ].join('\n'),
-    user: `PAPER: ${p.title}\n${meta}\n\n--- FULL TEXT${p.raw_content ? '' : ' (abstract only)'} ---\n${body.slice(0, 24000)}`,
+    user: `PAPER: ${p.title}\n${meta}\n\n--- FULL TEXT${p.raw_content ? '' : ' (abstract only)'} ---\n${body.slice(0, PAPER_TEXT_CHARS)}`,
     toolName: 'submit_finding',
     toolDescription: 'Return the structured finding for this paper.',
     schema: buildSchema(codes, conceptSlugs, threadSlugs),

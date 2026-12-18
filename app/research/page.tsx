@@ -1,295 +1,104 @@
 import Link from 'next/link';
-import { Icon } from '@/components/ui';
 import { isAdmin } from '@/lib/auth';
 import {
-  getResearchThreads, getWatchlist, getNotedPapers,
-  getTrackedSince, getRecentThreadRevisions, getResearchTouchRollup, getNavCounts,
-  getLatestRoundup, getPastRoundups,
+  getNavCounts, getPreprintIssue, getRunnersUp, getSavedPapers, getTopicCounts, listPreprintIssues, listTopicLeads, searchPapers,
 } from '@/lib/data';
-import { getEditContext } from '@/lib/content';
-import { timeAgo } from '@/lib/format';
-import Editable from '@/components/Editable';
 import { descriptionFor } from '@/lib/page-info';
+import { dateLabel } from '@/lib/format';
+import { issueStrap } from '@/lib/research/preprint/core';
+import { TOPICS, topicHref } from '@/lib/research/preprint/topics';
 import PageTop from '@/components/PageTop';
+import { Button, DocSection, Empty, SearchField } from '@/components/ui';
+import { BriefItem, PaperLines } from '@/components/research/Brief';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Research Portal · The AI Atlas', description: descriptionFor('/research') };
+export const metadata = { title: 'Research · The AI Atlas', description: descriptionFor('/research') };
 
-// Strip the synthesis HTML down to a plain-text card excerpt.
-const excerpt = (html: string, n = 190) => {
-  const t = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  return t.length > n ? `${t.slice(0, n)} …` : t;
-};
+// Research: today's Preprint first, then what nearly made it, the topics, and
+// past issues. ?q= searches the whole library. Nothing here waits on a person.
+export default async function ResearchPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
+  const sp = await searchParams;
+  const query = (Array.isArray(sp.q) ? sp.q[0] : sp.q)?.trim() ?? '';
+  const admin = await isAdmin();
+  const countsP = admin ? getNavCounts().catch(() => null) : Promise.resolve(null);
 
-// The Research Portal (public): insights first. What changed in the window, the
-// threads as the spine (each with its living-synthesis excerpt), then the
-// watchlist and noted shelf. The working console (runs, queue, thread tools,
-// history) moved to /research/console on 2026-08-14; admins get a desk strip
-// linking there. Leak discipline unchanged: admin-only data is simply never
-// fetched for guests, so nothing private reaches the RSC payload.
-export default async function ResearchPage() {
-  const personal = await isAdmin();
-  // Started before the page's own reads so the tab badges load beside them.
-  const countsP = personal ? getNavCounts().catch(() => null) : Promise.resolve(null);
-  const { editing, txt } = await getEditContext();
+  const search = (
+    <form action="/research" role="search" className="pp-search">
+      <SearchField name="q" defaultValue={query} placeholder="Search every paper" aria-label="Search every paper" />
+      <Button type="submit">Search</Button>
+    </form>
+  );
 
-  const [threads, tracked, noted, freshPapers, freshRevisions, touchRollup, latestRoundup] = await Promise.all([
-    getResearchThreads(), getWatchlist(), getNotedPapers(),
-    getTrackedSince(null), getRecentThreadRevisions(null), getResearchTouchRollup(),
-    getLatestRoundup(),
+  if (query) {
+    const results = await searchPapers(query);
+    return (
+      <section className="wrap" style={{ paddingBottom: 100 }}>
+        <PageTop pathname="/research" label="Research" viewer={{ admin, portal: admin }} counts={await countsP} title={<h1>Research</h1>} />
+        <div className="pp">
+          {search}
+          <DocSection title={`Papers matching "${query}"`} count={results.length || undefined}>
+            {results.length
+              ? <PaperLines papers={results} showTopic />
+              : <Empty icon="search" title="No papers match">Try fewer or plainer words, or an arXiv number.</Empty>}
+          </DocSection>
+          <p><Link href="/research">Back to today&rsquo;s brief</Link></p>
+        </div>
+      </section>
+    );
+  }
+
+  const [issue, past, topicCounts, leads, saved] = await Promise.all([
+    getPreprintIssue(), listPreprintIssues(6), getTopicCounts(), listTopicLeads(),
+    admin ? getSavedPapers(12) : Promise.resolve([]),
   ]);
-  const pastRoundups = latestRoundup ? await getPastRoundups(latestRoundup.id) : [];
-  const counts = await countsP;
-  const fresh = freshPapers.length + freshRevisions.length;
+  const also = issue ? await getRunnersUp(issue.day) : [];
+  const savedIds = new Set(saved.map((p) => p.id));
+  const earlier = past.filter((p) => p.day !== issue?.day).slice(0, 5);
 
   return (
-    <>
-      <section className="wrap" style={{ paddingBottom: 100 }}>
-        <PageTop
-          pathname="/research"
-          label="Research"
-          viewer={{ admin: personal, portal: personal }}
-          counts={personal ? counts : null}
-          title={
-            <Editable
-              as="h1"
-              k="research.title"
-              value={txt('research.title', 'Research')}
-              editing={editing}
-            />
-          }
-        >
-          {personal && `The desk: ${counts?.papers ?? 0} paper${(counts?.papers ?? 0) === 1 ? '' : 's'} awaiting review`}
-        </PageTop>
+    <section className="wrap" style={{ paddingBottom: 100 }}>
+      <PageTop pathname="/research" label="Research" viewer={{ admin, portal: admin }} counts={await countsP} title={<h1>Preprint</h1>}>
+        {issue
+          ? `${dateLabel(issue.day)} · ${issueStrap(issue.items)}, chosen from ${issue.papers_considered.toLocaleString('en-US')}`
+          : 'The daily AI research brief'}
+      </PageTop>
+      <div className="pp">
+        {search}
+        {issue ? (
+          <div style={{ marginBottom: 'var(--space-8)' }}>
+            {issue.items.map((i) => <BriefItem key={i.paper_id} item={i} mark={admin ? (savedIds.has(i.paper_id) ? 'saved' : null) : undefined} />)}
+          </div>
+        ) : (
+          <Empty icon="flask" title="The first issue is on its way">A new one comes out every weekday morning.</Empty>
+        )}
 
-        {latestRoundup && (
-          <section id="roundup" style={{ scrollMarginTop: 80, marginBottom: 26 }}>
-            <div className="section-label">This week · the roundup</div>
-            <div
-              className="eng-card p-[var(--card-pad)]"
-            >
-              <div className="flex items-baseline gap-2 flex-wrap">
-                <Link
-                  href={`/reports/sheet/${latestRoundup.id}`}
-                  className="hover:underline"
-                  style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 16, color: 'var(--ink)' }}
-                >
-                  {latestRoundup.title}
-                </Link>
-                <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums', marginLeft: 'auto' }}>
-                  {latestRoundup.scope_from ?? ''}{latestRoundup.scope_from && latestRoundup.scope_to ? ' to ' : ''}{latestRoundup.scope_to ?? ''}
-                </span>
+        {also.length > 0 && <DocSection title="Also worth a look"><PaperLines papers={also} /></DocSection>}
+        {saved.length > 0 && <DocSection title="Saved" count={saved.length}><PaperLines papers={saved} /></DocSection>}
+      </div>
+
+      <DocSection title="Topics" id="topics">
+        <div className="pp-topics">
+          {TOPICS.map((t) => (
+            <Link key={t.slug} href={topicHref(t.slug)} className="pp-topic">
+              <span className="pp-topic__name">{t.label}<small>{topicCounts[t.slug] ?? 0} recent</small></span>
+              <span className="pp-topic__lead">{leads[t.slug] ?? t.about}</span>
+            </Link>
+          ))}
+        </div>
+      </DocSection>
+
+      {earlier.length > 0 && (
+        <DocSection title="Past issues">
+          <div className="pp-past">
+            {earlier.map((p) => (
+              <div key={p.day} className="pp-past__day">
+                <Link href={`/research/brief/${p.day}`}>{dateLabel(p.day)}</Link>
+                <p>{p.headlines.join(' · ')}</p>
               </div>
-              {latestRoundup.abstract && (
-                <p className="text-sm" style={{ color: 'var(--dim)', marginTop: 6, lineHeight: 1.55 }}>
-                  {latestRoundup.abstract}
-                </p>
-              )}
-              <p style={{ marginTop: 10 }} className="flex items-center gap-2">
-                <Link href={`/reports/sheet/${latestRoundup.id}`} className="btn btn--sm">Read the Roundup</Link>
-                <a href={`/reports/sheet/${latestRoundup.id}/pdf`} className="btn btn--quiet btn--sm">PDF</a>
-              </p>
-            </div>
-            {pastRoundups.length > 0 && (
-              <div style={{ marginTop: 10 }}>
-                <div className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums', marginBottom: 4 }}>
-                  Past roundups
-                </div>
-                <div className="flex flex-col gap-1">
-                  {pastRoundups.map((r) => (
-                    <Link
-                      key={r.id}
-                      href={`/reports/sheet/${r.id}`}
-                      className="text-sm hover:underline flex items-baseline gap-2"
-                      style={{ color: 'var(--dim)' }}
-                    >
-                      <span style={{ flex: 1 }}>{r.title}</span>
-                      <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>
-                        {r.scope_to ?? ''}
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-          </section>
-        )}
-
-        {fresh > 0 && (
-          <section id="new" style={{ scrollMarginTop: 80, marginBottom: 26 }}>
-            <div className="section-label">New this fortnight</div>
-            <div className="flex flex-col gap-1">
-              {freshRevisions.map((r) => (
-                <div
-                  key={r.id}
-                  className="eng-card p-2.5 text-sm"
-                >
-                  <div className="flex items-center flex-wrap gap-2">
-                    <Link href={`/research/threads/${r.thread_slug}`} className="hover:underline" style={{ color: 'var(--ink)' }}>
-                      {r.thread_title}
-                    </Link>
-                    <span className="text-xs" style={{ color: 'var(--faint-ink)' }}>synthesis updated</span>
-                    <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums', marginLeft: 'auto' }}>
-                      {timeAgo(r.created_at)}
-                    </span>
-                  </div>
-                  {r.trigger_note && (
-                    <div className="text-xs" style={{ color: 'var(--dim)', marginTop: 4 }}>{r.trigger_note}</div>
-                  )}
-                </div>
-              ))}
-              {freshPapers.map((p) => (
-                <div
-                  key={p.id}
-                  className="eng-card p-2.5 text-sm"
-                >
-                  <div className="flex items-center flex-wrap gap-2">
-                    <span style={{ color: 'var(--heat-2-text)' }} aria-hidden="true">★</span>
-                    <Link href={`/research/${p.id}`} className="hover:underline" style={{ color: 'var(--ink)' }}>
-                      {p.title}
-                    </Link>
-                    <span className="text-xs" style={{ color: 'var(--faint-ink)' }}>tracked</span>
-                    <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', marginLeft: 'auto' }}>
-                      {p.arxiv_id ?? 'manual'}{p.reviewed_at ? ` · ${timeAgo(p.reviewed_at)}` : ''}
-                    </span>
-                  </div>
-                  {p.headline && (
-                    <div className="text-xs" style={{ color: 'var(--dim)', marginTop: 4 }}>{p.headline}</div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        <section id="threads" style={{ scrollMarginTop: 80 }}>
-          <div className="section-label">Threads · the living syntheses</div>
-          {threads.length === 0 ? (
-            <p className="text-sm" style={{ color: 'var(--faint-ink)' }}>No threads yet.</p>
-          ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 10 }}>
-              {threads.map((t) => (
-                <Link
-                  key={t.slug}
-                  href={`/research/threads/${t.slug}`}
-                  className="eng-card p-[var(--card-pad)] flex flex-col gap-2"
-                  style={{ color: 'var(--ink)', textDecoration: 'none' }}
-                >
-                  <span className="flex items-baseline gap-2">
-                    <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 15.5 }}>{t.title}</span>
-                    {t.status !== 'open' && (
-                      <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>{t.status}</span>
-                    )}
-                  </span>
-                  <span className="text-xs" style={{ color: 'var(--faint-ink)' }}>{t.question}</span>
-                  <span className="text-sm" style={{ color: 'var(--dim)', flex: 1 }}>
-                    {t.synthesis ? excerpt(t.synthesis) : 'No synthesis yet: the thread is gathering papers.'}
-                  </span>
-                  <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>
-                    {t.paper_count ?? 0} paper{(t.paper_count ?? 0) === 1 ? '' : 's'}
-                    {t.synthesis ? ` · updated ${timeAgo(t.updated_at)}` : ''}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          )}
-        </section>
-
-        {touchRollup.length > 0 && (
-          <section id="map" style={{ marginTop: 26, scrollMarginTop: 80 }}>
-            <div className="section-label">On the Argument Map · advisory, papers never write evidence</div>
-            <div className="flex flex-col gap-1">
-              {touchRollup.map((t) => (
-                <div
-                  key={t.code}
-                  className="eng-row flex items-baseline flex-wrap gap-2 text-sm p-2.5"
-                >
-                  {t.href ? (
-                    <Link href={t.href} className="hover:underline" style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent-text)' }}>
-                      [{t.code}]
-                    </Link>
-                  ) : (
-                    <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--faint-ink)' }}>[{t.code}]</span>
-                  )}
-                  <span style={{ color: 'var(--dim)', flex: 1, minWidth: 240 }}>
-                    {t.statement ?? 'no longer on the map'}
-                  </span>
-                  <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums' }}>
-                    {t.paper_count} paper{t.paper_count === 1 ? '' : 's'}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        <section id="watchlist" style={{ marginTop: 26, scrollMarginTop: 80 }}>
-          <div className="section-label">Watchlist · {tracked.length} tracked</div>
-          {tracked.length === 0 ? (
-            <p className="text-sm" style={{ color: 'var(--faint-ink)' }}>Nothing tracked yet.</p>
-          ) : (
-            <div className="flex flex-col gap-1">
-              {tracked.map((p) => {
-                // The private review note never renders for guests; the public
-                // fallback is the model's headline or nothing.
-                const note = p.headline ?? (personal ? p.review_note : null);
-                return (
-                  <div
-                    key={p.id}
-                    className="eng-card p-2.5 text-sm"
-                  >
-                    <div className="flex items-center flex-wrap gap-2">
-                      <span style={{ color: 'var(--heat-2-text)' }} aria-hidden="true">★</span>
-                      <Link href={`/research/${p.id}`} className="hover:underline" style={{ color: 'var(--ink)' }}>
-                        {p.title}
-                      </Link>
-                      <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-xs hover:underline" style={{ color: 'var(--faint-ink)' }}>
-                        <Icon name="open" size={12} />
-                      </a>
-                      {p.signal_id && (
-                        <Link href={`/signals/${p.signal_id}`} className="text-xs hover:underline" style={{ color: 'var(--supports-text)' }}>
-                          Signal
-                        </Link>
-                      )}
-                      <span className="text-xs" style={{ color: 'var(--faint-ink)', fontVariantNumeric: 'tabular-nums', marginLeft: 'auto' }}>
-                        {p.author_hindex != null ? `h-max ${p.author_hindex} · ` : ''}
-                        {p.citation_count != null ? `${p.citation_count}× · ` : ''}
-                        {p.arxiv_id ?? 'manual'}{p.published_at ? ` · ${p.published_at}` : ''}
-                      </span>
-                    </div>
-                    {note && (
-                      <div className="text-xs" style={{ color: 'var(--dim)', marginTop: 4 }}>
-                        {note}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </section>
-
-        {noted.length > 0 && (
-          <section id="noted" style={{ marginTop: 26, scrollMarginTop: 80 }}>
-            <div className="section-label">Noted · {noted.length}</div>
-            <div className="flex flex-col gap-1">
-              {noted.map((p) => (
-                <div
-                  key={p.id}
-                  className="eng-row flex items-center flex-wrap gap-2 text-sm p-2.5"
-                >
-                  <Link href={`/research/${p.id}`} className="hover:underline" style={{ color: 'var(--dim)' }}>
-                    {p.title}
-                  </Link>
-                  <span className="text-xs" style={{ color: 'var(--faint-ink)', fontFamily: 'var(--font-mono)', marginLeft: 'auto' }}>
-                    {p.arxiv_id ?? p.origin}{p.published_at ? ` · ${p.published_at}` : ''}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-      </section>
-    </>
+            ))}
+          </div>
+        </DocSection>
+      )}
+    </section>
   );
 }

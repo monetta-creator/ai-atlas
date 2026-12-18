@@ -3,9 +3,9 @@
 import { useState } from 'react';
 import { addPaperAction } from '@/lib/actions';
 
-// Manual "Add paper" — the staleness-gap door. An arXiv link/id auto-fills from the
-// API; the non-arXiv mode (NBER, SSRN, lab reports) takes url + title by hand. Both
-// enter the review queue pre-approved (triage 'kept'): human before the expensive call.
+// Add a paper by hand. An arXiv link or number fills itself in from the API;
+// anything else (NBER, SSRN, a lab report) takes a link and a title. It joins the
+// library as 'kept': searchable, never picked for the brief.
 export default function AddPaperForm() {
   const [mode, setMode] = useState<'arxiv' | 'other'>('arxiv');
 
@@ -57,7 +57,7 @@ export default function AddPaperForm() {
       )}
 
       <div style={{ marginTop: 12 }}>
-        <button type="submit" className="btn btn--primary btn--sm">Add to Review Queue</button>
+        <button type="submit" className="btn btn--primary btn--sm">Add Paper</button>
       </div>
     </form>
   );

@@ -1,5 +1,7 @@
 # Research Section (arXiv) — Design
 
+> Superseded 2026-12-18 by Preprint. Current rules: `lib/research/CLAUDE.md`. Kept as background.
+
 Status: design agreed 2026-07-09, pre-implementation. This doc is the source of truth for the build; open items at the bottom need the maintainer's input but do not block phase 1.
 
 ## What it is

@@ -1,8 +1,6 @@
 import { one, exec, withTx } from '../db';
 import type {
-  RunStatus, PaperTriageStatus, PaperReviewStatus, ResearchStep, PaperExtraction, ThreadRelation,
-  ThreadStatus, ResearchThreadScan,
-  } from '../types';
+  RunStatus, ResearchStep, PaperExtraction, ThreadStatus, } from '../types';
 import { sanitizeText } from '../pipeline/web';
 import type { ArxivEntry } from '../research/arxiv';
 import { foldRunNotes } from '../run-notes';
@@ -105,26 +103,6 @@ export async function setResearchEnabled(enabled: boolean): Promise<void> {
   );
 }
 
-// The console's model pickers (triage utility model + analysis A/B): each
-// field updates independently — an undefined field keeps the row's current
-// value (or the column default when no row exists yet) rather than clobbering
-// the other picker's selection.
-export async function setResearchModels(
-  opts: { triageModel?: string | null; analysisModels?: string[] }
-): Promise<void> {
-  const current = await one<{ triage_model: string | null; analysis_models: string[] }>(
-    `select triage_model, analysis_models from research_prefs where id = true`
-  );
-  const triageModel = opts.triageModel !== undefined ? opts.triageModel : (current?.triage_model ?? null);
-  const analysisModels = opts.analysisModels !== undefined ? opts.analysisModels : (current?.analysis_models ?? []);
-  await exec(
-    `insert into research_prefs (id, triage_model, analysis_models) values (true, $1, $2::text[])
-     on conflict (id) do update set
-       triage_model = excluded.triage_model, analysis_models = excluded.analysis_models, updated_at = now()`,
-    [triageModel, analysisModels]
-  );
-}
-
 // ---- Research section (migration 0023) ---------------------------------------
 
 export async function createResearchRun(sinceISO: string): Promise<string> {
@@ -201,45 +179,6 @@ export async function upsertArxivPapers(runId: string, entries: ArxivEntry[]): P
     }
   });
   return inserted;
-}
-
-export async function setPaperTriage(
-  paperId: string,
-  status: PaperTriageStatus,
-  reason: string | null,
-  suggestions?: { claim_touches: string[]; suggested_concepts: string[]; suggested_threads: string[] },
-  summary?: string | null
-): Promise<void> {
-  await exec(
-    `update papers
-        set triage_status = $1, triage_reason = $2,
-            triage_summary = coalesce($3, triage_summary),
-            claim_touches = coalesce($4, claim_touches),
-            suggested_concepts = coalesce($5, suggested_concepts),
-            suggested_threads = coalesce($6, suggested_threads),
-            updated_at = now()
-      where id = $7`,
-    [
-      status, reason,
-      summary ?? null,
-      suggestions?.claim_touches ?? null,
-      suggestions?.suggested_concepts ?? null,
-      suggestions?.suggested_threads ?? null,
-      paperId,
-    ]
-  );
-}
-
-// The review decision + its why (the human gate on the research funnel). Tracking
-// requires a note — enforced in the action; this just writes. A paper-by-paper
-// call clears review_basis (0082): it is the revealed-taste evidence.
-export async function setPaperReview(paperId: string, status: PaperReviewStatus, note: string | null): Promise<void> {
-  await exec(
-    `update papers set review_status = $1, review_note = $2, review_basis = null,
-            reviewed_at = now(), updated_at = now()
-      where id = $3`,
-    [status, note, paperId]
-  );
 }
 
 // Manual "Add paper": insert as pre-approved (triage 'kept' — human before the expensive
@@ -410,11 +349,6 @@ export async function setPaperExtraction(
   );
 }
 
-// The human sets the rigor prior (the model only ever suggested one inside extraction).
-export async function setPaperRigor(paperId: string, prior: number | null): Promise<void> {
-  await exec(`update papers set rigor_prior = $1, updated_at = now() where id = $2`, [prior, paperId]);
-}
-
 export async function setPaperSource(paperId: string, sourceId: string): Promise<void> {
   await exec(`update papers set source_id = $1, updated_at = now() where id = $2`, [sourceId, paperId]);
 }
@@ -423,41 +357,6 @@ export async function setPaperSource(paperId: string, sourceId: string): Promise
 // road a paper's findings take into the Argument Map (via the signal publish gate).
 export async function setPaperSignal(paperId: string, signalId: string | null): Promise<void> {
   await exec(`update papers set signal_id = $1, updated_at = now() where id = $2`, [signalId, paperId]);
-}
-
-// Paper->concept and paper->thread links are human-committed ('confirmed') rows; the
-// model's proposals live in the papers.suggested_* arrays until confirmed here.
-export async function confirmPaperConcept(paperId: string, conceptSlug: string): Promise<void> {
-  await exec(
-    `insert into paper_concepts (paper_id, concept_slug, status) values ($1, $2, 'confirmed')
-     on conflict (paper_id, concept_slug) do update set status = 'confirmed'`,
-    [paperId, conceptSlug]
-  );
-}
-
-export async function removePaperConcept(paperId: string, conceptSlug: string): Promise<void> {
-  await exec(`delete from paper_concepts where paper_id = $1 and concept_slug = $2`, [paperId, conceptSlug]);
-}
-
-export async function placePaperInThread(
-  paperId: string, threadSlug: string, relation: ThreadRelation, why: string | null
-): Promise<void> {
-  const thread = await one<{ id: string }>(`select id from research_threads where slug = $1`, [threadSlug]);
-  if (!thread) throw new Error('Thread not found.');
-  await exec(
-    `insert into thread_papers (thread_id, paper_id, relation, why, status)
-     values ($1, $2, $3, $4, 'confirmed')
-     on conflict (thread_id, paper_id) do update set relation = excluded.relation, why = excluded.why, status = 'confirmed'`,
-    [thread.id, paperId, relation, why]
-  );
-}
-
-export async function removePaperFromThread(paperId: string, threadSlug: string): Promise<void> {
-  await exec(
-    `delete from thread_papers tp using research_threads t
-      where tp.thread_id = t.id and t.slug = $1 and tp.paper_id = $2`,
-    [threadSlug, paperId]
-  );
 }
 
 // ---- Research phase 3: threads as living pages -------------------------------
@@ -480,90 +379,15 @@ export async function setThreadSynthesis(
   });
 }
 
-export async function createThread(slug: string, title: string, question: string): Promise<string> {
-  const row = await one<{ id: string }>(
-    `insert into research_threads (slug, title, question) values ($1, $2, $3)
-     on conflict (slug) do nothing
-     returning id`,
-    [slug, title, question]
-  );
-  if (!row) throw new Error('A thread with that slug already exists.');
-  return row.id;
-}
-
 export async function setThreadStatus(threadId: string, status: ThreadStatus): Promise<void> {
   await exec(`update research_threads set status = $1, updated_at = now() where id = $2`, [status, threadId]);
 }
 
-// Persist (or clear) the latest thread scan — singleton row, mirrors concept_gap_scan.
-export async function saveThreadScan(scan: ResearchThreadScan | null): Promise<void> {
-  if (!scan || !scan.recommendations.length) {
-    await exec(`delete from research_thread_scan where id = true`, []);
-    return;
-  }
-  await exec(
-    `insert into research_thread_scan (id, recommendation, generated_at)
-     values (true, $1::jsonb, now())
-     on conflict (id) do update set recommendation = excluded.recommendation, generated_at = now()`,
-    [JSON.stringify(scan)]
-  );
-}
-
 // ---- Research phase 4: citation self-correction -------------------------------
-
-export async function bulkUpdatePedigree(
-  pairs: { id: string; count: number | null; hindex: number | null }[]
-): Promise<void> {
-  if (!pairs.length) return;
-  await exec(
-    `update papers p set
-        citation_count = coalesce(u.count, p.citation_count),
-        author_hindex = coalesce(u.hindex, p.author_hindex),
-        citations_checked_at = now(), updated_at = now()
-       from unnest($1::uuid[], $2::int[], $3::int[]) as u(id, count, hindex)
-      where p.id = u.id`,
-    [pairs.map((p) => p.id), pairs.map((p) => p.count), pairs.map((p) => p.hindex)]
-  );
-}
-
-// Put a paper the funnel passed on back into the review queue (the rising-rejects
-// second chance): triage flips to kept, the review decision resets to pending.
-export async function requeuePaper(paperId: string): Promise<void> {
-  await exec(
-    `update papers set triage_status = 'kept', review_status = 'pending',
-            triage_reason = coalesce(triage_reason, '') || ' [requeued: rising citations]',
-            updated_at = now()
-      where id = $1`,
-    [paperId]
-  );
-}
 
 // ---- Queue agent (migration 0033) -------------------------------------------
 // Recommendations are advisory rows on papers; the review actions below remain
 // the only path that changes review_status (human commits, per row or in bulk).
-
-export async function setAgentRecommendations(rows: {
-  id: string;
-  recommendation: 'tracked' | 'noted' | 'dismissed';
-  confidence: number;
-  reason: string;
-  cluster: string | null;
-}[]): Promise<number> {
-  return withTx(async (c) => {
-    let n = 0;
-    for (const r of rows) {
-      const res = await c.query(
-        `update papers
-            set agent_recommendation = $2, agent_reason = $3, agent_confidence = $4,
-                agent_cluster = $5, agent_at = now(), updated_at = now()
-          where id = $1 and triage_status = 'kept' and review_status = 'pending'`,
-        [r.id, r.recommendation, r.reason, Math.max(0, Math.min(100, Math.round(r.confidence))), r.cluster]
-      );
-      n += res.rowCount ?? 0;
-    }
-    return n;
-  });
-}
 
 export async function saveSteeringNote(text: string | null): Promise<void> {
   await exec(
@@ -573,96 +397,4 @@ export async function saveSteeringNote(text: string | null): Promise<void> {
   );
 }
 
-// Bulk accept of agent recommendations: applies the SAME review write as a
-// manual decision to every pending paper whose recommendation matches. Track
-// whys come from the agent reason (editable later on the paper page). Returns
-// the affected ids so the console can chain finding extraction for tracks.
-export async function acceptAgentRecommendations(
-  decision: 'tracked' | 'noted' | 'dismissed'
-): Promise<string[]> {
-  return withTx(async (c) => {
-    const res = await c.query(
-      `update papers
-          set review_status = $1,
-              review_note = case when $1 = 'tracked'
-                then coalesce(nullif(agent_reason, ''), 'Tracked on the queue agent''s recommendation.')
-                else review_note end,
-              review_basis = 'bulk_agent',
-              reviewed_at = now(), updated_at = now()
-        where triage_status = 'kept' and review_status = 'pending' and agent_recommendation = $1
-        returning id`,
-      [decision]
-    );
-    return res.rows.map((r) => r.id as string);
-  });
-}
-
 // ---- The review desk (/research/queue, migration 0082) ----------------------
-
-// The auto-dismiss policy: commit every pending agent dismissal at or above the
-// confidence bar. No model call; the engine runs it after its agent step and
-// the desk's "Run now" button calls it directly. Dismissal keeps the row and
-// is reversible from the paper page; review_basis marks it so the agent never
-// reads its own calls back as the editor's taste.
-export async function applyResearchQueuePolicy(minConfidence: number): Promise<number> {
-  return withTx(async (c) => {
-    const res = await c.query(
-      `update papers
-          set review_status = 'dismissed', review_basis = 'agent_policy',
-              reviewed_at = now(), updated_at = now()
-        where triage_status = 'kept' and review_status = 'pending'
-          and agent_recommendation = 'dismissed' and agent_confidence >= $1`,
-      [minConfidence]
-    );
-    return res.rowCount ?? 0;
-  });
-}
-
-// The desk's judgment-free cut: dismiss every pending paper older than the
-// staleness window unless the agent recommended tracking it.
-export async function dismissStalePapers(staleDays: number): Promise<number> {
-  return withTx(async (c) => {
-    const res = await c.query(
-      `update papers
-          set review_status = 'dismissed', review_basis = 'bulk_stale',
-              reviewed_at = now(), updated_at = now()
-        where triage_status = 'kept' and review_status = 'pending'
-          and created_at < now() - make_interval(days => $1)
-          and agent_recommendation is distinct from 'tracked'`,
-      [staleDays]
-    );
-    return res.rowCount ?? 0;
-  });
-}
-
-export async function setResearchQueuePolicy(opts: {
-  autoDismiss: boolean; minConfidence: number; staleDays: number;
-}): Promise<void> {
-  await exec(
-    `insert into research_prefs (id, auto_dismiss, auto_dismiss_min_confidence, stale_days)
-     values (true, $1, $2, $3)
-     on conflict (id) do update set
-       auto_dismiss = excluded.auto_dismiss,
-       auto_dismiss_min_confidence = excluded.auto_dismiss_min_confidence,
-       stale_days = excluded.stale_days, updated_at = now()`,
-    [opts.autoDismiss, opts.minConfidence, opts.staleDays]
-  );
-}
-
-// "Triage down to N" (lib/research/queue-cap.ts): dismiss every pending paper
-// outside the keep list in one statement. Returns the agent's call on each
-// dismissed paper so the caller can say what the cut cost.
-export async function capResearchQueue(keepIds: string[]): Promise<{ rec: string | null }[]> {
-  return withTx(async (c) => {
-    const res = await c.query(
-      `update papers
-          set review_status = 'dismissed', review_basis = 'bulk_cap',
-              reviewed_at = now(), updated_at = now()
-        where triage_status = 'kept' and review_status = 'pending'
-          and not (id = any($1::uuid[]))
-        returning agent_recommendation::text as rec`,
-      [keepIds]
-    );
-    return res.rows as { rec: string | null }[];
-  });
-}

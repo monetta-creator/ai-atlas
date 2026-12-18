@@ -8,7 +8,7 @@ export type PaperTriageStatus = 'pending' | 'kept' | 'rejected';
 export type PaperReviewStatus = 'pending' | 'noted' | 'tracked' | 'dismissed';
 export type ThreadStatus = 'open' | 'settled' | 'dormant';
 export type ThreadRelation = 'supports' | 'complicates' | 'contradicts' | 'context';
-export type ResearchStep = 'pull' | 'triage' | 'review' | 'agent' | 'analyze' | 'complete';
+export type ResearchStep = 'pull' | 'triage' | 'review' | 'agent' | 'brief' | 'analyze' | 'topics' | 'complete';
 
 export interface Paper {
   id: string;
@@ -113,7 +113,6 @@ export interface ResearchProgress {
     pulled: number;
     kept: number;
     rejected: number;
-    agentProcessed: number;        // this invocation only (not persisted)
     analyzed: number;              // this invocation only (not persisted)
   };
   notes: string[];
@@ -122,11 +121,7 @@ export interface ResearchProgress {
 export interface ResearchPrefs {
   enabled: boolean;
   triage_model: string | null;
-  analysis_models: string[];       // empty = the Sonnet-only fallback path
-  // The review desk's auto-dismiss policy (migration 0082).
-  auto_dismiss: boolean;
-  auto_dismiss_min_confidence: number; // 50-100
-  stale_days: number;              // the bulk "older than" cut, 3-180
+  analysis_models: string[];       // empty = the dispatcher's fallback
 }
 
 // How a review decision was made (papers.review_basis, migration 0082).

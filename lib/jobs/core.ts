@@ -230,11 +230,11 @@ export const JOB_KIND_HREF: Record<string, string> = {
   field_report: '/field-reports',
   'engine:scan': '/scan',
   'engine:intel': '/intel',
-  'engine:research': '/research/console',
+  'engine:research': '/research/settings',
   'engine:pipeline': '/pipeline',
   'engine:tooling': '/tooling/console',
   'engine:scout': '/scout/console',
-  'engine:research-pull': '/research/console',
+  'engine:research-pull': '/research/settings',
 };
 
 export function hrefForJob(job: Pick<UiJob, 'kind' | 'resultHref'>): string | null {

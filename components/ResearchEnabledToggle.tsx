@@ -14,11 +14,11 @@ export default function ResearchEnabledToggle({ enabled }: { enabled: boolean })
     <button
       className="touch-chip"
       style={{
-        fontSize: 12, padding: '4px 12px', opacity: pending ? 0.5 : 1,
+        justifySelf: 'start', fontSize: 12, padding: '4px 12px', opacity: pending ? 0.5 : 1,
         color: enabled ? 'var(--supports-text)' : 'var(--heat-4-text)',
       }}
       disabled={pending}
-      title={enabled ? 'Pause the daily crons (manual runs stay available)' : 'Resume the daily crons'}
+      title={enabled ? 'Pause the daily run' : 'Turn the daily run back on'}
       onClick={() =>
         startTransition(async () => {
           await setResearchEnabledAction(!enabled);
@@ -26,7 +26,7 @@ export default function ResearchEnabledToggle({ enabled }: { enabled: boolean })
         })
       }
     >
-      {enabled ? '● crons on' : '○ crons paused'}
+      {enabled ? '● Runs every weekday' : '○ Paused'}
     </button>
   );
 }

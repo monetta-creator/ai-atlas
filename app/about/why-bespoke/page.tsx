@@ -45,7 +45,7 @@ const SECTIONS = [
   {
     id: 'written-reports',
     heading: 'Reports written from the record',
-    body: 'A chatbot writes a fresh answer every time from whatever it retrieves. The Atlas also writes on a schedule: a daily paper, a weekly research roundup, and Savant, a weekly report with a point of view, each with every citation resolving to a record. Ask reads those reports first when they cover a question, which is cheaper and more consistent, and still cites the records underneath.',
+    body: 'A chatbot writes a fresh answer every time from whatever it retrieves. The Atlas also writes on a schedule: a daily paper, a daily research brief, and Savant, a weekly report with a point of view, each with every citation resolving to a record. Ask reads those reports first when they cover a question, which is cheaper and more consistent, and still cites the records underneath.',
   },
 ];
 

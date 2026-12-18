@@ -180,7 +180,7 @@ check('isActiveGroup: /tooling/console is active for the tooling group, not scou
 });
 
 check('isChromeless: login, showcase, decks and print digests render without the chrome', () => {
-  for (const p of ['/login', '/showcase', '/costs/deck', '/ingestion/deck', '/research/digest', '/signals/digest', '/education/agentic-harnesses/deck', '/login/']) {
+  for (const p of ['/login', '/showcase', '/costs/deck', '/ingestion/deck', '/signals/digest', '/education/agentic-harnesses/deck', '/login/']) {
     assert.equal(isChromeless(p), true, p);
   }
   for (const p of ['/', '/ask', '/blotter', '/education/agentic-harnesses', '/costs', '/research', '/signals', '/blotter/2026-09-22/pdf-not', '/education/x/deck/extra']) {
