@@ -1,0 +1,45 @@
+/* The newsletters' pictures and names on the web (.nl-*), shared by Research,
+   the Daily Edition and Savant. Each publication's colour is its own and does
+   not change in dark mode. One move when the page opens, under 1.6 seconds,
+   ending on the same still picture the email carries; nothing loops and
+   nothing waits for a scroll. */
+
+.nl-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.nl-field { display: block; overflow: hidden; }
+.nl-field path { animation: nl-swell 900ms var(--ease-out) backwards; }
+.nl-pick { transform-box: fill-box; transform-origin: center; transition: transform var(--dur-3) var(--ease-out); animation: nl-light 260ms var(--ease-out) backwards; animation-delay: calc(760ms + var(--i) * 110ms); }
+.nl-pick[data-on] { transform: scale(1.45); }
+@keyframes nl-swell { from { stroke-width: var(--from); } }
+@keyframes nl-light { from { transform: scale(0); } }
+
+.nl-banner { margin: 0 0 var(--space-7); }
+.nl-banner__art { position: relative; overflow: hidden; border-radius: var(--radius-xl); }
+.nl-banner__art svg { display: block; width: 100%; height: auto; }
+.nl-banner__art .nl-narrow { display: none; }
+.nl-banner__art .nl-banner__name { position: absolute; top: 24px; left: var(--space-6); z-index: 1; width: auto; height: 62px; }
+.nl-banner figcaption { margin-top: var(--space-3); font-size: var(--text-13); line-height: var(--lh-13); color: var(--text-2); }
+.nl-month path { stroke-dasharray: 1; animation: nl-draw 950ms var(--ease-out) backwards; }
+.nl-fan { animation: nl-open 520ms var(--ease-out) 800ms backwards; }
+@keyframes nl-draw { from { stroke-dashoffset: 1; } }
+@keyframes nl-open { from { transform: scale(0.02); } }
+
+.nl-leg { transform-box: fill-box; transform-origin: bottom; animation: nl-rise 620ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 90ms); }
+.nl-slab { animation: nl-settle 380ms var(--ease-out) backwards; animation-delay: calc(520ms + var(--i) * 90ms); }
+@keyframes nl-rise { from { transform: scaleY(0); } }
+@keyframes nl-settle { from { transform: translateY(-46px); opacity: 0; } }
+
+/* Two bars on one 0 to 100 scale, when a story compares two numbers. */
+.nl-bars { display: grid; gap: 10px; margin: var(--space-4) 0; padding: 0; list-style: none; }
+.nl-bars li { display: grid; gap: 4px; font-size: var(--text-13); line-height: var(--lh-13); color: var(--text-2); }
+.nl-bars b { margin-right: 6px; font-size: var(--text-17); font-weight: var(--weight-bold); color: var(--text-1); font-variant-numeric: tabular-nums; }
+.nl-bars i { display: block; height: 10px; background: var(--fill-2); }
+.nl-bars i::before { content: ''; display: block; width: calc(var(--v) * 1%); height: 100%; background: var(--accent); }
+
+@media (max-width: 760px) {
+  .nl-banner__art .nl-wide { display: none; }
+  .nl-banner__art .nl-narrow { display: block; }
+  .nl-banner__art .nl-banner__name { top: 14px; left: var(--space-4); height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nl-field path, .nl-pick, .nl-month path, .nl-fan, .nl-leg, .nl-slab { animation: none; transition: none; }
+}

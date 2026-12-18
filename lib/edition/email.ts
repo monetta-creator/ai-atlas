@@ -3,7 +3,7 @@ import { originFrom } from '../newsletters/core';
 import { editionArt } from '../newsletters/art';
 import { pictureFor } from '../newsletters/picture';
 import { sendNewsletterIssue, type NewsletterSendResult } from '../newsletters/send';
-import { editionMail } from './email-core';
+import { EMAIL_FRONT, editionMail } from './email-core';
 import type { NewsletterMail } from '../newsletters/types';
 import type { SavedEdition } from './types';
 
@@ -12,7 +12,7 @@ import type { SavedEdition } from './types';
 // before press time is not what people receive.
 
 const withPicture = async (e: SavedEdition, origin: string) =>
-  editionMail(e, origin, await pictureFor('daily-edition', editionArt(e.pack.markets?.rows ?? [])));
+  editionMail(e, origin, await pictureFor('daily-edition', editionArt(e.pack.markets?.rows ?? [], e.pack.numbers.itemsRead, Math.min(e.narrative.front.length, EMAIL_FRONT))));
 
 export async function latestEditionMail(origin: string): Promise<NewsletterMail | null> {
   const e = await getLatestEdition(true);

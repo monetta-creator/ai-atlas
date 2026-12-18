@@ -6,32 +6,34 @@
 // so a link to it is never the only way to read something.
 
 import { BRAND_NAME } from '../brand.ts';
+import type { Compare } from './compare-core.ts';
 import { UNSUBSCRIBE_SLOT, type MailImage } from './types.ts';
 
 export interface MailPoint {
   label: string;
   text: string;
-  as?: 'lead' | 'figures'; // lead: larger, unlabelled; figures: a tinted block
+  as?: 'lead' | 'note'; // lead: larger, unlabelled; note: a tinted block
 }
 export interface MailLink { label: string; href: string; source?: string }
-export interface MailItem { headline: string; points: MailPoint[]; links: MailLink[]; tags?: string[] }
+export interface MailItem { headline: string; points: MailPoint[]; links: MailLink[]; tags?: string[]; compare?: Compare | null }
 export interface MailIssue {
-  theme: 'blue' | 'yellow';
+  theme: keyof typeof THEMES;
   name: string;       // 'Preprint'
   dateline: string;   // 'Friday, December 18'
-  strap: string;      // the line under the date
-  picture?: { image: MailImage; alt: string } | null;
-  marker?: boolean;   // a yellow dot above each item, as in Preprint's picture
+  strap: string;      // 'Five AI papers in two minutes.'
+  picture?: { image: MailImage; alt: string; caption: string } | null; // caption: what the picture shows, only beside it
+  opening?: { headline: string; text: string } | null;                 // one title over the whole issue (Savant)
   items: MailItem[];
   more?: { title: string; links: MailLink[] };
   closing?: MailLink | null;
 }
 
 const FONT = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;";
-const INK = '#1d1d1f'; const BODY = '#424245'; const DIM = '#6e6e73'; const WELL = '#f5f5f7';
+const INK = '#1d1d1f'; const BODY = '#424245'; const DIM = '#6e6e73';
 const THEMES = {
-  blue: { band: '#0b4fd6', onBand: '#ffffff', chip: '#eaf1fd', onChip: '#0b4fd6', tint: '#eaf1fd' },
-  yellow: { band: '#ffcf24', onBand: INK, chip: '#f0f0f3', onChip: INK, tint: '#fff5d1' },
+  blue: { band: '#0b4fd6', onBand: '#ffffff', link: '#0b4fd6', tint: '#eaf1fd', bar: '#0b4fd6' },
+  yellow: { band: '#ffcf24', onBand: INK, link: INK, tint: '#fff5d1', bar: INK },
+  red: { band: '#b3123f', onBand: '#ffffff', link: '#b3123f', tint: '#fdebef', bar: '#b3123f' },
 } as const;
 type Theme = (typeof THEMES)[keyof typeof THEMES];
 
@@ -44,82 +46,98 @@ export function safeHref(href: string | null | undefined): string | null {
   return href && /^https?:\/\/[^\s"'<>]+$/i.test(href) ? href : null;
 }
 
-const row = (style: string, inner: string, cls = '') => `<tr><td${cls ? ` class="${cls}"` : ''} style="${FONT}${style}">${inner}</td></tr>`;
+// Text sits 22px in from the picture's edge; a phone narrows that.
+const cell = (pad: string, style: string, inner: string, cls = '') =>
+  `<tr><td class="px" style="padding:${pad};"><div${cls ? ` class="${cls}"` : ''} style="${FONT}${style}mso-line-height-rule:exactly;">${inner}</div></td></tr>`;
 const table = (inner: string, attrs = 'width="100%"', style = '') =>
   `<table role="presentation" ${attrs} cellpadding="0" cellspacing="0" border="0"${style ? ` style="${style}"` : ''}>${inner}</table>`;
-const anchor = (href: string, label: string, style: string) => `<a href="${esc(href)}" style="text-decoration:none;${style}">${label}</a>`;
+const anchor = (href: string, label: string, style: string) => `<a href="${esc(href)}" style="${style}">${label}</a>`;
 
 // Money, percentages, counts and multiples, so the eye lands on them. A bare year is not a figure.
 const boldFigures = (html: string) =>
   html.replace(/(?<![\w&#.,])[-+]?\$?\d+(?:,\d{3})*(?:\.\d+)?(?:%|x\b)?(?:\s(?:trillion|billion|million|basis points|percent)\b)?/g, (m) => (/^(?:19|20)\d\d$/.test(m) ? m : `<b style="color:${INK};">${m}</b>`));
 
-function chips(links: MailLink[], t: Theme): string {
+function linksHtml(links: MailLink[], t: Theme): string {
   const cells = links.flatMap((l) => {
     const href = safeHref(l.href);
-    return href ? [`<td bgcolor="${t.chip}" style="${FONT}background:${t.chip};border-radius:8px;padding:7px 13px;font-size:14px;line-height:18px;font-weight:600;">${anchor(href, esc(l.label), `color:${t.onChip};`)}</td>`] : [];
+    return href ? [anchor(href, esc(l.label), `color:${t.link};text-decoration:underline;`)] : [];
   });
-  return cells.length ? `<tr><td style="padding:6px 0 0;">${table(`<tr>${cells.join('<td width="8" style="width:8px;font-size:1px;">&nbsp;</td>')}</tr>`, '')}</td></tr>` : '';
+  return cells.length ? cell('10px 22px 0', `font-size:14px;line-height:22px;font-weight:600;color:${INK};`, cells.join('&nbsp;&nbsp;&nbsp; ')) : '';
 }
 
-function itemHtml(it: MailItem, first: boolean, issue: MailIssue, t: Theme): string {
+// Two bars on one 0 to 100 scale, as table cells, so they need no picture and
+// show in every mail program. The numbers are set in type beside them.
+function compareHtml(c: Compare, t: Theme): string {
+  const bar = (s: Compare['a']) => {
+    const w = Math.max(1, Math.round(s.value));
+    const fill = `<td width="${w}%" bgcolor="${t.bar}" style="background:${t.bar};height:14px;line-height:14px;font-size:1px;">&nbsp;</td>`;
+    const rest = w < 100 ? `<td width="${100 - w}%" bgcolor="${t.tint}" style="background:${t.tint};height:14px;line-height:14px;font-size:1px;">&nbsp;</td>` : '';
+    return cell('0 22px 5px', `font-size:15px;line-height:26px;color:${BODY};`, `<b style="font-size:22px;letter-spacing:-0.02em;color:${INK};">${s.value}%</b>&nbsp; ${esc(s.label)}`) +
+      `<tr><td class="px" style="padding:0 22px 12px;">${table(`<tr>${fill}${rest}</tr>`)}</td></tr>`;
+  };
+  return `<tr><td style="height:16px;line-height:16px;font-size:1px;">&nbsp;</td></tr>${bar(c.a)}${bar(c.b)}`;
+}
+
+function itemHtml(it: MailItem, big: boolean, first: boolean, t: Theme): string {
   const href = it.links.map((l) => safeHref(l.href)).find(Boolean);
-  const size = first ? 'font-size:28px;line-height:33px;' : 'font-size:22px;line-height:28px;';
+  const size = big ? 'font-size:28px;line-height:33px;' : 'font-size:22px;line-height:28px;';
   const points = it.points.filter((p) => p.text.trim()).map((p) => {
-    if (p.as === 'lead') return row(`padding:0 0 12px;font-size:18px;line-height:27px;color:${INK};`, esc(p.text));
-    if (p.as === 'figures') {
-      return `<tr><td style="padding:4px 0 12px;">${table(row(`background:${t.tint};border-radius:10px;padding:14px 18px;font-size:16px;line-height:25px;color:${BODY};`, boldFigures(esc(p.text))), `width="100%" bgcolor="${t.tint}"`, `background:${t.tint};border-radius:10px;`)}</td></tr>`;
+    if (p.as === 'lead') return cell('10px 22px 0', `font-size:18px;line-height:27px;color:${INK};`, esc(p.text)) + (it.compare ? compareHtml(it.compare, t) : '');
+    const label = p.label ? `<b style="color:${INK};">${esc(p.label)}</b> ` : '';
+    if (p.as === 'note') {
+      const figures = it.compare && !it.points.some((x) => x.as === 'lead') ? compareHtml(it.compare, t) : '';
+      return `${figures}<tr><td class="px" style="padding:16px 22px 0;">${table(`<tr><td bgcolor="${t.tint}" style="background:${t.tint};padding:14px 18px 16px;"><div style="${FONT}font-size:16px;line-height:25px;color:${BODY};mso-line-height-rule:exactly;">${label}${boldFigures(esc(p.text))}</div></td></tr>`)}</td></tr>`;
     }
-    return row(`padding:0 0 10px;font-size:16px;line-height:25px;color:${BODY};`, `<b style="color:${INK};">${esc(p.label)}:</b> ${esc(p.text)}`);
+    return cell('12px 22px 0', `font-size:16px;line-height:25px;color:${BODY};`, `${label}${esc(p.text)}`);
   });
   return [
-    issue.marker ? row(`padding:${first ? 36 : 44}px 0 6px;font-size:19px;line-height:19px;color:${THEMES.yellow.band};`, '<span aria-hidden="true">&#9679;</span>') : '',
-    row(`padding:${issue.marker ? 0 : first ? 36 : 44}px 0 ${first ? 12 : 10}px;${size}font-weight:700;letter-spacing:-0.02em;text-wrap:balance;color:${INK};`,
-      href ? anchor(href, esc(it.headline), `color:${INK};`) : esc(it.headline), first ? 'h1' : 'h2'),
+    cell(`${first ? 40 : 52}px 22px 0`, `${size}font-weight:700;letter-spacing:-0.02em;text-wrap:balance;color:${INK};`,
+      href && big ? anchor(href, esc(it.headline), `color:${INK};text-decoration:none;`) : esc(it.headline), big ? 'h1' : 'h2'),
     ...points,
-    chips(it.links, t),
-    it.tags?.length ? row(`padding:12px 0 0;font-size:14px;line-height:20px;color:${DIM};`, esc(it.tags.join(', '))) : '',
+    it.tags?.length ? cell('14px 22px 0', `font-size:13px;line-height:20px;color:${DIM};`, esc(it.tags.join(', '))) : '',
+    linksHtml(it.links, t),
   ].join('');
 }
 
 function moreHtml(more: NonNullable<MailIssue['more']>): string {
   const rows = more.links.flatMap((l) => {
     const href = safeHref(l.href);
-    return href ? [row(`padding:0 0 16px;font-size:16px;line-height:23px;color:${INK};`,
-      anchor(href, `<span style="color:${INK};">${esc(l.label)}</span>${l.source ? `<br><span style="font-size:14px;line-height:20px;color:${DIM};">${esc(l.source)}</span>` : ''}`, `color:${INK};`))] : [];
+    const source = l.source ? `<br><span style="font-size:13px;line-height:20px;font-weight:400;color:${DIM};">${esc(l.source)}</span>` : '';
+    return href ? [cell('12px 22px 0', `font-size:16px;line-height:24px;font-weight:600;color:${INK};`, anchor(href, esc(l.label), `color:${INK};text-decoration:underline;`) + source)] : [];
   });
-  if (!rows.length) return '';
-  const inner = row(`padding:0 0 16px;font-size:20px;line-height:26px;font-weight:700;letter-spacing:-0.01em;color:${INK};`, esc(more.title)) + rows.join('');
-  return `<tr><td style="padding:52px 0 0;">${table(`<tr><td class="well" style="background:${WELL};border-radius:14px;padding:26px 28px 12px;">${table(inner)}</td></tr>`, `width="100%" bgcolor="${WELL}"`, `background:${WELL};border-radius:14px;`)}</td></tr>`;
+  return rows.length ? cell('56px 22px 0', `font-size:22px;line-height:28px;font-weight:700;letter-spacing:-0.02em;color:${INK};`, esc(more.title)) + rows.join('') : '';
 }
 
 function mastheadHtml(issue: MailIssue, t: Theme): string {
   if (issue.picture) {
     // The alt text is styled, so a client that hides the picture shows the name on its colour.
-    return `<tr><td bgcolor="${t.band}" style="${FONT}background:${t.band};border-radius:14px;font-size:30px;line-height:0;font-weight:700;color:${t.onBand};">` +
-      `<img src="cid:${issue.picture.image.cid}" width="600" alt="${esc(issue.picture.alt)}" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:14px;line-height:38px;color:${t.onBand};"></td></tr>`;
+    return `<tr><td bgcolor="${t.band}" style="${FONT}background:${t.band};font-size:34px;line-height:0;font-weight:700;color:${t.onBand};">` +
+      `<img src="cid:${issue.picture.image.cid}" width="600" alt="${esc(issue.picture.alt)}" style="display:block;width:100%;max-width:600px;height:auto;border:0;line-height:64px;color:${t.onBand};"></td></tr>` +
+      cell('18px 22px 0', `font-size:16px;line-height:25px;color:${BODY};`, esc(issue.picture.caption));
   }
-  return `<tr><td bgcolor="${t.band}" style="${FONT}background:${t.band};border-radius:14px;padding:88px 24px 20px;font-size:52px;line-height:56px;font-weight:700;letter-spacing:-0.035em;color:${t.onBand};">${esc(issue.name)}</td></tr>`;
+  return `<tr><td class="px" bgcolor="${t.band}" style="${FONT}background:${t.band};padding:96px 22px 22px;font-size:52px;line-height:56px;font-weight:700;letter-spacing:-0.035em;color:${t.onBand};">${esc(issue.name)}</td></tr>`;
 }
 
 export function renderMailHtml(issue: MailIssue): string {
   const t = THEMES[issue.theme];
-  const preview = (issue.items.length > 1 ? issue.items.slice(1, 4) : issue.items).map((i) => i.headline).join('. ');
+  const preview = (issue.opening ? [issue.opening.text] : (issue.items.length > 1 ? issue.items.slice(1, 4) : issue.items).map((i) => i.headline)).join('. ');
   const closing = safeHref(issue.closing?.href);
+  const body = [
+    mastheadHtml(issue, t),
+    cell(`${issue.picture ? 10 : 18}px 22px 0`, `font-size:13px;line-height:20px;color:${DIM};`, `<b style="color:${INK};">${esc(issue.dateline)}</b>&nbsp; ${esc(issue.strap)}`),
+    issue.opening ? itemHtml({ headline: issue.opening.headline, points: [{ label: '', text: issue.opening.text, as: 'lead' }], links: issue.closing ? [issue.closing] : [] }, true, true, t).replace(linksHtml(issue.closing ? [issue.closing] : [], t), '') : '',
+    ...issue.items.map((it, i) => itemHtml(it, i === 0 && !issue.opening, i === 0 && !issue.opening, t)),
+    issue.more ? moreHtml(issue.more) : '',
+    closing ? `<tr><td class="px" style="padding:44px 22px 0;">${table(`<tr><td bgcolor="${t.band}" style="${FONT}background:${t.band};padding:13px 22px;font-size:15px;line-height:20px;font-weight:700;">${anchor(closing, esc(issue.closing!.label), `color:${t.onBand};text-decoration:none;`)}</td></tr>`, '')}</td></tr>` : '',
+    cell('44px 22px 48px', `font-size:13px;line-height:20px;color:${DIM};`, footerHtml()),
+  ];
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>${esc(issue.name)}</title>
-<style>@media (max-width:480px){.h1{font-size:25px!important;line-height:30px!important}.h2{font-size:21px!important;line-height:26px!important}.well{padding-left:20px!important;padding-right:20px!important}}</style></head>
+<style>@media (max-width:599px){.px{padding-left:16px!important;padding-right:16px!important}.h1{font-size:25px!important;line-height:30px!important}.h2{font-size:21px!important;line-height:26px!important}}</style></head>
 <body style="margin:0;padding:0;background:#ffffff;">
 <div style="display:none;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:#ffffff;">${esc(preview)}</div>
-${table(`<tr><td align="center" style="padding:16px 16px 40px;">
-${table([
-    mastheadHtml(issue, t),
-    row(`padding:20px 0 2px;font-size:16px;line-height:24px;font-weight:700;color:${INK};`, esc(issue.dateline)),
-    row(`padding:0;font-size:16px;line-height:24px;color:${BODY};`, esc(issue.strap)),
-    ...issue.items.map((it, i) => itemHtml(it, i === 0, issue, t)),
-    issue.more ? moreHtml(issue.more) : '',
-    closing ? `<tr><td style="padding:40px 0 0;">${table(`<tr><td bgcolor="${t.band}" style="${FONT}background:${t.band};border-radius:10px;padding:12px 20px;font-size:16px;line-height:20px;font-weight:600;">${anchor(closing, esc(issue.closing!.label), `color:${t.onBand};`)}</td></tr>`, '')}</td></tr>` : '',
-    row(`padding:40px 0 0;font-size:13px;line-height:20px;color:${DIM};`, footerHtml()),
-  ].join('\n'), 'width="600" align="center"', 'width:100%;max-width:600px;text-align:left;')}
+${table(`<tr><td align="center">
+${table(body.join('\n'), 'width="600" align="center"', 'width:100%;max-width:600px;text-align:left;')}
 </td></tr>`)}</body></html>`;
 }
 
@@ -134,9 +152,10 @@ export const footerText = () => `${FOOTER_TEXT}\nUnsubscribe: ${UNSUBSCRIBE_SLOT
 
 export function renderMailText(issue: MailIssue): string {
   const out: string[] = [issue.name, issue.dateline, issue.strap, ''];
+  if (issue.opening) out.push(issue.opening.headline, issue.opening.text, '');
   for (const it of issue.items) {
     out.push(it.headline);
-    for (const p of it.points) if (p.text.trim()) out.push(`- ${p.label}: ${p.text}`);
+    for (const p of it.points) if (p.text.trim()) out.push(p.label ? `- ${p.label}: ${p.text}` : p.text);
     for (const l of it.links) if (safeHref(l.href)) out.push(`${l.label}: ${l.href}`);
     if (it.tags?.length) out.push(`Topics: ${it.tags.join(', ')}`);
     out.push('');

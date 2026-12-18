@@ -1,117 +1,222 @@
 // PLAIN-NODE LOADABLE: the picture at the top of each newsletter, drawn from
-// that day's own data and returned as SVG. lib/newsletters/picture.ts turns it
-// into the PNG an email carries; the Research page draws the same dots inline.
+// that issue's own data and returned as shapes or SVG. lib/newsletters/
+// picture.ts turns the SVG into the PNG an email carries; the web pages draw
+// the same shapes inline. Flat fills, paths, lines, rects and circles only:
+// the PNG renderer supports little else.
 
-import { CAPS, EM, WORDMARKS } from './letters.ts';
+import { EM, WORDMARKS } from './letters.ts';
 
 export const ART_W = 600;
-export const ART_H = 300;
-// The same dots as a wide strip, for the top of the Research page.
-export const PANE_ART = { w: 1120, h: 210, cx: 876, cy: 105, r: 280 };
+export const ART_H = 320;
 export const BLUE = '#0b4fd6';
 export const YELLOW = '#ffcf24';
-const INK = '#1d1d1f';
+export const RED = '#b3123f';
+export const PINK = '#ffc2cf';
+export const INK = '#1d1d1f';
+export type NameKey = keyof typeof WORDMARKS;
+
+export const nameScale = (size: number) => Number((size / EM).toFixed(5));
+export const nameWidth = (key: NameKey, size: number) => (WORDMARKS[key].width * size) / EM;
+const r1 = (n: number) => Number(n.toFixed(1));
 
 const svg = (bg: string, inner: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ART_W} ${ART_H}" width="${ART_W * 2}" height="${ART_H * 2}"><rect width="${ART_W}" height="${ART_H}" fill="${bg}"/>${inner}</svg>`;
+const name = (key: NameKey, size: number, fill: string, y = 72) =>
+  `<path transform="translate(22 ${y}) scale(${nameScale(size)})" d="${WORDMARKS[key].d}" fill="${fill}"/>`;
 
-const wordmark = (key: keyof typeof WORDMARKS, size: number, fill: string) =>
-  `<path transform="translate(24 270) scale(${(size / EM).toFixed(5)})" d="${WORDMARKS[key].d}" fill="${fill}"/>`;
+// ------------------------------------------------------- Preprint: a halftone
 
-function label(s: string, x: number, y: number, size: number, fill: string): string {
-  let at = 0;
-  const letters = [...s.toUpperCase()].flatMap((c) => {
-    const g = CAPS[c];
-    if (!g) return [];
-    const out = `<path transform="translate(${at} 0)" d="${g[1]}"/>`;
-    at += g[0] + EM * 0.02;
-    return [out];
-  });
-  return `<g transform="translate(${x} ${y}) scale(${(size / EM).toFixed(5)})" fill="${fill}">${letters.join('')}</g>`;
-}
+export interface PaperDot { score: number; position: number | null; topic: string | null } // position = its place in the brief
+export interface DotLayer { d: string; width: number; color: string }
+export interface DotField { layers: DotLayer[]; picks: { x: number; y: number }[]; pickWidth: number; base: number; count: number }
+export interface Box { w: number; h: number; hole?: { w: number; h: number } } // hole = the corner kept clear for the name
 
-// ------------------------------------------------------- Preprint: the papers
-
-export interface PaperDot { score: number; position: number | null } // position = its place in the brief
-export interface DotLayer { d: string; width: number; tone: 'top' | 'strong' | 'kept' | 'rest' }
-export interface DotField { layers: DotLayer[]; picks: { x: number; y: number }[]; pickWidth: number }
-
-const CORE = 22; // turns left empty at the centre, where the day's picks sit
-
-// One dot per paper, the strongest at the centre and the rest spiralling out
-// (a sunflower head: each dot turns by the golden angle). The spread is set by
-// how many papers there were, so a quiet week is a looser flower.
-export function paperDots(papers: PaperDot[], box: { cx: number; cy: number; r: number; w: number; h: number }): DotField {
-  const picks = papers.filter((p) => p.position !== null);
-  const rest = papers.filter((p) => p.position === null).sort((a, b) => b.score - a.score);
-  const step = Math.min(box.r / Math.sqrt(Math.max(rest.length, 1) + CORE), box.r / 22);
-  const turn = Math.PI * (3 - Math.sqrt(5));
-  const at: Record<DotLayer['tone'], string[]> = { rest: [], kept: [], strong: [], top: [] };
-  const put = (tone: DotLayer['tone'], x: number, y: number) => {
-    if (x > -4 && y > -4 && x < box.w + 4 && y < box.h + 4) at[tone].push(`M${x.toFixed(1)} ${y.toFixed(1)}h.01`);
-  };
-  rest.forEach((p, i) => {
-    const r = step * Math.sqrt(i + CORE);
-    const a = (i + CORE) * turn;
-    put(p.score >= 75 ? 'top' : p.score >= 70 ? 'strong' : p.score >= 55 ? 'kept' : 'rest', box.cx + r * Math.cos(a), box.cy + r * Math.sin(a));
-  });
-  const size = { rest: 0.5, kept: 0.68, strong: 0.86, top: 0.98 };
-  const round = (n: number) => Number(n.toFixed(2));
-  return {
-    layers: (['rest', 'kept', 'strong', 'top'] as const)
-      .filter((tone) => at[tone].length)
-      .map((tone) => ({ tone, width: round(step * size[tone]), d: at[tone].join('') })),
-    // The picks sit in a ring, in reading order, clockwise from the top.
-    picks: picks.map((_, i) => {
-      const a = -Math.PI / 2 + (i / picks.length) * 2 * Math.PI;
-      const r = picks.length > 1 ? step * 2.5 : 0;
-      return { x: round(box.cx + r * Math.cos(a)), y: round(box.cy + r * Math.sin(a)) };
-    }),
-    pickWidth: round(step * 2.2),
-  };
-}
-
-export const DOT_TONES: Record<DotLayer['tone'], { color: string; opacity: number }> = {
-  rest: { color: '#ffffff', opacity: 0.3 },
-  kept: { color: '#ffffff', opacity: 0.55 },
-  strong: { color: '#a9d2ff', opacity: 1 },
-  top: { color: '#ffffff', opacity: 1 },
+// Where each topic prints, as fractions of the box: busiest topics get the
+// room. A topic keeps its place from issue to issue, so a regular reader
+// learns where to look.
+const PLACES: Record<string, [number, number]> = {
+  agents: [0.615, 0.55], 'agent-security': [0.79, 0.19], vision: [0.17, 0.47], 'cost-speed': [0.4, 0.68],
+  evaluation: [0.765, 0.86], models: [0.875, 0.56], coding: [0.335, 0.39], governance: [0.16, 0.8],
+  data: [0.05, 0.69], documents: [0.45, 0.37], voice: [0.28, 0.9], work: [0.625, 0.07],
+  markets: [0.545, 0.9], 'fraud-payments': [0.945, 0.13],
 };
+
+// Every paper is one dot on a single diagonal screen. Each topic gathers
+// around its own point, strongest first, and a dot's size is its score: so the
+// picture is a printed halftone of the week's research.
+export function paperField(papers: PaperDot[], box: Box): DotField {
+  const n = papers.length;
+  const hole = box.hole ?? { w: 0, h: 0 };
+  const area = box.w * box.h - hole.w * hole.h;
+  let step = Math.sqrt((area / Math.max(n, 1)) * (2 / Math.sqrt(3)));
+  let cells: { x: number; y: number }[] = [];
+  // Shrink the screen until it holds everyone.
+  for (let tries = 0; tries < 60; tries += 1) {
+    cells = [];
+    const rowH = (step * Math.sqrt(3)) / 2;
+    for (let row = 0; row * rowH < box.h + step / 2; row += 1) {
+      for (let col = 0; col * step < box.w + step; col += 1) {
+        const x = col * step + (row % 2 ? step / 2 : 0);
+        const y = row * rowH + rowH / 2;
+        if (x > box.w || y > box.h || (x < hole.w && y < hole.h)) continue;
+        cells.push({ x, y });
+      }
+    }
+    if (cells.length >= n) break;
+    step *= 0.995;
+  }
+
+  const byTopic = new Map<string, PaperDot[]>();
+  const rest: PaperDot[] = [];
+  for (const p of papers) {
+    if (p.topic && PLACES[p.topic]) byTopic.set(p.topic, [...(byTopic.get(p.topic) ?? []), p]);
+    else rest.push(p);
+  }
+  const free = new Set(cells.keys());
+  const placed: { p: PaperDot; x: number; y: number }[] = [];
+  const queues = [...byTopic].map(([topic, list]) => {
+    const [fx, fy] = PLACES[topic];
+    const near = [...cells.keys()].map((i) => ({ i, d: (cells[i].x - fx * box.w) ** 2 + (cells[i].y - fy * box.h) ** 2 })).sort((a, b) => a.d - b.d);
+    list.sort((a, b) => Number(b.position !== null) - Number(a.position !== null) || b.score - a.score);
+    return { list, near, at: 0 };
+  });
+  // Topics take turns, so neighbours share a border instead of one eating the other.
+  for (let left = true; left;) {
+    left = false;
+    for (const t of queues) {
+      const p = t.list.shift();
+      if (!p) continue;
+      left = true;
+      while (t.at < t.near.length && !free.has(t.near[t.at].i)) t.at += 1;
+      // Two picks on one topic stand apart, so each can be seen and counted.
+      const clear = (i: number) => placed.every((q) => q.p.position === null || (q.x - cells[i].x) ** 2 + (q.y - cells[i].y) ** 2 > (step * 2.9) ** 2);
+      const cell = p.position === null ? t.near[t.at]?.i : t.near.find((c) => free.has(c.i) && clear(c.i))?.i ?? t.near[t.at]?.i;
+      if (cell === undefined) continue;
+      free.delete(cell);
+      placed.push({ p, ...cells[cell] });
+    }
+  }
+  // Papers outside every topic fill what is left, in a fixed shuffle so the
+  // few with a higher score are spread about instead of bunched.
+  const open = [...free].map((cell, i) => ({ cell, key: (i * 0.618034) % 1 })).sort((x, y) => x.key - y.key);
+  rest.sort((x, y) => x.score - y.score).forEach((p, i) => {
+    if (open[i]) placed.push({ p, ...cells[open[i].cell] });
+  });
+
+  const sizeOf = (score: number) => step * (0.17 + 0.8 * Math.max(0, Math.min(1, (score - 15) / 70)) ** 1.7);
+  const bins = new Map<number, { d: string; score: number }>();
+  for (const { p, x, y } of placed) {
+    if (p.position !== null) continue;
+    const bin = Math.max(0, Math.min(15, Math.floor(p.score / 5) - 2));
+    const b = bins.get(bin) ?? { d: '', score: bin * 5 + 12 };
+    b.d += `M${r1(x)} ${r1(y)}h.01`;
+    bins.set(bin, b);
+  }
+  const picks = placed.filter((q) => q.p.position !== null).sort((a, b) => (a.p.position ?? 0) - (b.p.position ?? 0)).map((q) => ({ x: r1(q.x), y: r1(q.y) }));
+  return {
+    layers: [...bins].sort((a, b) => a[0] - b[0]).map(([, b]) => ({ d: b.d, width: Number(sizeOf(b.score).toFixed(2)), color: b.score >= 45 ? '#ffffff' : '#a9d2ff' })),
+    picks, pickWidth: Number(Math.min(26, step * 2.15).toFixed(2)), base: Number((step * 0.34).toFixed(2)), count: placed.length,
+  };
+}
 
 export function preprintArt(papers: PaperDot[]): string | null {
   if (papers.length < 50 || !papers.some((p) => p.position !== null)) return null;
-  const field = paperDots(papers, { cx: 428, cy: 138, r: 250, w: ART_W, h: ART_H });
-  const dots = field.layers.map((l) => `<path d="${l.d}" stroke="${DOT_TONES[l.tone].color}" stroke-opacity="${DOT_TONES[l.tone].opacity}" stroke-width="${l.width}" stroke-linecap="round" fill="none"/>`);
-  const picks = field.picks.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="${field.pickWidth / 2}" fill="${YELLOW}"/>`);
-  return svg(BLUE, dots.join('') + picks.join('') + wordmark('preprint', 68, '#ffffff'));
+  const f = paperField(papers, { w: ART_W, h: ART_H, hole: { w: 22 + nameWidth('preprint', 64) + 16, h: 94 } });
+  const dots = f.layers.map((l) => `<path d="${l.d}" stroke="${l.color}" stroke-width="${l.width}" stroke-linecap="round" fill="none"/>`);
+  const picks = f.picks.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="${r1(f.pickWidth / 2)}" fill="${YELLOW}"/>`);
+  return svg(BLUE, dots.join('') + picks.join('') + name('preprint', 64, '#ffffff'));
 }
 
-// ---------------------------------------------- Daily Edition: the AI trade
+// ------------------------------------------- Daily Edition: the month and the day
 
 export interface MarketLine { symbol: string; spark: number[] }
+export interface Sheaf { lines: string[]; knot: { x: number; y: number }; thin: string; rays: string[] }
 
-// A month of closes for each stock or fund, all on one percent scale. Every
-// line is drawn against its latest price, so it ends level with its own label.
-export function editionArt(rows: MarketLine[]): string | null {
-  const lines = rows.filter((r) => r.spark.length >= 5 && r.spark.every((v) => Number.isFinite(v) && v > 0)).slice(0, 8);
-  if (lines.length < 4) return null;
-  const pct = lines.map((r) => r.spark.map((v) => (v / r.spark[r.spark.length - 1] - 1) * 100));
-  const right = 522;
-  const top = 50;
-  const gap = 156 / (lines.length - 1);
-  // The largest scale that keeps every line inside the picture.
-  const scale = Math.min(6, ...pct.flatMap((p, i) => [
-    (top + i * gap - 10) / Math.max(0.1, ...p),
-    (218 - top - i * gap + (lines.length - 1 - i) * 4) / Math.max(0.1, ...p.map((v) => -v)),
-  ]));
-  const body = pct.map((p, i) => {
-    const base = top + i * gap;
-    const pts = p.map((v, k) => `${((k / (p.length - 1)) * right).toFixed(1)} ${(base - v * scale).toFixed(1)}`);
-    return `<path d="M${pts.join('L')}V${ART_H}H0Z" fill="${YELLOW}"/><path d="M${pts.join('L')}" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
+// A month of prices pulls into one knot at today, every line on the same
+// percent scale against its latest price; the day's stories fan out the other
+// side, the ones on the front as long rays. Without prices the fan stands alone.
+export function sheaf(rows: MarketLine[], stories: number, front: number, box: { w: number; h: number; top: number }): Sheaf | null {
+  const good = rows.filter((r) => r.spark.length >= 5 && r.spark.every((v) => Number.isFinite(v) && v > 0)).slice(0, 8);
+  const hasLines = good.length >= 4;
+  if (!hasLines && stories < 8) return null;
+  const knot = { x: r1(box.w * (hasLines ? 0.62 : 0.2)), y: r1(box.top + (box.h - box.top) * 0.5) };
+  const pct = hasLines ? good.map((r) => r.spark.map((v) => (v / r.spark[r.spark.length - 1] - 1) * 100)) : [];
+  const high = Math.max(0.5, ...pct.flat());
+  const low = Math.max(0.5, ...pct.flat().map((v) => -v));
+  const scale = Math.min((knot.y - box.top - 6) / high, (box.h - knot.y - 14) / low);
+  const lines = pct.map((p) => `M${p.map((v, k) => `${r1((k / (p.length - 1)) * knot.x)} ${r1(knot.y - v * scale)}`).join('L')}`);
+
+  const n = Math.max(stories, front, 1);
+  const reach = box.w - knot.x;
+  const spread = (Math.PI / 180) * 48;
+  const at = (a: number, r: number) => `${r1(knot.x + r * Math.cos(a))} ${r1(knot.y + r * Math.sin(a))}`;
+  const thinEnd = Math.min(reach * 0.52, (box.h - knot.y) * 0.96);
+  // A front story's ray runs to the edge of the frame and stops short of the name.
+  const longEnd = (a: number) => Math.min(reach * 0.9, Math.sin(a) > 0 ? (box.h - 16 - knot.y) / Math.sin(a) : Math.sin(a) < 0 ? (box.top + 6 - knot.y) / Math.sin(a) : Infinity);
+  let thin = '';
+  for (let i = 0; i < n - front; i += 1) {
+    const a = -spread + (2 * spread * (i + 0.5)) / Math.max(n - front, 1);
+    thin += `M${at(a, thinEnd * 0.3)}L${at(a, thinEnd)}`;
+  }
+  const rays = Array.from({ length: front }, (_, i) => {
+    const a = front === 1 ? 0 : -spread * 0.86 + (2 * spread * 0.86 * i) / (front - 1);
+    return `M${at(a, thinEnd * 0.2)}L${at(a, longEnd(a))}`;
   });
-  const ends = lines.map((r, i) => {
-    const y = top + i * gap;
-    return `<path d="M${right} ${y}h.01" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>${label(r.symbol, right + 12, y + 4.4, 12, INK)}`;
+  return { lines, knot, thin, rays };
+}
+
+export function editionArt(rows: MarketLine[], stories: number, front: number): string | null {
+  const s = sheaf(rows, stories, front, { w: ART_W, h: ART_H, top: 92 });
+  if (!s) return null;
+  const stroke = (d: string, w: number, color = INK) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  return svg(YELLOW, [
+    stroke(s.thin, 1.1),
+    ...s.rays.map((d) => stroke(d, 11, YELLOW) + stroke(d, 6)),
+    ...s.lines.map((d) => stroke(d, 9, YELLOW) + stroke(d, 4.5)),
+    `<circle cx="${s.knot.x}" cy="${s.knot.y}" r="9" fill="${INK}"/>`,
+    name('edition', 60, INK, 68),
+  ].join(''));
+}
+
+// --------------------------------------- Savant: judgments standing on sources
+
+export interface Standing { chance: number; confidence: string; grades: string[] } // chance: 0 to 100, the middle of its word's band
+export interface Table { x: number; w: number; y: number; h: number; legs: { x: number; w: number }[] }
+
+const SLAB: Record<string, number> = { low: 6, moderate: 20, high: 34 };
+const LEG: Record<string, number> = { A: 14, B: 7, C: 2.5, D: 1.5 };
+
+// Each judgment is a slab on legs: higher is more likely, thicker is surer,
+// and the legs are the sources it rests on, wider for a better one.
+export function tables(judgments: Standing[], box: { w: number; h: number; top: number }): Table[] {
+  const set = judgments.filter((j) => j.grades.length > 0).slice(0, 7);
+  if (!set.length) return [];
+  const gap = 12;
+  const raw = set.map((j) => j.grades.reduce((t, g) => t + (LEG[g] ?? 2.5), 0) + gap * (j.grades.length - 1) + 18);
+  const between = 22;
+  const scale = Math.min(1.5, (box.w - 48 - between * (set.length - 1)) / raw.reduce((a, b) => a + b, 0));
+  const extra = (box.w - 48 - raw.reduce((a, b) => a + b, 0) * scale) / Math.max(set.length - 1, 1);
+  let x = 24;
+  return set.map((j, i) => {
+    const w = raw[i] * scale;
+    const y = box.h - (box.h - box.top) * (0.1 + 0.9 * Math.min(1, j.chance / 88));
+    let lx = x + 9 * scale;
+    const legs = j.grades.map((g) => {
+      const leg = { x: r1(lx), w: r1((LEG[g] ?? 2.5) * scale) };
+      lx += ((LEG[g] ?? 2.5) + gap) * scale;
+      return leg;
+    });
+    const t = { x: r1(x), w: r1(w), y: r1(y), h: SLAB[j.confidence] ?? 12, legs };
+    x += w + Math.min(extra, 60);
+    return t;
   });
-  return svg(YELLOW, `${body.join('')}<rect y="222" width="${ART_W}" height="78" fill="${YELLOW}"/>${ends.join('')}${wordmark('edition', 58, INK)}`);
+}
+
+export function savantArt(judgments: Standing[]): string | null {
+  const set = tables(judgments, { w: ART_W, h: ART_H, top: 104 });
+  if (set.length < 2) return null;
+  const shapes = set.map((t) =>
+    t.legs.map((l) => `<rect x="${l.x}" y="${t.y}" width="${l.w}" height="${r1(ART_H - t.y)}" fill="${PINK}"/>`).join('') +
+    `<rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" fill="#ffffff"/>`);
+  return svg(RED, shapes.join('') + name('savant', 64, '#ffffff'));
 }

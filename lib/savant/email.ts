@@ -7,6 +7,9 @@ import type { SavedSavantIssue } from './types';
 import { dateLabel } from '../format';
 import { getLatestSavantIssue } from '../data/savant-issues';
 import { newsletterAddresses } from '../data/newsletters';
+import { savantArt } from '../newsletters/art';
+import { pictureFor } from '../newsletters/picture';
+import { savantStoryMail, standings } from './mail';
 import { footerBlock, footerText } from '../newsletters/layout';
 import { sendNewsletterIssue, type NewsletterSendResult } from '../newsletters/send';
 import type { NewsletterMail } from '../newsletters/types';
@@ -66,9 +69,9 @@ export function renderSavantEmail(issue: SavedSavantIssue, origin: string): { su
   return { subject, html };
 }
 
-// The same email as a newsletter issue: the renderer's HTML with the
-// unsubscribe footer inside its wrapper, plus a plain-text part.
-export function savantMail(issue: SavedSavantIssue, origin: string): NewsletterMail {
+// An issue from before December 2026 has no story: the older layout, with the
+// unsubscribe footer inside its wrapper and a plain-text part.
+function oldSavantMail(issue: SavedSavantIssue, origin: string): NewsletterMail {
   const { subject, html } = renderSavantEmail(issue, origin);
   // A bare footnote number means nothing once its link is gone.
   const plain = (h: string) => h.replace(/\s*<a [^>]*>\s*\d+\s*<\/a>/g, '').replace(/<[^>]+>/g, '').replace(/&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/ ([.,;:])/g, '$1').trim();
@@ -82,13 +85,20 @@ export function savantMail(issue: SavedSavantIssue, origin: string): NewsletterM
   return { issueKey: issue.week_end, subject, html: html.replace(/<\/div>$/, `${footerBlock()}</div>`), text };
 }
 
+export async function savantMail(issue: SavedSavantIssue, origin: string): Promise<NewsletterMail> {
+  const story = issue.narrative.story;
+  if (!story?.judgments.length) return oldSavantMail(issue, origin);
+  const image = await pictureFor('savant', savantArt(standings(story)));
+  return savantStoryMail({ weekEnd: issue.week_end, number: issue.pack.issueNumber, story, briefs: issue.narrative.briefs ?? [] }, origin, image);
+}
+
 export async function latestSavantMail(origin: string): Promise<NewsletterMail | null> {
   const issue = await getLatestSavantIssue(true);
   return issue ? savantMail(issue, origin) : null;
 }
 
 export async function sendSavantNewsletter(issue: SavedSavantIssue, origin: string, deadlineAt?: number): Promise<NewsletterSendResult> {
-  return sendNewsletterIssue('savant', savantMail(issue, origin), { deadlineAt });
+  return sendNewsletterIssue('savant', await savantMail(issue, origin), { deadlineAt });
 }
 
 export async function sendSavantIssue(issue: SavedSavantIssue, origin: string): Promise<{ sent: string[]; failed: { email: string; error: string }[] }> {

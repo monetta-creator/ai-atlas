@@ -38,7 +38,7 @@ body:has(> .toolbar) { --sticky-top: var(--toolbar-h); }
 .sidebar__head { height: var(--toolbar-h); flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 10px 0 14px; padding-top: env(safe-area-inset-top, 0px); }
 .brand { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: var(--text-1); font-size: var(--text-13); font-weight: var(--weight-semibold); letter-spacing: -0.005em; white-space: nowrap; text-decoration: none; }
 .brand:hover { text-decoration: none; }
-.brand .icon { color: var(--accent-text); stroke-width: 1.4; }
+.brand svg { flex: none; color: var(--accent-text); }
 .sidebar__search { flex: none; padding: 0 10px 6px; }
 .sidebar__searchbtn, .toolbar__search {
   display: flex; align-items: center; gap: 7px; width: 100%; height: var(--control-md); padding: 0 6px 0 8px;

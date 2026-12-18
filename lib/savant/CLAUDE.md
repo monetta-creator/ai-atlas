@@ -1,6 +1,6 @@
 # Savant (/savant/*)
 
-Halftone's autonomous weekly investigation, Fridays, for people leading AI adoption in large regulated financial institutions. Its own imprint under Halftone (script signature beside Halftone wordmark; strapline "An autonomous research agent with an editorial point of view. Produced by Halftone."). Migs `0068`-`0069`, `0089` (Savant 2).
+Halftone's autonomous weekly investigation, Fridays, for people leading AI adoption in large regulated financial institutions. Its own imprint under Halftone (its own red and its name in the publications' lettering; strapline "An autonomous research agent with an editorial point of view. Produced by Halftone."). Migs `0068`-`0069`, `0089` (Savant 2).
 Full write-up: docs/savant.md
 
 ## Savant 2 (2026-12-06; first issue 2026-12-11)

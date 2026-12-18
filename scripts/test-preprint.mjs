@@ -9,7 +9,7 @@ import {
 } from '../lib/research/preprint/core.ts';
 import { TOPICS, TOPIC_SLUGS, isTopicSlug, topicLabel } from '../lib/research/preprint/topics.ts';
 import * as prompts from '../lib/research/preprint/prompts.ts';
-import { dotStrap, preprintMail } from '../lib/research/preprint/mail.ts';
+import { dotCaption, preprintMail } from '../lib/research/preprint/mail.ts';
 import { cleanPlacements, cleanQuestion, fieldHeadline, isOpen, leanOf, MAX_PAPERS, packCell, trendOf } from '../lib/research/preprint/questions-core.ts';
 import { UNSUBSCRIBE_SLOT } from '../lib/newsletters/types.ts';
 
@@ -205,7 +205,7 @@ const issue = {
 const mail = preprintMail(issue, 'https://atlas.example/');
 check('carries the whole item, in html and in text', () => {
   for (const part of [mail.html, mail.text]) for (const t of [good.takeaway, good.why, good.but]) assert.ok(part.includes(t));
-  assert.match(mail.text, /The takeaway:/); assert.match(mail.html, /Why it matters:/); assert.match(mail.html, /Yes, but:/);
+  assert.match(mail.text, /The takeaway:/); assert.match(mail.html, /Why it matters/); assert.match(mail.html, /Yes, but/);
 });
 check('escapes model text and drops unsafe links', () => {
   assert.ok(mail.html.includes('Agents &lt;b&gt;fail&lt;/b&gt; &amp; recover'));
@@ -222,14 +222,14 @@ check('keyed to the day, dated, and free of em dashes', () => {
   assert.ok(mail.html.includes('Friday, December 18'));
   assert.ok(!(mail.html + mail.text + mail.subject).includes('\u2014'));
 });
-check('with a picture the strap explains the dots; without one it never mentions them', () => {
+check('with a picture a caption explains the dots; without one nothing mentions them', () => {
   const image = { cid: 'preprint', filename: 'p.png', type: 'image/png', base64: 'AAAA' };
   const pictured = preprintMail(issue, 'https://atlas.example', { image, papers: 3421 });
   assert.ok(pictured.html.includes('Each dot is one of 3,421 papers') && pictured.html.includes('cid:preprint'));
   assert.deepEqual(pictured.images, [image]);
   assert.ok(!mail.html.includes('Each dot') && !mail.html.includes('cid:') && mail.images === undefined);
-  assert.match(dotStrap(900, 1), /yellow one is below/);
-  assert.match(dotStrap(900, 5), /five yellow ones are below/);
+  assert.match(dotCaption(900, 1), /yellow one is below/);
+  assert.match(dotCaption(900, 5), /five yellow ones are below/);
 });
 check('the strap counts papers and minutes', () => {
   assert.equal(issueStrap([good]), 'One AI paper in a minute');

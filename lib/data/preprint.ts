@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import { one, q, withTx } from '../db';
+import type { Compare } from '../newsletters/compare-core';
 import type { ItemLink } from '../research/preprint/core';
 import { isOpen } from '../research/preprint/questions-core';
 
@@ -9,7 +10,7 @@ import { isOpen } from '../research/preprint/questions-core';
 export interface PreprintItem {
   paper_id: string; arxiv_id: string | null; title: string;
   headline: string; takeaway: string; why: string; but: string;
-  topics: string[]; links: ItemLink[]; position: number; day: string;
+  topics: string[]; links: ItemLink[]; compare: Compare | null; position: number; day: string;
 }
 export interface PreprintIssue { day: string; papers_considered: number; published_at: string | null; items: PreprintItem[] }
 export interface PaperLine {
@@ -22,7 +23,7 @@ export interface PaperLine {
 export const NOT_HIDDEN = `not (p.review_status = 'dismissed' and p.review_basis is null)`;
 
 const ITEM_COLUMNS = `
-  i.paper_id::text as paper_id, p.arxiv_id, p.title, i.headline, i.takeaway, i.why, i.but, i.topics, i.links, i.position,
+  i.paper_id::text as paper_id, p.arxiv_id, p.title, i.headline, i.takeaway, i.why, i.but, i.topics, i.links, i.compare, i.position,
   to_char(s.day, 'YYYY-MM-DD') as day`;
 
 const LINE_COLUMNS = `
@@ -213,6 +214,10 @@ export async function getIssueProgress(issueId: string): Promise<{ paper_id: str
   return q(`select paper_id::text as paper_id, position from preprint_items where issue_id = $1 order by position`, [issueId]);
 }
 
+export async function getIssueTakeaways(issueId: string): Promise<{ paper_id: string; headline: string; takeaway: string }[]> {
+  return q(`select paper_id::text as paper_id, headline, takeaway from preprint_items where issue_id = $1 order by position`, [issueId]);
+}
+
 export async function getTopicFindings(topic: string): Promise<{ id: string; text: string; day: string }[]> {
   return q(
     `select p.id::text as id, to_char(p.published_at, 'YYYY-MM-DD') as day,
@@ -320,9 +325,9 @@ export async function getFunnel(day: string, days = 7): Promise<{ read: number; 
 
 // One row per paper behind an issue: its score, and whether it made the brief.
 // The issue's own picks count even when they are a little older.
-export async function getIssueDots(day: string, days = 7): Promise<{ score: number; position: number | null }[]> {
+export async function getIssueDots(day: string, days = 7): Promise<{ score: number; position: number | null; topic: string | null }[]> {
   return q(
-    `select p.brief_score as score, i.position
+    `select p.brief_score as score, i.position, nullif(p.brief_topic, 'other') as topic
        from papers p
        left join preprint_items i on i.paper_id = p.id
             and i.issue_id = (select id from preprint_issues where day = $1::date and status = 'published')

@@ -51,6 +51,8 @@
   --separator-strong: rgba(0, 0, 0, 0.14);
   --border: #86868B;                    /* the only edge of a control: >= 3:1   */
 
+  --brand-yellow: #FFCF24;              /* the middle dot of the mark, in both appearances */
+
   /* accent: the Mac's default blue family, for action and selection only */
   --accent: #0071E3;
   --accent-hover: #0062C4;

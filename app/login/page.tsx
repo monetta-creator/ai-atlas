@@ -1,3 +1,4 @@
+import BrandMark from '@/components/BrandMark';
 import Link from 'next/link';
 import { enterAsGuest, logout } from './actions';
 import { getSession, getIdleSession } from '@/lib/accounts/server';
@@ -5,7 +6,6 @@ import { legacyAdminAllowed } from '@/lib/auth';
 import { safeNext } from '@/lib/accounts/core';
 import { LegacyAdminForm, ResumeForm, SignInForm } from '@/components/accounts/SignInForms';
 import { ONE_LINER } from '@/lib/brand';
-import { Icon } from '@/components/ui/icons';
 import AccessKeyForm from '@/components/accounts/AccessKeyForm';
 
 export const dynamic = 'force-dynamic';
@@ -33,7 +33,7 @@ export default async function LoginPage({
     <main className="acct-screen">
       <div className="acct-sheet">
         <header className="acct-brand">
-          <span className="acct-mark" aria-hidden="true"><Icon name="globe" /></span>
+          <span className="acct-mark" aria-hidden="true"><BrandMark size={28} /></span>
           <h1>Halftone</h1>
           <p>{ONE_LINER}</p>
         </header>

@@ -1,3 +1,6 @@
+import { EditionBanner } from '@/components/newsletters/Pictures';
+import { CompareBars } from '@/components/newsletters/CompareBars';
+import { pictureCaption } from '@/lib/edition/email-core';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { SavedEdition, EditionThing } from '@/lib/edition/types';
@@ -97,6 +100,10 @@ export default function EditionView({ edition, admin }: { edition: SavedEdition;
 
   return (
     <div className="ed">
+      <EditionBanner
+        rows={pack.markets?.rows ?? []} stories={pack.numbers.itemsRead} front={narrative.front.length}
+        caption={pictureCaption(pack.numbers.itemsRead, pack.markets?.rows ?? [])}
+      />
       <div className="ed-stats" aria-label="The day in numbers">
         {numberItems.map((it) => <Stat key={it.l} figure={it.n} label={it.l} />)}
       </div>
@@ -137,6 +144,7 @@ export default function EditionView({ edition, admin }: { edition: SavedEdition;
                   <h3 className="ed-story-hed">{item.headline}</h3>
                   <p className="ed-story-why">{item.why}</p>
                   {item.numbers && <p className="ed-story-numbers"><Icon name="chart" size={14} />{item.numbers}</p>}
+                  <CompareBars compare={item.compare} />
                   {/* Editions stored before 2026-09-26 carry the literal '1 outlet'; a lone plain outlet says nothing. */}
                   {item.coverage && item.coverage !== '1 outlet' && <p className="ed-story-coverage">{item.coverage}</p>}
                   <GoTo href={item.goDeeperHref} className="ed-story-go">

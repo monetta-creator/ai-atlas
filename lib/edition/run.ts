@@ -1,3 +1,4 @@
+import { findCompares } from '../newsletters/compare';
 import { buildEditionPack } from './pack';
 import { deterministicFront, thingsHappenFor, industryFor, EDITION_PRESS_UTC } from './pure';
 import { generateFront, generateColumn, headsFrom } from './generate';
@@ -76,6 +77,8 @@ export async function runDailyEdition(
       front = deterministicFront(pack, prefs.front_items);
       dropped = [`front leg failed: ${e instanceof Error ? e.message : 'model error'}`];
     }
+    const pairs = await findCompares(front.map((f) => f.numbers ?? ''), { model: prefs.model, feature: 'edition_front', metadata: { day: pack.day } });
+    front = front.map((f, i) => (pairs[i] ? { ...f, compare: pairs[i] } : f));
     // The builders judge: the wide HN candidate list the pack fetched, the
     // catalog matcher rows, and the stored AI strip as the fallback pool.
     if (pack.builders) {

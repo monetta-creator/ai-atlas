@@ -44,6 +44,18 @@ export function normLikelihood(v: unknown): Likelihood {
   for (const [re, w] of LIKELIHOOD_ALIASES) if (re.test(s)) return w;
   return 'roughly even chance';
 }
+// The standards editor can rewrite a judgment's sentence but not its label, so
+// a correction arrives inside the sentence ("Likely, low confidence: ...").
+// Those words win: they are the later decision. They move to the label and
+// leave the sentence (issue No. 12 printed one label over the other).
+const OWN_WORDS = /^\s*(almost no chance|very unlikely|unlikely|roughly even chance|very likely|likely|almost certain),?\s+(?:with\s+|and\s+)?(low|moderate|high)\s+confidence\s*[:.,]\s*/i;
+export function settleJudgment<T extends { text: string; likelihood: Likelihood; confidence: Confidence }>(j: T): T {
+  const m = OWN_WORDS.exec(j.text);
+  if (!m) return j;
+  const text = j.text.slice(m[0].length);
+  return { ...j, text: text ? text[0].toUpperCase() + text.slice(1) : j.text, likelihood: normLikelihood(m[1]), confidence: m[2].toLowerCase() as Confidence };
+}
+
 export function normConfidence(v: unknown): Confidence {
   const s = String(v ?? '').toLowerCase();
   return s.startsWith('h') ? 'high' : s.startsWith('l') ? 'low' : 'moderate';
@@ -191,7 +203,7 @@ export function validateStory(raw: unknown, ctx: StoryContext): { story: SavantS
     likelihood: normLikelihood(j.likelihood),
     confidence: normConfidence(j.confidence),
     basis: md(j.basis),
-  })).filter((j) => j.text);
+  })).filter((j) => j.text).map(settleJudgment);
 
   // Exhibits first, so blocks can drop references to a dropped one.
   const exhibitsRaw = ARR(o.exhibits);
@@ -380,7 +392,7 @@ export function applyPatches(story: SavantStory, patches: StoryPatch[], ctx: Sto
       if (!j || md === null) { rejected.push(`${t}: no such judgment`); continue; }
       const before = m[2] === 'text' ? j.text : j.basis;
       if (!keepsNumbers(before, md)) { rejected.push(`${t}: introduced a number`); continue; }
-      if (m[2] === 'text') j.text = md.replace(CITE_RE, ''); else j.basis = md;
+      if (m[2] === 'text') s.judgments[Number(m[1]) - 1] = settleJudgment({ ...j, text: md.replace(CITE_RE, '') }); else j.basis = md;
       applied++;
     } else if (t === 'counter' && md !== null) {
       if (!keepsNumbers(s.counter, md)) { rejected.push(`${t}: introduced a number`); continue; }

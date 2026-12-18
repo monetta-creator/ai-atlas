@@ -2,6 +2,7 @@
 // guest-safe by construction: it carries headlines, urls, outlets, tiers,
 // summaries and in-app hrefs, never review notes, raw text or admin columns.
 
+import type { Compare } from '../newsletters/compare-core';
 import type { StoryCluster } from './cluster';
 import type { DeskKey } from './desks';
 import type { BuilderTag, CatalogRow } from './builders-core';
@@ -24,6 +25,7 @@ export interface EditionFrontItem {
   goDeeperHref: string;     // an in-app record or the lead item's url
   goDeeperLabel: string;
   coverage: string;         // coverageLine(cluster)
+  compare?: Compare | null; // two percentages the numbers line compares (2026-12-18)
 }
 
 export interface EditionThing {

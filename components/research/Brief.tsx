@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { PaperLine, PreprintItem } from '@/lib/data';
 import { topicHref, topicLabel } from '@/lib/research/preprint/topics';
 import { dateLabel } from '@/lib/format';
+import { CompareBars } from '@/components/newsletters/CompareBars';
 import PaperMarks from './PaperMarks';
 
 // Preprint's reading pieces (server components): one item, a list of papers
@@ -43,6 +44,7 @@ export function BriefItem({ item, mark }: { item: PreprintItem; mark?: 'saved' |
     <article className="pp-item" id={`p${item.position}`}>
       <h2><Link href={`/research/${item.paper_id}`}>{item.headline}</Link></h2>
       <BriefPoints item={item} />
+      <CompareBars compare={item.compare} />
       <BriefFoot links={item.links} topics={item.topics} paperId={item.paper_id} mark={mark} />
     </article>
   );

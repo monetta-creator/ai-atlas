@@ -8,6 +8,7 @@
 //   npx -y tsx scripts/preprint.mts picks 2026-12-17            show what the editor would choose, save nothing
 //   npx -y tsx scripts/preprint.mts swap 2026-12-17 3 2612.1234 replace item 3 of an issue with another paper
 //   npx -y tsx scripts/preprint.mts findings                    write the detail for issue papers that lack it
+//   npx -y tsx scripts/preprint.mts compare [DAY]              find the number pairs again
 //   npx -y tsx scripts/preprint.mts topics [--force]            rewrite the topic notes
 //   npx -y tsx scripts/preprint.mts questions [--force|--fresh] refresh the open questions (--fresh starts over)
 import { readFileSync } from 'node:fs';
@@ -152,6 +153,12 @@ if (cmd === 'try') {
   };
   await Promise.all(Array.from({ length: 4 }, worker));
   console.log(`${done} findings written`);
+} else if (cmd === 'compare') {
+  const { q } = await import('../lib/db');
+  const { drawCompares } = await import('../lib/research/preprint/run');
+  for (const i of await q<{ id: string; day: string }>(`select id::text as id, to_char(day, 'YYYY-MM-DD') as day from preprint_issues where status = 'published' and ($1::date is null or day = $1::date) order by day`, [args[0] ?? null])) {
+    console.log(i.day, `${await drawCompares(i.id)} with bars`);
+  }
 } else if (cmd === 'topics') {
   const { refreshTopicNotes } = await import('../lib/research/preprint/run.ts');
   console.log(await refreshTopicNotes({ deadlineAt: Date.now() + 600_000, force: args.includes('--force') }));
@@ -164,7 +171,7 @@ if (cmd === 'try') {
     for (const p of x.papers) console.log(`  ${p.side === 'a' ? x.side_a : p.side === 'b' ? x.side_b : 'It depends'}: ${p.headline} | ${p.why}`);
   }
 } else {
-  console.log('usage: try | pull | rescore | score | issue | picks | swap | findings | topics | questions (see the top of this file)');
+  console.log('usage: try | pull | rescore | score | issue | compare | picks | swap | findings | topics | questions (see the top of this file)');
 }
 
 console.log(`model spend: $${(await spentSince(t0)).toFixed(4)}`);

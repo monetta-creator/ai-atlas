@@ -6,6 +6,7 @@
 // portal the viewer can see), Desk for admins, Help, then the run indicator
 // and the account menu. Under 960px it is an overlay opened from the toolbar.
 
+import BrandMark from '@/components/BrandMark';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -114,7 +115,7 @@ export default function Sidebar({ viewer, counts, agentPulse, shareToken }: {
       <nav className="sidebar" aria-label="Sidebar">
         <div className="sidebar__head">
           <Link href="/" className="brand" onClick={() => setActiveChat(null)}>
-            <Icon name="globe" size={20} />
+            <BrandMark size={18} />
             <span>Halftone</span>
           </Link>
           {signedIn && (

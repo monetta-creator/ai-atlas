@@ -1,4 +1,4 @@
-// Writes the latest Preprint and Daily Edition emails to HTML files you can
+// Writes the latest Preprint, Daily Edition and Savant emails to HTML files you can
 // open, with the picture inlined. Reads the database; sends nothing.
 //
 //   npx -y tsx scripts/render-newsletter.mts [out-dir]     default private/mail
@@ -13,7 +13,7 @@ const { DEFAULT_ORIGIN } = await import('../lib/newsletters/core');
 
 const out = process.argv[2] ?? 'private/mail';
 mkdirSync(out, { recursive: true });
-for (const key of ['preprint', 'edition'] as const) {
+for (const key of ['preprint', 'edition', 'savant'] as const) {
   const mail = await latestMail(key, DEFAULT_ORIGIN);
   if (!mail) { console.log(`${key}: nothing published`); continue; }
   const html = (mail.images ?? []).reduce((h, i) => h.replaceAll(`cid:${i.cid}`, `data:${i.type};base64,${i.base64}`), mail.html);

@@ -5,7 +5,7 @@
 // No DB, no network. Run: npx -y tsx scripts/test-savant-story.mts
 import assert from 'node:assert/strict';
 import { emptyDossier, ingestDossier, normUrl, resolveRef, dossierBrief, dossierNumbers, type CorpusEntry, type Dossier } from '../lib/savant/dossier-core';
-import { validateStory, storyMarkdown, storyChecks, applyPatches, scrubNames, cleanMd, normLikelihood, dropSentencesNaming, type StoryContext } from '../lib/savant/story-core';
+import { settleJudgment, validateStory, storyMarkdown, storyChecks, applyPatches, scrubNames, cleanMd, normLikelihood, dropSentencesNaming, type StoryContext } from '../lib/savant/story-core';
 import { citationOrder, type SavantStory } from '../lib/savant/story-types';
 import { resolveModels, resolveSteer, estimateIssue, DEFAULT_MODELS, DEFAULT_STEER, choicesFor, featureTask } from '../lib/savant/control';
 import { validatePlanV2, fallbackPlan } from '../lib/savant/plan-core';
@@ -303,6 +303,14 @@ test('stripSignature removes a signature the editor model added', () => {
   assert.equal(stripSignature('We checked every source. Signed, the Desk Editor.', 'the Desk Editor'), 'We checked every source.');
   assert.equal(stripSignature('We checked every source', 'the Desk Editor'), 'We checked every source.');
   assert.equal(stripSignature('The Desk Editor checked it all.', 'the Desk Editor'), 'The Desk Editor checked it all.');
+});
+
+test('a judgment whose sentence carries its own words takes them as its label (issue No. 12)', () => {
+  const j = { text: 'Likely, low confidence: cloud providers will ask buyers.', likelihood: 'very likely' as const, confidence: 'moderate' as const, basis: '' };
+  assert.deepEqual(settleJudgment(j), { ...j, text: 'Cloud providers will ask buyers.', likelihood: 'likely', confidence: 'low' });
+  assert.equal(settleJudgment({ ...j, text: 'Very unlikely with high confidence. It holds.' }).likelihood, 'very unlikely');
+  const plain = { ...j, text: 'Buyers are likely to ask, with low confidence in the timing.' };
+  assert.deepEqual(settleJudgment(plain), plain);
 });
 
 test('emptyDossier is empty', () => {

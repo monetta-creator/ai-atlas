@@ -1,5 +1,5 @@
+import BrandMark from '@/components/BrandMark';
 import type { Metadata } from 'next';
-import { Icon } from '@/components/ui';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ export default async function UnsubscribePage({ params, searchParams }: {
     <main className="acct-screen">
       <div className="acct-sheet">
         <header className="acct-brand">
-          <span className="acct-mark" aria-hidden="true"><Icon name="globe" /></span>
+          <span className="acct-mark" aria-hidden="true"><BrandMark size={28} /></span>
           <h1>{done ? 'You’re Unsubscribed' : 'Unsubscribe'}</h1>
           <p>{done ? 'No more newsletters from Halftone.' : 'This stops every newsletter from Halftone to your address.'}</p>
         </header>

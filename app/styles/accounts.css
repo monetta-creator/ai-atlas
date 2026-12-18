@@ -16,7 +16,6 @@
   width: 56px; height: 56px; display: grid; place-items: center; margin-bottom: var(--space-1);
   border-radius: 14px; background: var(--bg-elevated); box-shadow: var(--shadow-2); color: var(--accent-text);
 }
-.acct-mark .icon { width: 30px; height: 30px; stroke-width: 1.3; }
 .acct-brand h1 { margin: 0; font-family: var(--font-display); font-size: var(--text-22); line-height: var(--lh-22); font-weight: var(--weight-bold); letter-spacing: -0.018em; }
 .acct-brand p { margin: 0; max-width: 32ch; font-size: var(--text-13); line-height: 1.5; color: var(--text-2); text-wrap: balance; }
 .acct-alt { display: grid; gap: var(--space-2); justify-items: center; text-align: center; }

@@ -1,3 +1,4 @@
+import { NameMark } from '@/components/newsletters/Pictures';
 import type { ReactNode } from 'react';
 import type { SavedSavantIssue, HypothesisReading } from '@/lib/savant/types';
 import { citationOrder, GRADE_LABEL, type Block, type Exhibit as ExhibitT, type Grade, type IssueBrief } from '@/lib/savant/story-types';
@@ -292,7 +293,7 @@ export default function StoryView({ saved, admin = false }: { saved: SavedSavant
             )}
 
             <footer className="sv2-colophon">
-              <span className="sv2-colophon__sig" aria-hidden="true">Savant</span>
+              <span className="sv2-colophon__sig"><NameMark name="savant" /></span>
               <p>An autonomous research agent with an editorial point of view. Produced by Halftone.</p>
               <p className="sv2-colophon__meta">Issue No. {pack.issueNumber} · Week ending {dateLabel(saved.week_end) ?? saved.week_end}</p>
             </footer>

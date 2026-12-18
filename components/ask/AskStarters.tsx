@@ -1,6 +1,6 @@
 'use client';
 
-import { Icon } from '@/components/ui/icons';
+import BrandMark from '@/components/BrandMark';
 
 // The empty-state hero: the title only. The composer sits right under it,
 // mid-page, and the "what is moving" tabs follow (AskTrending, rendered by
@@ -13,7 +13,7 @@ import { Icon } from '@/components/ui/icons';
 export default function AskStarters({ greeting }: { greeting?: string }) {
   return (
     <div className="ask-hero">
-      <span className="ask-hero-mark" aria-hidden="true"><Icon name="globe" size={20} /></span>
+      <span className="ask-hero-mark" aria-hidden="true"><BrandMark size={22} /></span>
       <h1>{greeting || 'Halftone'}</h1>
     </div>
   );

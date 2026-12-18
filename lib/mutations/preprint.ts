@@ -1,3 +1,4 @@
+import type { Compare } from '../newsletters/compare-core';
 import { exec, one, q, withTx } from '../db';
 import type { ItemLink } from '../research/preprint/core';
 import type { WrittenItem } from '../research/preprint/write';
@@ -60,13 +61,20 @@ export async function addPreprintItem(issueId: string, paperId: string, position
 export async function replacePreprintItem(day: string, position: number, paperId: string, w: WrittenItem): Promise<boolean> {
   const n = await exec(
     `update preprint_items i
-        set paper_id = $3, headline = $4, takeaway = $5, why = $6, but = $7, topics = $8, links = $9::jsonb, notes = $10::jsonb, model = $11, created_at = now()
+        set paper_id = $3, headline = $4, takeaway = $5, why = $6, but = $7, topics = $8, links = $9::jsonb, notes = $10::jsonb, model = $11, compare = null, created_at = now()
        from preprint_issues s
       where s.id = i.issue_id and s.day = $1::date and i.position = $2
         and not exists (select 1 from preprint_items x where x.paper_id = $3 and x.id <> i.id)`,
     [day, position, paperId, w.headline, w.takeaway, w.why, w.but, w.topics, JSON.stringify(w.links), JSON.stringify(w.notes), w.model]
   );
   return n > 0;
+}
+
+// The two numbers an item compares (migration 0092), or null for none.
+export async function setPreprintCompares(issueId: string, rows: { paper_id: string; compare: Compare | null }[]): Promise<void> {
+  for (const r of rows) {
+    await exec(`update preprint_items set compare = $3::jsonb where issue_id = $1 and paper_id = $2`, [issueId, r.paper_id, r.compare && JSON.stringify(r.compare)]);
+  }
 }
 
 // Publish with positions closed up to 1..n and anything past the issue size

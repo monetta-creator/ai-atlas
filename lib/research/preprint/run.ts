@@ -1,11 +1,12 @@
 import { routedStructured } from '../../model-route';
 import {
-  countScoredSince, getBriefCandidates, getBriefPapers, getIssueProgress, getSteeringNote, getTopicFindings, getTopicNote,
+  countScoredSince, getBriefCandidates, getBriefPapers, getIssueProgress, getIssueTakeaways, getSteeringNote, getTopicFindings, getTopicNote,
   type BriefCandidate,
 } from '../../data';
 import {
-  addPreprintItem, getOrCreatePreprintIssue, publishPreprintIssue, saveTopicNote, setPreprintPicks,
+  addPreprintItem, getOrCreatePreprintIssue, publishPreprintIssue, saveTopicNote, setPreprintCompares, setPreprintPicks,
 } from '../../mutations';
+import { findCompares } from '../../newsletters/compare';
 import { arrangePicks, CANDIDATE_DAYS, ISSUE_SIZE, PICK_SCORE, wordCount } from './core.ts';
 import { pickSystem, TOPIC_SYSTEM } from './prompts.ts';
 import { TOPICS } from './topics.ts';
@@ -90,9 +91,18 @@ export async function buildPreprintIssue(
     notes.push(`brief: ${done.size} of ${ISSUE_SIZE} written, not published yet`);
     return { published: false, alreadyPublished: false, items: done.size, notes };
   }
+  await drawCompares(issue.id);
   const published = await publishPreprintIssue(issue.id, ISSUE_SIZE, opts.publishedAt);
   notes.push(`brief: published ${Math.min(done.size, ISSUE_SIZE)} paper${done.size === 1 ? '' : 's'}`);
   return { published, alreadyPublished: false, items: done.size, notes };
+}
+
+// The pairs of numbers the issue's items compare, for the small bars.
+export async function drawCompares(issueId: string): Promise<number> {
+  const items = await getIssueTakeaways(issueId);
+  const pairs = await findCompares(items.map((i) => i.takeaway), { model: PREPRINT_MODEL(), feature: 'preprint_write' });
+  await setPreprintCompares(issueId, items.map((i, n) => ({ paper_id: i.paper_id, compare: pairs[n] })));
+  return pairs.filter(Boolean).length;
 }
 
 // ---------------------------------------------------------------- topic notes

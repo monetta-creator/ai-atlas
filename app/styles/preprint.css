@@ -75,14 +75,13 @@ a.pp-part:hover { background: var(--fill-2); text-decoration: none; }
 /* Today's Preprint: the email's blue, so the two read as one thing. The blue
    and the yellow are the publication's own and do not change in dark mode. */
 .rh-pane { --pp-blue: #0b4fd6; --pp-yellow: #ffcf24; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 320px) minmax(0, 1fr); margin-bottom: var(--space-9); border-radius: var(--radius-xl); background: var(--pp-blue); color: #fff; overflow: hidden; }
-.rh-pane__top { position: relative; grid-column: 1 / -1; min-height: 210px; padding: var(--space-6) var(--space-7); }
-.rh-pane__art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rh-pane__top { position: relative; grid-column: 1 / -1; min-height: 250px; padding: var(--space-6) var(--space-7); }
+.rh-pane__top .nl-field { position: absolute; top: 0; right: 0; width: 57%; height: 100%; }
 .rh-pane__top > :not(svg) { position: relative; pointer-events: none; }
-.rh-pane__name { margin: 0 0 var(--space-5); font-family: var(--font-display); font-size: 56px; line-height: 1; font-weight: var(--weight-bold); letter-spacing: -0.04em; color: inherit; }
+.rh-pane__name { margin: 0 0 var(--space-4); color: inherit; }
+.rh-pane__name svg { display: block; width: auto; height: 58px; }
 .rh-pane__date { margin: 0 0 2px; font-size: var(--text-15); font-weight: var(--weight-semibold); }
-.rh-pane__strap { max-width: 400px; margin: 0; font-size: var(--text-15); line-height: 22px; }
-.rh-pick { fill: var(--pp-yellow); cursor: pointer; transform-box: fill-box; transform-origin: center; transition: transform var(--dur-3) var(--ease-spring); }
-.rh-pick[data-on] { transform: scale(1.35); }
+.rh-pane__strap { max-width: 380px; margin: 0; font-size: var(--text-15); line-height: 22px; }
 
 .rh-pane__list { display: grid; align-content: start; gap: 2px; padding: 0 var(--space-3) var(--space-5) var(--space-5); }
 .rh-pane__tab { position: relative; padding: 11px 14px 11px 34px; border: 0; border-radius: var(--radius-md); background: none; color: inherit; font: inherit; font-size: var(--text-15); line-height: 21px; text-align: left; cursor: pointer; }
@@ -179,8 +178,8 @@ a.pp-part:hover { background: var(--fill-2); text-decoration: none; }
   .rh-ask > :first-child { flex-basis: 100%; }
   .rh-pane { grid-template: auto / minmax(0, 1fr); }
   .rh-pane__top { min-height: 0; padding: 164px var(--space-5) var(--space-5); }
-  .rh-pane__art { height: 156px; }
-  .rh-pane__name { margin-bottom: var(--space-3); font-size: 44px; }
+  .rh-pane__top .nl-field { width: 100%; height: auto; aspect-ratio: 660 / 250; }
+  .rh-pane__name svg { height: 46px; }
   .rh-pane__list { display: none; }
   .rh-pane__sheet { gap: var(--space-8); margin: 0 6px 6px; padding: var(--space-6) var(--space-5); }
   .rh-pane__item { grid-area: auto; visibility: visible; }
@@ -192,6 +191,5 @@ a.pp-part:hover { background: var(--fill-2); text-decoration: none; }
   .rh-lane--axis .rh-lane__plot { grid-row: 1; }
   .rh-lane--axis .rh-lane__plot span:nth-child(even) { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .rh-pick { transition: none; } }
 :root[data-theme="dark"] .rh-field { --dot-0: #2c4a73; --dot-1: #4d8ddb; --dot-2: #b9d8ff; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rh-field { --dot-0: #2c4a73; --dot-1: #4d8ddb; --dot-2: #b9d8ff; } }

@@ -5,10 +5,10 @@ import {
   listTopicNotes, searchPapers, type FieldPaper,
 } from '@/lib/data';
 import { descriptionFor } from '@/lib/page-info';
-import { PANE_ART, paperDots } from '@/lib/newsletters/art';
+import { paperField } from '@/lib/newsletters/art';
 import { longDay } from '@/lib/newsletters/layout';
 import { issueStrap } from '@/lib/research/preprint/core';
-import { dotStrap } from '@/lib/research/preprint/mail';
+import { dotCaption } from '@/lib/research/preprint/mail';
 import { fieldHeadline, trendOf } from '@/lib/research/preprint/questions-core';
 import { TOPICS } from '@/lib/research/preprint/topics';
 import PageTop from '@/components/PageTop';
@@ -17,6 +17,7 @@ import { PaperLines } from '@/components/research/Brief';
 import FieldChart, { type Lane } from '@/components/research/FieldChart';
 import OpenQuestions from '@/components/research/OpenQuestions';
 import ReadingPane from '@/components/research/ReadingPane';
+import { FIELD_BOX } from '@/components/newsletters/Pictures';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Research · Halftone', description: descriptionFor('/research') };
@@ -101,10 +102,10 @@ export default async function ResearchPage({ searchParams }: { searchParams: Pro
       {issue?.items.length ? (
         <ReadingPane
           date={longDay(issue.day)}
-          strap={dots.length >= 50 ? `${issueStrap(issue.items)}. ${dotStrap(dots.length, issue.items.length)}` : `${issueStrap(issue.items)}.`}
-          art={dots.length >= 50 ? paperDots(dots, PANE_ART) : null}
+          strap={dots.length >= 50 ? `${issueStrap(issue.items)}. ${dotCaption(dots.length, issue.items.length)}` : `${issueStrap(issue.items)}.`}
+          art={dots.length >= 50 ? paperField(dots, FIELD_BOX) : null}
           items={issue.items.map((i) => ({
-            paper_id: i.paper_id, headline: i.headline, takeaway: i.takeaway, why: i.why, but: i.but, topics: i.topics, links: i.links, question: questionOf(i.paper_id),
+            paper_id: i.paper_id, headline: i.headline, takeaway: i.takeaway, why: i.why, but: i.but, topics: i.topics, links: i.links, question: questionOf(i.paper_id), compare: i.compare,
           }))}
         />
       ) : (

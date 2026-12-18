@@ -4,11 +4,12 @@
 // network may block.
 
 import { stripOutletSuffix } from './cluster.ts';
+import { asCompare } from '../newsletters/compare-core.ts';
 import { renderMailHtml, renderMailText, longDay, safeHref, type MailIssue, type MailItem, type MailLink } from '../newsletters/layout.ts';
 import type { MailImage, NewsletterMail } from '../newsletters/types';
 import type { EditionFrontItem, EditionMarketRow, EditionPack, SavedEdition } from './types';
 
-const EMAIL_FRONT = 6;
+export const EMAIL_FRONT = 6;
 const EMAIL_BRIEFS = 6;
 
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
@@ -36,12 +37,15 @@ export function sourceFor(item: EditionFrontItem, pack: EditionPack): MailLink |
   return { label: new URL(href).hostname.replace(/^www\./, ''), href };
 }
 
-// What the picture shows, in a sentence: the lines, and the day's largest move.
-export function marketStrap(rows: Pick<EditionMarketRow, 'label' | 'changePct'>[]): string {
+// What the picture shows: the month of prices, the day's stories, and the
+// largest move. Without prices only the stories are drawn.
+export function pictureCaption(stories: number, rows: Pick<EditionMarketRow, 'label' | 'changePct'>[]): string {
+  const fan = `${stories.toLocaleString('en-US')} stories we read`;
+  if (rows.length < 4) return `Each line is one of the ${fan}. The long ones are below.`;
   const top = [...rows].sort((a, b) => Math.abs(b.changePct) - Math.abs(a.changePct))[0];
   const move = top && Math.abs(top.changePct) >= 0.05
     ? ` Biggest move: ${top.label}, ${top.changePct > 0 ? 'up' : 'down'} ${Math.abs(top.changePct).toFixed(1)}%.` : '';
-  return `The lines are a month of AI stocks and funds.${move}`;
+  return `A month of prices for ${['', '', '', '', 'four', 'five', 'six', 'seven', 'eight'][rows.length] ?? rows.length} AI stocks and funds meets at today, and the ${fan} fan out from it.${move}`;
 }
 
 export function editionIssue(e: Pick<SavedEdition, 'day' | 'pack' | 'narrative'>, origin: string, image: MailImage | null = null): MailIssue | null {
@@ -51,8 +55,9 @@ export function editionIssue(e: Pick<SavedEdition, 'day' | 'pack' | 'narrative'>
       headline: clean(f.headline),
       points: [
         { label: 'Why it matters', text: firstSentence(f.why) },
-        { label: 'By the numbers', text: clean(f.numbers), as: 'figures' as const },
+        { label: 'By the numbers', text: clean(f.numbers), as: 'note' as const },
       ],
+      compare: asCompare(f.compare),
       links: src ? [src] : [],
     };
   });
@@ -64,8 +69,8 @@ export function editionIssue(e: Pick<SavedEdition, 'day' | 'pack' | 'narrative'>
     theme: 'yellow',
     name: 'Daily Edition',
     dateline: longDay(e.day),
-    strap: image && e.pack.markets ? `${strap} ${marketStrap(e.pack.markets.rows)}` : strap,
-    picture: image && { image, alt: 'Daily Edition' },
+    strap,
+    picture: image && { image, alt: 'Daily Edition', caption: pictureCaption(e.pack.numbers.itemsRead, e.pack.markets?.rows ?? []) },
     items,
     more: links.length ? { title: 'Also today', links } : undefined,
     closing: { label: 'Read the Full Edition', href: `${origin}/blotter/${e.day}` },

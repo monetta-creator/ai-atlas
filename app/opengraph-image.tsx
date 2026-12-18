@@ -1,55 +1,36 @@
 import { ImageResponse } from 'next/og';
 import { BRAND_NAME, ONE_LINER } from '@/lib/brand';
+import { screenSvg } from '@/lib/brand-mark';
+import { BLUE } from '@/lib/newsletters/art';
+import { EM, WORDMARKS } from '@/lib/newsletters/letters';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-// The social card every page shares by default (2026-09-27): the Atlas
-// wordmark, the one-line description, and the cobalt accent on the plotting
-// grid the site itself sits on. Fonts are the PDF kit's bundled TTFs
-// (lib/pdf/fonts, traced for this route in next.config.ts).
+// The social card every page shares by default: the name in the publications'
+// lettering, the one-liner, and the mark as a full screen of dots.
 
 export const alt = `${BRAND_NAME}. ${ONE_LINER}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
+const uri = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
+const NAME_SIZE = 104;
+const name = WORDMARKS.halftone;
+const nameW = Math.ceil((name.width * NAME_SIZE) / EM);
+const nameSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${-EM * 0.8} ${name.width} ${EM}" width="${nameW}" height="${NAME_SIZE}"><path d="${name.d}" fill="#ffffff"/></svg>`;
+
 export default async function OpengraphImage() {
-  const [anton, schibsted, mono] = await Promise.all([
-    readFile(join(process.cwd(), 'lib/pdf/fonts/Anton-Regular.ttf')),
-    readFile(join(process.cwd(), 'lib/pdf/fonts/SchibstedGrotesk-Regular.ttf')),
-    readFile(join(process.cwd(), 'lib/pdf/fonts/JetBrainsMono-Regular.ttf')),
-  ]);
+  const schibsted = await readFile(join(process.cwd(), 'lib/pdf/fonts/SchibstedGrotesk-Regular.ttf'));
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-          padding: '72px 80px', background: '#f4f6fa', color: '#0f172a',
-          backgroundImage: 'radial-gradient(circle, rgba(15,23,42,0.13) 1.4px, transparent 1.6px)',
-          backgroundSize: '28px 28px',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-          <div style={{ width: 18, height: 18, borderRadius: 999, border: '3px solid #2d5bff', display: 'flex' }} />
-          <div style={{ fontFamily: 'JetBrains', fontSize: 22, letterSpacing: 6, color: '#5b6675' }}>HALFTONE</div>
+      <div style={{ width: '100%', height: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 84px 0 76px', background: BLUE, color: '#ffffff' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', width: 600 }}>
+          <img src={uri(nameSvg)} width={nameW} height={NAME_SIZE} alt="" />
+          <div style={{ marginTop: 34, fontFamily: 'Schibsted', fontSize: 40, lineHeight: 1.32 }}>{ONE_LINER.replace('Halftone reads', 'Reads')}</div>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ width: 96, height: 8, background: '#2d5bff', marginBottom: 34, display: 'flex' }} />
-          <div style={{ fontFamily: 'Anton', fontSize: 92, lineHeight: 1.02, letterSpacing: -1, maxWidth: 1000 }}>
-            {ONE_LINER}
-          </div>
-        </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'Schibsted', fontSize: 26, color: '#5b6675' }}>
-          <span>Signals · a daily edition · Savant weekly · claims and evidence · data · research · tools</span>
-        </div>
+        <img src={uri(screenSvg('#ffffff', 380))} width={380} height={380} alt="" />
       </div>
     ),
-    {
-      ...size,
-      fonts: [
-        { name: 'Anton', data: anton, style: 'normal', weight: 400 },
-        { name: 'Schibsted', data: schibsted, style: 'normal', weight: 400 },
-        { name: 'JetBrains', data: mono, style: 'normal', weight: 400 },
-      ],
-    }
+    { ...size, fonts: [{ name: 'Schibsted', data: schibsted, style: 'normal', weight: 400 }] }
   );
 }
