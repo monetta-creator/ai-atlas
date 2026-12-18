@@ -30,6 +30,7 @@ async function deliver(key: NewsletterKey, mail: NewsletterMail, person: { email
     subject: test ? testSubject(mail.subject) : mail.subject,
     html: body.html,
     text: body.text,
+    images: mail.images,
     from: fromFor(key, process.env),
     replyTo: process.env.NEWSLETTER_REPLY_TO?.trim() || undefined,
     headers: listHeaders(unsubscribePost(origin, person.token)),

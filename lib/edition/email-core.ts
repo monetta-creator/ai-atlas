@@ -3,9 +3,10 @@
 // the outlet that reported it: never only to an Atlas page, which a work
 // network may block.
 
+import { stripOutletSuffix } from './cluster.ts';
 import { renderMailHtml, renderMailText, longDay, safeHref, type MailIssue, type MailItem, type MailLink } from '../newsletters/layout.ts';
-import type { NewsletterMail } from '../newsletters/types';
-import type { EditionFrontItem, EditionPack, SavedEdition } from './types';
+import type { MailImage, NewsletterMail } from '../newsletters/types';
+import type { EditionFrontItem, EditionMarketRow, EditionPack, SavedEdition } from './types';
 
 const EMAIL_FRONT = 6;
 const EMAIL_BRIEFS = 6;
@@ -35,32 +36,44 @@ export function sourceFor(item: EditionFrontItem, pack: EditionPack): MailLink |
   return { label: new URL(href).hostname.replace(/^www\./, ''), href };
 }
 
-export function editionIssue(e: Pick<SavedEdition, 'day' | 'pack' | 'narrative'>, origin: string): MailIssue | null {
+// What the picture shows, in a sentence: the lines, and the day's largest move.
+export function marketStrap(rows: Pick<EditionMarketRow, 'label' | 'changePct'>[]): string {
+  const top = [...rows].sort((a, b) => Math.abs(b.changePct) - Math.abs(a.changePct))[0];
+  const move = top && Math.abs(top.changePct) >= 0.05
+    ? ` Biggest move: ${top.label}, ${top.changePct > 0 ? 'up' : 'down'} ${Math.abs(top.changePct).toFixed(1)}%.` : '';
+  return `The lines are a month of AI stocks and funds.${move}`;
+}
+
+export function editionIssue(e: Pick<SavedEdition, 'day' | 'pack' | 'narrative'>, origin: string, image: MailImage | null = null): MailIssue | null {
   const items: MailItem[] = e.narrative.front.slice(0, EMAIL_FRONT).map((f) => {
     const src = sourceFor(f, e.pack);
     return {
       headline: clean(f.headline),
-      bullets: [
+      points: [
         { label: 'Why it matters', text: firstSentence(f.why) },
-        { label: 'By the numbers', text: clean(f.numbers) },
+        { label: 'By the numbers', text: clean(f.numbers), as: 'figures' as const },
       ],
       links: src ? [src] : [],
     };
   });
   if (!items.length) return null;
   const links = e.pack.thingsHappen.filter((t) => safeHref(t.url)).slice(0, EMAIL_BRIEFS)
-    .map((t) => ({ label: clean(t.headline), href: t.url }));
+    .map((t) => ({ label: stripOutletSuffix(clean(t.headline)), href: t.url, source: t.domain }));
+  const strap = `The day in AI, ${items.length === 1 ? 'one story' : `${['', '', 'two', 'three', 'four', 'five', 'six'][items.length]} stories`}.`;
   return {
+    theme: 'yellow',
     name: 'Daily Edition',
-    dateline: `${longDay(e.day)}. The day in AI, ${items.length === 1 ? 'one story' : `${items.length} stories`}.`,
+    dateline: longDay(e.day),
+    strap: image && e.pack.markets ? `${strap} ${marketStrap(e.pack.markets.rows)}` : strap,
+    picture: image && { image, alt: 'Daily Edition' },
     items,
     more: links.length ? { title: 'Also today', links } : undefined,
-    closing: { label: 'Read the full edition on the Atlas', href: `${origin}/blotter/${e.day}` },
+    closing: { label: 'Read the Full Edition', href: `${origin}/blotter/${e.day}` },
   };
 }
 
-export function editionMail(e: Pick<SavedEdition, 'day' | 'pack' | 'narrative'>, origin: string): NewsletterMail | null {
-  const issue = editionIssue(e, origin);
+export function editionMail(e: Pick<SavedEdition, 'day' | 'pack' | 'narrative'>, origin: string, image: MailImage | null = null): NewsletterMail | null {
+  const issue = editionIssue(e, origin, image);
   if (!issue) return null;
-  return { issueKey: e.day, subject: `Daily Edition: ${issue.items[0].headline}`, html: renderMailHtml(issue), text: renderMailText(issue) };
+  return { issueKey: e.day, subject: `Daily Edition: ${issue.items[0].headline}`, html: renderMailHtml(issue), text: renderMailText(issue), images: image ? [image] : undefined };
 }

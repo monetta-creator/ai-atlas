@@ -10,7 +10,9 @@ import {
 } from '../lib/newsletters/core.ts';
 import { NEWSLETTERS, NEWSLETTER_KEYS, UNSUBSCRIBE_SLOT, isNewsletterKey } from '../lib/newsletters/types.ts';
 import { esc, footerBlock, longDay, renderMailHtml, renderMailText, safeHref } from '../lib/newsletters/layout.ts';
-import { editionIssue, editionMail, firstSentence, sourceFor } from '../lib/edition/email-core.ts';
+import { editionIssue, editionMail, firstSentence, marketStrap, sourceFor } from '../lib/edition/email-core.ts';
+import { editionArt, paperDots, preprintArt } from '../lib/newsletters/art.ts';
+import { BRAND_NAME } from '../lib/brand.ts';
 import { isChromeless } from '../lib/nav.ts';
 
 let pass = 0; let fail = 0;
@@ -103,10 +105,10 @@ check('testSubject marks a test', () => assert.equal(testSubject('Hi'), '[Test] 
 
 // ---- layout ----
 const ISSUE = {
-  name: 'Preprint', dateline: 'Friday, December 18.',
-  items: [{ headline: 'A <b> & "c"', bullets: [{ label: 'The takeaway', text: 'One <script>.' }, { label: 'Yes, but', text: '  ' }],
+  theme: 'blue', name: 'Preprint', dateline: 'Friday, December 18', strap: 'Five papers.', marker: true,
+  items: [{ headline: 'A <b> & "c"', points: [{ label: 'The takeaway', text: 'One <script>.', as: 'lead' }, { label: 'Why it matters', text: 'It does.' }, { label: 'Yes, but', text: '  ' }],
     links: [{ label: 'Paper', href: 'https://arxiv.org/abs/1?a=1&b=2' }, { label: 'Bad', href: 'javascript:alert(1)' }], tags: ['Agents', 'Vision'] }],
-  more: { title: 'Also today', links: [{ label: 'More', href: 'https://example.com/x' }, { label: 'Internal', href: '/signals/1' }] },
+  more: { title: 'Also today', links: [{ label: 'More', href: 'https://example.com/x', source: 'example.com' }, { label: 'Internal', href: '/signals/1' }] },
   closing: { label: 'Open', href: 'https://a.example/blotter' },
 };
 check('layout: text is escaped, unsafe and relative links are dropped, empty bullets vanish', () => {
@@ -115,10 +117,71 @@ check('layout: text is escaped, unsafe and relative links are dropped, empty bul
   assert.ok(h.includes('href="https://arxiv.org/abs/1?a=1&amp;b=2"'));
   assert.ok(!h.includes('javascript:') && !h.includes('/signals/1') && !h.includes('Internal') && !h.includes('Yes, but'));
 });
-check('layout: survives Outlook (tables, inline styles, no <style>, no flex or grid, no remote image)', () => {
-  const h = renderMailHtml(ISSUE);
-  assert.ok(!/<style|<img|display:\s*(flex|grid)|<link|<script|var\(--/i.test(h));
-  assert.ok(h.includes('width="600"') && h.includes('role="presentation"'));
+const PIC = { cid: 'preprint', filename: 'preprint.png', type: 'image/png', base64: 'AAAA' };
+check('layout: survives Outlook (tables, inline styles, no flex or grid, nothing fetched from a server)', () => {
+  for (const h of [renderMailHtml(ISSUE), renderMailHtml({ ...ISSUE, picture: { image: PIC, alt: 'Preprint' } })]) {
+    assert.ok(!/display:\s*(flex|grid)|<link|<script|var\(--|url\(/i.test(h));
+    assert.ok(h.includes('width="600"') && h.includes('role="presentation"'));
+    for (const [, src] of h.matchAll(/<img[^>]*src="([^"]*)"/g)) assert.ok(src.startsWith('cid:'), src);
+  }
+});
+check('layout: the one <style> only resizes things on a phone', () => {
+  const styles = [...renderMailHtml(ISSUE).matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]);
+  assert.equal(styles.length, 1);
+  assert.match(styles[0], /^@media \(max-width:480px\)\{.*\}$/);
+  assert.ok(!/color|display/.test(styles[0]));
+});
+check('layout: with a picture the name is its alt text; without one the name is set in type', () => {
+  const withPic = renderMailHtml({ ...ISSUE, picture: { image: PIC, alt: 'Preprint' } });
+  assert.match(withPic, /<img src="cid:preprint" width="600" alt="Preprint"/);
+  const none = renderMailHtml(ISSUE);
+  assert.ok(!none.includes('<img') && />Preprint<\/td>/.test(none));
+});
+check('layout: the lead point has no label in html but keeps it in text; figures go bold, years do not', () => {
+  const issue = { ...ISSUE, items: [{ headline: 'H', links: [], points: [
+    { label: 'The takeaway', text: 'Lead.', as: 'lead' },
+    { label: 'By the numbers', text: 'It rose 3.8% to $1.2 billion since 2024, by 25 basis points.', as: 'figures' }] }] };
+  const h = renderMailHtml(issue);
+  assert.ok(!h.includes('The takeaway') && renderMailText(issue).includes('- The takeaway: Lead.'));
+  const bold = [...h.matchAll(/<b [^>]*>([^<]*)<\/b>/g)].map((m) => m[1]);
+  assert.deepEqual(bold, ['3.8%', '$1.2 billion', '25 basis points']);
+});
+check('the brand name comes from one place', () => {
+  assert.ok(renderMailText(ISSUE).includes(BRAND_NAME) && renderMailHtml(ISSUE).includes(BRAND_NAME));
+  assert.ok(fromFor('preprint', { NEWSLETTER_FROM: 'a@mail.example.com' }).includes(BRAND_NAME));
+});
+
+// ---- the pictures ----
+const dots = (n, picks) => [...Array.from({ length: picks }, (_, i) => ({ score: 90, position: i + 1 })), ...Array.from({ length: n }, (_, i) => ({ score: 95 - (i % 90), position: null }))];
+check('picture: one dot per paper and one per pick, all of them when nothing is cropped', () => {
+  const f = paperDots(dots(400, 5), { cx: 500, cy: 500, r: 300, w: 1000, h: 1000 });
+  assert.equal(f.layers.reduce((n, l) => n + l.d.split('M').length - 1, 0), 400);
+  assert.equal(f.picks.length, 5);
+  assert.ok(f.picks[0].y < f.picks[2].y && f.picks[0].x === 500);
+});
+check('picture: too few papers, or no picks, means no picture', () => {
+  assert.equal(preprintArt(dots(10, 5)), null);
+  assert.equal(preprintArt(dots(400, 0)), null);
+  assert.match(preprintArt(dots(400, 5)), /^<svg /);
+  assert.ok(!preprintArt(dots(4000, 1)).includes('NaN'));
+});
+const spark = (f) => Array.from({ length: 22 }, (_, i) => f(i));
+check('picture: the market lines stay inside the frame, however wild the month', () => {
+  for (const wild of [(i) => 100 + i * 20, (i) => 500 - i * 20, (i) => 100 * (1 + (i % 2)), () => 100]) {
+    const svg = editionArt(['AAA', 'BBB', 'CCC', 'DDD'].map((symbol) => ({ symbol, spark: spark(wild) })));
+    const lines = [...svg.matchAll(/<path d="M([^"VZ]*)" fill="none"/g)].map((m) => m[1].split('L').map((p) => Number(p.split(' ')[1])));
+    assert.equal(lines.length, 4);
+    for (const ys of lines) for (const y of ys) assert.ok(y >= 9 && y <= 236, String(y));
+  }
+});
+check('picture: missing, short or broken market data means no picture', () => {
+  assert.equal(editionArt([]), null);
+  assert.equal(editionArt(['A', 'B', 'C', 'D'].map((symbol) => ({ symbol, spark: [1, 2] }))), null);
+  assert.equal(editionArt(['A', 'B', 'C', 'D'].map((symbol) => ({ symbol, spark: spark(() => NaN) }))), null);
+});
+check('marketStrap names the largest move either way, and nothing when all is flat', () => {
+  assert.match(marketStrap([{ label: 'Nvidia', changePct: 1.2 }, { label: 'TSMC', changePct: -3.44 }]), /Biggest move: TSMC, down 3\.4%\.$/);
+  assert.ok(!marketStrap([{ label: 'Nvidia', changePct: 0.01 }]).includes('Biggest'));
 });
 check('layout: exactly one unsubscribe slot per part, and every href is absolute', () => {
   const h = renderMailHtml(ISSUE); const t = renderMailText(ISSUE);
@@ -129,7 +192,7 @@ check('layout: exactly one unsubscribe slot per part, and every href is absolute
 });
 check('layout: the text part carries the same content', () => {
   const t = renderMailText(ISSUE);
-  for (const s of ['A <b> & "c"', '- The takeaway: One <script>.', 'Paper: https://arxiv.org/abs/1?a=1&b=2', 'Topics: Agents, Vision', '- More: https://example.com/x']) assert.ok(t.includes(s), s);
+  for (const s of ['A <b> & "c"', '- The takeaway: One <script>.', '- Why it matters: It does.', 'Paper: https://arxiv.org/abs/1?a=1&b=2', 'Topics: Agents, Vision', '- More: https://example.com/x']) assert.ok(t.includes(s), s);
   assert.ok(!t.includes('javascript'));
 });
 check('safeHref, esc, longDay', () => {
@@ -160,9 +223,10 @@ check('edition: an in-app go-deeper link is replaced by the outlet that reported
 check('edition: one sentence of why, no em dash, no empty numbers line', () => {
   const i = editionIssue(EDITION, 'https://a.example');
   assert.equal(i.items[0].headline, 'Chips get funded, again');
-  assert.equal(i.items[0].bullets[0].text, 'The U.S. plan moves from pledge to contract this year.');
+  assert.equal(i.items[0].points[0].text, 'The U.S. plan moves from pledge to contract this year.');
   const m = editionMail(EDITION, 'https://a.example');
-  assert.equal((m.html.match(/By the numbers/g) ?? []).length, 1);
+  assert.equal((m.text.match(/By the numbers/g) ?? []).length, 1);
+  assert.ok(m.html.includes('$8.5 billion</b>'));
   assert.ok(!`${m.html}${m.text}${m.subject}`.includes('—'));
   assert.equal(m.issueKey, '2026-12-18');
   assert.deepEqual(i.more.links.map((l) => l.label), ['Brief one']);
@@ -185,7 +249,7 @@ check('the keys match the migration and each has a name, a cadence and a blurb',
 });
 check('no em dash in anything a person reads', () => {
   const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1').replace(/replace\(\/[^\n]*/g, '');
-  for (const f of ['components/newsletters/NewslettersPanel.tsx', 'app/newsletters/page.tsx', 'app/unsubscribe/[token]/page.tsx', 'lib/actions/newsletters.ts', 'lib/newsletters/core.ts', 'lib/newsletters/layout.ts', 'lib/edition/email-core.ts']) {
+  for (const f of ['components/newsletters/NewslettersPanel.tsx', 'app/newsletters/page.tsx', 'app/unsubscribe/[token]/page.tsx', 'lib/actions/newsletters.ts', 'lib/newsletters/core.ts', 'lib/newsletters/layout.ts', 'lib/newsletters/art.ts', 'lib/edition/email-core.ts']) {
     assert.ok(!strip(read(f)).includes('—'), f);
   }
 });

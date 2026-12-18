@@ -3,7 +3,8 @@
 Who gets Atlas email and how an issue is sent. Three newsletters, keys in `types.ts`: `preprint`, `edition`, `savant` (the same three are a CHECK in the migration).
 
 ## Files
-- `types.ts` (keys, `NewsletterMail`, `UNSUBSCRIBE_SLOT`), `core.ts` (addresses, From line, setup state, retry rules), `layout.ts` (the shared email look), `sql.ts` (who is due, the claim): all plain-Node loadable.
+- `types.ts` (keys, `NewsletterMail`, `UNSUBSCRIBE_SLOT`), `core.ts` (addresses, From line, setup state, retry rules), `layout.ts` (the shared email look), `art.ts` + `letters.ts` (the pictures, as SVG), `sql.ts` (who is due, the claim): all plain-Node loadable.
+- `picture.ts`: SVG to PNG through `next/og`, the one part that needs Next. Returns null on any failure and the issue goes out with a plain coloured band.
 - `send.ts`: `sendNewsletterIssue(key, mail, { deadlineAt })` for an issue, `sendNewsletterTest` for one person. `registry.ts`: `latestMail(key)` for Send Test.
 - Renderers live with their newsletter: `lib/research/preprint/email.ts`, `lib/edition/email-core.ts` + `email.ts`, `lib/savant/email.ts` (keeps its own look).
 - Reads `lib/data/newsletters.ts`, writes `lib/mutations/newsletters.ts`, actions `lib/actions/newsletters.ts`, panel `/newsletters` (admin, `components/newsletters/`).
@@ -15,7 +16,10 @@ Who gets Atlas email and how an issue is sent. Three newsletters, keys in `types
 - **Only a POST unsubscribes.** Mail scanners open every link. GET on the API route redirects to `/unsubscribe/[token]`, which never touches the database; its button and a mail client's one-click both POST. A made-up token gets the same answer as a real one.
 - **An unsubscribe sticks.** Adding the address again reports it and changes nothing; Resubscribe is a separate, confirmed move. Remove deletes the person and their delivery log.
 - **Full content in the email.** The Atlas may be blocked on a work network: link out to the source (arXiv, the outlet), not only to an Atlas page.
-- **Tables and inline styles only** (Outlook on Windows). No `<style>`, flex, grid, CSS variables or remote images.
+- **Tables and inline styles** (Outlook on Windows). One `<style>` block holds phone sizes and nothing may depend on it. No flex, grid, CSS variables, or images fetched from a server.
+- **The picture is the day's own data and travels inside the message** (`cid:`, `NewsletterMail.images`): a linked image would be blocked with the site on a work network, and hidden by mail programs until clicked. Preprint (blue): one dot per paper scored that week, strongest at the centre, the picks in yellow; the Research page draws the same dots. Daily Edition (yellow): a month of the market strip on one percent scale. The sentence under the date explains the picture, so it may only mention it when there is one. Never swap in stock or generated art.
+- The product's name in email comes from `BRAND_NAME` (`lib/brand.ts`).
+- Look at a change before shipping it: `npx -y tsx scripts/render-newsletter.mts [dir]` writes both latest emails to HTML files and sends nothing.
 - Savant's older list (`savant_prefs.email_enabled`, `portal_keys.savant_email`) skips every address on `/newsletters`, so the panel's switch is the only answer for anyone on it.
 - The repo is public: no real address or sending domain in code, tests or docs. Tests use `example.invalid`.
 

@@ -3,6 +3,7 @@ import { hydratePaper, analyzePaper } from './analysis';
 import { checkResearchBudget } from './budget';
 import { scoreBacklog } from './preprint/score';
 import { buildPreprintIssue, refreshTopicNotes } from './preprint/run';
+import { refreshQuestions } from './preprint/questions';
 import { latestPreprintMail } from './preprint/email';
 import { pullShouldWait, pullSince } from './window.ts';
 import { getResearchRun, getNextAnalysisCandidates } from '../data/research';
@@ -24,7 +25,7 @@ import type { ResearchEngineRun, ResearchProgress } from '../types';
 //   triage   score every waiting paper for the reader (preprint/score.ts)
 //   brief    pick, write and publish the day's Preprint, then email it
 //   analyze  full findings for the issue's papers and the next best scored
-//   topics   refresh the "what we know now" notes that are a week old
+//   topics   refresh the topic notes and open questions that are a week old
 // The brief comes before the findings so it is out early in the morning.
 // 'agent' and 'review' rows predate 2026-12-18 and fall through to analyze.
 
@@ -174,6 +175,8 @@ export async function advanceResearchRun(runId: string, deadlineAt: number): Pro
         const r = await refreshTopicNotes({ deadlineAt });
         notes.push(...r.notes);
         if (r.updated) notes.push(`topics: ${r.updated} note${r.updated === 1 ? '' : 's'} rewritten`);
+        const open = await refreshQuestions({ deadlineAt }).catch((e) => ({ live: 0, notes: [`questions failed: ${errText(e)}`] }));
+        notes.push(...open.notes);
         await updateResearchRun(runId, { step: 'complete', status: 'completed' });
         continue;
       }

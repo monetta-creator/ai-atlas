@@ -9,6 +9,7 @@
 //   npx -y tsx scripts/preprint.mts swap 2026-12-17 3 2612.1234 replace item 3 of an issue with another paper
 //   npx -y tsx scripts/preprint.mts findings                    write the detail for issue papers that lack it
 //   npx -y tsx scripts/preprint.mts topics [--force]            rewrite the topic notes
+//   npx -y tsx scripts/preprint.mts questions [--force|--fresh] refresh the open questions (--fresh starts over)
 import { readFileSync } from 'node:fs';
 
 for (const line of readFileSync(new URL('../.env.local', import.meta.url), 'utf8').split('\n')) {
@@ -154,8 +155,16 @@ if (cmd === 'try') {
 } else if (cmd === 'topics') {
   const { refreshTopicNotes } = await import('../lib/research/preprint/run.ts');
   console.log(await refreshTopicNotes({ deadlineAt: Date.now() + 600_000, force: args.includes('--force') }));
+} else if (cmd === 'questions') {
+  const { refreshQuestions } = await import('../lib/research/preprint/questions.ts');
+  const { listQuestions } = await import('../lib/data/preprint.ts');
+  console.log(await refreshQuestions({ deadlineAt: Date.now() + 600_000, force: args.includes('--force') || args.includes('--fresh'), fresh: args.includes('--fresh') }));
+  for (const x of await listQuestions()) {
+    console.log(`\n${x.question}\n  ${x.summary}`);
+    for (const p of x.papers) console.log(`  ${p.side === 'a' ? x.side_a : p.side === 'b' ? x.side_b : 'It depends'}: ${p.headline} | ${p.why}`);
+  }
 } else {
-  console.log('usage: try | pull | rescore | score | issue | picks | swap | findings | topics (see the top of this file)');
+  console.log('usage: try | pull | rescore | score | issue | picks | swap | findings | topics | questions (see the top of this file)');
 }
 
 console.log(`model spend: $${(await spentSince(t0)).toFixed(4)}`);

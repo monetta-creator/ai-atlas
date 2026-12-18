@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { isAdmin } from '@/lib/auth';
-import { getPaper, getPaperBrief, getPaperConcepts, getPreprintItemForPaper, getConceptDigest, getTargets } from '@/lib/data';
+import {
+  getPaper, getPaperBrief, getPaperConcepts, getPreprintItemForPaper, getConceptDigest, getRelatedPapers, getTargets, listQuestions,
+} from '@/lib/data';
 import { dateLabel } from '@/lib/format';
 import { paperLinks } from '@/lib/research/preprint/core';
 import { isTopicSlug } from '@/lib/research/preprint/topics';
@@ -9,7 +11,7 @@ import PageTop from '@/components/PageTop';
 import PaperReader from '@/components/PaperReader';
 import PaperAnalysisButton from '@/components/PaperAnalysisButton';
 import PromotePaperButton from '@/components/PromotePaperButton';
-import { BriefFoot, BriefPoints } from '@/components/research/Brief';
+import { BriefFoot, BriefPoints, PaperLines } from '@/components/research/Brief';
 
 export const dynamic = 'force-dynamic';
 // Hosts the hydrate/analyze/promotion server actions; each must fit the 60s cap.
@@ -30,9 +32,13 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
   const { hidden, line } = brief;
   if (!admin && (paper.triage_status !== 'kept' || hidden)) notFound();
 
-  const [item, concepts, digest, targets] = await Promise.all([
-    getPreprintItemForPaper(id), getPaperConcepts(id), getConceptDigest(), getTargets(),
+  const [item, concepts, digest, targets, related, questions] = await Promise.all([
+    getPreprintItemForPaper(id), getPaperConcepts(id), getConceptDigest(), getTargets(), getRelatedPapers(id), listQuestions(),
   ]);
+  const partOf = questions.flatMap((q) => {
+    const here = q.papers.find((p) => p.id === id);
+    return here ? [{ id: q.id, question: q.question, side: here.side === 'a' ? q.side_a : here.side === 'b' ? q.side_b : 'It depends', why: here.why }] : [];
+  });
 
   const x = paper.extraction;
   const detail = x
@@ -77,6 +83,13 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
           />
         </section>
 
+        {partOf.map((q) => (
+          <Link key={q.id} href={`/research#q-${q.id}`} className="pp-part">
+            <b>{q.question}</b>
+            <span>This paper points to &ldquo;{q.side}&rdquo;. {q.why}</span>
+          </Link>
+        ))}
+
         {detail.length > 0 && (
           <details className="pp-fold" open={!item}>
             <summary className="disclosure">The detail</summary>
@@ -99,6 +112,13 @@ export default async function PaperPage({ params }: { params: Promise<{ id: stri
             <p>{paper.abstract}</p>
             {authors && <p className="pp-line__meta">{authors}</p>}
           </details>
+        )}
+
+        {related.length > 0 && (
+          <section className="pp-related">
+            <h2 className="t-17">Related papers</h2>
+            <PaperLines papers={related} showTopic />
+          </section>
         )}
 
         {onMap.length > 0 && (

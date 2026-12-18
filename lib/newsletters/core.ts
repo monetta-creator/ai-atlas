@@ -2,6 +2,7 @@
 // test-newsletters.mjs). Address checks, the sender name, the unsubscribe
 // slot, retry rules. No lib/db, no fetch, no Node built-ins.
 
+import { BRAND_NAME } from '../brand.ts';
 import { NEWSLETTERS, UNSUBSCRIBE_SLOT, type NewsletterKey, type NewsletterMail } from './types.ts';
 
 export const DEFAULT_ORIGIN = 'https://ai-atlas-pi.vercel.app';
@@ -35,7 +36,7 @@ export function originFrom(env: Record<string, string | undefined>): string {
 export function fromFor(key: NewsletterKey, env: Record<string, string | undefined>): string | undefined {
   const raw = (env.NEWSLETTER_FROM || env.AGENT_EMAIL_FROM || '').trim();
   if (!raw) return undefined;
-  return raw.includes('<') ? raw : `${NEWSLETTERS[key].name} from The AI Atlas <${raw}>`;
+  return raw.includes('<') ? raw : `${NEWSLETTERS[key].name} from ${BRAND_NAME} <${raw}>`;
 }
 
 export interface EmailSetup { key: boolean; domain: boolean }

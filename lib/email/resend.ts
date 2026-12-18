@@ -21,6 +21,7 @@ export interface OutgoingEmail {
   replyTo?: string;
   headers?: Record<string, string>;
   idempotencyKey?: string;
+  images?: { cid: string; filename: string; type: string; base64: string }[]; // shown inline via cid:
 }
 
 export async function sendEmail(opts: OutgoingEmail): Promise<{ ok: boolean; id?: string; error?: string }> {
@@ -44,6 +45,9 @@ export async function sendEmail(opts: OutgoingEmail): Promise<{ ok: boolean; id?
         ...(opts.text ? { text: opts.text } : {}),
         ...(opts.replyTo ? { reply_to: opts.replyTo } : {}),
         ...(opts.headers ? { headers: opts.headers } : {}),
+        ...(opts.images?.length
+          ? { attachments: opts.images.map((i) => ({ filename: i.filename, content: i.base64, content_type: i.type, content_id: i.cid })) }
+          : {}),
       }),
       signal: controller.signal,
     });

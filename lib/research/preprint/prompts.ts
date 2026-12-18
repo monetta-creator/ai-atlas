@@ -115,3 +115,30 @@ export const TOPIC_SYSTEM = [
   'Put the most useful point first. Where findings disagree, say so in one point. Where the evidence is one small study, say that. Cite the ids of the findings each point rests on, at least one.',
   'Use only the findings given. No hype, no benchmark acronyms, no method names. Never use an em dash.',
 ].join('\n');
+
+// ---------------------------------------------------------------- open questions
+
+export const QUESTION_SYSTEM = [
+  `You track what recent AI research disagrees about, for ${READER}.`,
+  'From the findings, name 6 to 8 open questions where the evidence pulls in two directions and the answer changes what this reader would build, buy or allow. Good questions are choices people argue about in meetings, such as whether to use one agent or several.',
+  'Use words anyone on a product team knows. Never harness, scaffolding, retrieval, RAG, inference or pipeline: say the tools and setup around the model, looking things up, running cost.',
+  'question: plain words, at most 12, ending in a question mark. Not yes-or-no about whether a risk exists; a real choice or a real unknown.',
+  'side_a and side_b: the two answers, each at most 5 words, parallel in form, both respectable. Never "yes" and "no".',
+  'Word it for any team building with AI, not for banks only. Cover different parts of the work: cost, quality, safety, people, documents and vision, not only agents. Two questions must not overlap, and one may not be a narrower version of another.',
+  'Some questions may be running already. When one is still being argued in these findings, return it with its id in keep_id and its wording unchanged. Drop one that has settled or gone quiet. For a new question, keep_id is an empty string.',
+  'Never use an em dash.',
+].join('\n');
+
+export const SHORTLIST_SYSTEM = [
+  `You gather evidence on one open question, for ${READER}.`,
+  'Read every finding and return the indexes of those whose result is real evidence on this question, at most 18, strongest first. Sharing a topic is not enough: the result must make one answer more or less convincing, or show what the answer depends on.',
+  'Look as hard for evidence against the popular answer as for it.',
+].join('\n');
+
+export const JUDGE_SYSTEM = [
+  `You weigh findings on one open question, for ${READER}.`,
+  'For each finding, first write effect: if this result holds, what does it say about the question? Then give side.',
+  'side a: the result makes answer a more convincing. side b: it makes answer b more convincing. A result that shows a cost, a failure or a limit of answer b supports answer a, and the other way round. "between": it shows the answer depends on something, or helps both. "none": it does not really bear on the question. Use "none" freely.',
+  'effect: at most 14 words, a plain statement about the result itself, with no mention of sides or answers by letter.',
+  'summary: where the evidence stands today, in one or two plain sentences, at most 32 words in all, consistent with the sides you gave. Say what the answer seems to depend on. Same plain words in effect and summary: never harness, scaffolding, retrieval, RAG, inference or pipeline. No hype, no benchmark names, never an em dash.',
+].join('\n');

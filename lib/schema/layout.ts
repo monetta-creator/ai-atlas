@@ -57,7 +57,7 @@ export const SUBSYSTEMS: Record<string, SubsystemGroup> = {
   research_threads: 'research', thread_papers: 'research', thread_revisions: 'research',
   research_thread_scan: 'research', research_runs: 'research',
   research_prefs: 'research', research_agent_prefs: 'research',
-  preprint_issues: 'research', preprint_items: 'research', preprint_topic_notes: 'research',
+  preprint_issues: 'research', preprint_items: 'research', preprint_topic_notes: 'research', research_questions: 'research',
 
   // ---- scout --------------------------------------------------------------
   companies: 'scout', company_events: 'scout', company_documents: 'scout',
@@ -175,6 +175,7 @@ export const ACCESS_TIER: Record<string, TierInfo> = {
   preprint_issues: { tier: 'public', reason: 'published issues are public; one still being built is not shown' },
   preprint_items: { tier: 'public', reason: 'the brief itself; the writer notes behind an item are never sent' },
   preprint_topic_notes: { tier: 'public', reason: 'the topic pages' },
+  research_questions: { tier: 'public', reason: 'the open questions on the Research page' },
 
   // scout
   companies: { tier: 'public', reason: 'the scout-companies dataset ships tracked companies only; queued rows never leave the server' },

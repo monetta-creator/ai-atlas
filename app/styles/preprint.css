@@ -1,5 +1,6 @@
-/* /research: Preprint, the daily research brief (.pp-*). One reading column;
-   everything else on the hub is a list below it. */
+/* /research. The hub's own pieces are .rh-* (the reading pane, the open
+   questions, the field chart); .pp-* is the brief itself and the paper, topic
+   and issue pages. */
 
 .pp { max-width: 720px; }
 .pp-date { margin: 0 0 var(--space-5); font-size: var(--text-13); line-height: var(--lh-13); color: var(--text-2); }
@@ -26,22 +27,12 @@
 .pp-foot__topics a:hover { color: var(--text-1); }
 .pp-marks { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; order: 1; }
 
-.pp-search { display: flex; gap: 8px; max-width: 440px; margin: 0 0 var(--space-6); }
-.pp-search > :first-child { flex: 1; min-width: 0; }
-
 /* Papers as one plain sentence each, with the paper's own title beneath. */
 .pp-lines { display: grid; gap: 2px; margin: 0 -10px; }
 .pp-line { display: grid; gap: 2px; padding: 9px 10px; border-radius: var(--radius-md); color: var(--text-1); }
 a.pp-line:hover { background: var(--fill-1); text-decoration: none; }
 .pp-line__text { font-size: var(--text-15); line-height: var(--lh-15); }
 .pp-line__meta { font-size: var(--text-12); line-height: var(--lh-12); color: var(--text-3); }
-
-.pp-topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: var(--space-3); }
-.pp-topic { display: grid; align-content: start; gap: 6px; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--bg-sunken); color: var(--text-1); }
-.pp-topic:hover { background: var(--fill-2); text-decoration: none; }
-.pp-topic__name { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: var(--text-15); font-weight: var(--weight-semibold); }
-.pp-topic__name small { font-size: var(--text-12); font-weight: var(--weight-regular); color: var(--text-3); font-variant-numeric: tabular-nums; }
-.pp-topic__lead { font-size: var(--text-13); line-height: var(--lh-13); color: var(--text-2); }
 
 .pp-note { margin: 0 0 var(--space-8); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--bg-sunken); }
 .pp-note h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 var(--space-3); font-size: var(--text-17); }
@@ -67,3 +58,140 @@ a.pp-line:hover { background: var(--fill-1); text-decoration: none; }
   .pp-past__day { grid-template-columns: minmax(0, 1fr); }
   .pp-marks { margin-left: 0; }
 }
+
+.pp-part { display: grid; gap: 2px; margin: 0 0 var(--space-6); padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); background: var(--bg-sunken); font-size: var(--text-13); line-height: var(--lh-13); color: var(--text-2); }
+a.pp-part:hover { background: var(--fill-2); text-decoration: none; }
+.pp-part b { font-size: var(--text-15); line-height: 21px; font-weight: var(--weight-semibold); color: var(--text-1); }
+.pp-related { padding: var(--space-5) 0; border-top: 1px solid var(--separator); }
+.pp-related h2 { margin: 0 0 var(--space-2); }
+
+/* ---- the hub ---- */
+.rh .document__section > h2 { font-size: var(--text-22); line-height: var(--lh-22); letter-spacing: -0.015em; }
+.rh-ask { display: flex; gap: 8px; max-width: 720px; margin: 0 0 var(--space-6); }
+.rh-ask > :first-child { flex: 1; min-width: 0; }
+.rh-ask input { height: var(--control-lg); font-size: var(--text-15); }
+.rh-lede { max-width: var(--measure); margin: 0 0 var(--space-5); font-size: var(--text-15); line-height: var(--lh-15); color: var(--text-2); }
+
+/* Today's Preprint: the email's blue, so the two read as one thing. The blue
+   and the yellow are the publication's own and do not change in dark mode. */
+.rh-pane { --pp-blue: #0b4fd6; --pp-yellow: #ffcf24; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 320px) minmax(0, 1fr); margin-bottom: var(--space-9); border-radius: var(--radius-xl); background: var(--pp-blue); color: #fff; overflow: hidden; }
+.rh-pane__top { position: relative; grid-column: 1 / -1; min-height: 210px; padding: var(--space-6) var(--space-7); }
+.rh-pane__art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rh-pane__top > :not(svg) { position: relative; pointer-events: none; }
+.rh-pane__name { margin: 0 0 var(--space-5); font-family: var(--font-display); font-size: 56px; line-height: 1; font-weight: var(--weight-bold); letter-spacing: -0.04em; color: inherit; }
+.rh-pane__date { margin: 0 0 2px; font-size: var(--text-15); font-weight: var(--weight-semibold); }
+.rh-pane__strap { max-width: 400px; margin: 0; font-size: var(--text-15); line-height: 22px; }
+.rh-pick { fill: var(--pp-yellow); cursor: pointer; transform-box: fill-box; transform-origin: center; transition: transform var(--dur-3) var(--ease-spring); }
+.rh-pick[data-on] { transform: scale(1.35); }
+
+.rh-pane__list { display: grid; align-content: start; gap: 2px; padding: 0 var(--space-3) var(--space-5) var(--space-5); }
+.rh-pane__tab { position: relative; padding: 11px 14px 11px 34px; border: 0; border-radius: var(--radius-md); background: none; color: inherit; font: inherit; font-size: var(--text-15); line-height: 21px; text-align: left; cursor: pointer; }
+.rh-pane__tab::before { content: ''; position: absolute; left: 13px; top: 17px; width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.45); }
+.rh-pane__tab:hover { background: rgba(255, 255, 255, 0.12); }
+.rh-pane__tab[aria-selected="true"] { background: rgba(255, 255, 255, 0.18); font-weight: var(--weight-semibold); }
+.rh-pane__tab[aria-selected="true"]::before { background: var(--pp-yellow); }
+.rh-pane__tab:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+.rh-pane__sheet { display: grid; margin: 0 var(--space-3) var(--space-3) 0; padding: var(--space-7); border-radius: var(--radius-lg); background: var(--bg-elevated); color: var(--text-1); }
+.rh-pane__item { grid-area: 1 / 1; visibility: hidden; max-width: 640px; }
+.rh-pane__item[data-on] { visibility: visible; }
+.rh-pane__item h3 { margin: 0 0 var(--space-3); font-family: var(--font-display); font-size: var(--text-28); line-height: 1.18; font-weight: var(--weight-bold); letter-spacing: -0.022em; text-wrap: balance; }
+.rh-pane__item h3 a { color: inherit; }
+.rh-pane__item h3 a:hover { color: var(--accent-text); text-decoration: none; }
+.rh-pane__item p { margin: 0 0 var(--space-3); font-size: var(--text-15); line-height: var(--lh-15); color: var(--text-2); }
+.rh-pane__item p b { font-weight: var(--weight-semibold); color: var(--text-1); }
+.rh-pane__item p a { color: var(--accent-text); }
+.rh-pane__item .rh-pane__lead { font-size: var(--text-17); line-height: 26px; color: var(--text-1); }
+.rh-pane__links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: var(--space-5); }
+.rh-pane__topics { display: inline-flex; flex-wrap: wrap; gap: 2px 14px; margin-left: 6px; font-size: var(--text-13); }
+.rh-pane__topics a { color: var(--text-3); }
+.rh-pane__topics a:hover { color: var(--text-1); }
+
+/* Open questions. Every chart shares one centre line, so a longer arm reads
+   as a lean at a glance. Blue and orange are the two answers, grey is "it
+   depends"; no green or red, because neither side is the good one. */
+.rh-qs, .rh-field { --side-a: #2a78d6; --side-b: #d9691e; --side-mid: var(--neutral); }
+.rh-q { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3) var(--space-9); padding: var(--space-6) 0; scroll-margin-top: 80px; }
+.rh-q + .rh-q { border-top: 1px solid var(--separator); }
+.rh-q:first-child { padding-top: 0; }
+.rh-q h3 { margin: 0 0 var(--space-2); font-size: var(--text-17); line-height: 23px; font-weight: var(--weight-semibold); letter-spacing: -0.01em; text-wrap: balance; }
+.rh-q__text p { margin: 0; font-size: var(--text-15); line-height: var(--lh-15); color: var(--text-2); }
+.rh-q__chart { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-content: start; align-items: end; gap: var(--space-3) 0; }
+.rh-q__side { grid-column: 1; padding-right: 18px; font-size: var(--text-13); line-height: var(--lh-13); color: var(--text-2); text-align: right; text-wrap: balance; }
+.rh-q__side--b { grid-column: 3; padding: 0 0 0 18px; text-align: left; }
+.rh-q__side[data-lean] { font-weight: var(--weight-semibold); color: var(--text-1); }
+.rh-q__arm { display: flex; flex-wrap: wrap; gap: 4px; align-self: start; padding-left: 10px; }
+.rh-q__arm--a { flex-direction: row-reverse; padding: 0 10px 0 0; }
+.rh-q__arm--mid { display: grid; grid-auto-flow: column; gap: 4px; min-width: 16px; min-height: 16px; padding: 0 7px; border-inline: 1px solid var(--separator-strong); }
+.rh-dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: var(--side-mid); }
+.rh-dot[data-side="a"] { background: var(--side-a); }
+.rh-dot[data-side="b"] { background: var(--side-b); }
+.rh-q details { grid-column: 1 / -1; }
+.rh-q__papers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--space-6); margin: var(--space-4) 0 var(--space-5); }
+.rh-q__papers h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 var(--space-3); font-size: var(--text-13); font-weight: var(--weight-semibold); }
+.rh-q__papers h4 .rh-dot { width: 9px; height: 9px; flex: none; }
+.rh-q__papers ul { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.rh-q__papers a { display: block; font-size: var(--text-13); line-height: var(--lh-13); font-weight: var(--weight-medium); }
+.rh-q__papers li span { display: block; margin-top: 2px; font-size: var(--text-12); line-height: var(--lh-12); color: var(--text-3); }
+
+/* The field: one lane per topic, one column per day, one dot per paper. */
+.rh-field { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--space-7); align-items: start; }
+.rh-lane { display: grid; grid-template-columns: 152px minmax(0, 1fr) 72px; align-items: center; gap: 12px; border-radius: var(--radius-md); }
+.rh-lane[data-on] { background: var(--bg-sunken); }
+.rh-lane__name { min-height: 34px; padding: 0 0 0 10px; border: 0; background: none; color: var(--text-1); font: inherit; font-size: var(--text-13); line-height: var(--lh-13); text-align: left; cursor: pointer; }
+.rh-lane__name:hover { color: var(--accent-text); }
+.rh-lane[data-on] .rh-lane__name { font-weight: var(--weight-semibold); }
+.rh-lane__plot { position: relative; }
+.rh-lane__plot svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.rh-lane__count { padding-right: 10px; font-size: var(--text-13); line-height: 15px; color: var(--text-3); text-align: right; font-variant-numeric: tabular-nums; }
+.rh-lane__count small { display: block; font-size: var(--text-11); line-height: var(--lh-11); }
+.rh-lane__count[data-trend="up"] small { color: var(--accent-text); }
+.rh-dots { fill: var(--dot-0); }
+.rh-field { --dot-0: #9ec3f0; --dot-1: #4d92e3; --dot-2: #0b4fd6; }
+.rh-dots[data-band="1"] { fill: var(--dot-1); }
+.rh-dots[data-band="2"] { fill: var(--dot-2); }
+.rh-dots__today { fill: #ffcf24; stroke: var(--text-1); stroke-width: 1.5; }
+.rh-dots__hot { fill: none; stroke: var(--text-1); stroke-width: 1.5; }
+.rh-lane--axis { min-height: 24px; }
+.rh-lane--axis .rh-lane__plot { height: 16px; }
+.rh-lane--axis .rh-lane__plot span { position: absolute; transform: translateX(-50%); font-size: var(--text-11); line-height: var(--lh-11); color: var(--text-3); white-space: nowrap; }
+.rh-tip { position: absolute; bottom: calc(100% + 4px); z-index: 5; width: 260px; padding: 9px 12px; border-radius: var(--radius-md); background: var(--material-solid); box-shadow: var(--shadow-3); transform: translateX(-50%); pointer-events: none; }
+.rh-tip[data-edge="right"] { transform: translateX(-100%); }
+.rh-tip[data-edge="left"] { transform: none; }
+.rh-tip b { display: block; font-size: var(--text-13); line-height: var(--lh-13); font-weight: var(--weight-medium); color: var(--text-1); }
+.rh-tip span { font-size: var(--text-12); color: var(--text-3); }
+.rh-field__key { margin: var(--space-3) 0 0; padding-left: 10px; font-size: var(--text-12); line-height: var(--lh-12); color: var(--text-3); }
+.rh-know { position: sticky; top: calc(var(--toolbar-h) + 16px); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--bg-sunken); }
+.rh-know h3 { margin: 0; font-size: var(--text-17); line-height: var(--lh-17); font-weight: var(--weight-semibold); }
+.rh-know__count { margin: 2px 0 var(--space-4); font-size: var(--text-13); color: var(--text-3); }
+.rh-know .pp-points { margin-bottom: var(--space-5); padding-left: 16px; gap: var(--space-3); font-size: var(--text-13); line-height: var(--lh-13); }
+
+.rh-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--space-9); }
+.rh-past { display: grid; gap: 2px; margin: 0 -10px; }
+
+@media (max-width: 960px) {
+  .rh-field { grid-template-columns: minmax(0, 1fr); }
+  .rh-know { position: static; }
+  .rh-q { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+}
+@media (max-width: 760px) {
+  .rh-ask { flex-wrap: wrap; }
+  .rh-ask > :first-child { flex-basis: 100%; }
+  .rh-pane { grid-template: auto / minmax(0, 1fr); }
+  .rh-pane__top { min-height: 0; padding: 164px var(--space-5) var(--space-5); }
+  .rh-pane__art { height: 156px; }
+  .rh-pane__name { margin-bottom: var(--space-3); font-size: 44px; }
+  .rh-pane__list { display: none; }
+  .rh-pane__sheet { gap: var(--space-8); margin: 0 6px 6px; padding: var(--space-6) var(--space-5); }
+  .rh-pane__item { grid-area: auto; visibility: visible; }
+  .rh-pane__item h3 { font-size: var(--text-22); }
+  .rh-two { grid-template-columns: minmax(0, 1fr); }
+  .rh-lane { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 4px 0; }
+  .rh-lane__plot { grid-column: 1 / -1; grid-row: 2; }
+  .rh-lane__count small { display: inline; margin-left: 5px; }
+  .rh-lane--axis .rh-lane__plot { grid-row: 1; }
+  .rh-lane--axis .rh-lane__plot span:nth-child(even) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .rh-pick { transition: none; } }
+:root[data-theme="dark"] .rh-field { --dot-0: #2c4a73; --dot-1: #4d8ddb; --dot-2: #b9d8ff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rh-field { --dot-0: #2c4a73; --dot-1: #4d8ddb; --dot-2: #b9d8ff; } }

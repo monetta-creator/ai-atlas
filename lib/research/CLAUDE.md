@@ -3,7 +3,7 @@
 Research is a reading surface for one person: someone who builds AI products inside a financial services firm and does not read papers. Its front page is **Preprint**, a daily brief of about five arXiv papers, three bullets each, that publishes and emails itself. There is no review desk and no human gate anywhere in this path (the maintainer's decision, 2026-12-18: the old desk held 2,706 papers and nothing had reached the page since September). Never add one back. `docs/research-section.md` is the original July design, background only.
 
 ## Pages (`app/research`, components in `components/research`, styles `.pp-*` in `app/styles/preprint.css`)
-- `/research` (public): the latest issue, "Also worth a look", topics, past issues; `?q=` searches the library. Admins also see Saved.
+- `/research` (public), the hub: one box (Enter searches, Ask sends the words to the home chat via `formAction="/"`), today's issue as a reading pane (`ReadingPane`, under the email's dot picture), "What the research is arguing about" (`OpenQuestions`), the field by topic (`FieldChart`, 28 days, scores of 75 and up), then "Also worth a look" and past issues. `?q=` searches the library. Admins also see Saved. Its styles are `.rh-*`.
 - `/research/brief/[day]`: one past issue. `/research/topics/[slug]`: "What we know now", then the papers.
 - `/research/[id]`: plainest first: the three bullets or one plain line, the detail (`papers.extraction`), terms, abstract, and last, folded, the Argument Map links. Papers never write evidence.
 - `/research/settings` (admin): what to look for (steering), on/off, Run Now, recent runs, pending migrations. Recipients are on `/newsletters`.
@@ -24,9 +24,11 @@ Steps on `research_runs.step`: `pull` → `triage` (scoring; the enum name is ol
 - `write.ts`: full text → notes → item → check → fix only the flagged fields → shorten. `claude-haiku-5-5`, or `PREPRINT_MODEL`. Measured 2026-12-18: reading and being brief in one call gave clipped, jargon-heavy lines; two steps fixed it, and a stronger editor model added nothing. GLM credited one model's result to seven, so it scores but does not write.
 - The checker over-reports. Its objections count only when its quote is really in the paper (`quoteInSource`), and a fix may touch only the flagged field, or a correct line gets padded.
 - `run.ts`: picks are stored before writing, items as they finish, then one publish. A paper that cannot be fetched or fails its checks gives way to the next pick. `refreshTopicNotes` rewrites a note when it is a week old and has new findings.
+- `questions.ts` + `questions-core.ts` (migration `0091`, `research_questions`): the open questions, refreshed every six days inside the `topics` step. Haiku proposes and shortlists; `claude-sonnet-5-5` (`PREPRINT_JUDGE_MODEL`) decides which side each paper supports, because Haiku filed papers about the failures of agent teams as support for agent teams. It must write `effect` before `side`. Code keeps a question only with five papers and two on each side (`isOpen`, checked again on read). A running question keeps its wording through `keep_id`. About $0.12 a refresh.
+- `trendOf` compares a topic's share of strong papers (two weeks against the four before) with a z-test: arXiv's volume swings by half week to week, so raw counts invent trends. `fieldHeadline` is the chart's title and says "steady" when nothing moved.
 - `mail.ts` (pure) and `email.ts`: the issue as an email through `lib/newsletters`. `deliverPreprint` is safe to call again, and every later window does, to retry failures.
 - The example items in `prompts.ts` set the voice. They were checked by hand against their papers; keep them inside the limits (tested).
-- CLI: `npx -y tsx scripts/preprint.mts try|pull|rescore|score|issue|topics`. `try` writes without saving; run it on a few papers after any prompt change. `issue` never emails.
+- CLI: `npx -y tsx scripts/preprint.mts try|pull|rescore|score|issue|topics|questions`. `try` writes without saving; run it on a few papers after any prompt change. `issue` never emails.
 
 ## Findings, Ask, dataset
 - `analysis.ts`: the structured finding on a paper page. The day's Preprint papers first, then scores of 75 and up, 25 a day. Reads 60,000 characters; at the old 24,000 most findings said the text was cut off.
@@ -35,4 +37,4 @@ Steps on `research_runs.step`: `pull` → `triage` (scoring; the enum name is ol
 - `roundup.ts` is only the citation gate for the retired `roundup` report kind. The Friday roundup never published once: it skipped weeks with no reviewed papers.
 
 ## Tests
-`node scripts/test-preprint.mjs` (window, picks, limits, facts, links, email).
+`node scripts/test-preprint.mjs` (window, picks, limits, facts, links, email, open questions, trends).

@@ -114,7 +114,7 @@ const SECTIONS = [
         </p>
         <ul>
           <li>The Daily Edition, written each weekday from what the engines already stored, by default by a GLM model via OpenRouter (the model is a setting).</li>
-          <li>Preprint, the weekday research brief: a model scores new arXiv papers, a Claude Haiku model reads the chosen ones in full and writes each item, and a second pass checks it against the paper. The topic notes on the Research pages are written the same way.</li>
+          <li>Preprint, the weekday research brief: a model scores new arXiv papers, a Claude Haiku model reads the chosen ones in full and writes each item, and a second pass checks it against the paper. The topic notes on the Research pages are written the same way. The open questions there are chosen by the same Haiku model, and a Claude Sonnet model decides which side each paper supports.</li>
           <li>The Monday tooling entrants report, written by Claude Sonnet.</li>
           <li>The weekday company intel deck, written from the Intel Desk’s collected items, extracted facts, filings, and metric moves; it goes out to access-key holders and the admin only, never guests, since it names the companies the desk tracks.</li>
           <li>Savant, a weekly research report written from the same public engine data, researched from public documents and the web, drafted and checked by two separate model personas (a writer and a standards editor); it also goes out to access-key holders and the admin only, since it can name the companies the intelligence registry tracks.</li>

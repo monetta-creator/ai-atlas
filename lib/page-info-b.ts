@@ -72,8 +72,12 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
         body: 'A preprint is a paper posted before other researchers have reviewed it. Many are later changed, and some turn out to be wrong. The third bullet is there to help you judge how far to trust each one.',
       },
       {
-        heading: 'Topics',
-        body: 'Each topic page opens with a short note on what the recent evidence says, rewritten about once a week, with links to the papers behind each point.',
+        heading: 'What the research is arguing about',
+        body: 'About once a week a model picks out questions that recent papers disagree on, and a second, stronger model decides which answer each paper supports. Code drops any question without at least two papers on both sides. Counting papers is a rough guide: one careful study can outweigh several small ones, so open the list and read the reasons.',
+      },
+      {
+        heading: 'The field by topic',
+        body: 'Every dot is one of the strongest papers of the past four weeks, placed by topic and day. A topic is marked as picking up or cooling only when its share of strong papers has moved more than chance would explain. Each topic page opens with a short note on what the recent evidence says, rewritten about once a week.',
       },
     ],
   },

@@ -127,3 +127,28 @@ export async function lastGoodPullDay(before: string): Promise<string | null> {
   );
   return rows[0]?.day ?? null;
 }
+
+// Replace the running set of open questions. A kept question is updated in
+// place and keeps its age; one left out stops being live but stays on record.
+export async function saveQuestions(
+  rows: { id: string | null; question: string; side_a: string; side_b: string; summary: string; papers: { paper_id: string; side: string; why: string }[] }[],
+  model: string
+): Promise<void> {
+  await withTx(async (c) => {
+    await c.query(`update research_questions set live = false where live`);
+    for (const [i, r] of rows.entries()) {
+      const values = [r.question, r.side_a, r.side_b, r.summary, JSON.stringify(r.papers), i, model];
+      if (r.id) {
+        await c.query(
+          `update research_questions set question = $1, side_a = $2, side_b = $3, summary = $4, papers = $5::jsonb, position = $6, model = $7, live = true, updated_at = now() where id = $8`,
+          [...values, r.id]
+        );
+      } else {
+        await c.query(
+          `insert into research_questions (question, side_a, side_b, summary, papers, position, model) values ($1, $2, $3, $4, $5::jsonb, $6, $7)`,
+          values
+        );
+      }
+    }
+  });
+}

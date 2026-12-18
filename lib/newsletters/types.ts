@@ -16,11 +16,15 @@ export function isNewsletterKey(v: unknown): v is NewsletterKey {
 
 // One issue rendered for email. html and text carry UNSUBSCRIBE_SLOT where the
 // recipient's own link goes; the sender fills it per person.
+// A picture that travels inside the message; the html points at it as cid:<cid>.
+export interface MailImage { cid: string; filename: string; type: string; base64: string }
+
 export interface NewsletterMail {
   issueKey: string; // '2026-12-18': with the newsletter, the double-send key
   subject: string;
   html: string;
   text: string;
+  images?: MailImage[];
 }
 
 export const UNSUBSCRIBE_SLOT = '{{UNSUBSCRIBE_URL}}';

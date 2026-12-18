@@ -1,6 +1,7 @@
 import { cache } from 'react';
-import { one, q } from '../db';
+import { one, q, withTx } from '../db';
 import type { ItemLink } from '../research/preprint/core';
+import { isOpen } from '../research/preprint/questions-core';
 
 // Preprint's public reads (migration 0090). Everything here is publishable:
 // never select review_note, rigor_prior, raw_content or the writer's notes.
@@ -232,4 +233,131 @@ export async function getPaperBrief(id: string): Promise<{ line: string | null; 
        from papers p where p.id = $1`,
     [id]
   );
+}
+
+// ---- what the research is arguing about (migration 0091) ---------------------
+
+export interface QuestionPaperLine { id: string; side: 'a' | 'b' | 'between'; why: string; headline: string; published_at: string | null }
+export interface ResearchQuestion {
+  id: string; question: string; side_a: string; side_b: string; summary: string;
+  created_at: string; updated_at: string; papers: QuestionPaperLine[];
+}
+
+// Hiding a paper can empty a side, so the rule is checked again here.
+export async function listQuestions(): Promise<ResearchQuestion[]> {
+  const rows = await q<ResearchQuestion>(
+    `select r.id::text as id, r.question, r.side_a, r.side_b, r.summary, r.created_at::text as created_at, r.updated_at::text as updated_at,
+            coalesce((
+              select jsonb_agg(jsonb_build_object('id', p.id, 'side', x.side, 'why', x.why, 'headline', coalesce(i.headline, p.brief_line, p.title),
+                       'published_at', to_char(p.published_at, 'YYYY-MM-DD')) order by p.published_at desc)
+                from jsonb_to_recordset(r.papers) as x(paper_id uuid, side text, why text)
+                join papers p on p.id = x.paper_id and ${NOT_HIDDEN}
+                left join preprint_items i on i.paper_id = p.id), '[]'::jsonb) as papers
+       from research_questions r where r.live order by r.position`
+  );
+  return rows.filter((r) => isOpen(r.papers));
+}
+
+// The evidence pool: every brief item, then the strongest one-line findings,
+// spread across topics so the loudest one cannot fill it.
+export async function getQuestionFindings(limit: number): Promise<{ id: string; text: string }[]> {
+  return q(
+    `with pool as (
+       select p.id, p.brief_topic, p.published_at, i.id is not null as in_brief,
+              case when i.id is not null then i.headline || '. ' || i.takeaway || ' But: ' || i.but else p.brief_line end as text,
+              row_number() over (partition by p.brief_topic, i.id is not null order by p.brief_score desc, p.published_at desc) as n
+         from papers p left join preprint_items i on i.paper_id = p.id
+        where ${NOT_HIDDEN} and p.published_at > current_date - 65 and p.brief_topic <> 'other'
+          and (i.id is not null or (p.brief_score >= 75 and p.brief_line is not null)))
+     select id::text as id, text from pool where in_brief or n <= 22
+      order by in_brief desc, n, published_at desc limit $1`,
+    [limit]
+  );
+}
+
+// Every strong paper of the last `days` days, as the field chart draws it.
+export interface FieldPaper { id: string; topic: string; day: string; score: number; line: string }
+export async function getField(end: string, days: number, minScore = 75): Promise<FieldPaper[]> {
+  return q<FieldPaper>(
+    `select p.id::text as id, p.brief_topic as topic, to_char(p.published_at, 'YYYY-MM-DD') as day, p.brief_score as score,
+            left(coalesce(i.headline, p.brief_line, p.title), 150) as line
+       from papers p left join preprint_items i on i.paper_id = p.id
+      where p.brief_score >= $3 and p.brief_topic <> 'other' and ${NOT_HIDDEN}
+        and p.published_at > $1::date - $2::int and p.published_at <= $1::date
+      order by p.published_at, p.brief_score desc`,
+    [end, days, minScore]
+  );
+}
+
+// Strong papers per topic in the last two weeks, and in the four before them,
+// counted at the same bar as the field chart they sit beside.
+export async function getTopicShares(end: string, minScore = 75): Promise<{ topic: string; recent: number; before: number }[]> {
+  return q(
+    `select p.brief_topic as topic,
+            count(*) filter (where p.published_at > $1::date - 14)::int as recent,
+            count(*) filter (where p.published_at <= $1::date - 14)::int as before
+       from papers p
+      where p.brief_score >= $2 and p.brief_topic <> 'other' and ${NOT_HIDDEN}
+        and p.published_at > $1::date - 42 and p.published_at <= $1::date
+      group by 1`,
+    [end, minScore]
+  );
+}
+
+export async function listTopicNotes(): Promise<TopicNote[]> {
+  return q<TopicNote>(`select topic, points, updated_at::text as updated_at from preprint_topic_notes`);
+}
+
+// How many papers went in and how few came out, for the week behind an issue.
+export async function getFunnel(day: string, days = 7): Promise<{ read: number; strong: number }> {
+  const row = await one<{ read: number; strong: number }>(
+    `select count(*)::int as read, count(*) filter (where brief_score >= 70)::int as strong
+       from papers where brief_score is not null and published_at between $1::date - $2::int and $1::date`,
+    [day, days]
+  );
+  return row ?? { read: 0, strong: 0 };
+}
+
+// One row per paper behind an issue: its score, and whether it made the brief.
+// The issue's own picks count even when they are a little older.
+export async function getIssueDots(day: string, days = 7): Promise<{ score: number; position: number | null }[]> {
+  return q(
+    `select p.brief_score as score, i.position
+       from papers p
+       left join preprint_items i on i.paper_id = p.id
+            and i.issue_id = (select id from preprint_issues where day = $1::date and status = 'published')
+      where p.brief_score is not null and (i.id is not null or p.published_at between $1::date - $2::int and $1::date) and ${NOT_HIDDEN}
+      order by p.brief_score desc, p.id`,
+    [day, days]
+  );
+}
+
+// Nearest papers by meaning, through the vector index: comparing every paper
+// took seven seconds on a cold cache. A paper not embedded yet, or a slow
+// lookup, gets [], because this is the least of what the page shows.
+export async function getRelatedPapers(id: string, limit = 5): Promise<PaperLine[]> {
+  try {
+    const near = await withTx(async (c) => {
+      await c.query(`set local statement_timeout = '2500ms'`);
+      await c.query(`set local hnsw.ef_search = 60`);
+      await c.query(`set local hnsw.iterative_scan = 'relaxed_order'`);
+      const me = await c.query(`select vec::text as vec from embeddings where kind = 'paper' and record_id = $1 order by chunk_no limit 1`, [id]);
+      if (!me.rows[0]) return [];
+      const r = await c.query(
+        `select record_id, vec <=> $1::vector as d from embeddings where kind = 'paper' order by vec <=> $1::vector limit 60`, [me.rows[0].vec]);
+      return r.rows as { record_id: string; d: number }[];
+    });
+    const ids = [...new Set(near.filter((n) => n.record_id !== id && n.d < 0.55).sort((a, b) => a.d - b.d).map((n) => n.record_id))];
+    if (!ids.length) return [];
+    return await q<PaperLine>(
+      `select ${LINE_COLUMNS} from papers p
+         left join preprint_items i on i.paper_id = p.id
+        where p.id = any($1::uuid[]) and (i.id is not null or p.brief_line is not null) and ${NOT_HIDDEN}
+        order by array_position($1::uuid[], p.id) limit $2`,
+      [ids, limit]
+    );
+  } catch (e) {
+    console.error(`[research] related papers: ${e instanceof Error ? e.message : 'failed'}`);
+    return [];
+  }
 }

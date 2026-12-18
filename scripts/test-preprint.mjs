@@ -9,7 +9,8 @@ import {
 } from '../lib/research/preprint/core.ts';
 import { TOPICS, TOPIC_SLUGS, isTopicSlug, topicLabel } from '../lib/research/preprint/topics.ts';
 import * as prompts from '../lib/research/preprint/prompts.ts';
-import { preprintMail } from '../lib/research/preprint/mail.ts';
+import { dotStrap, preprintMail } from '../lib/research/preprint/mail.ts';
+import { cleanPlacements, cleanQuestion, fieldHeadline, isOpen, leanOf, MAX_PAPERS, packCell, trendOf } from '../lib/research/preprint/questions-core.ts';
 import { UNSUBSCRIBE_SLOT } from '../lib/newsletters/types.ts';
 
 let pass = 0;
@@ -182,7 +183,8 @@ check('every prompt forbids em dashes, holds none, and never mentions the argume
     if (typeof v !== 'string') continue;
     assert.ok(!v.includes('\u2014'), `${k} has an em dash`);
     assert.ok(!/argument map|claim code/i.test(v), k);
-    if (!['READER', 'pick', 'CHECK_SYSTEM'].includes(k)) assert.match(v, /em dash/, k);
+    // These return numbers or verdicts, never words a reader sees.
+    if (!['READER', 'pick', 'CHECK_SYSTEM', 'SHORTLIST_SYSTEM'].includes(k)) assert.match(v, /em dash/, k);
   }
 });
 check('steering reaches the picker, and blank steering adds nothing', () => {
@@ -203,7 +205,7 @@ const issue = {
 const mail = preprintMail(issue, 'https://atlas.example/');
 check('carries the whole item, in html and in text', () => {
   for (const part of [mail.html, mail.text]) for (const t of [good.takeaway, good.why, good.but]) assert.ok(part.includes(t));
-  assert.match(mail.html, /The takeaway:/); assert.match(mail.html, /Why it matters:/); assert.match(mail.html, /Yes, but:/);
+  assert.match(mail.text, /The takeaway:/); assert.match(mail.html, /Why it matters:/); assert.match(mail.html, /Yes, but:/);
 });
 check('escapes model text and drops unsafe links', () => {
   assert.ok(mail.html.includes('Agents &lt;b&gt;fail&lt;/b&gt; &amp; recover'));
@@ -211,7 +213,7 @@ check('escapes model text and drops unsafe links', () => {
 });
 check('links go to the paper, with topics, a way out, and one link home', () => {
   assert.ok(mail.html.includes('https://arxiv.org/abs/2612.28759'));
-  assert.ok(mail.html.includes('Agents · Cost and speed'));
+  assert.ok(mail.html.includes('Agents, Cost and speed'));
   assert.ok(mail.html.includes(UNSUBSCRIBE_SLOT) && mail.text.includes(UNSUBSCRIBE_SLOT));
   assert.ok(mail.html.includes('https://atlas.example/research'));
 });
@@ -220,11 +222,73 @@ check('keyed to the day, dated, and free of em dashes', () => {
   assert.ok(mail.html.includes('Friday, December 18'));
   assert.ok(!(mail.html + mail.text + mail.subject).includes('\u2014'));
 });
+check('with a picture the strap explains the dots; without one it never mentions them', () => {
+  const image = { cid: 'preprint', filename: 'p.png', type: 'image/png', base64: 'AAAA' };
+  const pictured = preprintMail(issue, 'https://atlas.example', { image, papers: 3421 });
+  assert.ok(pictured.html.includes('Each dot is one of 3,421 papers') && pictured.html.includes('cid:preprint'));
+  assert.deepEqual(pictured.images, [image]);
+  assert.ok(!mail.html.includes('Each dot') && !mail.html.includes('cid:') && mail.images === undefined);
+  assert.match(dotStrap(900, 1), /yellow one is below/);
+  assert.match(dotStrap(900, 5), /five yellow ones are below/);
+});
 check('the strap counts papers and minutes', () => {
   assert.equal(issueStrap([good]), 'One AI paper in a minute');
   const long = { headline: 'w '.repeat(9), takeaway: 'w '.repeat(24), why: 'w '.repeat(24), but: 'w '.repeat(18) };
   assert.equal(issueStrap(Array(5).fill(long)), 'Five AI papers in two minutes');
   assert.equal(readMinutes([]), 1);
+});
+
+console.log('open questions:');
+const on = (a, b, between = 0) => [...Array(a).fill('a'), ...Array(b).fill('b'), ...Array(between).fill('between')].map((side) => ({ side }));
+check('a question needs five papers and two on each side', () => {
+  assert.ok(isOpen(on(3, 2)) && isOpen(on(9, 2, 1)));
+  assert.ok(!isOpen(on(2, 2)) && !isOpen(on(10, 1)) && !isOpen(on(1, 1, 9)) && !isOpen([]));
+});
+check('leanOf leans only at three to one', () => {
+  assert.equal(leanOf(on(9, 3)), 'a');
+  assert.equal(leanOf(on(2, 6)), 'b');
+  assert.equal(leanOf(on(5, 2, 8)), 'split');
+});
+check('cleanQuestion tidies the wording and refuses labels that match or run on', () => {
+  assert.deepEqual(cleanQuestion({ question: 'is one agent enough for real work', side_a: 'one agent.', side_b: 'a team' }),
+    { question: 'Is one agent enough for real work?', side_a: 'One agent', side_b: 'A team' });
+  assert.equal(cleanQuestion({ question: 'Is one agent enough for work?', side_a: 'Yes', side_b: 'yes.' }), null);
+  assert.equal(cleanQuestion({ question: 'Why?', side_a: 'Yes', side_b: 'No' }), null);
+  assert.equal(cleanQuestion({}), null);
+});
+check('cleanPlacements drops unknown papers, repeats and "none", and trims without losing the smaller side', () => {
+  const ids = Array.from({ length: 30 }, (_, i) => `id${i}`);
+  const why = 'It helps in tests';
+  assert.deepEqual(cleanPlacements([{ i: 0, side: 'a', why }, { i: 0, side: 'b', why }, { i: 99, side: 'a', why }, { i: 1, side: 'none', why }, { i: 2, side: 'b', why: 'no' }], ids),
+    [{ paper_id: 'id0', side: 'a', why: 'It helps in tests.' }]);
+  const many = cleanPlacements(ids.map((_, i) => ({ i, side: i < 27 ? 'a' : 'b', why })), ids);
+  assert.equal(many.length, MAX_PAPERS);
+  assert.equal(many.filter((p) => p.side === 'b').length, 3);
+  assert.deepEqual(cleanPlacements(undefined, ids), []);
+});
+
+console.log('the field:');
+check('a trend needs a real change in share, not a busier arXiv', () => {
+  assert.equal(trendOf(40, 200, 80, 400), 'steady');
+  assert.equal(trendOf(80, 400, 80, 400), 'steady');
+  assert.equal(trendOf(60, 200, 60, 400), 'up');
+  assert.equal(trendOf(10, 200, 80, 400), 'down');
+  assert.equal(trendOf(6, 200, 2, 400), 'steady');
+  assert.equal(trendOf(0, 0, 0, 0), 'steady');
+});
+check('the title says what moved, and says so when nothing did', () => {
+  const t = (label, trend, recent) => ({ label, trend, recent });
+  assert.equal(fieldHeadline([t('Agents', 'up', 9), t('Voice', 'down', 2)]), 'Agents is picking up while voice cools');
+  assert.equal(fieldHeadline([t('Agents', 'up', 9), t('Coding', 'up', 2)]), 'Agents and Coding are picking up');
+  assert.equal(fieldHeadline([t('Voice', 'steady', 2), t('Agents', 'steady', 9)]), 'Agents draws the most strong work, and the mix is steady');
+});
+check('packCell gives every paper its own place inside the lane', () => {
+  for (const n of [1, 4, 5, 6, 13, 25]) {
+    const cells = packCell(n);
+    assert.equal(cells.length, n);
+    assert.equal(new Set(cells.map((c) => `${c.dx},${c.dy}`)).size, n);
+    assert.ok(cells.every((c) => Math.abs(c.dy) <= 2.5));
+  }
 });
 
 console.log(`\n${pass} passed, ${fail} failed`);

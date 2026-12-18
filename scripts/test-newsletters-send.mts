@@ -12,7 +12,7 @@ process.env.RESEND_API_KEY = 'test-key-not-real';
 process.env.NEWSLETTER_FROM = 'news@example.invalid';
 process.env.APP_BASE_URL = 'https://atlas.example';
 
-interface Sent { to: string[]; subject: string; html: string; text: string; from: string; headers: Record<string, string>; key: string }
+interface Sent { attachments?: unknown[]; to: string[]; subject: string; html: string; text: string; from: string; headers: Record<string, string>; key: string }
 const calls: Sent[] = [];
 let answer: (to: string) => { status: number; body: unknown } = () => ({ status: 200, body: { id: 'p' } });
 globalThis.fetch = (async (url: string, init: RequestInit) => {
@@ -67,6 +67,15 @@ try {
     assert.match(calls[0].headers['List-Unsubscribe'], /^<https:\/\/atlas\.example\/api\/newsletters\/unsubscribe\?t=/);
     assert.equal(calls[0].from, 'Preprint from The AI Atlas <news@example.invalid>');
     assert.ok(!calls[0].html.includes(UNSUBSCRIBE_SLOT) && !calls[0].text.includes(UNSUBSCRIBE_SLOT));
+  });
+
+  await check('the picture goes inside the message, under the name the html points at', async () => {
+    const image = { cid: 'preprint', filename: 'preprint.png', type: 'image/png', base64: 'AAAA' };
+    assert.equal((await sendNewsletterIssue('preprint', { ...mail('pic'), images: [image] })).sent, 2);
+    assert.deepEqual(calls[0].attachments, [{ filename: 'preprint.png', content: 'AAAA', content_type: 'image/png', content_id: 'preprint' }]);
+    calls.length = 0;
+    await sendNewsletterIssue('preprint', mail('nopic'));
+    assert.equal('attachments' in calls[0], false);
   });
 
   await check('running the same issue again mails no one', async () => {
