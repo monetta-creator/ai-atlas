@@ -33,9 +33,9 @@ export async function generateMetadata({
   try {
     const { slug } = await params;
     const product = await getProduct(slug, { admin: false, portal: false });
-    return { title: `${product?.name ?? 'Product'} · AI Tooling Monitor` };
+    return { title: `${product?.name ?? 'Product'} · Tooling · Halftone` };
   } catch {
-    return { title: 'AI Tooling Monitor' };
+    return { title: 'Tooling · Halftone' };
   }
 }
 

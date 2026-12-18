@@ -1,3 +1,4 @@
+import { withCurrentName } from '../brand';
 // Server-side conversations (redo Phase 4, P4.1; migration 0087). Every read
 // and write is scoped by owner ('admin' or 'key:<id>'): a conversation id
 // alone never opens someone else's thread. Messages append with the next
@@ -35,12 +36,12 @@ export function ownerFor(identity: { kind: 'admin' } | { kind: 'keyholder'; keyI
 }
 
 export async function listConversations(owner: Owner, limit = 50): Promise<ConvoRow[]> {
-  return q<ConvoRow>(
+  return withCurrentName(await q<ConvoRow>(
     `select id, title, model, to_char(created_at, 'YYYY-MM-DD"T"HH24:MI:SSOF') as created_at, to_char(updated_at, 'YYYY-MM-DD"T"HH24:MI:SSOF') as updated_at
        from conversations where owner = $1 and archived_at is null
       order by updated_at desc limit $2`,
     [owner, Math.min(200, Math.max(1, limit))],
-  );
+  ));
 }
 
 export async function getConversation(owner: Owner, id: string): Promise<ConvoRow | null> {
@@ -56,7 +57,7 @@ export async function getConversation(owner: Owner, id: string): Promise<ConvoRo
        from conversation_messages where conversation_id = $1 order by seq`,
     [id],
   );
-  return c;
+  return withCurrentName(c);
 }
 
 export async function createConversation(owner: Owner, title: string, model?: string | null): Promise<string> {

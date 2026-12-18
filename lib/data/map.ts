@@ -1,3 +1,4 @@
+import { withCurrentName } from '../brand';
 import { q, one } from '../db';
 import { confidenceBand } from '../format';
 import type {
@@ -542,10 +543,10 @@ export async function getQuestionSummaryInput(questionId: string): Promise<Summa
 }
 
 export async function getQuestionSummaries(questionId: string): Promise<QuestionSummaryRow[]> {
-  return q<QuestionSummaryRow>(
+  return withCurrentName(await q<QuestionSummaryRow>(
     `select * from question_summaries where question_id = $1 order by created_at desc`,
     [questionId]
-  );
+  ));
 }
 
 // ---------------------------------------------------------------- sources hub

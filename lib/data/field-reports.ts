@@ -1,3 +1,4 @@
+import { withCurrentName } from '../brand';
 import { q, one } from '../db';
 import type { FieldReportPack, FieldReportNarrative, FieldReportSize } from '../field-report/core';
 import { fieldReportSpendToday, type FieldReportRunRow } from '../field-report/store';
@@ -58,7 +59,7 @@ export async function getFieldReport(id: string, viewer: FieldReportViewer): Pro
     [id]
   );
   if (!row || !canReadFieldReport(row, viewer)) return null;
-  return row;
+  return withCurrentName(row);
 }
 
 // The index (app/field-reports/page.tsx): admin sees every run's report,
@@ -69,7 +70,7 @@ export async function getFieldReport(id: string, viewer: FieldReportViewer): Pro
 // nothing rather than the published shelf.
 export async function listFieldReports(viewer: FieldReportViewer, limit = 50): Promise<FieldReportListRow[]> {
   if (!viewer.admin && !viewer.keyId) return [];
-  return q<FieldReportListRow>(
+  return withCurrentName(await q<FieldReportListRow>(
     `select id, title,
             coalesce(pack->>'question', '') as question,
             coalesce(pack->>'size', 'brief') as size,
@@ -82,7 +83,7 @@ export async function listFieldReports(viewer: FieldReportViewer, limit = 50): P
       order by generated_at desc
       limit $3`,
     [viewer.admin, viewer.admin ? null : `key:${viewer.keyId}`, Math.max(1, Math.min(200, limit))]
-  );
+  ));
 }
 
 // ---- the desk (app/field-reports/desk/page.tsx) --------------------------------------

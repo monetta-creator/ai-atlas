@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react';
 import type { CostDeck, DeckSlide } from '@/lib/costs-deck';
 import { monogram } from '@/lib/logo';
+import { dateLabel } from '@/lib/format';
+import { ScreenMark } from '@/components/BrandMark';
+import { NameMark } from '@/components/newsletters/Pictures';
 
 // Renders every DeckSlide kind into a { id, title, node } item for
 // DeckController. Server component, pure functions of the CostDeck payload:
@@ -15,7 +18,6 @@ function Head({ kicker, title }: { kicker: string; title: string }) {
   return (
     <>
       <div className="cdk-kicker">{kicker}</div>
-      <div className="cdk-rule" />
       <h2 className="cdk-h2">{title}</h2>
     </>
   );
@@ -32,16 +34,16 @@ function Takeaway({ text }: { text: string }) {
 
 function TitleSlide(s: Extract<DeckSlide, { kind: 'title' }>) {
   return (
-    <div className="cdk-slide cdk-title">
-      <div className="cdk-kicker">{s.kicker}</div>
-      <div className="cdk-rule" />
+    <div className="cdk-slide cdk-cover cdk-title">
+      <NameMark name="halftone" className="cdk-cover-name" />
+      <ScreenMark className="cdk-cover-art" />
       <h2 className="cdk-h2">{s.title}</h2>
       <p className="cdk-subtitle">{s.subtitle}</p>
       <div className="cdk-title-stat">
         <div className="cdk-bigstat-n">{s.bigStat.n}</div>
         <div className="cdk-bigstat-l">{s.bigStat.l}</div>
       </div>
-      <div className="cdk-title-date">{s.date}</div>
+      <div className="cdk-title-date">{s.kicker}, {dateLabel(s.date) ?? s.date}</div>
     </div>
   );
 }
@@ -343,7 +345,7 @@ function StatGridSlide(s: Extract<DeckSlide, { kind: 'stat-grid' }>) {
 
 function DividerSlide(s: Extract<DeckSlide, { kind: 'divider' }>) {
   return (
-    <div className="cdk-slide cdk-divider">
+    <div className="cdk-slide cdk-cover cdk-divider">
       <div className="cdk-kicker">{s.kicker}</div>
       <h2 className="cdk-h2">{s.title}</h2>
       <p className="cdk-subtitle">{s.subtitle}</p>

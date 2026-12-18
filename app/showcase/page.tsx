@@ -4,6 +4,8 @@ import { isAdmin } from '@/lib/auth';
 import { portalGroups } from '@/lib/nav';
 import { DATASETS } from '@/lib/datasets/registry';
 import { ONE_LINER } from '@/lib/brand';
+import { ScreenMark } from '@/components/BrandMark';
+import { NameMark } from '@/components/newsletters/Pictures';
 import Showcase, { type ShowSlide } from '@/components/showcase/Showcase';
 
 export const dynamic = 'force-dynamic';
@@ -107,9 +109,14 @@ export default async function ShowcasePage() {
       title: 'Cover',
       node: (
         <>
-          <div className="show-kicker">Halftone · {datelineET()}</div>
-          <div className="show-rule" />
-          <h2>{ONE_LINER}</h2>
+          <div className="show-cover">
+            <div>
+              <NameMark name="halftone" className="show-cover-name" />
+              <h2>{ONE_LINER}</h2>
+              <p>{datelineET()}</p>
+            </div>
+            <ScreenMark className="show-cover-art" />
+          </div>
           <p className="show-lede">
             An orientation tool for the AI-economy debate: the open questions, the claims they turn
             on, and the evidence as it lands. Every statistic in this deck is a live read from the

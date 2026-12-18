@@ -1,5 +1,5 @@
-// The Atlas's own editorial reports, cut into citable sections (2026-09-27).
-// Pure, zero imports: loaded by lib/embed/sources.ts (the embedding corpus),
+// Halftone's own editorial reports, cut into citable sections (2026-09-27).
+// Pure: loaded by lib/embed/sources.ts (the embedding corpus),
 // lib/ask/retrieve.ts and lib/ask/search.ts (a hit rebuilt into its one
 // passage), scripts/backfill-embeddings.mjs and scripts/test-report-sections.mjs.
 //
@@ -10,6 +10,8 @@
 // names the reader organization's peers, so only keyholders and the admin
 // ever retrieve it. The editor's note is not editorial content and stays out.
 // A section's record id is '<report uuid>:<section key>'.
+
+import { currentName } from '../brand.ts';
 
 export type ReportKind = 'edition' | 'roundup' | 'savant';
 export const REPORT_KINDS: ReportKind[] = ['edition', 'roundup', 'savant'];
@@ -29,7 +31,7 @@ export interface ReportRow {
 }
 
 const strip = (s: unknown): string =>
-  typeof s === 'string' ? s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim() : '';
+  typeof s === 'string' ? currentName(s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()) : '';
 const obj = (v: unknown): Record<string, unknown> => (v && typeof v === 'object' ? (v as Record<string, unknown>) : {});
 const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
 

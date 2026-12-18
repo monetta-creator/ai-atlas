@@ -1,3 +1,4 @@
+import { withCurrentName } from '../brand';
 import { q, one } from '../db';
 import { PORTAL_ONLY_KINDS } from '../reports/access';
 import type {
@@ -132,7 +133,7 @@ export async function getSavedReport(id: string): Promise<{ id: string; title: s
     `select id, title, data from reports where id = $1`,
     [id]
   );
-  return row ? { id: row.id, title: row.title, report: row.data } : null;
+  return row ? withCurrentName({ id: row.id, title: row.title, report: row.data }) : null;
 }
 
 // The most recent saved reports with their full data (the grounding corpus for the
@@ -149,7 +150,7 @@ export async function getLatestSavedReport(): Promise<{ id: string; title: strin
   const row = await one<{ id: string; title: string; data: Report }>(
     `select id, title, data from reports order by updated_at desc limit 1`
   );
-  return row ? { id: row.id, title: row.title, report: row.data } : null;
+  return row ? withCurrentName({ id: row.id, title: row.title, report: row.data }) : null;
 }
 
 // ---- Generated reports (the Report Portal's tear sheets, migration 0030) ----
@@ -220,7 +221,7 @@ export async function listGeneratedReports(
       order by generated_at desc, id`,
     params
   );
-  return rows.map(({ bottom_line, ...r }) => ({
+  return withCurrentName(rows).map(({ bottom_line, ...r }) => ({
     ...r,
     // Some narratives open with a literal "Bottom line:" prefix; the row's
     // preview label already says it, so strip the doubled words.
@@ -229,10 +230,10 @@ export async function listGeneratedReports(
 }
 
 export async function getGeneratedReport(id: string): Promise<SavedSheet | null> {
-  return one<SavedSheet>(
+  return withCurrentName(await one<SavedSheet>(
     `select ${GEN_REPORT_META}, pack, narrative from generated_reports where id = $1`,
     [id]
-  );
+  ));
 }
 
 // ---- Weekly research roundup (kind 'roundup') --------------------------------

@@ -79,9 +79,9 @@ export default async function CostsPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-3" style={{ marginTop: 14 }}>
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]" style={{ marginTop: 14 }}>
             {/* (a) Fixed stack */}
-            <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, flex: '1 1 240px', minWidth: 240 }}>
+            <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={panel}>
               <div className="text-xs" style={{ color: 'var(--faint-ink)', marginBottom: 8 }}>Fixed</div>
               <table className="text-xs" style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <tbody>
@@ -107,17 +107,17 @@ export default async function CostsPage() {
             </div>
 
             {/* (b) Metered by subsystem */}
-            <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, flex: '2 1 380px', minWidth: 340 }}>
+            <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={panel}>
               <div className="text-xs" style={{ color: 'var(--faint-ink)', marginBottom: 8 }}>Metered by subsystem</div>
               <div style={{ overflowX: 'auto' }}>
-                <table className="text-xs" style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <table className="text-xs" style={{ width: '100%', minWidth: 480, borderCollapse: 'collapse' }}>
                   <thead>
                     <tr style={{ textAlign: 'left', color: 'var(--faint-ink)' }}>
-                      <th style={{ padding: '4px 8px 4px 0' }}>subsystem</th>
-                      <th style={{ padding: '4px 8px', textAlign: 'right' }}>this month</th>
-                      <th style={{ padding: '4px 8px', textAlign: 'right' }}>today</th>
-                      <th style={{ padding: '4px 8px', textAlign: 'right' }}>calls</th>
-                      <th style={{ padding: '4px 0', textAlign: 'right' }}>all-time</th>
+                      <th style={{ padding: '4px 8px 4px 0' }}>Subsystem</th>
+                      <th style={{ padding: '4px 8px', textAlign: 'right' }}>This month</th>
+                      <th style={{ padding: '4px 8px', textAlign: 'right' }}>Today</th>
+                      <th style={{ padding: '4px 8px', textAlign: 'right' }}>Calls</th>
+                      <th style={{ padding: '4px 0', textAlign: 'right' }}>All time</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -150,16 +150,16 @@ export default async function CostsPage() {
             </div>
 
             {/* (c) Cron jobs */}
-            <div className="rounded-[var(--radius)] border p-[var(--card-pad)]" style={{ ...panel, flex: '2 1 380px', minWidth: 340 }}>
+            <div className="rounded-[var(--radius)] border p-[var(--card-pad)] lg:col-span-2" style={panel}>
               <div className="text-xs" style={{ color: 'var(--faint-ink)', marginBottom: 8 }}>Cron jobs</div>
               <div style={{ overflowX: 'auto' }}>
-                <table className="text-xs" style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <table className="text-xs" style={{ width: '100%', minWidth: 480, borderCollapse: 'collapse' }}>
                   <thead>
                     <tr style={{ textAlign: 'left', color: 'var(--faint-ink)' }}>
-                      <th style={{ padding: '4px 8px 4px 0' }}>path</th>
-                      <th style={{ padding: '4px 8px' }}>schedule</th>
-                      <th style={{ padding: '4px 8px', textAlign: 'right' }}>this month</th>
-                      <th style={{ padding: '4px 0', textAlign: 'right' }}>today</th>
+                      <th style={{ padding: '4px 8px 4px 0' }}>Job</th>
+                      <th style={{ padding: '4px 8px' }}>Schedule</th>
+                      <th style={{ padding: '4px 8px', textAlign: 'right' }}>This month</th>
+                      <th style={{ padding: '4px 0', textAlign: 'right' }}>Today</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -175,7 +175,7 @@ export default async function CostsPage() {
                           <td style={{ padding: '5px 8px', whiteSpace: 'nowrap', borderTop: '1px solid var(--line)' }}>{cronLabel(c.schedule)}</td>
                           {isSweep ? (
                             <td colSpan={2} style={{ padding: '5px 8px', borderTop: '1px solid var(--line)', color: 'var(--faint-ink)' }}>
-                              shares the bucket above
+                              Counted in the job above
                             </td>
                           ) : (
                             <>

@@ -153,7 +153,7 @@ export default function SpectrumSection() {
               </marker>
             </defs>
 
-            <text className="edu-axis-label" x={20} y={24}>LOOP AUTONOMY</text>
+            <text className="edu-axis-label" x={20} y={24}>Loop autonomy</text>
 
             {/* gridlines */}
             <line x1={250} y1={40} x2={250} y2={400} stroke="var(--line)" strokeWidth={1} />
@@ -183,7 +183,7 @@ export default function SpectrumSection() {
             <text className="edu-ts" x={390} y={430} textAnchor="middle" style={{ fontSize: 10 }}>fetches data, no side effects</text>
             <text className="edu-th" x={530} y={416} textAnchor="middle">Read-write tools</text>
             <text className="edu-ts" x={530} y={430} textAnchor="middle" style={{ fontSize: 10 }}>can change what it touches</text>
-            <text className="edu-axis-label" x={385} y={455} textAnchor="middle">TOOL CALLS THE LOOP CAN MAKE ONCE IT&apos;S RUNNING</text>
+            <text className="edu-axis-label" x={385} y={455} textAnchor="middle">Tool calls the loop can make once it&apos;s running</text>
 
             {/* Row: no loop */}
             <Node k="api" x={190} y={355} w={120} h={50} fill="var(--edu-neutral-soft)" stroke="var(--edu-neutral)" label="API call" onPick={setPicked} />

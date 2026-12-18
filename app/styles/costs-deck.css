@@ -42,7 +42,6 @@
   font-size: 1.5cqw;
   color: var(--accent-text);
 }
-.cdk-rule { display: none; } /* the language has no rules; the element stays in the slide markup */
 
 .cdk-h2 {
   font-family: var(--font-display); font-weight: 700;
@@ -73,21 +72,22 @@
 }
 .cdk-takeaway-t { font-size: 1.65cqw; line-height: 1.4; color: var(--ink); max-width: 92cqw; }
 
-/* ---- title slide ---- */
-.cdk-title { justify-content: center; align-items: flex-start; text-align: left; }
-.cdk-title .cdk-h2 { font-size: 5.6cqw; }
-.cdk-title .cdk-subtitle { font-size: 1.85cqw; max-width: 82cqw; margin-top: 2cqh; }
-.cdk-title-stat { margin-top: 4cqh; display: flex; flex-direction: column; gap: 0.6cqh; }
+/* ---- title and divider slides: the blue cover, same in light and dark ---- */
+.cdk-cover { background: #0b4fd6; color: #ffffff; justify-content: center; padding-bottom: 4cqw; }
+.cdk-cover .cdk-kicker, .cdk-cover .cdk-h2, .cdk-cover .cdk-subtitle, .cdk-cover .cdk-bigstat-n, .cdk-cover .cdk-bigstat-l, .cdk-cover .cdk-title-date { color: inherit; }
+.cdk-cover-name { position: absolute; left: 4.4cqw; top: 6cqw; width: auto; height: 3.6cqw; }
+.cdk-cover-art { position: absolute; right: 5cqw; top: 50%; width: 32cqw; height: 32cqw; transform: translateY(-50%); }
+.cdk-title .cdk-h2 { max-width: 52cqw; font-size: 4.6cqw; }
+.cdk-title .cdk-subtitle { max-width: 50cqw; font-size: 1.6cqw; margin-top: 2cqh; }
+.cdk-divider .cdk-h2 { max-width: 78cqw; font-size: 5.4cqw; }
+.cdk-title-stat { margin-top: 3.4cqh; display: flex; flex-direction: column; gap: 0.4cqh; }
 .cdk-bigstat-n {
   font-family: var(--font-display); font-weight: 700;
-  font-size: 7cqw; line-height: 1; color: var(--accent);
+  font-size: 5cqw; line-height: 1.05; letter-spacing: -0.03em; color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
-.cdk-bigstat-l { font-size: 1.4cqw; color: var(--dim); max-width: 60cqw; }
-.cdk-title-date {
-  position: absolute; bottom: 3cqh; right: 4cqw;
-  font-family: var(--font-ui); font-size: 1.1cqw; color: var(--faint-ink);
-}
+.cdk-bigstat-l { font-size: 1.4cqw; color: var(--dim); max-width: 50cqw; }
+.cdk-title-date { position: absolute; left: 4.4cqw; bottom: 3.4cqw; font-family: var(--font-ui); font-size: 1.2cqw; }
 
 /* ---- generic mono figure ---- */
 .cdk-fig { font-family: var(--font-ui); font-variant-numeric: tabular-nums; }

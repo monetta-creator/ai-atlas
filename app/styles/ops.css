@@ -16,7 +16,6 @@
 .ops-status-line {
   font-family: var(--font-mono);
   font-size: 12px;
-  letter-spacing: 0.02em;
   color: var(--dim);
   margin: 4px 0 20px;
 }
@@ -26,8 +25,6 @@
 .ops-h2 {
   font-family: var(--font-mono);
   font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--faint-ink);
   margin: 0 0 12px;
 }
@@ -78,8 +75,6 @@
 .ops-tl-tag {
   font-family: var(--font-mono);
   font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--dim);
 }
 .ops-tl-repeat {
@@ -112,8 +107,6 @@ a.ops-card:hover { border-color: var(--accent); }
 .ops-card-state {
   font-family: var(--font-mono);
   font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--dim);
 }
 

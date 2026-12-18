@@ -1,3 +1,4 @@
+import { withCurrentName } from '../brand';
 import { q, one } from '../db';
 import type {
   ConfidenceLabel,
@@ -10,7 +11,7 @@ import type {
 // guest-safe pack + sanitized narrative that were frozen at save time.
 
 export async function getTheses(): Promise<Thesis[]> {
-  return q<Thesis>(
+  return withCurrentName(await q<Thesis>(
     `select t.id, t.statement, t.claim_codes, t.mapping_note, t.status::text as status,
             t.created_at::text as created_at, t.updated_at::text as updated_at,
             count(r.id)::int as report_count,
@@ -19,35 +20,35 @@ export async function getTheses(): Promise<Thesis[]> {
        left join thesis_reports r on r.thesis_id = t.id
       group by t.id
       order by t.status = 'active' desc, t.updated_at desc`
-  );
+  ));
 }
 
 export async function getThesis(id: string): Promise<Thesis | null> {
-  return one<Thesis>(
+  return withCurrentName(await one<Thesis>(
     `select id, statement, claim_codes, mapping_note, status::text as status,
             created_at::text as created_at, updated_at::text as updated_at, gap_scan
        from theses where id = $1`,
     [id]
-  );
+  ));
 }
 
 export async function getThesisReportsMeta(thesisId: string): Promise<ThesisReportMeta[]> {
-  return q<ThesisReportMeta>(
+  return withCurrentName(await q<ThesisReportMeta>(
     `select id, thesis_id, title, generated_at::text as generated_at,
             coalesce((pack->'stats'->>'matched')::int, 0) as matched
        from thesis_reports
       where thesis_id = $1
       order by generated_at desc, id`,
     [thesisId]
-  );
+  ));
 }
 
 export async function getThesisReport(id: string): Promise<SavedThesisReport | null> {
-  return one<SavedThesisReport>(
+  return withCurrentName(await one<SavedThesisReport>(
     `select id, thesis_id, title, statement, pack, narrative, generated_at::text as generated_at
        from thesis_reports where id = $1`,
     [id]
-  );
+  ));
 }
 
 // The theses tracking a claim/bridge code (the tear-sheet pack's reverse lookup,

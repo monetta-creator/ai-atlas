@@ -18,7 +18,7 @@ export default function AccessKeyForm({ next }: { next: string }) {
       </p>
       <div className="field">
         <label htmlFor="access-key">Access key</label>
-        <input id="access-key" className="input" type="password" name="key" placeholder="atlas_..." autoComplete="off" required />
+        <input id="access-key" className="input" type="password" name="key" placeholder="Paste your key" autoComplete="off" required />
       </div>
       <input type="hidden" name="next" value={next} />
       {state.error && <p className="acct-error" role="alert">{state.error}</p>}

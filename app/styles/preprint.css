@@ -75,6 +75,7 @@ a.pp-part:hover { background: var(--fill-2); text-decoration: none; }
 /* Today's Preprint: the email's blue, so the two read as one thing. The blue
    and the yellow are the publication's own and do not change in dark mode. */
 .rh-pane { --pp-blue: #0b4fd6; --pp-yellow: #ffcf24; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 320px) minmax(0, 1fr); margin-bottom: var(--space-9); border-radius: var(--radius-xl); background: var(--pp-blue); color: #fff; overflow: hidden; }
+.rh-pane--past { display: block; margin: var(--space-5) 0 var(--space-7); }
 .rh-pane__top { position: relative; grid-column: 1 / -1; min-height: 250px; padding: var(--space-6) var(--space-7); }
 .rh-pane__top .nl-field { position: absolute; top: 0; right: 0; width: 57%; height: 100%; }
 .rh-pane__top > :not(svg) { position: relative; pointer-events: none; }

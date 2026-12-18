@@ -1,3 +1,4 @@
+import { withCurrentName } from '../brand';
 import { one, q } from '../db';
 import type { SavedEdition, EditionListRow, EditionPrefs } from '../edition/types';
 
@@ -9,10 +10,10 @@ import type { SavedEdition, EditionListRow, EditionPrefs } from '../edition/type
 const EDITION_ROW = `id, scope_to::text as day, pack, narrative, is_published, generated_at::text as generated_at`;
 
 export async function getEditionForDay(day: string): Promise<SavedEdition | null> {
-  return one<SavedEdition>(
+  return withCurrentName(await one<SavedEdition>(
     `select ${EDITION_ROW} from generated_reports where kind = 'edition' and scope_to = $1::date`,
     [day]
-  );
+  ));
 }
 
 // The most recent edition (/blotter's default read). publishedOnly=false is
@@ -21,9 +22,9 @@ export async function getEditionForDay(day: string): Promise<SavedEdition | null
 // generated-report reader's shape).
 export async function getLatestEdition(publishedOnly: boolean): Promise<SavedEdition | null> {
   const where = publishedOnly ? "kind = 'edition' and is_published = true" : "kind = 'edition'";
-  return one<SavedEdition>(
+  return withCurrentName(await one<SavedEdition>(
     `select ${EDITION_ROW} from generated_reports where ${where} order by scope_to desc limit 1`
-  );
+  ));
 }
 
 // The /blotter archive list: just enough to render a link per day, never the
@@ -31,7 +32,7 @@ export async function getLatestEdition(publishedOnly: boolean): Promise<SavedEdi
 // numbers strip, projected without pulling the rest of the jsonb).
 export async function listEditions(limit = 60, publishedOnly = true): Promise<EditionListRow[]> {
   const where = publishedOnly ? "kind = 'edition' and is_published = true" : "kind = 'edition'";
-  return q<EditionListRow>(
+  return withCurrentName(await q<EditionListRow>(
     `select id, scope_to::text as day,
             narrative->'front'->0->>'headline' as headline,
             pack->'numbers' as numbers,
@@ -41,7 +42,7 @@ export async function listEditions(limit = 60, publishedOnly = true): Promise<Ed
       order by scope_to desc
       limit $1`,
     [Math.max(1, Math.min(365, limit))]
-  );
+  ));
 }
 
 // The n most recent PUBLISHED editions strictly before `beforeDay` (newest

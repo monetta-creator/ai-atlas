@@ -1,3 +1,4 @@
+import { withCurrentName } from '../brand';
 import { q, one } from '../db';
 import type { SavedSavantIssue, SavantIssueListRow } from '../savant/types';
 import type { GeneratedReportMeta } from '../types/tearsheets';
@@ -10,23 +11,23 @@ import type { GeneratedReportMeta } from '../types/tearsheets';
 const ROW = `id, scope_to::text as week_end, pack, narrative, is_published, generated_at::text as generated_at`;
 
 export async function getSavantIssue(weekEnd: string): Promise<SavedSavantIssue | null> {
-  return one<SavedSavantIssue>(`select ${ROW} from generated_reports where kind = 'savant' and scope_to = $1::date`, [weekEnd]);
+  return withCurrentName(await one<SavedSavantIssue>(`select ${ROW} from generated_reports where kind = 'savant' and scope_to = $1::date`, [weekEnd]));
 }
 
 export async function getLatestSavantIssue(publishedOnly = true): Promise<SavedSavantIssue | null> {
-  return one<SavedSavantIssue>(
+  return withCurrentName(await one<SavedSavantIssue>(
     `select ${ROW} from generated_reports where kind = 'savant' ${publishedOnly ? 'and is_published' : ''}
       order by scope_to desc limit 1`
-  );
+  ));
 }
 
 export async function listSavantIssues(limit = 60, publishedOnly = true): Promise<SavantIssueListRow[]> {
-  return q<SavantIssueListRow>(
+  return withCurrentName(await q<SavantIssueListRow>(
     `select id, scope_to::text as week_end, title, (pack->>'issueNumber')::int as "issueNumber", is_published
        from generated_reports where kind = 'savant' ${publishedOnly ? 'and is_published' : ''}
       order by scope_to desc limit $1`,
     [Math.max(1, Math.min(365, limit))]
-  );
+  ));
 }
 
 // GeneratedReportMeta-shaped rows for kind 'savant' (the same projection
@@ -34,7 +35,7 @@ export async function listSavantIssues(limit = 60, publishedOnly = true): Promis
 // build its cards with the shared lib/reports/cards.ts toSheetCard rather
 // than a bespoke row shape.
 export async function listSavantIssueMetas(publishedOnly = true): Promise<GeneratedReportMeta[]> {
-  return q<GeneratedReportMeta>(
+  return withCurrentName(await q<GeneratedReportMeta>(
     `select id, kind::text as kind, subject, title,
             to_char(scope_from, 'YYYY-MM-DD') as scope_from,
             to_char(scope_to, 'YYYY-MM-DD') as scope_to,
@@ -44,7 +45,7 @@ export async function listSavantIssueMetas(publishedOnly = true): Promise<Genera
        from generated_reports
       where kind = 'savant' ${publishedOnly ? 'and is_published' : ''}
       order by scope_to desc`
-  );
+  ));
 }
 
 export async function countSavantIssues(): Promise<number> {

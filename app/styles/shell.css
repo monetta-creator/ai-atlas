@@ -1,5 +1,5 @@
 /* ============================================================
-   AI ATLAS · SHELL  (Native, 2026-12-06)
+   HALFTONE · SHELL  (Native, 2026-12-06)
    The window: a fixed source-list sidebar, a sticky glass toolbar over
    the content column, the inspector on the right, the ⌘K palette.
    The site keeps document scrolling (pages use sticky elements and
@@ -190,3 +190,12 @@ body:has(> .toolbar) { --sticky-top: var(--toolbar-h); }
   .sidebar, .sidebar-scrim, .toolbar, .inspector, .palette, .toast, .skip-link { display: none !important; }
   body:has(> .sidebar) { padding: 0 !important; }
 }
+
+/* ---- the 404 page (app/not-found.tsx) ---- */
+.lost { display: grid; justify-items: center; gap: var(--space-2); padding-top: 14vh; padding-bottom: var(--space-10); text-align: center; }
+.lost__mark { width: 148px; height: 148px; margin-bottom: var(--space-5); color: #0b4fd6; }
+.lost h1 { margin: 0; font-family: var(--font-display); font-size: var(--text-28); line-height: var(--lh-28); font-weight: var(--weight-bold); letter-spacing: -0.022em; }
+.lost p { margin: 0; color: var(--text-2); }
+.lost__go { display: flex; gap: var(--space-2); margin-top: var(--space-4); }
+:root[data-theme="dark"] .lost__mark { color: #6f9bff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lost__mark { color: #6f9bff; } }

@@ -1,5 +1,5 @@
 /* ============================================================
-   THE LOBBY (/) — AlphaSense-style front door: Anton greeting,
+   THE LOBBY (/) — AlphaSense-style front door: the greeting,
    the chat launcher (rides ?q= into /ask), six live tiles as
    the premier navigation, and the admin desk row.
    ============================================================ */
@@ -68,8 +68,7 @@ body:has(> .lobby-page) { min-height: 100dvh; display: flex; flex-direction: col
 }
 .lobby-eg:hover { border-color: var(--accent); color: var(--ink); }
 .lobby-eg-kicker {
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--faint-ink); flex: none;
+  font-family: var(--font-mono); font-size: 10px; color: var(--faint-ink); flex: none;
 }
 .lobby-eg-q {
   display: inline-flex; align-items: baseline; min-height: 1.2em;
@@ -123,8 +122,7 @@ body:has(> .lobby-page) { min-height: 100dvh; display: flex; flex-direction: col
 
 /* the wordmark's stage tag */
 .brand-beta {
-  font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--accent);
+  font-family: var(--font-mono); font-size: 9px; color: var(--accent);
   border: 1px solid color-mix(in oklab, var(--accent) 55%, transparent);
   border-radius: 999px; padding: 2.5px 8px 2px; margin-left: 10px;
   align-self: center; line-height: 1;
@@ -170,8 +168,7 @@ body:has(> .lobby-page) { min-height: 100dvh; display: flex; flex-direction: col
 .lw-bare > * { flex: 1; min-width: 0; }
 
 .lw-head {
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--faint-ink);
+  font-family: var(--font-mono); font-size: 11px; color: var(--faint-ink);
 }
 .lw-fail { font-size: 12.5px; color: var(--dim); font-style: italic; }
 
@@ -257,8 +254,7 @@ body:has(> .lobby-page) { min-height: 100dvh; display: flex; flex-direction: col
 .lwc-handle { cursor: grab; color: var(--faint-ink); flex: none; }
 .lwc-name { font-size: 13px; display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
 .lwc-chip {
-  font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
-  letter-spacing: 0.04em; color: var(--faint-ink);
+  font-family: var(--font-mono); font-size: 10px; color: var(--faint-ink);
   border: 1px solid var(--line); border-radius: 999px; padding: 1px 6px; flex: none;
 }
 .lwc-btn {
@@ -383,8 +379,7 @@ body:has(> .lobby-page) { min-height: 100dvh; display: flex; flex-direction: col
 @media (max-width: 600px) { .lw-fresh-grid { grid-template-columns: 1fr; } }
 .lw-fresh-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .lw-fresh-title {
-  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--faint-ink);
+  font-family: var(--font-mono); font-size: 10.5px; color: var(--faint-ink);
 }
 .lw-fresh-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .lw-fresh-list li { display: flex; flex-direction: column; gap: 1px; }
@@ -406,8 +401,7 @@ body:has(> .lobby-page) { min-height: 100dvh; display: flex; flex-direction: col
 .lw-hyp-item + .lw-hyp-item { padding-top: 8px; border-top: 1px solid var(--line); }
 .lw-hyp-chip {
   align-self: flex-start;
-  font-family: var(--font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase;
-  letter-spacing: 0.04em; border-radius: 999px; padding: 1px 8px;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600; border-radius: 999px; padding: 1px 8px;
   border: 1px solid var(--line); color: var(--dim);
 }
 .lw-hyp-chip--open { color: var(--accent); border-color: color-mix(in oklab, var(--accent) 55%, var(--line)); }

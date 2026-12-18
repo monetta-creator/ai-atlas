@@ -45,11 +45,13 @@ function ProvChip({ prov }: { prov: Provenance }) {
 function Block({ block, allow }: { block: RenderedBlock; allow: CitationAllowlist }) {
   const { html: clean } = enforceCitations(block.html, allow);
   if (!clean) return null;
+  // The saved HTML brings its own tag; a heading inside a heading breaks hydration.
+  const inner = block.kind === 'h3' ? clean.replace(/^\s*<h3[^>]*>|<\/h3>\s*$/g, '') : clean;
   const Tag = block.kind === 'h3' ? 'h3' : block.kind === 'quote' ? 'blockquote' : 'div';
   return (
     <div className="frv-block" data-kind={block.kind} data-prov={block.prov}>
       <ProvChip prov={block.prov} />
-      <Tag className="frv-block-body" dangerouslySetInnerHTML={{ __html: clean }} />
+      <Tag className="frv-block-body" dangerouslySetInnerHTML={{ __html: inner }} />
     </div>
   );
 }

@@ -25,6 +25,12 @@
 }
 .show-slide p { max-width: 680px; margin: 0; font-size: var(--text-17); line-height: 1.55; letter-spacing: -0.01em; color: var(--text-2); }
 .show-slide p strong { color: var(--text-1); }
+.show-cover { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); padding: var(--space-8); border-radius: var(--radius-xl); background: #0b4fd6; color: #ffffff; }
+.show-cover h2, .show-cover p { color: inherit; }
+.show-cover h2 { margin: var(--space-6) 0 var(--space-3); font-size: clamp(26px, 3.6vw, 42px); line-height: 1.14; }
+.show-cover-name { display: block; width: auto; height: 38px; }
+.show-cover-art { flex: none; width: clamp(150px, 22vw, 260px); height: auto; }
+@media (max-width: 760px) { .show-cover { padding: var(--space-5); } .show-cover-art { display: none; } }
 .show-lede { font-size: 19px !important; }
 .show-list { display: flex; flex-direction: column; gap: var(--space-3); max-width: 680px; margin: 0; padding-left: 20px; font-size: var(--text-15); line-height: 1.6; color: var(--text-2); }
 .show-list strong { color: var(--text-1); }
