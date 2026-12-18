@@ -6,7 +6,8 @@ Spans `lib/nav.ts`, `components/shell/*`, `components/Header.tsx`, `components/P
 - `lib/nav.ts` is the ONE navigation tree: `NAV_TREE` (Halftone, the Portals directory, every portal, Education) + `NAV_ISLAND` (About, Admin desk).
 - Leaves carry `access` (public / portal / admin), badges, and `also` prefixes. A `hidden` leaf is reachable and listed nowhere (print pages, decks, `/kit` under About, and the 2026-12-06 freeze: Worldview, Calibration, Operations).
 - Helpers: `groupFor`, `leafFor`, `tabsFor`, `pathwayFor`, `publicParentFor`, `portalGroups`, `canSee`, `isActiveGroup`, `isChromeless`.
-- Display extras live beside it in `components/shell/nav-meta.ts`: a kit icon per group and desk leaf, short sidebar labels ("Report Portal" shows as "Reports"). The tree's own labels stay the page names.
+- Display extras live beside it in `components/shell/nav-meta.ts`: a kit icon per group and desk leaf, short sidebar labels ("Report Portal" shows as "Reports").
+- `/newsletters` is a hub that is not one of its own leaves, so it shows no tabs: its three covers are the way in. The Daily Edition's pages sit in its group; Preprint (`/research`) and Savant keep theirs. The recipients panel `/newsletters/people` is a Desk leaf. The tree's own labels stay the page names.
 
 ## The window chrome (renders ONCE)
 - `app/layout.tsx` renders `<ChromeGate><Header /></ChromeGate>`; pages never render `<Header>`. `ChromeGate` hides the chrome on `isChromeless()` routes (`/login`, `/showcase`, deck stages, print digests).

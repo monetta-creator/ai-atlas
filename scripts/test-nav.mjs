@@ -218,7 +218,22 @@ check("Savant is its own group: /savant/<week> belongs to it, tabs are Latest is
   assert.deepEqual(tabsFor('/savant/desk', admin).map((l) => l.label), ['Latest issue', 'Archive', 'Desk']);
   assert.equal(publicParentFor('/savant/desk').href, '/savant');
   assert.ok(!tabsFor('/reports', admin).some((l) => l.href === '/savant'), 'the Report Portal no longer carries a Savant tab');
-  assert.ok(!tabsFor('/blotter', admin).some((l) => l.href === '/savant/desk'), 'the News Blotter no longer carries the desk');
+  assert.ok(!tabsFor('/blotter', admin).some((l) => l.href === '/savant/desk'), 'the Daily Edition does not carry the desk');
+});
+
+check('Newsletters is the shelf of three covers: a hub with no tabs, the Daily Edition under it, the people list on the Admin desk', () => {
+  const group = groupFor('/newsletters');
+  assert.equal(group?.key, 'newsletters');
+  assert.equal(group?.label, 'Newsletters');
+  assert.deepEqual(tabsFor('/newsletters', guest), []);
+  assert.deepEqual(tabsFor('/newsletters', admin), []);
+  assert.deepEqual(tabsFor('/blotter', guest).map((l) => l.label), ['Daily Edition', 'Past Editions']);
+  assert.deepEqual(pathwayFor('/blotter', 'Daily Edition'), [{ label: 'Newsletters', href: '/newsletters' }, { label: 'Daily Edition', href: null }]);
+  assert.equal(groupFor('/blotter/2026-12-18')?.key, 'newsletters');
+  assert.equal(groupFor('/research')?.key, 'research');
+  assert.equal(groupFor('/savant')?.key, 'savant');
+  assert.equal(groupFor('/newsletters/people')?.key, 'desk');
+  assert.equal(leafFor('/newsletters/people', groupFor('/newsletters/people'))?.access, 'admin');
 });
 
 check('the rail is Halftone (the chat home), one Portals folder holding every portal, Education; /portals is its own page', () => {

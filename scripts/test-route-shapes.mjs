@@ -14,7 +14,7 @@ check('well-formed ids and static siblings pass through', () => {
   for (const p of [`/signals/${U}`, `/signals/${U}/edit`, `/research/${U}`, `/scout/${U}`, `/source/${U}`, `/theses/${U}`,
     `/thesis-report/${U}`, `/thesis-report/${U}/pdf`, `/reports/${U}`, `/reports/${U}/pdf`, `/reports/sheet/${U}`, `/reports/sheet/${U}/pdf`,
     '/signals', '/signals/new', '/signals/drafts', '/signals/digest', '/research/settings', '/research/brief/2026-12-18', '/research/topics/agents', '/research/threads/labor-automation-evidence',
-    '/scout/console', '/theses/new', '/reports', '/reports/period', '/reports/sheet', '/blotter', '/blotter/archive', '/blotter/desk',
+    '/scout/console', '/theses/new', '/reports', '/reports/period', '/reports/sheet', '/newsletters', '/newsletters/people', '/blotter', '/blotter/archive', '/blotter/desk',
     '/blotter/2026-09-22', '/blotter/2026-09-22/pdf', '/blotter/2026-09-22/deck/pdf', '/intel/deck', '/intel/deck/none', '/intel/deck/2026-09-23', '/intel/deck/2026-09-23/pdf', '/intel', `/signals/${U.toUpperCase()}`, '/claim/7.1', '/tooling/anything', '/sources',
     '/savant', '/savant/archive', '/savant/desk', '/savant/record', '/savant/preview/2026-12-04', '/savant/2026-09-25', '/savant/2026-09-25/pdf']) {
     assert.equal(isMalformedDetailPath(p), false, p);

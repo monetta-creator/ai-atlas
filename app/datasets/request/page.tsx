@@ -40,7 +40,7 @@ export default async function RequestAccessPage() {
             <li>Generating <Link href="/tooling/reports">tooling reports</Link> and the Scout research tools.</li>
           </ul>
           <p style={{ fontSize: 13.5, lineHeight: 1.7, color: 'var(--dim)', margin: '12px 0 0' }}>
-            Public datasets, the Signal Board, the News Blotter and the Argument Map need no key. A key adds no write access
+            Public datasets, the Signal Board, the Daily Edition, Preprint and the Argument Map need no key. A key adds no write access
             and never shows Halftone&apos;s personal layer (confidence values, rationales, source priors).
           </p>
         </div>

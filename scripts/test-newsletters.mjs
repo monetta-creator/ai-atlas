@@ -332,7 +332,7 @@ check('the keys match the migration and each has a name, a cadence and a blurb',
 });
 check('no em dash in anything a person reads', () => {
   const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1').replace(/replace\(\/[^\n]*/g, '');
-  for (const f of ['components/newsletters/NewslettersPanel.tsx', 'app/newsletters/page.tsx', 'app/unsubscribe/[token]/page.tsx', 'lib/actions/newsletters.ts', 'lib/newsletters/core.ts', 'lib/newsletters/layout.ts', 'lib/newsletters/art.ts', 'lib/newsletters/compare-core.ts', 'lib/savant/mail.ts', 'lib/edition/email-core.ts', 'components/newsletters/Pictures.tsx']) {
+  for (const f of ['components/newsletters/NewslettersPanel.tsx', 'app/newsletters/page.tsx', 'app/newsletters/people/page.tsx', 'components/newsletters/Covers.tsx', 'app/unsubscribe/[token]/page.tsx', 'lib/actions/newsletters.ts', 'lib/newsletters/core.ts', 'lib/newsletters/layout.ts', 'lib/newsletters/art.ts', 'lib/newsletters/compare-core.ts', 'lib/savant/mail.ts', 'lib/edition/email-core.ts', 'components/newsletters/Pictures.tsx']) {
     assert.ok(!strip(read(f)).includes('—'), f);
   }
 });

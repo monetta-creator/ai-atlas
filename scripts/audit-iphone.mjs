@@ -22,7 +22,7 @@ const BASE = (process.env.BASE ?? 'https://ai-atlas-pi.vercel.app').replace(/\/$
 const STANDALONE = process.env.STANDALONE === '1';
 const SHOTS = process.env.SHOTS === '1';
 const OUT = 'private/redesign/shots/iphone';
-const DEFAULT_PAGES = ['/', '/login', '/signals', '/map', '/blotter', '/savant', '/savant/archive', '/reports', '/datasets', '/research', '/tooling', '/scout', '/about', '/education', '/q/capability', '/concepts', '/traceroute'];
+const DEFAULT_PAGES = ['/', '/login', '/signals', '/map', '/newsletters', '/blotter', '/savant', '/savant/archive', '/reports', '/datasets', '/research', '/tooling', '/scout', '/about', '/education', '/q/capability', '/concepts', '/traceroute'];
 const PAGES = (process.env.PAGES ? process.env.PAGES.split(',') : DEFAULT_PAGES).map((p) => p.trim()).filter(Boolean);
 if (SHOTS) mkdirSync(OUT, { recursive: true });
 

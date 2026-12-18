@@ -12,8 +12,8 @@ import EditionPdfButton from '@/components/edition/EditionPdfButton';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Daily edition · Halftone', description: descriptionFor('/blotter') };
 
-// The News Blotter is now the daily edition (2026-09-23): the public read
-// view of the latest SavedEdition, built by the cron-driven two-model-leg
+// The Daily Edition's home (named News Blotter until 2026-12-18): the public
+// read view of the latest SavedEdition, built by the cron-driven two-model-leg
 // engine in lib/edition/*. The map-health dashboard that used to live here
 // moved to /blotter/desk, admin-only. Guests see the latest PUBLISHED
 // edition; admins (out of preview) also see an unpublished one, so a run can
@@ -32,14 +32,14 @@ export default async function Blotter() {
       <section className="wrap" style={{ paddingBottom: 100 }}>
         <PageTop
           pathname="/blotter"
-          label="News Blotter"
+          label="Daily Edition"
           viewer={{ admin, portal: admin }}
           counts={counts}
           title={
             <Editable
               as="h1"
               k="blotter.title"
-              value={txt('blotter.title', 'News Blotter')}
+              value={txt('blotter.title', 'Daily Edition')}
               editing={editing}
             />
           }

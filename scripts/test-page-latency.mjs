@@ -17,6 +17,7 @@ const BUDGET_MS = Number(process.env.BUDGET_MS || 600);
 
 const ROUTES = [
   '/',
+  '/newsletters',
   '/blotter',
   '/map',
   '/signals',

@@ -17,7 +17,7 @@ mkdirSync(OUT, { recursive: true });
 
 const GUEST_SHOTS = [
   { file: 'signals.png', path: '/signals' },
-  { file: 'blotter.png', path: '/blotter' },
+  { file: 'newsletters.png', path: '/newsletters' },
   { file: 'map.png', path: '/map' },
   { file: 'reports.png', path: '/reports' },
   { file: 'datasets.png', path: '/datasets' },
@@ -73,7 +73,7 @@ if (!ONLY || [...ONLY].some((o) => GUEST_SHOTS.some((s) => s.file === `${o}.png`
     await page.goto(BASE + shot.path, { waitUntil: 'load' });
     await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
     await hideDevChrome(page);
-    await page.waitForTimeout(1200); // let entrance animations settle
+    await page.waitForTimeout(2400); // let entrance animations settle
     await page.screenshot({ path: OUT + shot.file });
     console.log('captured', shot.file);
   }

@@ -28,8 +28,8 @@ const GATED = DATASETS.filter((d) => d.keyGated).length;
 const PORTAL_DOES: Record<string, string> = {
   signals:
     'A signal is one tracked development: a model release, a deal, a ruling, a study. Each carries a significance level, the audience lenses it matters to (market, labor, geopolitics, regulatory, capability, society), and the claims it bears on, with the direction it pushes. A weekday discovery pipeline drafts most signals from searches across those lenses; a person publishes them, or a 48-hour policy publishes the high-significance drafts that touch a claim unless someone archives them first. Publishing is what writes a signal onto the map as evidence.',
-  blotter:
-    'The Daily Edition, written each weekday afternoon from what the engines already collected that day, never from a new search: a front page of the biggest AI stories with why each matters and the numbers behind it, a column that ties the day to the open arguments, one-line briefs by desk, the research worth reading, what builders are reading, and every source. It also comes as a two-to-three-page newspaper PDF, and the archive keeps every edition.',
+  newsletters:
+    'The three publications Halftone writes, each with its latest cover, and each also sent by email to the people the maintainer adds. The Daily Edition is written each weekday afternoon from what the engines already collected that day, never from a new search: a front page of the biggest AI stories with why each matters and the numbers behind it, a column that ties the day to the open arguments, one-line briefs by desk, the research worth reading, what builders are reading, and every source. It also comes as a two-to-three-page newspaper PDF, and every past edition is kept. Preprint and Savant have their own sections below.',
   savant:
     'Savant is Halftone’s own weekly investigation, written every Friday by an autonomous research agent and checked by a second model acting as its standards editor. Each issue picks one target, reads the primary documents (filings, regulator orders, official data) as well as Halftone’s records, grades every source, tests competing explanations against each other, and states its judgments with a likelihood and a confidence. The web edition tells the story with interactive exhibits drawn only from the evidence; short briefs cover the rest of the week, and a ledger tracks each falsifiable hypothesis until it is closed or retired. Anyone can see an issue’s title and contents; reading it needs an access key.',
   map:
@@ -49,7 +49,7 @@ const PORTAL_DOES: Record<string, string> = {
 // The screen grabs that exist today (public/showcase, 2880x1800).
 const GRABS: Record<string, string> = {
   signals: '/showcase/signals.png',
-  blotter: '/showcase/blotter.png',
+  newsletters: '/showcase/newsletters.png',
   map: '/showcase/map.png',
   reports: '/showcase/reports.png',
   datasets: '/showcase/datasets.png',

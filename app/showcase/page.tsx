@@ -317,19 +317,20 @@ export default async function ShowcasePage() {
       ),
     },
     {
-      id: 'blotter',
-      title: 'News Blotter',
+      id: 'newsletters',
+      title: 'Newsletters',
       node: (
         <>
-          <div className="show-kicker">{portalKicker('blotter')}</div>
-          <h2 className="show-h2--sm">News Blotter</h2>
+          <div className="show-kicker">{portalKicker('newsletters')}</div>
+          <h2 className="show-h2--sm">Newsletters</h2>
           <div className="show-cols">
             <ul className="show-list">
-              <li>A daily edition, written every weekday from what the engines already stored</li>
-              <li>Front page, a column tying the day to claims, research, tools, blind spots</li>
-              <li>Every link cited from the day&rsquo;s record; quiet days skip</li>
+              <li>Daily Edition: the day&rsquo;s AI news, written from what the engines already stored</li>
+              <li>Preprint: about five new AI papers each weekday morning, three bullets each</li>
+              <li>Savant: one long investigation, every Friday</li>
+              <li>Each cover is drawn from that issue&rsquo;s own data</li>
             </ul>
-            <Shot src="blotter.png" alt="The News Blotter broadsheet" />
+            <Shot src="newsletters.png" alt="The covers of the Daily Edition, Preprint and Savant" />
           </div>
         </>
       ),

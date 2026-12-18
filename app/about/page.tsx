@@ -24,7 +24,7 @@ export const metadata = {
 // yet is still counted and named.
 const PORTAL_SENTENCES: Record<string, string> = {
   signals: 'the Signal Board files each tracked development under the audiences it matters to and the claims it bears on;',
-  blotter: 'the News Blotter is the Daily Edition, a newspaper written each weekday from what the engines collected;',
+  newsletters: 'Newsletters holds the three publications: the Daily Edition, Preprint and Savant;',
   savant: 'Savant is Halftone’s own weekly research report, with a point of view and a ledger of open hypotheses;',
   map: 'Claims & Theses is the argument map itself;',
   reports: 'the Report Portal holds every report Halftone writes, each a cited PDF;',

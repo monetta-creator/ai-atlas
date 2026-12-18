@@ -152,7 +152,7 @@ export const NAV_ICONS: Record<string, ReactNode> = {
 // The rail's link list, in the lobby tiles' order.
 export const PORTALS: { href: string; name: string; icon: ReactNode }[] = [
   { href: '/signals', name: 'Signal Board', icon: PORTAL_ICONS.signals },
-  { href: '/blotter', name: 'News Blotter', icon: PORTAL_ICONS.blotter },
+  { href: '/newsletters', name: 'Newsletters', icon: PORTAL_ICONS.blotter },
   { href: '/map', name: 'Claims & Theses', icon: PORTAL_ICONS.claims },
   { href: '/reports', name: 'Report Portal', icon: PORTAL_ICONS.reports },
   { href: '/datasets', name: 'Data Portal', icon: PORTAL_ICONS.data },

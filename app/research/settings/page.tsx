@@ -48,7 +48,7 @@ export default async function ResearchSettingsPage() {
       <DocSection title="What the brief covers"><SteeringForm initial={steering ?? ''} /></DocSection>
 
       <DocSection title="Who gets it by email">
-        <p>Add people, pause them, or send yourself a test on <Link href="/newsletters">Newsletters</Link>.</p>
+        <p>Add people, pause them, or send yourself a test on <Link href="/newsletters/people">Newsletter People</Link>.</p>
       </DocSection>
 
       <DocSection title="The daily run">

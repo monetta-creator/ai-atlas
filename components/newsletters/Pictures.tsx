@@ -24,9 +24,9 @@ export const FIELD_BOX = { w: 660, h: 250 };
 
 // Every paper starts as the same small dot, then swells to its score; the
 // brief's picks light up last, in reading order.
-export function FieldPicture({ field, on, onPick }: { field: DotField; on?: number; onPick?: (i: number) => void }) {
+export function FieldPicture({ field, on, onPick, box = FIELD_BOX }: { field: DotField; on?: number; onPick?: (i: number) => void; box?: { w: number; h: number } }) {
   return (
-    <svg className="nl-field" viewBox={`0 0 ${FIELD_BOX.w} ${FIELD_BOX.h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" style={{ '--from': `${field.base}px` } as CSSProperties}>
+    <svg className="nl-field" viewBox={`0 0 ${box.w} ${box.h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" style={{ '--from': `${field.base}px` } as CSSProperties}>
       {field.layers.map((l) => <path key={l.width} d={l.d} fill="none" stroke={l.color} strokeWidth={l.width} strokeLinecap="round" />)}
       {field.picks.map((p, i) => (
         <circle key={i} className="nl-pick" data-on={i === on ? '' : undefined} cx={p.x} cy={p.y} r={field.pickWidth / 2} fill={YELLOW} style={{ '--i': i } as CSSProperties} onClick={onPick && (() => onPick(i))} />
@@ -35,7 +35,7 @@ export function FieldPicture({ field, on, onPick }: { field: DotField; on?: numb
   );
 }
 
-function SheafSvg({ rows, stories, front, box, className }: { rows: MarketLine[]; stories: number; front: number; box: { w: number; h: number; top: number }; className: string }) {
+export function SheafSvg({ rows, stories, front, box, className }: { rows: MarketLine[]; stories: number; front: number; box: { w: number; h: number; top: number }; className?: string }) {
   const s = sheaf(rows, stories, front, box);
   if (!s) return null;
   return (
@@ -68,8 +68,7 @@ export function EditionBanner({ rows, stories, front, caption }: { rows: MarketL
 
 // Savant's hero: the sources rise, and each judgment settles on the ones that
 // hold it up.
-export function StandingPicture({ judgments, className }: { judgments: Standing[]; className?: string }) {
-  const box = { w: 560, h: 420, top: 40 };
+export function StandingPicture({ judgments, className, box = { w: 560, h: 420, top: 40 } }: { judgments: Standing[]; className?: string; box?: { w: number; h: number; top: number } }) {
   const set = tables(judgments, box);
   if (set.length < 2) return null;
   return (

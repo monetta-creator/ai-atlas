@@ -6,7 +6,7 @@ Research is a reading surface for one person: someone who builds AI products ins
 - `/research` (public), the hub: one box (Enter searches, Ask sends the words to the home chat via `formAction="/"`), today's issue as a reading pane (`ReadingPane`, under the email's dot picture), "What the research is arguing about" (`OpenQuestions`), the field by topic (`FieldChart`, 28 days, scores of 75 and up), then "Also worth a look" and past issues. `?q=` searches the library. Admins also see Saved. Its styles are `.rh-*`.
 - `/research/brief/[day]`: one past issue. `/research/topics/[slug]`: "What we know now", then the papers.
 - `/research/[id]`: plainest first: the three bullets or one plain line, the detail (`papers.extraction`), terms, abstract, and last, folded, the Argument Map links. Papers never write evidence.
-- `/research/settings` (admin): what to look for (steering), on/off, Run Now, recent runs, pending migrations. Recipients are on `/newsletters`.
+- `/research/settings` (admin): what to look for (steering), on/off, Run Now, recent runs, pending migrations. Recipients are on `/newsletters/people`.
 - `/research/threads/[slug]` stays for Ask citations and old links; nothing links to it from the hub.
 - Save and Hide (`PaperMarks`, `setPaperMark`) are the only marks: `review_status` `tracked` = saved, `dismissed` with a null `review_basis` = hidden. The old desk's bulk dismissals carry a basis and hide nothing (`NOT_HIDDEN` in `lib/data/preprint.ts`).
 

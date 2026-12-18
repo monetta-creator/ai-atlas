@@ -28,6 +28,30 @@
 @keyframes nl-rise { from { transform: scaleY(0); } }
 @keyframes nl-settle { from { transform: translateY(-46px); opacity: 0; } }
 
+/* The shelf: three covers side by side, stacked on a narrow screen. */
+.nl-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+.nl-shelf__item { min-width: 0; display: flex; flex-direction: column; }
+.nl-shelf__about { min-height: calc(2 * var(--lh-13)); margin: var(--space-3) 0 0; font-size: var(--text-13); line-height: var(--lh-13); color: var(--text-2); }
+.nl-shelf__about b { color: var(--text-1); font-weight: var(--weight-semibold); }
+.nl-cover {
+  flex: 1; display: flex; flex-direction: column; min-height: 500px; overflow: hidden; border-radius: var(--radius-xl);
+  color: #ffffff; text-decoration: none; transition: box-shadow var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
+}
+.nl-cover[data-name="edition"] { background: #ffcf24; color: #1d1d1f; }
+.nl-cover[data-name="preprint"] { background: #0b4fd6; }
+.nl-cover[data-name="savant"] { background: #b3123f; }
+.nl-cover:hover { text-decoration: none; box-shadow: var(--shadow-3); transform: translateY(-2px); }
+.nl-cover:active { transform: none; }
+.nl-cover__name { margin: var(--space-5) var(--space-5) 0; color: inherit; }
+.nl-cover__name svg { display: block; width: auto; max-width: 100%; height: 40px; }
+.nl-cover__headline {
+  margin: var(--space-4) var(--space-5) 0; font-family: var(--font-display); font-size: var(--text-22); line-height: var(--lh-22); font-weight: var(--weight-bold); letter-spacing: -0.02em; text-wrap: balance;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden;
+}
+.nl-cover__day { margin: var(--space-2) var(--space-5) 0; font-size: var(--text-13); line-height: var(--lh-13); }
+.nl-cover__art { flex: 1; display: flex; align-items: flex-end; margin-top: var(--space-5); }
+.nl-cover__art svg { display: block; width: 100%; height: auto; }
+
 /* Two bars on one 0 to 100 scale, when a story compares two numbers. */
 .nl-bars { display: grid; gap: 10px; margin: var(--space-4) 0; padding: 0; list-style: none; }
 .nl-bars li { display: grid; gap: 4px; font-size: var(--text-13); line-height: var(--lh-13); color: var(--text-2); }
@@ -35,11 +59,21 @@
 .nl-bars i { display: block; height: 10px; background: var(--fill-2); }
 .nl-bars i::before { content: ''; display: block; width: calc(var(--v) * 1%); height: 100%; background: var(--accent); }
 
+@media (max-width: 1080px) {
+  .nl-shelf { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .nl-shelf__about { min-height: 0; }
+  .nl-cover { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; }
+  .nl-cover__art { grid-column: 2; grid-row: 1 / -1; margin: 0; }
+}
+@media (max-width: 640px) {
+  .nl-cover { display: flex; }
+  .nl-cover__art { margin-top: var(--space-5); }
+}
 @media (max-width: 760px) {
   .nl-banner__art .nl-wide { display: none; }
   .nl-banner__art .nl-narrow { display: block; }
   .nl-banner__art .nl-banner__name { top: 14px; left: var(--space-4); height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nl-field path, .nl-pick, .nl-month path, .nl-fan, .nl-leg, .nl-slab { animation: none; transition: none; }
+  .nl-field path, .nl-pick, .nl-month path, .nl-fan, .nl-leg, .nl-slab, .nl-cover { animation: none; transition: none; }
 }

@@ -8,7 +8,7 @@ export const GROUP_ICON: Record<string, IconName> = {
   home: 'bubble',
   portals: 'layers',
   signals: 'signal',
-  blotter: 'doc',
+  newsletters: 'doc',
   savant: 'quill',
   map: 'map',
   reports: 'chart',
@@ -33,7 +33,7 @@ export const LEAF_ICON: Record<string, IconName> = {
   '/agent': 'agent',
   '/tickets': 'ticket',
   '/access': 'key',
-  '/newsletters': 'envelope',
+  '/newsletters/people': 'envelope',
   '/costs': 'dollar',
   '/kit': 'palette',
 };

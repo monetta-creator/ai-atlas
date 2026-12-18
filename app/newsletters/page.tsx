@@ -1,80 +1,43 @@
-import { adminGate } from '@/lib/admin-gate';
-import { getNavCounts } from '@/lib/data';
-import { listNewsletterPeople, listNewsletterSends } from '@/lib/data/newsletters';
-import { emailSetup, plainError } from '@/lib/newsletters/core';
-import { NEWSLETTERS } from '@/lib/newsletters/types';
-import { dateLabel, timeAgo } from '@/lib/format';
+import { isAdmin, isPreview } from '@/lib/auth';
+import { getIssueDots, getLatestEdition, getPreprintIssue } from '@/lib/data';
+import { getLatestSavantIssue } from '@/lib/data/savant-issues';
+import { descriptionFor } from '@/lib/page-info';
+import { standings } from '@/lib/savant/mail';
 import PageTop from '@/components/PageTop';
-import { Badge, Callout, DocSection } from '@/components/ui';
-import NewslettersPanel from '@/components/newsletters/NewslettersPanel';
+import { ButtonLink } from '@/components/ui';
+import { EditionCover, PreprintCover, SavantCover } from '@/components/newsletters/Covers';
 
 export const dynamic = 'force-dynamic';
-// Hosts Send Test, which renders an issue and waits on the email service.
-export const maxDuration = 60;
-export const metadata = { title: 'Newsletters · Halftone' };
+export const metadata = { title: 'Newsletters · Halftone', description: descriptionFor('/newsletters') };
 
-const SEND_STATUS = {
-  sent: { label: 'Sent', tone: 'positive' },
-  sending: { label: 'Sending', tone: 'neutral' },
-  failed: { label: 'Failed', tone: 'critical' },
-} as const;
+const none = () => null;
 
-// Who gets Atlas email (admin, migration 0090). The addresses are people's
-// own, so nothing on this page is fetched before the gate passes.
+// The three publications as covers, each opening its own home. Published
+// issues only, for every viewer. Savant's cover carries what its public
+// teaser does (the title) plus the shape of its judgments, never their words:
+// the issue itself needs an access key.
 export default async function NewslettersPage() {
-  const gate = await adminGate('/newsletters', 'Newsletters');
-  if (gate) return gate;
-  const countsP = getNavCounts().catch(() => null);
-  const [people, sends] = await Promise.all([listNewsletterPeople(), listNewsletterSends(40)]);
-  const counts = await countsP;
-  const setup = emailSetup(process.env);
-  const active = people.filter((p) => p.status === 'active' && p.newsletters.length > 0).length;
+  const admin = (await isAdmin()) && !(await isPreview());
+  // One newsletter failing to load leaves its cover plain, not the page broken.
+  const [edition, preprint, savant] = await Promise.all([
+    getLatestEdition(true).catch(none), getPreprintIssue().catch(none), getLatestSavantIssue(true).catch(none),
+  ]);
+  const dots = preprint ? await getIssueDots(preprint.day).catch(() => []) : [];
 
   return (
     <section className="wrap" style={{ paddingBottom: 100 }}>
-      <PageTop pathname="/newsletters" label="Newsletters" viewer={{ admin: true, portal: true }} counts={counts}>
-        {active === 1 ? '1 person gets Halftone email' : `${active} people get Halftone email`}
-      </PageTop>
-
-      {!(setup.key && setup.domain) && (
-        <Callout label={setup.key ? 'Only you can receive email right now' : 'Email is not set up yet'} icon="info">
-          <p className="acct-text" style={{ margin: 0 }}>
-            {!setup.key && 'Nothing is sent until RESEND_API_KEY is set in the hosting settings. '}
-            {!setup.domain && 'To reach anyone besides the owner of the email account, verify a domain with the email service and set NEWSLETTER_FROM to an address on it. '}
-            You can add people now; they start with the first issue after that.
-          </p>
-        </Callout>
-      )}
-
-      <DocSection title="People" count={people.length || undefined}>
-        <NewslettersPanel people={people} canSend={setup.key} />
-      </DocSection>
-
-      <DocSection title="Recent deliveries">
-        {sends.length === 0 ? (
-          <p className="acct-hint">Nothing sent yet.</p>
-        ) : (
-          <div className="acct-table-wrap">
-            <table className="acct-table">
-              <thead><tr><th scope="col">When</th><th scope="col">Newsletter</th><th scope="col">Issue</th><th scope="col">To</th><th scope="col">Result</th></tr></thead>
-              <tbody>
-                {sends.map((s) => (
-                  <tr key={s.id}>
-                    <td style={{ whiteSpace: 'nowrap' }}>{timeAgo(s.at)}</td>
-                    <td>{NEWSLETTERS[s.newsletter].name}{s.is_test ? ' (test)' : ''}</td>
-                    <td style={{ whiteSpace: 'nowrap' }}>{dateLabel(s.issue_key) ?? s.issue_key}</td>
-                    <td>{s.email}</td>
-                    <td>
-                      <Badge tone={SEND_STATUS[s.status].tone}>{SEND_STATUS[s.status].label}</Badge>
-                      {s.status === 'failed' && <div className="acct-hint">{plainError(s.error)}</div>}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </DocSection>
+      <PageTop
+        pathname="/newsletters" label="Newsletters" viewer={{ admin, portal: admin }}
+        action={admin ? <ButtonLink href="/newsletters/people" icon="envelope">People and Sending</ButtonLink> : undefined}
+      />
+      <div className="nl-shelf">
+        <EditionCover
+          headline={edition?.narrative.front[0]?.headline} day={edition?.day}
+          rows={edition?.pack.markets?.rows ?? []} stories={edition?.pack.numbers.itemsRead ?? 0} front={edition?.narrative.front.length ?? 0}
+        />
+        <PreprintCover headline={preprint?.items[0]?.headline} day={preprint?.day} dots={dots} />
+        <SavantCover headline={savant?.narrative.title} day={savant?.week_end} judgments={savant?.narrative.story ? standings(savant.narrative.story) : []} />
+      </div>
     </section>
   );
 }

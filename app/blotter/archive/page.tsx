@@ -6,7 +6,7 @@ import { dateLabel } from '@/lib/format';
 import PageTop from '@/components/PageTop';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Edition archive · Halftone' };
+export const metadata = { title: 'Past Editions · Halftone' };
 
 // A month-grouped calendar of every past edition, newest first within each
 // month. Guests see published editions only; admins (out of preview) also
@@ -32,7 +32,7 @@ export default async function BlotterArchive() {
   return (
     <>
       <section className="wrap wrap--reading" style={{ paddingBottom: 100 }}>
-        <PageTop pathname="/blotter/archive" label="Archive" viewer={{ admin, portal: admin }} />
+        <PageTop pathname="/blotter/archive" label="Past Editions" viewer={{ admin, portal: admin }} />
 
         {months.length === 0 ? (
           <Empty icon="calendar" title="No editions yet">The first edition writes itself at 16:45 UTC on the next weekday.</Empty>

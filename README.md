@@ -2,7 +2,7 @@
 
 Halftone reads the day's AI research and news, and shows you the picture: where the disagreement actually is, what evidence would move it, and what happened this week that bears on it. One maintainer runs it; readers get a public layer, an access key unlocks Ask and the key-gated exports, and the admin password unlocks the personal layer and the consoles.
 
-The core design position: **the model proposes, the human commits, with a few named exceptions.** Confidence on the argument map never moves without a human-written rationale, and generated reports cite only records that survive a deterministic citation gate. Most AI features recommend and a human commits; the exceptions are listed and bounded: the Daily Edition, the Friday research roundup, and the Monday tooling entrants report publish when they run; tooling products at or above a score threshold enter the catalog; high-significance pipeline signal drafts with a claim touch publish after a 48-hour window in which a human can archive them (the promotion policy); period reports are public on save. The goal is orientation, not proof.
+The core design position: **the model proposes, the human commits, with a few named exceptions.** Confidence on the argument map never moves without a human-written rationale, and generated reports cite only records that survive a deterministic citation gate. Most AI features recommend and a human commits; the exceptions are listed and bounded: the Daily Edition, Preprint, Savant, and the Monday tooling entrants report publish when they run; tooling products at or above a score threshold enter the catalog; high-significance pipeline signal drafts with a claim touch publish after a 48-hour window in which a human can archive them (the promotion policy); period reports are public on save. The goal is orientation, not proof.
 
 ![Ask Halftone](public/showcase/ask.png)
 
@@ -13,12 +13,12 @@ One Postgres database (81 tables as of migration 0075) holding an argument graph
 | Surface | What it does |
 |---|---|
 | **Signal Board** (`/signals`) | A feed of tracked AI developments, each wired back to the falsifiable claims it touches. Fed by a weekday discovery pipeline; drafts publish by human review or, for high-significance drafts with a claim touch, by the 48-hour promotion policy. |
-| **News Blotter** (`/blotter`) | The Daily Edition: a model-written AI newspaper each weekday, built only from what the engines already stored, with a citation gate against those records. |
+| **Newsletters** (`/newsletters`) | The three publications and their latest covers: the Daily Edition, Preprint and Savant. The Daily Edition (`/blotter`) is a model-written AI newspaper each weekday, built only from what the engines already stored, with a citation gate against those records. |
 | **Savant** (`/savant`) | Halftone's own weekly research report: an autonomous agent writes one issue every Friday, a second model edits it, and the issue argues one lead analysis and keeps a running ledger of falsifiable hypotheses. Access-key holders only, since it names the tracked companies it watches. |
 | **Claims & Theses** (`/map`) | The argument map: open questions → candidate stances → falsifiable claims → cross-domain bridge claims, plus investment-style theses mapped onto the graph. |
 | **Report Portal** (`/reports`) | Generated, citation-gated, PDF-downloadable reports: claim, lens, and whole-corpus sheets, the research roundup, the tooling reports, the daily edition, Savant, the weekday company intel deck (access-key holders only), period reports, and thesis reports. |
 | **Data Portal** (`/datasets`) | Halftone as a self-service data product: the datasets in `lib/datasets/registry.ts` with schema pages, a query builder, CSV/JSON downloads, saved views, and importer handoff docs. |
-| **Research Portal** (`/research`) | An arXiv funnel: pull → triage → analyze → living research threads, with papers feeding the Ask corpus. |
+| **Research** (`/research`) | Preprint, a daily brief of about five new AI papers, three bullets each, that publishes and emails itself; the open questions the papers argue over; and the field by topic. |
 | **Startup Scout** (`/scout`) | A company-discovery funnel: web discovery, an AI scoring agent, dossier enrichment, and a review queue. |
 | **Tooling Monitor** (`/tooling`) | A weekly market scan of AI tools: discovery, homepage extraction, a rubric score that catalogs at a threshold, build-or-buy and new-entrants reports. |
 | **Education** (`/education`) | Hand-kept guides to how the machinery works, each with a 16:9 deck. |

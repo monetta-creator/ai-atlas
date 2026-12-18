@@ -11,14 +11,14 @@ import { sendNewsletterTest } from '../newsletters/send';
 import { NEWSLETTERS, NEWSLETTER_KEYS, isNewsletterKey } from '../newsletters/types';
 import { dateLabel } from '../format';
 
-// ---- The /newsletters panel ---------------------------------------------------
+// ---- The /newsletters/people panel ---------------------------------------------------
 // Every action re-checks the admin session and returns its outcome as data, so
 // the panel can say what happened next to the person it happened to.
 
 export type NewsletterActionResult = { ok: boolean; message: string };
 
 const said = (ok: boolean, message: string): NewsletterActionResult => ({ ok, message });
-const done = (message: string) => { revalidatePath('/newsletters'); return said(true, message); };
+const done = (message: string) => { revalidatePath('/newsletters/people'); return said(true, message); };
 
 async function guard(id: string): Promise<void> {
   await requireAdmin();
@@ -59,7 +59,7 @@ export async function moveNewsletterPersonAction(id: string, move: NewsletterMov
   if (!Object.hasOwn(MOVES, move)) throw new Error('Unknown change.');
   const m = MOVES[move];
   const moved = await setNewsletterRecipientStatus(id, m.from, m.to);
-  if (!moved) { revalidatePath('/newsletters'); return said(false, 'Their status changed in the meantime. Check the row and try again.'); }
+  if (!moved) { revalidatePath('/newsletters/people'); return said(false, 'Their status changed in the meantime. Check the row and try again.'); }
   return done(m.message);
 }
 
@@ -76,7 +76,7 @@ export async function sendNewsletterTestAction(id: string, key: string): Promise
     const mail = await latestMail(key);
     if (!mail) return said(false, `${NEWSLETTERS[key].name} has no published issue yet.`);
     const r = await sendNewsletterTest(key, mail, id);
-    revalidatePath('/newsletters');
+    revalidatePath('/newsletters/people');
     return r.ok ? said(true, `Test sent to ${r.email}. If it doesn't arrive, check their junk folder.`) : said(false, r.error);
   } catch (e) {
     console.error(`[newsletters] test: ${e instanceof Error ? e.message : 'error'}`);

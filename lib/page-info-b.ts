@@ -370,7 +370,25 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
     ],
   },
   '/newsletters': {
-    title: 'How newsletters work',
+    title: 'The three newsletters',
+    summary: 'The Daily Edition, Preprint and Savant: the day’s AI news, the day’s AI research, and one long investigation a week. Open a cover to read the latest issue.',
+    sections: [
+      {
+        heading: 'The covers',
+        body: 'Each picture is drawn from that issue’s own data. The Daily Edition: a month of AI stock prices meets at today, and the day’s stories fan out from it. Preprint: every new paper is a dot, bigger when it scored higher, and the yellow ones are in the issue. Savant: each judgment is a slab standing on its sources, higher when it is more likely and thicker when Savant is surer.',
+      },
+      {
+        heading: 'Who can read them',
+        body: 'The Daily Edition and Preprint are open to everyone. Savant shows its title and contents to everyone, and the full issue to anyone with an access key.',
+      },
+      {
+        heading: 'By email',
+        body: 'Each issue is also emailed, in full, to the people the maintainer has added.',
+      },
+    ],
+  },
+  '/newsletters/people': {
+    title: 'How sending works',
     summary: 'Who gets Halftone email, which newsletters each person gets, and whether the last one arrived.',
     sections: [
       {

@@ -55,11 +55,14 @@ export const NAV_TREE: NavGroup[] = [
     ],
   },
   {
-    key: 'blotter', href: '/blotter', label: 'News Blotter', icon: 'blotter', access: 'public',
+    // The three publications' shelf (2026-12-18): /newsletters shows a cover
+    // for each and is not a leaf, so it carries no tabs. The Daily Edition's
+    // pages live here; Preprint and Savant keep their own groups.
+    key: 'newsletters', href: '/newsletters', label: 'Newsletters', icon: 'blotter', access: 'public',
     detailPrefixes: ['/blotter/'],
     children: [
-      { href: '/blotter', label: "Today's edition", access: 'public' },
-      { href: '/blotter/archive', label: 'Archive', access: 'public' },
+      { href: '/blotter', label: 'Daily Edition', access: 'public' },
+      { href: '/blotter/archive', label: 'Past Editions', access: 'public' },
       { href: '/pipeline', label: 'Pipeline', access: 'admin', badge: 'pipeline' },
       { href: '/scan', label: 'Scan', access: 'admin' },
       { href: '/intel', label: 'Intel', access: 'admin' },
@@ -175,7 +178,7 @@ export const NAV_ISLAND: NavGroup[] = [
       { href: '/agent', label: 'Halftone Agent', access: 'admin', badge: 'agent' },
       { href: '/tickets', label: 'Tickets', access: 'admin', badge: 'tickets' },
       { href: '/access', label: 'Access', access: 'admin', badge: 'access' },
-      { href: '/newsletters', label: 'Newsletters', access: 'admin' },
+      { href: '/newsletters/people', label: 'Newsletter People', access: 'admin' },
       { href: '/costs', label: 'Costs', access: 'admin', also: ['/costs/'] },
       { href: '/showcase', label: 'Showcase', access: 'admin', hidden: true },
     ],
@@ -187,7 +190,7 @@ export const ALL_GROUPS: NavGroup[] = [...NAV_TREE, ...NAV_ISLAND];
 // The groups that ARE portals (the product surfaces), in rail order. The
 // lobby's tiles, /about/data-handling's list, the /portals directory and the
 // rail's Portals folder all read this; a new portal registers here.
-export const PORTAL_GROUP_KEYS = ['signals', 'blotter', 'savant', 'map', 'reports', 'datasets', 'research', 'scout', 'tooling'] as const;
+export const PORTAL_GROUP_KEYS = ['signals', 'newsletters', 'savant', 'map', 'reports', 'datasets', 'research', 'scout', 'tooling'] as const;
 
 export function portalGroups(): NavGroup[] {
   return PORTAL_GROUP_KEYS.map((k) => NAV_TREE.find((g) => g.key === k)).filter((g): g is NavGroup => Boolean(g));
@@ -267,10 +270,11 @@ export function groupFor(pathname: string): NavGroup | null {
 }
 
 // Tabs shown at the top of a page: the group's visible, non-hidden leaves,
-// only when there are two or more of them for this viewer.
+// only when there are two or more of them for this viewer. A hub that is not
+// one of its own leaves (/newsletters) shows none: the page is the way in.
 export function tabsFor(pathname: string, viewer: NavViewer): NavLeaf[] {
   const group = groupFor(pathname);
-  if (!group) return [];
+  if (!group || (pathname === group.href && !leafFor(pathname, group))) return [];
   const tabs = group.children.filter((l) => !l.hidden && canSee(l.access, viewer));
   return tabs.length >= 2 ? tabs : [];
 }

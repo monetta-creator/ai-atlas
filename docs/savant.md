@@ -41,7 +41,7 @@ The pipeline: Monday plan (a target, a checkable key question, two to four compe
 
 Budget: `checkSavantBudget(weekEnd)` sums the `savant_*` features stamped `metadata.week_end` against `SAVANT_WEEKLY_BUDGET_USD` (default 6). The first live pass cost under a cent.
 
-Console: `/savant/desk` (admin): the week's notebook by day, the hypotheses ledger, prefs (models, rotation, one-off lead override, editor name, email on/off). It replaced the old News Blotter Desk (the leaf is labeled Savant; `/blotter/desk` redirects).
+Console: `/savant/desk` (admin): the week's notebook by day, the hypotheses ledger, prefs (models, rotation, one-off lead override, editor name, email on/off). It replaced the old News Blotter (now Newsletters) Desk (the leaf is labeled Savant; `/blotter/desk` redirects).
 
 Measured on the first live pass (Friday 2026-09-25): 81 raw connections, 15 kept (papers on the hiring evaluation bottleneck to the labor claims; Bank of America's AI budget and Citi's job cuts to claim 7.2), 19 metric anomalies after the delta rule (Citi's CFPB complaints down 41% month on month at 4.95σ, PNC's efficiency ratio up two points), 3 misses, one note. Before the delta rule the anomaly leg fired 66 times on level trends and on EDGAR series that had ended years earlier.
 

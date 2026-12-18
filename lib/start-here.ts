@@ -27,7 +27,7 @@ export const START_HERE = {
   ],
   portals: [
     { href: '/signals', name: 'Signal Board', line: 'Tracked AI developments, wired to the claims they touch.', icon: 'signals' },
-    { href: '/blotter', name: 'News Blotter', line: 'A daily AI newspaper written from what the engines collected.', icon: 'blotter' },
+    { href: '/newsletters', name: 'Newsletters', line: 'The Daily Edition, Preprint and Savant: the day’s news, the day’s research, and one long investigation a week.', icon: 'blotter' },
     { href: '/savant', name: 'Savant', line: 'Halftone’s own weekly research report, with a point of view and a ledger of open hypotheses.', icon: 'savant' },
     { href: '/map', name: 'Claims & Theses', line: 'The argument itself: questions, claims, evidence, and the theses tracked against them.', icon: 'claims' },
     { href: '/reports', name: 'Report Portal', line: 'Cited reports and 16:9 decks, downloadable as PDF.', icon: 'reports' },
