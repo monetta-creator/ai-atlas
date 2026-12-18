@@ -97,7 +97,7 @@ if (!cookie) {
   // ask.png runs a real Ask answer; only on a full run or ONLY=ask.
 } else {
   await ctx.addCookies([cookie]);
-  await page.goto(BASE + '/ask', { waitUntil: 'networkidle' });
+  await page.goto(BASE + '/', { waitUntil: 'networkidle' });
   await page.fill('.ask-composer textarea, .ask-composer input[type="text"], .ask-composer input:not([type])', ASK_QUESTION).catch(async () => {
     // The composer may be a textarea inside a form; fall back to the first
     // visible text input on the page.
@@ -108,7 +108,7 @@ if (!cookie) {
   // signal, then a grace period for the tail of the stream.
   await page.waitForSelector('.ask-cite', { timeout: 90_000 });
   await page.waitForTimeout(12_000);
-  // Open the first signal citation chip, then the document viewer.
+  // Open the first signal citation chip, so the cited record shows beside the answer.
   const chips = page.locator('.ask-cite');
   const count = await chips.count();
   let opened = false;
@@ -120,27 +120,14 @@ if (!cookie) {
       .then(() => true)
       .catch(() => false);
   }
-  let docOpen = false;
-  if (opened) {
-    const readBtn = page.getByRole('button', { name: 'Read the retained text' });
-    docOpen = await readBtn
-      .first()
-      .waitFor({ timeout: 8000 })
-      .then(async () => {
-        await readBtn.first().click();
-        await page.waitForSelector('.ask-doc-text', { timeout: 12_000 });
-        // Jump to the first highlight so the visible text is marked article
-        // prose, not the page's header cruft.
-        await page.locator('button:has-text("Jump to first")').first().click().catch(() => {});
-        await page.waitForTimeout(1500); // smooth scroll + highlights settle
-        return true;
-      })
-      .catch(() => false);
-  }
+  await page.waitForTimeout(800);
+  // A public picture: the maintainer's own chats and consoles stay out of it.
+  await page.addStyleTag({ content: '.sidebar section[aria-label="Chats"], .sidebar section[aria-label="Desk"], .sidebar .badge, .sidebar__who .c-3 { display: none !important; }' });
+  await hideDevChrome(page);
   await page.screenshot({ path: OUT + 'ask.png' });
   console.log(
     'captured ask.png',
-    docOpen ? '(doc viewer open)' : opened ? '(peek open, NO doc viewer: re-check)' : '(PEEK DID NOT OPEN: re-check)'
+    opened ? '(record open)' : '(PEEK DID NOT OPEN: re-check)'
   );
 }
 

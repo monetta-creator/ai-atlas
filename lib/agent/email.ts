@@ -2,18 +2,16 @@
 // from the network calls (no lib/db import anywhere in this file), so
 // renderBriefHtml loads under plain-Node type stripping for the test script.
 
+import { dateLabel } from '../format.ts';
 import type { AgentBrief, AgentFinding, AgentPrefs, BriefMemo } from './types';
 import { sendEmail } from '../email/resend.ts';
+import { button, esc, heading, link, list, systemMail, text } from '../email/system.ts';
 
 const DEFAULT_BASE = 'https://ai-atlas-pi.vercel.app';
 
 export function isEmailConfigured(prefs: AgentPrefs): boolean {
   const to = process.env.AGENT_EMAIL_TO || prefs?.email_to || '';
   return Boolean(process.env.RESEND_API_KEY && to.trim());
-}
-
-function esc(s: string): string {
-  return (s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 function ageLabel(iso: string): string {
@@ -25,73 +23,31 @@ function ageLabel(iso: string): string {
   return `${days} days`;
 }
 
-const SEVERITY_COLOR: Record<string, string> = { high: '#b91c1c', warn: '#b45309', info: '#475569' };
+const SEVERITY: Record<string, { word: string; color: string }> = {
+  high: { word: 'Urgent', color: '#b3261e' }, warn: { word: 'Warning', color: '#8a5300' }, info: { word: 'Note', color: '#424245' },
+};
 
-// Inline-styled HTML: email clients strip <style> blocks unpredictably, so
-// every rule lives on the element. System font stack, no external assets.
 export function renderBriefHtml(day: string, memo: BriefMemo, findings: AgentFinding[]): string {
   const base = process.env.APP_BASE_URL || DEFAULT_BASE;
-  const font = "font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;";
-  const sections = (memo.sections ?? [])
-    .map(
-      (s) => `
-        <tr><td style="padding: 16px 0 4px; ${font} font-size: 15px; font-weight: 600; color: #111827;">${esc(s.title)}</td></tr>
-        <tr><td style="padding: 0 0 4px; ${font} font-size: 14px; line-height: 1.5; color: #374151;">${esc(s.body)}</td></tr>`
-    )
-    .join('');
-
-  const rows = findings
-    .slice(0, 25)
-    .map((f) => {
-      const color = SEVERITY_COLOR[f.severity] ?? SEVERITY_COLOR.info;
-      const href = f.href ? `${base}${f.href}` : base;
-      return `
-        <tr>
-          <td style="padding: 6px 8px; ${font} font-size: 12px; font-weight: 600; color: ${color}; text-transform: uppercase; vertical-align: top;">${esc(f.severity)}</td>
-          <td style="padding: 6px 8px; ${font} font-size: 13px; color: #111827; vertical-align: top;">
-            <a href="${href}" style="color: #111827; text-decoration: none;">${esc(f.title)}</a>
-          </td>
-          <td style="padding: 6px 8px; ${font} font-size: 12px; color: #6b7280; vertical-align: top; white-space: nowrap;">${esc(ageLabel(f.last_seen))}</td>
-        </tr>`;
-    })
-    .join('');
-
-  const proposals = (memo.proposals ?? [])
-    .map((p) => `<li style="${font} font-size: 13px; color: #374151; padding: 2px 0;">${esc(p.text)}</li>`)
-    .join('');
-  const willDo = (memo.willDo ?? [])
-    .map((p) => `<li style="${font} font-size: 13px; color: #374151; padding: 2px 0;">${esc(p.text)}</li>`)
-    .join('');
-
-  return `<!doctype html>
-<html><body style="margin: 0; padding: 0; background: #f3f4f6;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #f3f4f6; padding: 24px 0;">
-    <tr><td align="center">
-      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background: #ffffff; border-radius: 8px; overflow: hidden;">
-        <tr><td style="padding: 20px 24px 4px; ${font} font-size: 12px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em;">Halftone Agent, ${esc(day)}</td></tr>
-        <tr><td style="padding: 0 24px 16px; ${font} font-size: 20px; font-weight: 700; color: #111827;">${esc(memo.headline)}</td></tr>
-        <tr><td style="padding: 0 24px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${sections}</table></td></tr>
-        ${
-          proposals
-            ? `<tr><td style="padding: 16px 24px 0; ${font} font-size: 14px; font-weight: 600; color: #111827;">Needs your tap</td></tr>
-               <tr><td style="padding: 4px 24px 0;"><ul style="margin: 0; padding-left: 18px;">${proposals}</ul></td></tr>`
-            : ''
-        }
-        ${
-          willDo
-            ? `<tr><td style="padding: 16px 24px 0; ${font} font-size: 14px; font-weight: 600; color: #111827;">On its own, next tick</td></tr>
-               <tr><td style="padding: 4px 24px 0;"><ul style="margin: 0; padding-left: 18px;">${willDo}</ul></td></tr>`
-            : ''
-        }
-        <tr><td style="padding: 20px 24px 8px; ${font} font-size: 14px; font-weight: 600; color: #111827;">Open findings</td></tr>
-        <tr><td style="padding: 0 16px 20px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows || `<tr><td style="padding: 6px 8px; ${font} font-size: 13px; color: #6b7280;">Nothing open.</td></tr>`}</table></td></tr>
-        <tr><td style="padding: 12px 24px; border-top: 1px solid #e5e7eb; ${font} font-size: 11px; color: #9ca3af;">
-          <a href="${base}/agent" style="color: #9ca3af;">Open the Halftone Agent</a>
-        </td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body></html>`;
+  const open = findings.slice(0, 25).map((f) => {
+    const s = SEVERITY[f.severity] ?? SEVERITY.info;
+    const age = ageLabel(f.last_seen);
+    return `<b style="color:${s.color};">${s.word}.</b> ${link(f.href ? `${base}${f.href}` : base, esc(f.title))}${age ? ` <span style="color:#6e6e73;">${esc(age)}</span>` : ''}`;
+  });
+  const proposals = (memo.proposals ?? []).map((p) => esc(p.text));
+  const willDo = (memo.willDo ?? []).map((p) => esc(p.text));
+  return systemMail({
+    title: esc(memo.headline),
+    intro: `Halftone Agent, ${esc(dateLabel(day) ?? day)}`,
+    body: [
+      ...(memo.sections ?? []).map((s) => heading(esc(s.title)) + text(esc(s.body))),
+      proposals.length ? heading('Needs your tap') + list(proposals) : '',
+      willDo.length ? heading('On its own, next time it runs') + list(willDo) : '',
+      heading('Open findings'), open.length ? list(open) : text('Nothing open.'),
+      button(`${base}/agent`, 'Open the Agent'),
+    ].join(''),
+    footer: 'You get this because you run Halftone.',
+  });
 }
 
 // Delegates to the shared sender (lib/email/resend.ts); kept as a named

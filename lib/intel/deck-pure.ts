@@ -173,7 +173,7 @@ export function buildIntelDeck(saved: SavedIntelDeck, origin: string): CostDeck 
 
   slides.push({
     kind: 'title',
-    kicker: `COMPANY INTEL DECK · No. ${pack.issueNumber}`,
+    kicker: `Company intel deck No. ${pack.issueNumber}`,
     title: pack.movers[0]?.headline ?? `Company intel, ${day}`,
     subtitle: `${day} · ${pack.numbers.items} items across ${pack.numbers.companies} tracked companies`,
     bigStat: { n: String(pack.numbers.companies), l: 'companies with something new in the window' },

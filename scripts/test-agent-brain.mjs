@@ -199,6 +199,11 @@ const findings = [
   },
 ];
 
+check('validateMemo: a headline with no words counts as missing', () => {
+  assert.equal(validateMemo({ headline: '...', sections: [], proposals: [], willDo: [] }, []).headline, '');
+  assert.equal(validateMemo({ headline: 'Two jobs failed', sections: [], proposals: [], willDo: [] }, []).headline, 'Two jobs failed');
+});
+
 check('renderBriefHtml: contains the headline', () => {
   const html = renderBriefHtml('2026-09-22', memo, findings);
   assert.ok(html.includes('The scan run failed overnight'));

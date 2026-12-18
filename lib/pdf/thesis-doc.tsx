@@ -1,9 +1,9 @@
 import { renderToBuffer } from '@react-pdf/renderer';
 import type { ReactNode } from 'react';
 import type { SavedThesisReport, ThesisNarrative } from '@/lib/types';
-import { SIGNIFICANCE_LABEL } from '@/lib/format';
+import { SIGNIFICANCE_LABEL, dateLabel } from '@/lib/format';
 import {
-  registerFonts, s, COBALT, DIM, DIRECTION_COLOR,
+  registerFonts, s, BLUE, DIM, DIRECTION_COLOR,
   Document, Page, Text, View, Link,
   PdfCover, PdfFooter, SectionHead, StatBand, Callout, Disclaimer, Html,
 } from './shell';
@@ -32,7 +32,7 @@ function ThesisPdf({ report, narrative, origin }: {
 }): ReactNode {
   const pack = report.pack;
   const st = pack.stats;
-  const footerLabel = `${report.title} · Halftone · ${report.generated_at.slice(0, 10)}`;
+  const footerLabel = `${report.title} · Halftone · ${dateLabel(report.generated_at.slice(0, 10))}`;
   return (
     <Document title={report.title} author="Halftone">
       <PdfCover
@@ -40,8 +40,7 @@ function ThesisPdf({ report, narrative, origin }: {
         title={report.title}
         subject={report.statement}
         metaLines={[
-          `Generated ${report.generated_at.slice(0, 10)}`,
-          `Report ${report.id}`,
+          `Written ${dateLabel(report.generated_at.slice(0, 10))}`,
         ]}
       />
       <Page size="A4" style={s.page}>
@@ -50,7 +49,7 @@ function ThesisPdf({ report, narrative, origin }: {
           { n: st.stances.supports, label: 'Supporting', tone: DIRECTION_COLOR.supports },
           { n: st.stances.contradicts, label: 'Contradicting', tone: DIRECTION_COLOR.contradicts },
           { n: st.stances.mixed, label: 'Mixed' },
-          { n: st.significance.high, label: 'High signif.' },
+          { n: st.significance.high, label: 'High significance' },
         ]} />
         <Text style={s.note}>{st.corpusNote}</Text>
 
@@ -97,15 +96,15 @@ function ThesisPdf({ report, narrative, origin }: {
             <SectionHead>Matched signals</SectionHead>
             {pack.signals.slice(0, DISPLAY_SIGNALS).map((sig) => (
               <View key={sig.id} style={s.row} wrap={false}>
-                <Text style={[s.mono, { width: 62 }]}>{sig.published_at ?? 'undated'}</Text>
-                <Link src={`${origin}/signals/${sig.id}`} style={[s.mono, { width: 30, color: COBALT }]}>{sig.tag}</Link>
+                <Text style={[s.cell, { width: 70 }]}>{dateLabel(sig.published_at) ?? 'Undated'}</Text>
+                <Link src={`${origin}/signals/${sig.id}`} style={[s.cell, { width: 30, color: BLUE }]}>{sig.tag}</Link>
                 <View style={{ flex: 1, paddingRight: 6 }}>
                   <Text style={s.small}>{clip(sig.title, 110)}</Text>
                   <Text style={[s.small, { fontSize: 6.5, lineHeight: 1.4 }]}>
                     {[SIGNIFICANCE_LABEL[sig.significance], sig.source_domain].filter(Boolean).join(' · ')}
                   </Text>
                 </View>
-                <Text style={[s.mono, { width: 68, textAlign: 'right', color: STANCE_COLOR[sig.stance] ?? DIM }]}>
+                <Text style={[s.cell, { width: 68, textAlign: 'right', color: STANCE_COLOR[sig.stance] ?? DIM }]}>
                   {sig.stance}
                 </Text>
               </View>

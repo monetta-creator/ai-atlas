@@ -6,6 +6,8 @@ import { fmtChange } from './markets.ts';
 import { allowlistForEdition, deDash } from './pure.ts';
 import { balanceColumns, cleanBlindSpots, groupByDesk } from './desks.ts';
 import { groupReadsByTag } from './builders-core.ts';
+import { longDay } from '../newsletters/layout.ts';
+import type { MarketLine } from '../newsletters/art.ts';
 import type { SavedEdition, EditionThing, EditionBuilderRead, EditionRelease } from './types';
 
 // The Daily Edition's newspaper PDF, data half (2026-09-26). buildEditionPaper
@@ -75,7 +77,7 @@ export interface PaperResearch {
 
 export interface PaperModel {
   day: string;
-  masthead: { wordmark: string; dateLabel: string; issue: string; onlineUrl: string };
+  masthead: { dateline: string; dateLabel: string; issue: string; onlineUrl: string; art: { rows: MarketLine[]; stories: number; front: number } };
   numbers: { n: number; label: string }[];
   markets: { label: string; price: string; change: string; dir: 'up' | 'down' | 'flat' }[];
   lead: PaperFront | null;
@@ -115,26 +117,24 @@ function brief(origin: string, t: EditionThing): PaperBrief {
 
 // Split the gated column HTML into two halves of roughly equal text length,
 // at top-level block boundaries. <code> is unwrapped first: the column is
-// model markdown, so backticks arrive as <code>, and lib/pdf/shell.tsx sets
-// <code> in JetBrains Mono, whose contextual alternates crash fontkit on
-// uncontrolled text (see the mono note in shell.tsx). One block yields a
+// model markdown, and a backticked name is not code here. One block yields a
 // second half that is empty; the renderer then prints a single column.
 export function splitColumnHtml(html: string): [string, string] {
   const root = parse(html);
   for (const code of root.querySelectorAll('code')) code.replaceWith(code.innerHTML);
   const blocks = root.childNodes.filter((n) => (isElement(n) ? true : n.text.trim().length > 0));
   const lengths = blocks.map((b) => b.text.replace(/\s+/g, ' ').trim().length);
+  // The cut that leaves the two halves closest in length, never right after a
+  // heading and never with an empty right half.
+  const heading = (n: ParsedNode) => isElement(n) && (/^h\d$/i.test(n.tagName ?? '') || (n.querySelector('strong')?.text.trim() === n.text.trim() && n.text.trim().length < 120));
   const total = lengths.reduce((a, b) => a + b, 0);
-  let acc = 0;
   let cut = blocks.length;
-  for (let i = 0; i < blocks.length; i += 1) {
+  let best = Infinity;
+  let acc = 0;
+  for (let i = 0; i < blocks.length - 1; i += 1) {
     acc += lengths[i];
-    // Cut after the block that carries the midpoint past half, unless that
-    // block alone would leave the right column with nothing.
-    if (acc >= total / 2) {
-      cut = i + 1;
-      break;
-    }
+    const gap = Math.abs(total - 2 * acc);
+    if (gap < best && !heading(blocks[i])) { best = gap; cut = i + 1; }
   }
   if (cut >= blocks.length && blocks.length > 1) cut = blocks.length - 1;
   const ser = (ns: ParsedNode[]) => ns.map((n) => n.toString()).join('');
@@ -225,14 +225,15 @@ export function buildEditionPaper(edition: SavedEdition, origin: string): PaperM
       href: absolute(origin, p.href),
       dek: dekSource ? clip(deDash(dekSource), 220) : null,
       marks: p.weight?.marks ?? 0,
-      kicker: p.weight?.kicker ?? '',
+      // Stored as capitals ('BEARS ON 2'); print sets each part as a phrase.
+      kicker: (p.weight?.kicker ?? '').split(' · ').map((k) => k.charAt(0) + k.slice(1).toLowerCase()).join(' · '),
       contradicts: p.weight?.contradicts ?? false,
     };
   });
   const researchHead =
     pack.numbers.papersKept > research.length
-      ? `Research · ${pack.numbers.papersKept} analyzed, top ${research.length}`
-      : `Research · ${research.length} analyzed`;
+      ? `Research: the top ${research.length} of ${pack.numbers.papersKept} papers analyzed`
+      : 'Research';
 
   const hn = (pack.hn ?? []).map((h) => ({
     title: deDash(h.title),
@@ -251,7 +252,7 @@ export function buildEditionPaper(edition: SavedEdition, origin: string): PaperM
     : null;
 
   const sourcesLine = pack.sources.map((src) => `${src.domain} ${src.count}`).join(' · ');
-  const sourcesHead = `Sources · ${pack.numbers.outlets} outlets across ${pack.numbers.itemsRead} items`;
+  const sourcesHead = `Sources: ${pack.numbers.outlets} outlets, ${pack.numbers.itemsRead.toLocaleString('en-US')} items`;
 
   const blindSpots = cleanBlindSpots(pack.blindSpots.map((b) => ({ headline: b.headline, url: b.url, covered: false }))).map(
     (b) => ({ headline: deDash(b.headline), href: b.url })
@@ -265,10 +266,11 @@ export function buildEditionPaper(edition: SavedEdition, origin: string): PaperM
   return {
     day,
     masthead: {
-      wordmark: 'HALFTONE',
+      dateline: longDay(day),
       dateLabel: dayLabel,
       issue: `No. ${pack.issueNumber}`,
       onlineUrl: `${origin}/blotter/${day}`,
+      art: { rows: pack.markets?.rows ?? [], stories: pack.numbers.itemsRead, front: narrative.front.length },
     },
     numbers,
     markets,

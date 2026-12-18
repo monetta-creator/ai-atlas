@@ -367,7 +367,7 @@ export default async function ShowcasePage() {
               <li>Every answer ends with its cost: tokens, searches, model calls</li>
               <li>Verification on the maintainer&rsquo;s answers: quotes and figures checked against the record</li>
             </ul>
-            <Shot src="ask.png" alt="Ask Halftone with the document viewer open" />
+            <Shot src="ask.png" alt="Ask Halftone with a cited record open" />
           </div>
         </>
       ),

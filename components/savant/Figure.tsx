@@ -7,11 +7,11 @@ import { layoutFigure, MAP_NOTE, FIG_W, type SavantFigure, type Prim, type Tone 
 // are DOM (favicon via EntityLogo, name, note, bullets); every other kind is
 // the layout core's primitive list painted as inline SVG. Tones map to the
 // design tokens so a figure follows the theme; 'paper' text only ever sits
-// on a cobalt fill, so it takes the on-accent colour. Server component; only the
+// on a accent fill, so it takes the on-accent colour. Server component; only the
 // favicon fallback (EntityLogo) is a client island.
 
 const TONE: Record<Tone, string> = {
-  ink: 'var(--text-1)', cobalt: 'var(--accent)', cobaltSoft: 'color-mix(in srgb, var(--accent) 45%, transparent)',
+  ink: 'var(--text-1)', accent: 'var(--accent)', accentSoft: 'color-mix(in srgb, var(--accent) 45%, transparent)',
   dim: 'var(--text-2)', faint: 'var(--text-3)', line: 'var(--separator-strong)', paper: 'var(--bg-elevated)', none: 'none',
 };
 const FONT = { body: 'var(--font-ui)', mono: 'var(--font-mono)', head: 'var(--font-display)' };

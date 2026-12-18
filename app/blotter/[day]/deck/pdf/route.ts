@@ -27,7 +27,8 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ day: string
   const origin = req.nextUrl.origin || process.env.APP_BASE_URL || '';
   const deck = buildEditionDeck(edition, origin);
   const buf = await renderCostDeckPdf(deck, {
-    footerLabel: `DAILY EDITION · ${dateLabel(day)}`,
+    footerLabel: `Daily Edition · ${dateLabel(day)} · Halftone`,
+    tone: 'yellow',
     docTitle: `Daily edition deck, ${dateLabel(day)}, Halftone`,
   });
 

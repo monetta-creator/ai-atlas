@@ -27,7 +27,7 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ day: string
   const origin = req.nextUrl.origin || process.env.APP_BASE_URL || '';
   const deck = buildIntelDeck(saved, origin);
   const buf = await renderCostDeckPdf(deck, {
-    footerLabel: `COMPANY INTEL DECK · ${dateLabel(day)}`,
+    footerLabel: `Company intel deck · ${dateLabel(day)} · Halftone`,
     docTitle: `Company intel deck, ${dateLabel(day)}, Halftone`,
   });
   if (identity.tier !== 'none') {

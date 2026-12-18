@@ -1,12 +1,14 @@
 import { renderToBuffer, StyleSheet } from '@react-pdf/renderer';
 import type { ReactNode } from 'react';
 import {
-  registerFonts, Html, PdfFooter, Document, Page, View, Text, Link, COBALT, INK, DIM, LINE,
+  registerFonts, Html, PdfFooter, Document, Page, View, Text, Link, INK, DIM, FAINT, LINE,
 } from './shell';
+import { EditionArt, NameMark } from './brand';
+import { YELLOW } from '../newsletters/art';
 import type { PaperModel, PaperBrief, PaperFront, PaperDesk } from '../edition/paper';
 
 // The Daily Edition as a newspaper: one flowing US Letter page (612 x 792pt)
-// with narrow margins that react-pdf paginates to two or three pages by
+// with narrow margins that react-pdf paginates to three or four pages by
 // content. Blocks that must stay whole carry wrap={false} and are each well
 // under a third of a page, so the white space at a page end stays small. The
 // column is two side-by-side text columns balanced by character count and
@@ -15,107 +17,102 @@ import type { PaperModel, PaperBrief, PaperFront, PaperDesk } from '../edition/p
 // not fit under the front, rather than splitting mid-column. Section order
 // is chosen for packing, not only editorially: the two blocks kept whole (the
 // column, ~55% of a page; Things happen, ~40-60%) cannot share a page, so the
-// flowing sections (research, builders: small wrap={false} rows) follow each
-// of them and fill the remainder. Measured on the four September editions:
-// front, research, column, builders, Things happen, sources = 3 pages each;
-// any order with the two whole blocks adjacent = 4 pages. Every scraped
-// or model-written string is set in Schibsted or Anton, never JetBrains Mono
-// (the fontkit ligature crash noted in shell.tsx); the mono face carries only
-// the date, the issue number and the footer label.
+// flowing sections (research, builders: small wrap={false} rows) sit between
+// them and fill what each leaves. Three to four pages. The masthead is the
+// same picture the email and the web page open with (lib/newsletters/art.ts).
 
-const FAINT = '#677282'; // = --faint-ink: 4.9:1 on white (the old #95a0b1 was 2.6:1)
 const UP = '#2e7d32';
 const DOWN = '#c62828';
+
+const MAST_H = 112;
 
 const p = StyleSheet.create({
   page: {
     paddingTop: 24, paddingHorizontal: 28, paddingBottom: 34,
     fontFamily: 'Schibsted', fontSize: 8.5, color: INK, lineHeight: 1.35,
   },
-  masthead: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 4 },
-  wordmark: { fontFamily: 'Anton', fontSize: 24, letterSpacing: 1, lineHeight: 1.05 },
-  wordSub: { fontSize: 7.5, color: DIM, marginTop: 4, letterSpacing: 1.2, textTransform: 'uppercase' },
-  mastRight: { alignItems: 'flex-end' },
-  dateline: { fontFamily: 'JetBrains', fontSize: 7.5, color: DIM, letterSpacing: 0.6 },
-  online: { fontSize: 7.5, color: COBALT, textDecoration: 'underline', marginTop: 2 },
-  ruleHeavy: { borderTopWidth: 2.5, borderTopColor: INK },
-  ruleThin: { borderTopWidth: 0.75, borderTopColor: INK, marginTop: 1.5 },
+  // Full bleed: it undoes the page's own padding.
+  masthead: { height: MAST_H, marginTop: -24, marginHorizontal: -28, backgroundColor: YELLOW },
+  mastArt: { position: 'absolute', left: 0, top: 0 },
+  mastName: { position: 'absolute', left: 28, top: 15 },
+  mastRight: { position: 'absolute', right: 28, top: 22, alignItems: 'flex-end' },
+  dateline: { fontSize: 9, fontWeight: 'bold' },
+  online: { fontSize: 8, color: INK, textDecoration: 'underline', marginTop: 1 },
 
-  almanac: { flexDirection: 'row', alignItems: 'stretch', borderBottomWidth: 0.75, borderBottomColor: INK, paddingVertical: 5 },
-  statCell: { alignItems: 'center', paddingHorizontal: 7, borderRightWidth: 0.5, borderRightColor: LINE },
-  statN: { fontFamily: 'Anton', fontSize: 13, lineHeight: 1 },
-  statL: { fontSize: 5.5, letterSpacing: 0.8, color: FAINT, textTransform: 'uppercase', marginTop: 2 },
+  almanac: { flexDirection: 'row', alignItems: 'center', paddingTop: 9, paddingBottom: 2 },
+  statCell: { paddingRight: 13 },
+  statN: { fontSize: 12, fontWeight: 'bold', letterSpacing: -0.2, lineHeight: 1.1 },
+  statL: { fontSize: 6.5, color: FAINT, marginTop: 1 },
   marketRow: { flexDirection: 'row', flex: 1, justifyContent: 'flex-end', alignItems: 'center', flexWrap: 'wrap', paddingLeft: 6 },
   market: { flexDirection: 'row', alignItems: 'baseline', marginLeft: 9 },
   marketLabel: { fontSize: 6.5, fontWeight: 'bold', color: INK },
   marketPrice: { fontSize: 6.5, color: DIM, marginLeft: 3 },
   marketChg: { fontSize: 6.5, marginLeft: 3 },
 
-  lead: { paddingTop: 9, paddingBottom: 8, borderBottomWidth: 0.75, borderBottomColor: INK },
-  leadHed: { fontFamily: 'Anton', fontSize: 21, lineHeight: 1.08, marginBottom: 4 },
+  lead: { paddingTop: 11, paddingBottom: 9, borderBottomWidth: 0.5, borderBottomColor: LINE },
+  leadHed: { fontSize: 21, fontWeight: 'bold', letterSpacing: -0.5, lineHeight: 1.12, marginBottom: 4 },
   leadWhy: { fontSize: 9.5, lineHeight: 1.4 },
   numbersLine: { fontSize: 8, color: DIM, marginTop: 3 },
-  coverage: { fontSize: 6.5, color: FAINT, marginTop: 2, letterSpacing: 0.3, textTransform: 'uppercase' },
-  goDeeper: { fontSize: 7.5, color: COBALT, textDecoration: 'underline', marginTop: 3 },
+  coverage: { fontSize: 7, color: FAINT, marginTop: 2 },
+  goDeeper: { fontSize: 7.5, fontWeight: 'bold', color: INK, textDecoration: 'underline', marginTop: 3 },
 
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
   cellHalf: { width: '50%', paddingVertical: 6, borderBottomWidth: 0.5, borderBottomColor: LINE },
   cellFull: { width: '100%', paddingVertical: 6, borderBottomWidth: 0.5, borderBottomColor: LINE },
   cellLeft: { paddingRight: 9 },
-  cellRight: { paddingLeft: 9, borderLeftWidth: 0.5, borderLeftColor: LINE },
-  itemHed: { fontFamily: 'Anton', fontSize: 12.5, lineHeight: 1.12, marginBottom: 3 },
+  cellRight: { paddingLeft: 9 },
+  itemHed: { fontSize: 11.5, fontWeight: 'bold', letterSpacing: -0.15, lineHeight: 1.18, marginBottom: 2.5 },
   itemWhy: { fontSize: 8.5, lineHeight: 1.35 },
 
-  kicker: { fontSize: 6.5, fontWeight: 'bold', letterSpacing: 1.4, textTransform: 'uppercase', color: COBALT, marginBottom: 3 },
-  sectionHead: {
-    fontSize: 8, fontWeight: 'bold', letterSpacing: 1.3, textTransform: 'uppercase', color: INK,
-    marginTop: 12, marginBottom: 5, borderBottomWidth: 1.5, borderBottomColor: INK, paddingBottom: 2,
-  },
+  kicker: { fontSize: 8, fontWeight: 'bold', color: DIM, marginBottom: 3 },
+  sectionHead: { fontSize: 12.5, fontWeight: 'bold', letterSpacing: -0.2, lineHeight: 1.2, color: INK, marginTop: 12, marginBottom: 3 },
 
-  industry: { marginTop: 8, paddingTop: 5, borderTopWidth: 1.5, borderTopColor: INK },
+  industry: { marginTop: 9 },
   industryRow: { flexDirection: 'row' },
   industryCell: { flex: 1, paddingRight: 8 },
 
-  columnWrap: { marginTop: 10, paddingTop: 6, borderTopWidth: 2.5, borderTopColor: INK },
-  columnTitle: { fontFamily: 'Anton', fontSize: 15, lineHeight: 1.1, marginBottom: 6 },
+  columnWrap: { marginTop: 12, padding: 12, backgroundColor: '#fff5d1' },
+  columnTitle: { fontSize: 15, fontWeight: 'bold', letterSpacing: -0.3, lineHeight: 1.15, marginBottom: 6 },
   columnRow: { flexDirection: 'row', alignItems: 'flex-start' },
-  columnHalf: { flex: 1, fontSize: 8.5, lineHeight: 1.38 },
+  columnHalf: { flex: 1, fontSize: 8.4, lineHeight: 1.35 },
   columnGap: { width: 14 },
 
   deskGrid: { flexDirection: 'row', alignItems: 'flex-start' },
   deskCell: { flex: 1 },
   deskGap: { width: 12 },
   desk: { marginBottom: 7 },
-  deskHead: { fontSize: 6.5, fontWeight: 'bold', letterSpacing: 1.2, textTransform: 'uppercase', color: COBALT, paddingBottom: 2, marginBottom: 1, borderBottomWidth: 0.5, borderBottomColor: INK },
-  brief: { paddingVertical: 3, borderBottomWidth: 0.5, borderBottomColor: LINE },
-  briefHed: { fontSize: 8, fontWeight: 'bold', lineHeight: 1.3, color: INK },
-  briefMeta: { fontSize: 6.3, color: FAINT, marginTop: 1 },
+  deskHead: { fontSize: 8.5, fontWeight: 'bold', color: INK, paddingBottom: 1.5, borderBottomWidth: 1, borderBottomColor: YELLOW },
+  brief: { paddingTop: 4, paddingBottom: 1 },
+  briefHed: { fontSize: 8, lineHeight: 1.3, color: INK, textDecoration: 'none' },
+  briefMeta: { fontSize: 6.5, color: FAINT, marginTop: 0.5 },
 
-  paper: { width: '50%', paddingVertical: 4 },
-  paperTitle: { fontSize: 8.5, fontWeight: 'bold', lineHeight: 1.3, color: INK },
+  paper: { width: '50%', paddingVertical: 3 },
+  paperTitle: { fontSize: 8.5, fontWeight: 'bold', lineHeight: 1.3, color: INK, textDecoration: 'none' },
   paperCares: { fontSize: 7.5, color: DIM, lineHeight: 1.35, marginTop: 1 },
-  paperKicker: { fontSize: 6.3, letterSpacing: 0.8, color: FAINT, textTransform: 'uppercase', marginTop: 1.5 },
-  marksRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 1 },
-  markSq: { width: 4, height: 4, marginRight: 2, backgroundColor: INK },
-  markSqEmpty: { width: 4, height: 4, marginRight: 2, borderWidth: 0.5, borderColor: FAINT },
+  paperKicker: { fontSize: 6.5, lineHeight: 1, color: FAINT, marginLeft: 3 },
+  marksRow: { flexDirection: 'row', alignItems: 'center', height: 10 },
+  mark: { width: 4.5, height: 4.5, marginRight: 2, borderRadius: 2.25, backgroundColor: INK },
+  markEmpty: { width: 4.5, height: 4.5, marginRight: 2, borderRadius: 2.25, borderWidth: 0.5, borderColor: FAINT },
 
   hnRow: { flexDirection: 'row', alignItems: 'baseline', paddingVertical: 1.5 },
-  hnTitle: { fontSize: 8, color: INK, flex: 1 },
-  hnMeta: { fontSize: 6.3, color: FAINT, marginLeft: 6 },
+  hnTitle: { fontSize: 8, color: INK, flex: 1, textDecoration: 'none' },
+  hnMeta: { fontSize: 6.5, color: FAINT, marginLeft: 6 },
 
   buildersRow: { flexDirection: 'row', alignItems: 'flex-start' },
   buildersReads: { flex: 3 },
+  buildersWide: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
+  buildersHalf: { width: '48.5%', marginBottom: 7 },
   buildersReleases: { flex: 2 },
   buildersGap: { width: 14 },
   buildersLine: { fontSize: 7.5, color: DIM, lineHeight: 1.3, marginTop: 1 },
-  releaseRow: { paddingVertical: 3, borderBottomWidth: 0.5, borderBottomColor: LINE },
-  releaseProduct: { fontSize: 8, fontWeight: 'bold', color: INK },
-  releaseTitle: { fontSize: 8, color: INK, marginTop: 1 },
-  releaseMeta: { fontSize: 6.3, color: FAINT, marginTop: 1 },
+  releaseRow: { paddingTop: 4, paddingBottom: 1 },
+  releaseProduct: { fontSize: 8, fontWeight: 'bold', color: INK, textDecoration: 'none' },
+  releaseTitle: { fontSize: 8, color: INK, marginTop: 1, textDecoration: 'none' },
+  releaseMeta: { fontSize: 6.5, color: FAINT, marginTop: 1 },
 
   sourcesLine: { fontSize: 7.2, color: DIM, lineHeight: 1.5 },
-  blind: { fontSize: 8, marginBottom: 2 },
-  footerNote: { fontSize: 6.8, color: FAINT, lineHeight: 1.45, marginTop: 10, borderTopWidth: 0.5, borderTopColor: LINE, paddingTop: 4 },
+  blind: { width: '50%', paddingRight: 12, fontSize: 8, lineHeight: 1.3, color: INK, textDecoration: 'none', marginBottom: 3 },
+  footerNote: { fontSize: 6.8, color: FAINT, lineHeight: 1.45, marginTop: 10 },
 });
 
 // ---------------------------------------------------------------- parts
@@ -164,14 +161,14 @@ function DeskBlock({ desk }: { desk: PaperDesk }): ReactNode {
   );
 }
 
-// The kicker is a mono-case " · "-joined line; CONTRADICTS, when present, is
+// The kicker is a " · "-joined line; Contradicts, when present, is
 // the one part rendered in the down red rather than the line's faint tone.
 function KickerLine({ kicker }: { kicker: string }): ReactNode {
   const parts = kicker.split(' · ');
   return (
     <Text style={p.paperKicker}>
       {parts.map((part, i) => (
-        <Text key={i} style={part === 'CONTRADICTS' ? { color: DOWN } : undefined}>
+        <Text key={i} style={part === 'Contradicts' ? { color: DOWN } : undefined}>
           {i > 0 ? ` · ${part}` : part}
         </Text>
       ))}
@@ -184,17 +181,13 @@ function Paper({ m, docTitle }: { m: PaperModel; docTitle: string }): ReactNode 
     <Document title={docTitle} author="Halftone">
       <Page size="LETTER" style={p.page}>
         <View style={p.masthead}>
-          <View>
-            <Text style={p.wordmark}>{m.masthead.wordmark}</Text>
-            <Text style={p.wordSub}>Daily Edition</Text>
-          </View>
+          <View style={p.mastArt}><EditionArt {...m.masthead.art} box={{ w: 612, h: MAST_H, top: 54 }} /></View>
+          <View style={p.mastName}><NameMark name="edition" size={40} color={INK} /></View>
           <View style={p.mastRight}>
-            <Text style={p.dateline}>{`${m.masthead.dateLabel} · ${m.masthead.issue}`}</Text>
+            <Text style={p.dateline}>{`${m.masthead.dateline}, ${m.masthead.issue}`}</Text>
             <Link src={m.masthead.onlineUrl} style={p.online}>Read this edition online</Link>
           </View>
         </View>
-        <View style={p.ruleHeavy} />
-        <View style={p.ruleThin} />
 
         <View style={p.almanac}>
           {m.numbers.map((c) => (
@@ -232,7 +225,7 @@ function Paper({ m, docTitle }: { m: PaperModel; docTitle: string }): ReactNode 
 
         {m.industry.length > 0 && (
           <View wrap={false} style={p.industry}>
-            <Text style={p.kicker}>The industry · financial services, no AI angle</Text>
+            <Text style={p.kicker}>Elsewhere in financial services</Text>
             <View style={p.industryRow}>
               {m.industry.map((b) => (
                 <View key={b.href} style={p.industryCell}>
@@ -244,49 +237,49 @@ function Paper({ m, docTitle }: { m: PaperModel; docTitle: string }): ReactNode 
           </View>
         )}
 
-        {m.research.length > 0 && (
-          <View>
-            <Text style={p.sectionHead}>{m.researchHead}</Text>
-            <View style={p.grid}>
-              {m.research.map((r, i) => (
-                <View key={r.href} wrap={false} style={[p.paper, i % 2 === 0 ? p.cellLeft : { paddingLeft: 9 }]}>
-                  <View style={p.marksRow}>
-                    {[0, 1, 2].map((idx) => (
-                      <View key={idx} style={idx < r.marks ? p.markSq : p.markSqEmpty} />
-                    ))}
-                  </View>
-                  <Link src={r.href} style={p.paperTitle}>{r.title}</Link>
-                  {r.dek && <Text style={p.paperCares}>{r.dek}</Text>}
-                  {r.kicker && <KickerLine kicker={r.kicker} />}
-                </View>
-              ))}
-            </View>
-          </View>
-        )}
-
         {m.column && (
           <View wrap={false} style={p.columnWrap}>
             <Text style={p.kicker}>The column</Text>
             <Text style={p.columnTitle}>{m.column.title}</Text>
             <View style={p.columnRow}>
-              <View style={p.columnHalf}><Html html={m.column.halves[0]} origin="" /></View>
+              <View style={p.columnHalf}><Html html={m.column.halves[0]} origin="" link={INK} /></View>
               {m.column.halves[1] && (
                 <>
                   <View style={p.columnGap} />
-                  <View style={p.columnHalf}><Html html={m.column.halves[1]} origin="" /></View>
+                  <View style={p.columnHalf}><Html html={m.column.halves[1]} origin="" link={INK} /></View>
                 </>
               )}
             </View>
           </View>
         )}
 
+        {m.research.length > 0 && (
+          <View>
+            <Text style={p.sectionHead} minPresenceAhead={50}>{m.researchHead}</Text>
+            <View style={p.grid}>
+              {m.research.map((r, i) => (
+                <View key={r.href} wrap={false} style={[p.paper, i % 2 === 0 ? p.cellLeft : { paddingLeft: 9 }]}>
+                  <View style={p.marksRow}>
+                    {[0, 1, 2].map((idx) => (
+                      <View key={idx} style={idx < r.marks ? p.mark : p.markEmpty} />
+                    ))}
+                    {r.kicker && <KickerLine kicker={r.kicker} />}
+                  </View>
+                  <Link src={r.href} style={p.paperTitle}>{r.title}</Link>
+                  {r.dek && <Text style={p.paperCares}>{r.dek}</Text>}
+                </View>
+              ))}
+            </View>
+          </View>
+        )}
+
         {m.builders ? (
           <View>
-            <Text style={p.sectionHead}>What builders are reading</Text>
+            <Text style={p.sectionHead} minPresenceAhead={50}>What builders are reading</Text>
             <View style={p.buildersRow}>
-              <View style={p.buildersReads}>
+              <View style={m.builders.releases.length ? p.buildersReads : p.buildersWide}>
                 {m.builders.groups.map((g) => (
-                  <View key={g.label} wrap={false} style={p.desk}>
+                  <View key={g.label} wrap={false} style={m.builders!.releases.length ? p.desk : p.buildersHalf}>
                     <Text style={p.deskHead}>{g.label}</Text>
                     {g.items.map((it) => (
                       <View key={it.href + it.title} style={p.brief}>
@@ -320,7 +313,7 @@ function Paper({ m, docTitle }: { m: PaperModel; docTitle: string }): ReactNode 
         ) : (
           m.hn.length > 0 && (
             <View wrap={false}>
-              <Text style={p.sectionHead}>What builders are reading · Hacker News front page</Text>
+              <Text style={p.sectionHead} minPresenceAhead={50}>What builders are reading on Hacker News</Text>
               {m.hn.map((h) => (
                 <View key={h.href} style={p.hnRow}>
                   <Link src={h.href} style={p.hnTitle}>{h.title}</Link>
@@ -338,7 +331,7 @@ function Paper({ m, docTitle }: { m: PaperModel; docTitle: string }): ReactNode 
           // row of columns that starts mid-page strands columns; a wrap grid
           // strands cells; whole rows of three waste height under a tall desk).
           <View wrap={false}>
-            <Text style={p.sectionHead}>{`Things happen · ${m.thingsCount}`}</Text>
+            <Text style={p.sectionHead} minPresenceAhead={50}>Things happen</Text>
             <View style={p.deskGrid}>
               {m.deskColumns.map((col, i) => (
                 <View key={i} style={[p.deskCell, i > 0 ? { paddingLeft: 12 } : {}]}>
@@ -351,24 +344,26 @@ function Paper({ m, docTitle }: { m: PaperModel; docTitle: string }): ReactNode 
 
         {m.sourcesLine && (
           <View wrap={false}>
-            <Text style={p.sectionHead}>{m.sourcesHead}</Text>
+            <Text style={p.sectionHead} minPresenceAhead={50}>{m.sourcesHead}</Text>
             <Text style={p.sourcesLine}>{m.sourcesLine}</Text>
           </View>
         )}
 
         {m.blindSpots.length > 0 && (
           <View wrap={false}>
-            <Text style={p.sectionHead}>Blind spots · developments the desk knows it missed</Text>
-            {m.blindSpots.map((b, i) => (
-              b.href
-                ? <Link key={i} src={b.href} style={[p.blind, { color: INK }]}>{b.headline}</Link>
-                : <Text key={i} style={p.blind}>{b.headline}</Text>
-            ))}
+            <Text style={p.sectionHead} minPresenceAhead={50}>Blind spots: stories we know we missed</Text>
+            <View style={p.grid}>
+              {m.blindSpots.map((b, i) => (
+                b.href
+                  ? <Link key={i} src={b.href} style={p.blind}>{b.headline}</Link>
+                  : <Text key={i} style={p.blind}>{b.headline}</Text>
+              ))}
+            </View>
           </View>
         )}
 
         <Text style={p.footerNote}>{m.footer}</Text>
-        <PdfFooter label={`HALFTONE · DAILY EDITION · ${m.masthead.dateLabel}`} />
+        <PdfFooter inset={28} bottom={15} label={`Daily Edition · ${m.masthead.dateLabel} · Halftone`} />
       </Page>
     </Document>
   );

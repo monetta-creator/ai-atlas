@@ -27,6 +27,8 @@ Who gets Halftone email and how an issue is sent. Three newsletters, keys in `ty
 - Savant's older list (`savant_prefs.email_enabled`, `portal_keys.savant_email`) skips every address on `/newsletters/people`, so the panel's switch is the only answer for anyone on it.
 - The repo is public: no real address or sending domain in code, tests or docs. Tests use `example.invalid`.
 
+- The plain emails (access key, access request, the Agent's brief, older Savant issues) share `lib/email/system.ts`: the same type on white under a coloured band, no picture.
+
 ## Env
 `RESEND_API_KEY` (unset = nothing is sent or claimed), `NEWSLETTER_FROM` (then `AGENT_EMAIL_FROM`, then Resend's onboarding address, which reaches only the account owner), `NEWSLETTER_REPLY_TO`, `APP_BASE_URL`.
 

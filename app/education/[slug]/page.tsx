@@ -55,7 +55,7 @@ export default async function EducationGuidePage({
             </Link>
           )}
         >
-          {guide.kicker.charAt(0) + guide.kicker.slice(1).toLowerCase()}
+          {guide.kicker}
         </PageTop>
 
         {GUIDE_BODIES[guide.slug] ?? null}

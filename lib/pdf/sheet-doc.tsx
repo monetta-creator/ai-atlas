@@ -5,10 +5,10 @@ import type {
   AnySheetPack, ToolingPack, ToolingProductRef, ToolingEventRef, ToolingFeatureRow,
 } from '@/lib/types';
 
-import { SIGNIFICANCE_LABEL, SHEET_KIND_LABEL, SHEET_SECTION_TITLES, TOOLING_MATURITY_LABEL } from '@/lib/format';
+import { dateLabel, SIGNIFICANCE_LABEL, SHEET_KIND_LABEL, SHEET_SECTION_TITLES, TOOLING_MATURITY_LABEL } from '@/lib/format';
 import type { ToolingMaturity } from '@/lib/types';
 import {
-  registerFonts, s, COBALT, DIRECTION_COLOR, Document, Page, View, Text, Link, PdfCover, PdfFooter, SectionHead, StatBand, Callout, Disclaimer, Html,
+  registerFonts, s, BLUE, INK, DIRECTION_COLOR, Document, Page, View, Text, Link, PdfCover, PdfFooter, SectionHead, StatBand, Callout, Disclaimer, Html,
 } from './shell';
 
 // The generated-report PDF (claim/bridge tear sheet, lens deep report, executive
@@ -26,9 +26,9 @@ const DISPLAY_SIGNALS = 20;
 
 function scopeLine(saved: SavedSheet): string {
   if (!saved.scope_from && !saved.scope_to) return 'Scope: the full corpus';
-  if (saved.scope_from && saved.scope_to) return `Scope: ${saved.scope_from} to ${saved.scope_to}`;
-  if (saved.scope_from) return `Scope: from ${saved.scope_from}`;
-  return `Scope: through ${saved.scope_to}`;
+  if (saved.scope_from && saved.scope_to) return `Scope: ${dateLabel(saved.scope_from)} to ${dateLabel(saved.scope_to)}`;
+  if (saved.scope_from) return `Scope: from ${dateLabel(saved.scope_from)}`;
+  return `Scope: through ${dateLabel(saved.scope_to)}`;
 }
 
 function NarrativeSections({ saved, origin }: { saved: SavedSheet; origin: string }): ReactNode {
@@ -77,18 +77,18 @@ function EvidenceLedger({ evidence }: { evidence: SheetEvidence[] }): ReactNode 
       </View>
       {shown.map((e, i) => (
         <View key={i} style={s.row} wrap={false}>
-          <Text style={[s.mono, { width: 66, color: DIRECTION_COLOR[e.direction] }]}>{e.direction}</Text>
-          <Text style={[s.mono, { width: 46 }]}>{e.weight}</Text>
+          <Text style={[s.cell, { width: 66, color: DIRECTION_COLOR[e.direction] }]}>{e.direction}</Text>
+          <Text style={[s.cell, { width: 46 }]}>{e.weight}</Text>
           <View style={{ flex: 1.1, paddingRight: 6 }}>
             {e.source_url ? (
-              <Link src={e.source_url} style={[s.small, { color: COBALT }]}>
+              <Link src={e.source_url} style={[s.small, { color: BLUE }]}>
                 {clip(e.source_title ?? e.source_outlet ?? 'source', 70)}
               </Link>
             ) : (
               <Text style={s.small}>{clip(e.source_title ?? e.signal_title ?? 'signal record', 70)}</Text>
             )}
             <Text style={[s.small, { fontSize: 6.5, lineHeight: 1.4 }]}>
-              {[e.source_outlet, e.source_published ?? e.noted_on, e.signal_tag].filter(Boolean).join(' · ')}
+              {[e.source_outlet, dateLabel(e.source_published ?? e.noted_on), e.signal_tag].filter(Boolean).join(' · ')}
             </Text>
           </View>
           <Text style={[s.small, { flex: 2 }]}>{e.excerpt ? `"${clip(e.excerpt, 220)}"` : 'No excerpt recorded.'}</Text>
@@ -111,10 +111,10 @@ function SignalRecord({ signals, origin, withDirection }: { signals: SheetSignal
       <SectionHead>Signal record</SectionHead>
       {shown.map((sig) => (
         <View key={sig.id} style={s.row} wrap={false}>
-          <Text style={[s.mono, { width: 62 }]}>{sig.published_at ?? 'undated'}</Text>
-          <Link src={`${origin}/signals/${sig.id}`} style={[s.mono, { width: 30, color: COBALT }]}>{sig.tag}</Link>
+          <Text style={[s.cell, { width: 70 }]}>{dateLabel(sig.published_at) ?? 'Undated'}</Text>
+          <Link src={`${origin}/signals/${sig.id}`} style={[s.cell, { width: 30, color: BLUE }]}>{sig.tag}</Link>
           <View style={{ flex: 1, paddingRight: 6 }}>
-            <Text style={[s.small, { color: '#0f172a' }]}>{clip(sig.title, 110)}</Text>
+            <Text style={[s.small, { color: INK }]}>{clip(sig.title, 110)}</Text>
             <Text style={[s.small, { fontSize: 6.5, lineHeight: 1.4 }]}>
               {[SIGNIFICANCE_LABEL[sig.significance], sig.source_domain, withDirection ? sig.direction ?? undefined : undefined]
                 .filter(Boolean).join(' · ')}
@@ -149,7 +149,7 @@ function ClaimBody({ saved, pack, origin }: { saved: SavedSheet; pack: ClaimShee
         { n: st.evidence.supports, label: 'Supporting', tone: DIRECTION_COLOR.supports },
         { n: st.evidence.contradicts, label: 'Contradicting', tone: DIRECTION_COLOR.contradicts },
         { n: st.signals.total, label: 'Signals' },
-        { n: st.signals.significance.high, label: 'High signif.' },
+        { n: st.signals.significance.high, label: 'High significance' },
       ]} />
       <Text style={s.note}>{st.corpusNote}</Text>
 
@@ -211,7 +211,7 @@ function LensBody({ saved, pack, origin }: { saved: SavedSheet; pack: LensSheetP
     <>
       <StatBand cells={[
         { n: st.signals.total, label: 'Signals' },
-        { n: st.signals.significance.high, label: 'High signif.' },
+        { n: st.signals.significance.high, label: 'High significance' },
         { n: st.codes, label: 'Claims touched' },
         { n: pack.evidence.length, label: 'Evidence rows' },
         { n: st.oneSidedCodes.length, label: 'One-sided', tone: st.oneSidedCodes.length ? '#c62828' : undefined },
@@ -231,10 +231,10 @@ function LensBody({ saved, pack, origin }: { saved: SavedSheet; pack: LensSheetP
           </View>
           {pack.codes.slice(0, 24).map((c) => (
             <View key={c.code} style={s.row} wrap={false}>
-              <Link src={`${origin}${c.href}`} style={[s.mono, { width: 44, color: COBALT }]}>{c.code}</Link>
+              <Link src={`${origin}${c.href}`} style={[s.cell, { width: 44, color: BLUE }]}>{c.code}</Link>
               <Text style={[s.small, { flex: 1, paddingRight: 6 }]}>{clip(c.statement, 130)}</Text>
-              <Text style={[s.mono, { width: 46, textAlign: 'right' }]}>{c.signal_count}</Text>
-              <Text style={[s.mono, { width: 64, textAlign: 'right' }]}>
+              <Text style={[s.cell, { width: 46, textAlign: 'right' }]}>{c.signal_count}</Text>
+              <Text style={[s.cell, { width: 64, textAlign: 'right' }]}>
                 {c.directions.supports}/{c.directions.contradicts}/{c.directions.neutral}
               </Text>
             </View>
@@ -267,7 +267,7 @@ function AtlasBody({ saved, pack, origin }: { saved: SavedSheet; pack: AtlasShee
         <SectionHead>The map</SectionHead>
         {pack.questions.map((qn) => (
           <View key={qn.slug} style={{ marginBottom: 8 }} wrap={false}>
-            <Link src={`${origin}/q/${qn.slug}`} style={[s.para, s.bold, { color: '#0f172a', textDecoration: 'none' }]}>
+            <Link src={`${origin}/q/${qn.slug}`} style={[s.para, s.bold, { color: INK, textDecoration: 'none' }]}>
               {qn.title}
             </Link>
             {qn.stances.map((x) => (
@@ -328,7 +328,7 @@ function RoundupBody({ saved, pack, origin }: { saved: SavedSheet; pack: Roundup
         { n: st.risingRejects, label: 'Rising rejects', tone: st.risingRejects ? '#c62828' : undefined },
       ]} />
       <Text style={s.note}>
-        The week of {pack.scopeFrom} to {pack.scopeTo}: {st.papersTracked + st.papersNoted} papers
+        The week of {dateLabel(pack.scopeFrom)} to {dateLabel(pack.scopeTo)}: {st.papersTracked + st.papersNoted} papers
         reviewed, {st.findings} with an extracted finding, {st.threadsUpdated} research thread
         {st.threadsUpdated === 1 ? '' : 's'} refreshed, {st.risingRejects} rising reject
         {st.risingRejects === 1 ? '' : 's'} on watch.
@@ -347,13 +347,13 @@ function RoundupBody({ saved, pack, origin }: { saved: SavedSheet; pack: Roundup
           {shownPapers.map((p) => (
             <View key={p.id} style={s.row} wrap={false}>
               <View style={{ flex: 1.4, paddingRight: 6 }}>
-                <Link src={`${origin}/research/${p.id}`} style={[s.small, { color: COBALT }]}>{clip(p.title, 90)}</Link>
+                <Link src={`${origin}/research/${p.id}`} style={[s.small, { color: BLUE }]}>{clip(p.title, 90)}</Link>
                 {p.headline_claim && (
                   <Text style={[s.small, { fontSize: 6.5, lineHeight: 1.4 }]}>{clip(p.headline_claim, 90)}</Text>
                 )}
               </View>
               <Text style={[s.small, { flex: 1 }]}>{p.effect_size ? clip(p.effect_size, 90) : '–'}</Text>
-              <Text style={[s.mono, { width: 44 }]}>{p.review_status}</Text>
+              <Text style={[s.cell, { width: 44 }]}>{p.review_status}</Text>
             </View>
           ))}
           {pack.papers.length > shownPapers.length && (
@@ -406,7 +406,7 @@ function ToolingProductTable({ products, origin }: { products: ToolingProductRef
       <SectionHead>Products</SectionHead>
       <View style={s.rowHead}>
         <Text style={[s.cellHead, { flex: 1.3 }]}>Product</Text>
-        <Text style={[s.cellHead, { width: 72 }]}>Maturity</Text>
+        <Text style={[s.cellHead, { width: 88 }]}>Maturity</Text>
         <Text style={[s.cellHead, { flex: 0.9 }]}>Deployment</Text>
         <Text style={[s.cellHead, { flex: 0.7 }]}>Pricing</Text>
         <Text style={[s.cellHead, { flex: 1.3 }]}>Features</Text>
@@ -414,17 +414,14 @@ function ToolingProductTable({ products, origin }: { products: ToolingProductRef
       {shown.map((p) => (
         <View key={p.id} style={s.row} wrap={false}>
           <View style={{ flex: 1.3, paddingRight: 6 }}>
-            <Link src={`${origin}${p.href}`} style={[s.small, { color: COBALT }]}>{clip(p.name, 60)}</Link>
+            <Link src={`${origin}${p.href}`} style={[s.small, { color: BLUE }]}>{clip(p.name, 60)}</Link>
             {(() => {
-              // Body font, not JetBrains Mono: this is scraped text, and the
-              // mono face's contextual alternates ("...", "//", "->") crash
-              // fontkit's ESM build (see the mono note in shell.tsx). Never
-              // render an empty <Text> either.
+              // Never render an empty <Text>.
               const sub = [p.vendor, p.one_liner ? clip(p.one_liner, 70) : null].filter(Boolean).join(' · ');
               return sub ? <Text style={[s.small, { fontSize: 6.5, lineHeight: 1.4 }]}>{sub}</Text> : null;
             })()}
           </View>
-          <Text style={[s.small, { width: 72 }]}>{TOOLING_MATURITY_LABEL[p.maturity as ToolingMaturity] ?? p.maturity}</Text>
+          <Text style={[s.small, { width: 88, paddingRight: 6 }]}>{TOOLING_MATURITY_LABEL[p.maturity as ToolingMaturity] ?? p.maturity}</Text>
           <Text style={[s.small, { flex: 0.9 }]}>{p.deployment.join(', ') || '–'}</Text>
           <Text style={[s.small, { flex: 0.7 }]}>{p.pricing_model ?? '–'}</Text>
           <Text style={[s.small, { flex: 1.3 }]}>{clip(p.features.slice(0, 5).join(', '), 90) || '–'}</Text>
@@ -445,7 +442,7 @@ function ToolingEventsList({ events }: { events: ToolingEventRef[] }): ReactNode
       <SectionHead>Moves on tracked products</SectionHead>
       {shown.map((e, i) => (
         <BulletRow key={i}>
-          {e.product_name}: {e.kind} &quot;{clip(e.title, 100)}&quot; on {e.date}
+          {e.product_name}: {e.kind} &quot;{clip(e.title, 100)}&quot; on {dateLabel(e.date)}
         </BulletRow>
       ))}
       {events.length > shown.length && (
@@ -468,7 +465,7 @@ function ToolingFeatureMatrix({ features }: { features: ToolingFeatureRow[] }): 
       {features.slice(0, 40).map((f) => (
         <View key={f.tag} style={s.row} wrap={false}>
           <Text style={[s.small, { flex: 1 }]}>{f.tag}{f.novel ? ' (novel)' : ''}</Text>
-          <Text style={[s.mono, { width: 40, textAlign: 'right' }]}>{f.count}</Text>
+          <Text style={[s.cell, { width: 40, textAlign: 'right' }]}>{f.count}</Text>
           <Text style={[s.small, { flex: 2 }]}>{f.products.join(', ')}</Text>
         </View>
       ))}
@@ -532,7 +529,7 @@ function ToolingBody({
           { n: st.deepDived, label: 'Deep-dived' },
           { n: st.events, label: 'Tracked-product moves' },
         ]} />
-        <Text style={s.note}>{`Week of ${pack.from} to ${pack.to}.`}</Text>
+        <Text style={s.note}>{`Week of ${dateLabel(pack.from)} to ${dateLabel(pack.to)}.`}</Text>
         <NarrativeSections saved={saved} origin={origin} />
         <ToolingProductTable products={pack.products} origin={origin} />
         <ToolingEventsList events={pack.events} />
@@ -545,7 +542,7 @@ function ToolingBody({
       <StatBand cells={[
         { n: st.products, label: 'Products' },
         { n: st.features, label: 'Feature tags' },
-        { n: st.novel, label: 'Novel', tone: st.novel ? COBALT : undefined },
+        { n: st.novel, label: 'Novel', tone: st.novel ? BLUE : undefined },
       ]} />
       <Text style={s.note}>{pack.focus ? `Focused on "${pack.focus}".` : 'The full feature picture.'}</Text>
       <NarrativeSections saved={saved} origin={origin} />
@@ -565,18 +562,17 @@ function SheetPdf({
   const subjectLine =
     pack.kind === 'lens' ? `The Signal Board through the ${pack.label} lens.` :
     pack.kind === 'atlas' ? 'The state of the AI-economy debate across Halftone.' :
-    pack.kind === 'roundup' ? `Week of ${pack.scopeFrom} to ${pack.scopeTo}.` :
+    pack.kind === 'roundup' ? `Week of ${dateLabel(pack.scopeFrom)} to ${dateLabel(pack.scopeTo)}.` :
     pack.kind === 'tooling_landscape' ? `The ${pack.category_name} category.` :
     pack.kind === 'tooling_brief' ? `Build or buy: ${pack.capability}.` :
-    pack.kind === 'tooling_entrants' ? `New entrants, week of ${pack.from} to ${pack.to}.` :
+    pack.kind === 'tooling_entrants' ? `Week of ${dateLabel(pack.from)} to ${dateLabel(pack.to)}.` :
     pack.kind === 'tooling_features' ? `Feature landscape: ${pack.category_name}.` :
     `${pack.node.code} · ${pack.node.statement}`;
   const metaLines = [
     scopeLine(saved),
-    `Generated ${saved.generated_at.slice(0, 10)}`,
-    `Report ${saved.id}`,
+    `Written ${dateLabel(saved.generated_at.slice(0, 10))}`,
   ];
-  const footerLabel = `${saved.title} · Halftone · ${saved.generated_at.slice(0, 10)}`;
+  const footerLabel = `${saved.title} · Halftone · ${dateLabel(saved.generated_at.slice(0, 10))}`;
   return (
     <Document title={saved.title} author="Halftone">
       <PdfCover kindLabel={kindLabel} title={saved.title} subject={subjectLine} metaLines={metaLines} />

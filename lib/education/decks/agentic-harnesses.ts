@@ -11,7 +11,7 @@ export function buildAgenticHarnessesDeck(): CostDeck {
   const slides: DeckSlide[] = [
     {
       kind: 'title',
-      kicker: 'EDUCATION · FIELD GUIDE',
+      kicker: 'Field guide',
       title: 'The model is the engine. The harness is the car.',
       subtitle:
         'Every AI coding agent on the market is the same handful of frontier models wrapped in different scaffolding. This deck covers what that scaffolding does, the three interfaces the market has built it into, and why the wrapper now matters more than the engine inside it.',
@@ -20,7 +20,7 @@ export function buildAgenticHarnessesDeck(): CostDeck {
     },
     {
       kind: 'table',
-      kicker: 'SPEC 01 · WHERE HARNESS SITS',
+      kicker: 'Where harness sits',
       title: 'Six terms, two scales',
       heads: ['Term', 'What it is', 'Loops on its own?', 'Stops when'],
       rows: [
@@ -36,7 +36,7 @@ export function buildAgenticHarnessesDeck(): CostDeck {
     },
     {
       kind: 'matrix',
-      kicker: 'SPEC 01 · THE TWO SCALES',
+      kicker: 'The two scales',
       title: 'Who loops, who touches',
       cols: ['Runs its own loop', 'Touches real systems', 'Starts without a human'],
       rows: [
@@ -54,7 +54,7 @@ export function buildAgenticHarnessesDeck(): CostDeck {
     },
     {
       kind: 'bullets',
-      kicker: 'SPEC 02 · INSIDE THE LOOP',
+      kicker: 'Inside the loop',
       title: 'What a harness actually does',
       bullets: [
         { lead: 'Tool execution', text: 'Registers the actions the model can request (read a file, run a command, search), parses each request against a schema, runs it for real, and captures the output to feed back.' },
@@ -67,7 +67,7 @@ export function buildAgenticHarnessesDeck(): CostDeck {
     },
     {
       kind: 'bullets',
-      kicker: 'SPEC 02 · THE HUMAN SEATS',
+      kicker: 'The human seats',
       title: 'You are in the loop three times',
       bullets: [
         { lead: '1 · Kick off', text: 'You write the task in plain language. Everything downstream traces back to how much you specified up front; a vague prompt gets more decisions made for you.' },
@@ -75,18 +75,18 @@ export function buildAgenticHarnessesDeck(): CostDeck {
         { lead: '3 · Review at exit', text: 'Once the loop stops you read the diff, the test output, or the opened pull request. The harness surfaces the result; you decide whether it ships.' },
       ],
       takeaway:
-        'The permission system is seat 2 in practice, and the autonomous row of Spec 01 is what happens when seat 1 is a schedule instead of a person.',
+        'The permission system is seat 2 in practice, and the autonomous row of the first table is what happens when seat 1 is a schedule instead of a person.',
     },
     {
       kind: 'divider',
-      kicker: 'SPEC 03',
+      kicker: 'Part 3',
       title: 'Three ways the market has built it',
       subtitle:
         'CLI in your shell, agent inside the editor, cloud platform on a remote sandbox. Same loop, three surfaces, and four companies now sell into more than one row.',
     },
     {
       kind: 'table',
-      kicker: 'SPEC 03 · THE LANDSCAPE',
+      kicker: 'The landscape',
       title: 'The product table',
       heads: ['Product', 'Company', 'Surface', 'License', 'Note'],
       rows: [
@@ -107,7 +107,7 @@ export function buildAgenticHarnessesDeck(): CostDeck {
     },
     {
       kind: 'bullets',
-      kicker: 'SPEC 04 · THE CONNECTOR',
+      kicker: 'The connector',
       title: 'Where MCP fits',
       bullets: [
         { lead: 'One protocol, not N integrations', text: 'Before MCP every harness hand-built its own Slack, GitHub, and database connections. MCP standardizes discovery and calling into one protocol inside the tool-call box.' },
@@ -116,11 +116,11 @@ export function buildAgenticHarnessesDeck(): CostDeck {
         { lead: 'Two siblings', text: 'ACP standardizes how editors host coding agents (Devin Desktop, JetBrains, VS Code). A2A lets agents negotiate with each other directly.' },
       ],
       takeaway:
-        'MCP is the mechanism behind the read-only and read-write columns of Spec 01: it makes the call possible, and the harness makes it permitted.',
+        'MCP is the mechanism behind the read-only and read-write columns of the first table: it makes the call possible, and the harness makes it permitted.',
     },
     {
       kind: 'stat-grid',
-      kicker: 'SPEC 05 · JUDGING ONE',
+      kicker: 'Judging one',
       title: 'The scoreboard depends on the scaffold',
       stats: [
         { n: '~94%', l: 'SWE-bench Verified', sub: 'Frontier models cluster in the low-to-mid 90s; the set is flagged for contamination and kept mainly for history.' },
@@ -134,7 +134,7 @@ export function buildAgenticHarnessesDeck(): CostDeck {
     },
     {
       kind: 'divider',
-      kicker: 'CLOSE',
+      kicker: 'Close',
       title: 'The wrapper is the product now',
       subtitle:
         'Same engines, different cars. Judge the permission system, the context management, and the scaffold behind the score, not the model badge on the hood.',

@@ -139,6 +139,21 @@ check('splitColumnHtml balances by text length and never empties the right half 
   assert.equal(none, '');
 });
 
+check('splitColumnHtml: picks the cut that leaves the halves closest, and never strands a heading at the end of one', () => {
+  const words = (n) => 'word '.repeat(n);
+  const [a, b] = splitColumnHtml(`<p>${words(10)}</p><p>${words(60)}</p><p>${words(10)}</p>`);
+  assert.ok(a.includes(words(10).trim()) && a.length !== b.length);
+  const [left, right] = splitColumnHtml(`<p>${words(50)}</p><p><strong>Next part</strong></p><p>${words(50)}</p>`);
+  assert.ok(!left.includes('Next part') && right.startsWith('<p><strong>Next part'), 'the heading goes with its text');
+});
+
+check('masthead: the date in words, the issue, and the data its picture draws', () => {
+  assert.match(m.masthead.dateline, /^[A-Z][a-z]+day, [A-Z][a-z]+ \d+$/);
+  assert.match(m.masthead.issue, /^No\. \d+$/);
+  assert.equal(m.masthead.art.front, (m.lead ? 1 : 0) + m.secondary.length);
+  assert.ok(Array.isArray(m.masthead.art.rows) && m.masthead.art.stories > 0);
+});
+
 check('desks: stamps trusted only when valid, headline fallback otherwise, columns balanced to min(3, desks)', () => {
   const blocks = m.deskColumns.flat();
   assert.ok(m.deskColumns.length <= 3 && m.deskColumns.length >= 1);
@@ -161,9 +176,9 @@ check('industry, research (clipped dek from finding, marks/kicker/contradicts), 
   assert.ok(m.research[0].dek.length <= 220);
   assert.equal(m.research[0].dek, 'Agents cut latency by half, the paper argues.');
   assert.equal(m.research[0].marks, 2);
-  assert.equal(m.research[0].kicker, 'TRACKED · CONTRADICTS');
+  assert.equal(m.research[0].kicker, 'Tracked · Contradicts');
   assert.equal(m.research[0].contradicts, true);
-  assert.equal(m.researchHead, 'Research · 11 analyzed, top 1');
+  assert.equal(m.researchHead, 'Research: the top 1 of 11 papers analyzed');
   assert.equal(m.hn[0].meta, '100 points · 20 comments');
   assert.equal(m.sourcesLine, 'wire.com 5 · outlet-a.com 3');
 });

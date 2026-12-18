@@ -23,7 +23,7 @@ Seven public About pages, in `NAV_ISLAND` order. Shared bare `about/layout.tsx`;
 
 ## Site metadata
 - `app/layout.tsx`: description = the one-liner, `metadataBase` from `APP_BASE_URL`, `openGraph` + `twitter`.
-- `app/opengraph-image.tsx` / `twitter-image.tsx`: `ImageResponse` with the bundled Anton; both in `outputFileTracingIncludes`.
+- `app/opengraph-image.tsx` / `twitter-image.tsx`: `ImageResponse` with the bundled Schibsted Grotesk and the outline name; both in `outputFileTracingIncludes`.
 - `app/robots.ts`: disallows `/api/`, `/login`, `/showcase` and every `access: 'admin'` leaf as `${p}$` + `${p}/`. A bare `/data` prefix would also block `/datasets`.
 - `app/sitemap.ts`: public leaves, portal hubs, About and Education.
 - Each portal hub's `metadata.description` comes from `descriptionFor(pathname)` in `lib/page-info.ts`.

@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* The AI Atlas · Native design system (2026-12-06; docs/design-system.md).
+/* Halftone · Native design system (2026-12-06; docs/design-system.md).
    The stylesheets load in this order and the ORDER is the cascade:
      tokens.css      semantic tokens (light, dark, auto) + legacy aliases
      base.css        reset, document type, focus, page frame, page header

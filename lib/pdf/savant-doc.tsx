@@ -1,9 +1,12 @@
 import { isBrandName } from '@/lib/brand';
-import { renderToBuffer, StyleSheet, Svg, Circle, Rect } from '@react-pdf/renderer';
+import { renderToBuffer, StyleSheet } from '@react-pdf/renderer';
 import {
   registerFonts, Html, PdfFooter, Callout, Disclaimer, Document, Page, View, Text, Link,
-  COBALT, INK, DIM, LINE, s,
+  INK, DIM, FAINT, LINE, s,
 } from './shell';
+import { NameMark, SavantArt, ScreenH } from './brand';
+import { PINK, RED } from '../newsletters/art';
+import { standings } from '../savant/mail';
 import { tocFor, type SavedSavantIssue } from '../savant/types';
 import { interleave, type FigureSection } from '../savant/figures-core';
 import { PdfFigure } from './savant-figures';
@@ -12,16 +15,15 @@ import { enforceCitations } from '../citations';
 import { collectCitedSources, breakableUrl, displayUrl } from '../savant/sources-core';
 import { dateLabel } from '../format';
 
-// Savant's branded weekly PDF: a full-bleed cobalt cover (the signature, the
-// issue number and week, the lead's title as the need-to-know line), a
-// contents page whose rows link to the section anchors, then one flowing
-// Letter page carrying every TOC section. Every scraped or
-// model-written string renders in Schibsted; only dates, the issue number,
-// and the footer label carry JetBrains Mono (the fontkit ligature-crash
-// landmine in shell.tsx). The narrative is re-gated at render time with the
-// same allowlist the pack was built against, belt and braces.
+// Savant's weekly PDF: a red cover in the publication's own lettering, with the
+// same picture its email opens with (each judgment a slab standing on its
+// sources), a contents page whose rows link to the section anchors, then one
+// flowing Letter page carrying every section. An issue from before December
+// 2026 has no judgments, so its cover carries the mark instead. The narrative
+// is re-gated at render time with the same allowlist the pack was built
+// against, belt and braces.
 
-const FAINT = '#677282'; // = --faint-ink: 4.9:1 on white (the old #95a0b1 was 2.6:1)
+const FIGURES = { main: RED, soft: PINK };
 const UP = '#2e7d32';
 const DOWN = '#c62828';
 
@@ -30,44 +32,30 @@ const p = StyleSheet.create({
     paddingTop: 40, paddingHorizontal: 44, paddingBottom: 48,
     fontFamily: 'Schibsted', fontSize: 9.5, color: INK, lineHeight: 1.45,
   },
-  cover: { backgroundColor: COBALT, padding: 0, fontFamily: 'Schibsted', color: '#ffffff' },
-  coverMast: { position: 'absolute', top: 64, left: 56, right: 56 },
-  coverArt: { position: 'absolute', top: 0, left: 0 },
-  coverWordmark: { fontFamily: 'Anton', fontSize: 13, letterSpacing: 2.5, color: '#ffffff' },
-  signature: { fontFamily: 'Savant', fontSize: 64, color: '#ffffff', marginTop: 2, marginBottom: 4 },
-  coverStrap: { fontSize: 10.5, color: 'rgba(255,255,255,0.78)', lineHeight: 1.5, maxWidth: 330 },
-  coverIssueBlock: { position: 'absolute', top: 290, left: 56, right: 56 },
-  coverIssueKicker: { fontFamily: 'JetBrains', fontSize: 9, letterSpacing: 2, color: 'rgba(255,255,255,0.8)', marginBottom: 8 },
-  coverIssueNo: { fontFamily: 'Anton', fontSize: 88, lineHeight: 1.05, color: '#ffffff', letterSpacing: -1, marginBottom: 14 },
-  coverWeek: { fontFamily: 'Anton', fontSize: 28, lineHeight: 1.15, color: '#ffffff' },
-  coverWindow: { fontFamily: 'JetBrains', fontSize: 8.5, letterSpacing: 1, color: 'rgba(255,255,255,0.75)', marginTop: 8 },
-  coverNeedBlock: { position: 'absolute', top: 530, left: 56, right: 56, borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.45)', paddingTop: 14 },
-  coverNeedKicker: { fontFamily: 'JetBrains', fontSize: 7.5, letterSpacing: 1.5, color: 'rgba(255,255,255,0.75)', marginBottom: 6 },
-  coverLeadTitle: { fontFamily: 'Anton', fontSize: 20, lineHeight: 1.18, color: '#ffffff', maxWidth: 440 },
-  coverHypo: { fontSize: 10, lineHeight: 1.5, color: 'rgba(255,255,255,0.85)', marginTop: 10, maxWidth: 440 },
-  coverBand: {
-    position: 'absolute', bottom: 0, left: 0, right: 0, height: 92, backgroundColor: '#1a3fd1',
-    paddingHorizontal: 56, paddingTop: 16, flexDirection: 'row', justifyContent: 'space-between',
-  },
-  coverBandText: { fontSize: 7.5, lineHeight: 1.55, color: 'rgba(255,255,255,0.78)', width: 330 },
-  coverBandMeta: { fontFamily: 'JetBrains', fontSize: 7.5, letterSpacing: 1, color: 'rgba(255,255,255,0.78)', textAlign: 'right', lineHeight: 1.7 },
+  cover: { backgroundColor: RED, paddingTop: 52, paddingHorizontal: 52, fontFamily: 'Schibsted', color: '#ffffff' },
+  coverArt: { position: 'absolute', left: 0, bottom: 0 },
+  coverMark: { position: 'absolute', left: 52, bottom: 52 },
+  coverIssue: { fontSize: 12, fontWeight: 'bold', marginTop: 14 },
+  coverTitle: { fontSize: 31, fontWeight: 'bold', lineHeight: 1.13, letterSpacing: -0.7, marginTop: 44, maxWidth: 480 },
+  coverHypo: { fontSize: 12.5, lineHeight: 1.5, marginTop: 14, maxWidth: 440 },
+  coverFacts: { fontSize: 9.5, lineHeight: 1.6, marginTop: 14, maxWidth: 440 },
   tocPage: { paddingTop: 60, paddingHorizontal: 64, paddingBottom: 44, fontFamily: 'Schibsted', color: INK },
-  tocHead: { fontFamily: 'Anton', fontSize: 26, marginBottom: 4 },
-  tocSub: { fontFamily: 'JetBrains', fontSize: 8, letterSpacing: 1.2, color: DIM, textTransform: 'uppercase', marginBottom: 14 },
+  tocHead: { fontSize: 26, fontWeight: 'bold', letterSpacing: -0.5, lineHeight: 1.2, marginBottom: 4 },
+  tocSub: { fontSize: 9.5, color: DIM, marginBottom: 14 },
   tocRow: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 5.5, borderBottomWidth: 0.5, borderBottomColor: LINE },
-  tocN: { width: 34, fontFamily: 'JetBrains', fontSize: 9, color: COBALT, paddingTop: 2 },
+  tocN: { width: 30, fontSize: 12, fontWeight: 'bold', color: RED },
   tocTitle: { fontSize: 12, fontWeight: 'bold', color: INK },
   tocDetail: { fontSize: 9, color: DIM, lineHeight: 1.4, marginTop: 1 },
+  tocNote: { position: 'absolute', left: 64, right: 64, bottom: 40, fontSize: 8.5, color: DIM, lineHeight: 1.55 },
   summaryItem: { flexDirection: 'row', marginBottom: 7 },
-  summaryN: { width: 18, fontFamily: 'JetBrains', fontSize: 9, color: COBALT, paddingTop: 1 },
+  summaryN: { width: 18, fontWeight: 'bold', color: RED },
   summaryText: { flex: 1 },
-  byline: { fontFamily: 'JetBrains', fontSize: 7.5, letterSpacing: 1, textTransform: 'uppercase', color: FAINT, marginBottom: 4 },
-  leadTitle: { fontFamily: 'Anton', fontSize: 17, lineHeight: 1.15, marginBottom: 8 },
+  leadTitle: { fontSize: 19, fontWeight: 'bold', lineHeight: 1.2, letterSpacing: -0.3, marginBottom: 8 },
   hypoStatement: { fontWeight: 'bold', fontSize: 10 },
-  hypoDirection: { fontFamily: 'JetBrains', fontSize: 7.5, letterSpacing: 0.6, textTransform: 'uppercase', marginLeft: 6 },
+  hypoDirection: { fontSize: 9, fontWeight: 'bold' },
   hypoRow: { marginBottom: 10, paddingBottom: 8, borderBottomWidth: 0.5, borderBottomColor: LINE },
   sourcesCol: { width: '50%', paddingRight: 14, marginBottom: 7, flexDirection: 'row' },
-  sourcesN: { width: 18, fontFamily: 'JetBrains', fontSize: 6.5, color: COBALT, paddingTop: 1 },
+  sourcesN: { width: 18, fontSize: 7.5, fontWeight: 'bold', color: RED },
   sourcesLabel: { fontSize: 7.5, lineHeight: 1.3, color: INK, textDecoration: 'none' },
   sourcesUrl: { fontSize: 6, lineHeight: 1.3, color: FAINT, marginTop: 1.5, textDecoration: 'none' },
 });
@@ -75,7 +63,6 @@ const p = StyleSheet.create({
 const direction = (d: string) => (d === 'strengthened' ? UP : d === 'weakened' ? DOWN : DIM);
 
 const PAGE_W = 612;
-const PAGE_H = 792;
 
 function longDate(iso: string): string {
   const d = new Date(`${iso}T12:00:00Z`);
@@ -83,34 +70,12 @@ function longDate(iso: string): string {
   return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }
 
-// The cover's abstract field: a dot grid over the right two thirds, three
-// concentric arcs anchored off the top-right corner, and one thin diagonal.
-// Geometry only, no imagery: the kind of restrained mark an enterprise design
-// system ships. Drawn once per render, deterministic.
-function CoverArt() {
-  const dots: { x: number; y: number }[] = [];
-  for (let x = 236; x <= PAGE_W - 20; x += 22) {
-    for (let y = 40; y <= 690; y += 22) dots.push({ x, y });
-  }
-  return (
-    <Svg width={PAGE_W} height={PAGE_H} style={p.coverArt}>
-      {dots.map((d) => <Circle key={`${d.x}-${d.y}`} cx={d.x} cy={d.y} r={0.9} fill="#ffffff" fillOpacity={0.22} />)}
-      <Circle cx={560} cy={120} r={330} fill="none" stroke="#ffffff" strokeOpacity={0.28} strokeWidth={1.2} />
-      <Circle cx={560} cy={120} r={250} fill="none" stroke="#ffffff" strokeOpacity={0.22} strokeWidth={1.2} />
-      <Circle cx={560} cy={120} r={170} fill="#ffffff" fillOpacity={0.07} stroke="#ffffff" strokeOpacity={0.35} strokeWidth={1.2} />
-      <Circle cx={560} cy={120} r={6} fill="#ffffff" fillOpacity={0.9} />
-      <Circle cx={30} cy={PAGE_H - 30} r={150} fill="none" stroke="#ffffff" strokeOpacity={0.18} strokeWidth={1} />
-      <Circle cx={30} cy={PAGE_H - 30} r={95} fill="none" stroke="#ffffff" strokeOpacity={0.14} strokeWidth={1} />
-      <Rect x={56} y={286} width={36} height={4} fill="#ffffff" />
-    </Svg>
-  );
-}
-
 export async function renderSavantPdf(saved: SavedSavantIssue, origin: string): Promise<Buffer> {
   registerFonts();
   const { pack, narrative } = saved;
   const allow = allowlistForSavant(pack, narrative);
-  const dateLine = `Issue No. ${pack.issueNumber} · Week ending ${dateLabel(pack.weekEnd)}`;
+  const dateLine = `Issue No. ${pack.issueNumber}, week ending ${longDate(pack.weekEnd)}`;
+  const judgments = narrative.story ? standings(narrative.story) : [];
 
   const gate = (html: string | null) => enforceCitations(html, allow).html;
   const figures = narrative.figures ?? [];
@@ -120,11 +85,11 @@ export async function renderSavantPdf(saved: SavedSavantIssue, origin: string): 
   // A section's html with its figures between the blocks (the web view's Illustrated).
   const illustrated = (html: string | null, section: FigureSection) => {
     const own = figures.filter((f) => f.section === section);
-    if (!own.length) return <Html html={gate(html) ?? ''} origin={origin} />;
+    if (!own.length) return <Html html={gate(html) ?? ''} origin={origin} link={RED} />;
     return interleave(gate(html), own).map((piece, i) => (
       'figure' in piece
-        ? <PdfFigure key={piece.figure.id} figure={piece.figure} index={figureNumber(piece.figure.id)} origin={origin} />
-        : <Html key={i} html={piece.html} origin={origin} />
+        ? <PdfFigure key={piece.figure.id} figure={piece.figure} index={figureNumber(piece.figure.id)} origin={origin} accent={FIGURES} />
+        : <Html key={i} html={piece.html} origin={origin} link={RED} />
     ));
   };
   // Appendix B lists what the issue actually cites, in reading order (not the
@@ -158,39 +123,16 @@ export async function renderSavantPdf(saved: SavedSavantIssue, origin: string): 
   return renderToBuffer(
     <Document title={`Savant, week ending ${dateLabel(pack.weekEnd)}`} author="Halftone">
       <Page size="LETTER" style={p.cover}>
-        <CoverArt />
-        <View style={p.coverMast}>
-          <Text style={p.coverWordmark}>HALFTONE</Text>
-          <Text style={p.signature}>Savant</Text>
-          <Text style={p.coverStrap}>An autonomous research agent with an editorial point of view. Produced by Halftone.</Text>
-        </View>
-
-        <View style={p.coverIssueBlock}>
-          <Text style={p.coverIssueKicker}>ISSUE</Text>
-          <Text style={p.coverIssueNo}>{`No. ${pack.issueNumber}`}</Text>
-          <Text style={p.coverWeek}>{`Week ending ${longDate(pack.weekEnd)}`}</Text>
-          <Text style={p.coverWindow}>{`RESEARCHED ${(dateLabel(pack.windowFrom) ?? '').toUpperCase()} TO ${(dateLabel(pack.windowTo) ?? '').toUpperCase()}`}</Text>
-        </View>
-
-        <View style={p.coverNeedBlock}>
-          <Text style={p.coverNeedKicker}>THIS WEEK&apos;S LEAD</Text>
-          <Text style={p.coverLeadTitle}>{narrative.lead.title}</Text>
-          {narrative.hypotheses.fresh && (
-            <Text style={p.coverHypo}>{`The question Savant poses this week: ${narrative.hypotheses.fresh.statement}`}</Text>
-          )}
-        </View>
-
-        <View style={p.coverBand}>
-          <Text style={p.coverBandText}>
-            Written by Savant ({narrative.models.writer}), reviewed by {narrative.editor?.name ?? 'the editor'} ({narrative.models.editor}),
-            no human in the loop. Every figure links to a public record or a stored Halftone record. For access-key holders.
-          </Text>
-          <View>
-            <Text style={p.coverBandMeta}>{`${sourceCount} SOURCES`}</Text>
-            <Text style={p.coverBandMeta}>{`${pack.numbers.itemsRead} ITEMS READ`}</Text>
-            <Text style={p.coverBandMeta}>{`${tocFor(narrative, 'pdf').length} SECTIONS`}</Text>
-          </View>
-        </View>
+        {judgments.length > 1
+          ? <View style={p.coverArt}><SavantArt judgments={judgments} box={{ w: PAGE_W, h: 300, top: 24 }} /></View>
+          : <View style={p.coverMark}><ScreenH size={230} color={PINK} /></View>}
+        <NameMark name="savant" size={92} color="#ffffff" />
+        <Text style={p.coverIssue}>{dateLine}</Text>
+        <Text style={p.coverTitle}>{narrative.lead.title}</Text>
+        {narrative.hypotheses.fresh && (
+          <Text style={p.coverHypo}>{`The question this week: ${narrative.hypotheses.fresh.statement}`}</Text>
+        )}
+        <Text style={p.coverFacts}>{`${sourceCount} sources cited, ${pack.numbers.itemsRead.toLocaleString('en-US')} items read. For access-key holders.`}</Text>
       </Page>
 
       <Page size="LETTER" style={p.tocPage}>
@@ -207,48 +149,51 @@ export async function renderSavantPdf(saved: SavedSavantIssue, origin: string): 
             </View>
           </Link>
         ))}
+        <Text style={p.tocNote}>
+          {judgments.length > 1 && 'On the cover: each slab is one of this issue’s judgments, standing on its sources. Higher is more likely, thicker is surer, and a wider leg is a stronger source. '}
+          {`Written by Savant (${narrative.models.writer}) and reviewed by ${narrative.editor?.name ?? 'the editor'} (${narrative.models.editor}), with no human in the loop. Every figure links to a public record or a stored Halftone record.`}
+        </Text>
       </Page>
 
       <Page size="LETTER" style={p.page}>
-        <Text id="summary" style={s.sectionHead}>{tocTitle('summary')}</Text>
+        <Text id="summary" style={s.sectionHead} minPresenceAhead={70}>{tocTitle('summary')}</Text>
         {narrative.summary.map((html, i) => (
           <View key={i} style={p.summaryItem}>
             <Text style={p.summaryN}>{`${i + 1}.`}</Text>
-            <View style={p.summaryText}><Html html={gate(html) ?? ''} origin={origin} /></View>
+            <View style={p.summaryText}><Html html={gate(html) ?? ''} origin={origin} link={RED} /></View>
           </View>
         ))}
 
-        <Text id="lead" style={s.sectionHead}>{tocTitle('lead')}</Text>
-        <Text style={p.byline}>By Savant</Text>
+        <Text id="lead" style={s.sectionHead} minPresenceAhead={70}>{tocTitle('lead')}</Text>
         <Text style={p.leadTitle}>{narrative.lead.title}</Text>
         {illustrated(narrative.lead.html, 'lead')}
 
-        <Text id="hypotheses" style={s.sectionHead}>Savant&apos;s hypotheses</Text>
+        <Text id="hypotheses" style={s.sectionHead} minPresenceAhead={70}>Savant&apos;s hypotheses</Text>
         {narrative.hypotheses.fresh && (
-          <Callout>
+          <Callout tint="#fdebef">
             <Text style={p.hypoStatement}>{narrative.hypotheses.fresh.statement}</Text>
-            <Html html={gate(narrative.hypotheses.fresh.html) ?? ''} origin={origin} />
+            <Html html={gate(narrative.hypotheses.fresh.html) ?? ''} origin={origin} link={RED} />
           </Callout>
         )}
         {narrative.hypotheses.readings.map((r) => (
           <View key={r.id} style={p.hypoRow} wrap={false}>
             <Text>
               <Text style={p.hypoStatement}>{r.statement}</Text>
-              <Text style={[p.hypoDirection, { color: direction(r.direction) }]}>{`  ${r.direction.toUpperCase()}`}</Text>
+              <Text style={[p.hypoDirection, { color: direction(r.direction) }]}>{`  ${r.direction[0].toUpperCase()}${r.direction.slice(1)}`}</Text>
             </Text>
-            <Html html={gate(r.html) ?? ''} origin={origin} />
+            <Html html={gate(r.html) ?? ''} origin={origin} link={RED} />
             {r.verdict && <Text style={s.small}>{`Verdict: ${r.verdict}`}</Text>}
           </View>
         ))}
 
         {narrative.departments.map((d) => (
           <View key={d.key}>
-            <Text id={d.key} style={s.sectionHead}>{d.title}</Text>
+            <Text id={d.key} style={s.sectionHead} minPresenceAhead={70}>{d.title}</Text>
             {illustrated(d.html, d.key)}
           </View>
         ))}
 
-        <Text id="appendix-a" style={s.sectionHead}>Appendix A: how this issue was researched</Text>
+        <Text id="appendix-a" style={s.sectionHead} minPresenceAhead={70}>Appendix A: how this issue was researched</Text>
         {pack.plan && (
           <View wrap={false} style={{ marginBottom: 8 }}>
             <Text style={[s.small, s.bold]}>{pack.plan.target ?? pack.plan.topic}</Text>
@@ -274,7 +219,7 @@ export async function renderSavantPdf(saved: SavedSavantIssue, origin: string): 
             {narrative.research.queries.map((q, i) => (
               <View key={i} style={s.row} wrap={false}>
                 <Text style={[s.small, { width: 30 }]}>{q.round}</Text>
-                <Text style={[s.small, { width: 60 }]}>{q.tool}</Text>
+                <Text style={[s.small, { width: 60 }]}>{q.tool.replace('search_atlas', 'search').replace(/_/g, ' ')}</Text>
                 <Text style={[s.small, { flex: 1 }]}>{q.query}</Text>
                 {narrative.version !== 2 && <Text style={[s.small, { width: 40 }]}>{q.results}</Text>}
               </View>
@@ -288,13 +233,13 @@ export async function renderSavantPdf(saved: SavedSavantIssue, origin: string): 
           </View>
         )}
 
-        <Text id="appendix-b" style={s.sectionHead}>Appendix B: sources</Text>
+        <Text id="appendix-b" style={s.sectionHead} minPresenceAhead={70}>Appendix B: sources</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
           {cited.map((src, i) => (
             <View key={src.href} style={p.sourcesCol} wrap={false}>
               <Text style={p.sourcesN}>{String(i + 1)}</Text>
               <View style={{ flex: 1 }}>
-                <Link src={absolute(src.href)} style={p.sourcesLabel}>{src.label}</Link>
+                <Link src={absolute(src.href)} style={p.sourcesLabel}>{src.label.includes(' ') ? src.label : breakableUrl(src.label)}</Link>
                 <Link src={absolute(src.href)} style={p.sourcesUrl}>
                   {breakableUrl(isBrandName(src.host) ? `Halftone · ${src.href}` : displayUrl(src.href))}
                 </Link>
@@ -308,14 +253,14 @@ export async function renderSavantPdf(saved: SavedSavantIssue, origin: string): 
 
         {narrative.editor && (
           <View wrap={false} style={{ marginTop: 10 }}>
-            <Text id="editor" style={s.sectionHead}>Editor&apos;s note</Text>
+            <Text id="editor" style={s.sectionHead} minPresenceAhead={70}>Editor&apos;s note</Text>
             <Text style={s.note}>{narrative.editor.note}</Text>
             <Text style={s.small}>{`Signed, ${narrative.editor.name}`}</Text>
           </View>
         )}
 
         <Disclaimer generatedAt={saved.generated_at} />
-        <PdfFooter label={`SAVANT · WEEK ENDING ${dateLabel(pack.weekEnd)} · HALFTONE`} />
+        <PdfFooter inset={44} label={`Savant · Week ending ${dateLabel(pack.weekEnd)} · Halftone`} />
       </Page>
     </Document>
   );

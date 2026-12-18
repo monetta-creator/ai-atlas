@@ -1,17 +1,11 @@
 The font files in this directory are licensed under the SIL Open Font
 License, Version 1.1, reproduced below.
 
-Anton:
-Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont)
-
 JetBrains Mono:
 Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
 
 Schibsted Grotesk:
 Copyright 2022 The Schibsted Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)
-
-Sacramento:
-Copyright 2012 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), used for the Savant imprint's script signature.
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007

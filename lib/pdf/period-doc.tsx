@@ -2,9 +2,9 @@ import { isDefaultReportTitle } from '@/lib/brand';
 import { renderToBuffer } from '@react-pdf/renderer';
 import type { ReactNode } from 'react';
 import type { Report, SignalLens } from '@/lib/types';
-import { SIGNAL_LENS_LABEL, SIGNIFICANCE_LABEL, formatDateRange } from '@/lib/format';
+import { SIGNAL_LENS_LABEL, SIGNIFICANCE_LABEL, dateLabel, formatDateRange } from '@/lib/format';
 import {
-  registerFonts, s, COBALT, INK, LINE, Document, Page, View, Text, Link, PdfCover, PdfFooter, SectionHead, StatBand, Callout, Disclaimer, Html,
+  registerFonts, s, BLUE, INK, TINT, Document, Page, View, Text, Link, PdfCover, PdfFooter, SectionHead, StatBand, Callout, Disclaimer, Html,
 } from './shell';
 
 // The period-report PDF: cover, at-a-glance stat band, the per-lens callout grid,
@@ -38,8 +38,8 @@ function CalloutGrid({ report }: { report: Report }): ReactNode {
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 10, marginBottom: 6 }}>
       {lenses.map((l) => (
         <View key={l} wrap={false} style={{ width: '50%', paddingRight: 10, marginBottom: 8 }}>
-          <View style={{ borderLeftWidth: 3, borderLeftColor: COBALT, paddingLeft: 8, paddingVertical: 2 }}>
-            <Text style={{ fontFamily: 'JetBrains', fontSize: 6.5, letterSpacing: 1.5, color: COBALT, textTransform: 'uppercase', marginBottom: 2 }}>
+          <View style={{ backgroundColor: TINT, padding: 10 }}>
+            <Text style={s.panelKicker}>
               {SIGNAL_LENS_LABEL[l]}
             </Text>
             <Text style={{ fontSize: 9, lineHeight: 1.5 }}>{(report.narrative.callouts[l] ?? '').trim()}</Text>
@@ -83,9 +83,9 @@ function TouchedClaims({ report, origin }: { report: Report; origin: string }): 
       </View>
       {shown.map((t) => (
         <View key={t.code} style={s.row} wrap={false}>
-          <Link src={`${origin}${t.href}`} style={[s.mono, { width: 44, color: COBALT }]}>{t.code}</Link>
+          <Link src={`${origin}${t.href}`} style={[s.cell, { width: 44, color: BLUE }]}>{t.code}</Link>
           <Text style={[s.small, { flex: 1, paddingRight: 6 }]}>{clip(t.statement, 140)}</Text>
-          <Text style={[s.mono, { width: 46, textAlign: 'right' }]}>{t.signal_count}</Text>
+          <Text style={[s.cell, { width: 46, textAlign: 'right' }]}>{t.signal_count}</Text>
         </View>
       ))}
       {report.touches.length > shown.length && (
@@ -105,7 +105,7 @@ function SignalRecord({ report, origin }: { report: Report; origin: string }): R
       <SectionHead>Signal record</SectionHead>
       {shown.map((sig) => (
         <View key={sig.id} style={s.row} wrap={false}>
-          <Text style={[s.mono, { width: 62 }]}>{sig.published_at ? sig.published_at.slice(0, 10) : 'undated'}</Text>
+          <Text style={[s.cell, { width: 70 }]}>{dateLabel(sig.published_at ? sig.published_at.slice(0, 10) : null) ?? 'Undated'}</Text>
           <View style={{ flex: 1, paddingRight: 6 }}>
             <Link src={`${origin}/signals/${sig.id}`} style={[s.small, { color: INK, textDecoration: 'none' }]}>
               {clip(sig.title, 110)}
@@ -136,7 +136,7 @@ function PeriodPdf({ saved, origin }: { saved: SavedPeriodReport; origin: string
   const title = creative || `Halftone Report - ${formatDateRange(range.from, range.to)}`;
   const highCount = report.signals.filter((x) => x.significance === 'high').length;
   const counts = report.metrics.overall.counts;
-  const footerLabel = `${title} · Halftone · ${when}`;
+  const footerLabel = `${title} · Halftone · ${dateLabel(when)}`;
   const perLens = report.lenses.filter((l) => narrative.perLens[l]);
 
   return (
@@ -147,14 +147,13 @@ function PeriodPdf({ saved, origin }: { saved: SavedPeriodReport; origin: string
         subject={`The period in the AI economy across ${report.lenses.length} lens${report.lenses.length === 1 ? '' : 'es'}: ${report.lenses.map((l) => SIGNAL_LENS_LABEL[l]).join(', ')}.`}
         metaLines={[
           `Period: ${formatDateRange(range.from, range.to)}`,
-          `Generated ${when}`,
-          `Report ${saved.id}`,
+          `Written ${dateLabel(when)}`,
         ]}
       />
       <Page size="A4" style={s.page}>
         <StatBand cells={[
           { n: report.signals.length, label: 'Signals' },
-          { n: highCount, label: 'High signif.' },
+          { n: highCount, label: 'High significance' },
           { n: report.touches.length, label: 'Claims touched' },
           { n: counts.candidates, label: 'Candidates' },
           { n: counts.published, label: 'Published' },
@@ -174,7 +173,7 @@ function PeriodPdf({ saved, origin }: { saved: SavedPeriodReport; origin: string
         <TouchedClaims report={report} origin={origin} />
         <SignalRecord report={report} origin={origin} />
 
-        <View wrap={false} style={{ marginTop: 16, borderTopWidth: 1, borderTopColor: LINE, paddingTop: 6 }}>
+        <View wrap={false} style={{ marginTop: 16 }}>
           <Text style={s.note}>
             Pipeline funnel for the period: {counts.candidates} candidates discovered, {counts.approved} approved
             at triage, {counts.drafted} drafted, {counts.published} published to the Signal Board.

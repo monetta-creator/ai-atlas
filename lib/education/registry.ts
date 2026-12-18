@@ -19,7 +19,7 @@ export const GUIDES: GuideMeta[] = [
   {
     slug: 'agentic-harnesses',
     title: 'Field guide to agentic harnesses',
-    kicker: 'FIELD GUIDE',
+    kicker: 'Field guide',
     summary:
       'The model is the engine, the harness is the car: what agent scaffolding actually does, the three interfaces the market has built it into, and how to judge one.',
     topics: ['agents', 'harnesses', 'MCP', 'benchmarks'],

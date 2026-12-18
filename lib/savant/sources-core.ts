@@ -8,7 +8,7 @@
 export interface CitedSource {
   href: string;   // as it appears in the issue (absolute, or an Atlas path)
   label: string;  // the linked words, or a readable form of the URL
-  host: string;   // "arxiv.org", or "The AI Atlas" for an Atlas path
+  host: string;   // "arxiv.org", or "Halftone" for a path on this site
 }
 
 const ANCHOR_RE = /<a\s[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;

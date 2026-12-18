@@ -8,6 +8,6 @@ You may view the source code on GitHub as permitted by the GitHub Terms of Servi
 
 ## Exceptions
 
-- The font files in `lib/pdf/fonts/` (Anton, JetBrains Mono, Schibsted Grotesk) are third-party works licensed under the SIL Open Font License, Version 1.1 — see `lib/pdf/fonts/OFL.txt`. The OFL, not this notice, governs those files.
+- The font files in `lib/pdf/fonts/` (JetBrains Mono, Schibsted Grotesk) are third-party works licensed under the SIL Open Font License, Version 1.1 — see `lib/pdf/fonts/OFL.txt`. The OFL, not this notice, governs those files.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE.

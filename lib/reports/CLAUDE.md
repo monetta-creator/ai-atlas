@@ -17,7 +17,7 @@ Report Portal at `reports/page.tsx` (public) plus the admin period-report genera
 ## Cover grid
 - ONE five-wide grid for every report family: generated sheets (incl. roundup + `tooling_*`), period reports, thesis reports, and decks. `components/reports/ReportGrid.tsx` (client), 4/3/2/1 columns at 1279/1023/767/479px, 15 per page.
 - Each card is a cover-page preview, `ReportCover`: a CSS miniature of `PdfCover` in `lib/pdf/shell.tsx`. Paper-white in both themes because it previews a PDF, `cqw`-scaled inside a `container-type: inline-size` box, DRAFT ribbon for unpublished.
-- Savant previews as its cobalt cover (`SavantCover`, issue number from the `issue_number` meta projection). The company intel deck previews as an inverted dark 16:9 slide (`IntelDeckCover`).
+- Savant previews as its red cover (`SavantCover`, issue number from the `issue_number` meta projection). The company intel deck previews as an inverted dark 16:9 slide (`IntelDeckCover`).
 - Card content: kind kicker, title, subject, stat chips, date, PDF button; admin publish/unpublish/delete beneath.
 - Search (title/subject/kind/abstract/chips substring), kind chips (All · Claim · Bridge · Lens · Executive briefing · Research roundup · Tooling · Period · Thesis, plus Drafts for admin) and the pager run client-side over the server-assembled card set. Mirrored to `?q=&kind=&page=` via `history.replaceState`; the page reads the same params to seed SSR.
 - Admin's SheetConsole generator sits in a "Generate a report" `<details>` (open when `?generate=` is present). `SheetRow` survives only on the single-sheet read view.

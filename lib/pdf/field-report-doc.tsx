@@ -2,8 +2,9 @@ import { isBrandName } from '@/lib/brand';
 import { renderToBuffer, StyleSheet, Svg, Path } from '@react-pdf/renderer';
 import {
   registerFonts, Html, PdfFooter, Document, Page, View, Text, Link,
-  INK, DIM, LINE, s,
+  BLUE, INK, DIM, FAINT, LINE, WASH, s,
 } from './shell';
+import { NameMark } from './brand';
 import type { SavedFieldReport } from '../data/field-reports';
 import { allowlistForFieldReport } from '../field-report/allowlist';
 import { contourLines } from '../field-report/contour';
@@ -20,50 +21,48 @@ import type { SavantFigure } from '../savant/figures-core';
 // a contents page linking the plan's sub-questions to their section anchors,
 // then one flowing Letter page: summary, sections (each block gated again
 // and labeled with its provenance), the editor's note, and two appendices.
-// Distinct from Savant's cobalt cover on purpose (Field Report is its own
-// imprint); the structure (cover -> contents -> one flowing page ->
+// Green and paper-white on purpose: Field Report is its own imprint, not one of
+// the three publications; the structure (cover -> contents -> one flowing page ->
 // Appendix B) follows lib/pdf/savant-doc.tsx.
 
 const ACCENT = '#1f6f4a';
-const FAINT = '#677282'; // = --faint-ink: 4.9:1 on white (the old #95a0b1 was 2.6:1)
+const FIGURES = { main: ACCENT, soft: '#a9cdbb' };
 
 const p = StyleSheet.create({
   cover: { padding: 0, fontFamily: 'Schibsted', color: INK, backgroundColor: '#ffffff' },
   coverArt: { position: 'absolute', top: 0, left: 0 },
   coverMast: { position: 'absolute', top: 56, left: 56, right: 56 },
-  coverWordmark: { fontFamily: 'Anton', fontSize: 13, letterSpacing: 2.5, color: INK },
-  coverProduct: { fontFamily: 'Anton', fontSize: 30, color: ACCENT, marginTop: 10 },
-  coverKicker: { fontFamily: 'JetBrains', fontSize: 8.5, letterSpacing: 2, color: ACCENT, marginTop: 30, marginBottom: 10 },
-  coverQuestion: { fontFamily: 'Anton', fontSize: 30, lineHeight: 1.1, color: INK, maxWidth: 440 },
-  coverObjective: { fontSize: 11.5, lineHeight: 1.55, color: DIM, marginTop: 16, maxWidth: 420 },
-  coverMetaBlock: { position: 'absolute', bottom: 56, left: 56, right: 56, borderTopWidth: 1, borderTopColor: LINE, paddingTop: 12 },
-  coverMeta: { fontFamily: 'JetBrains', fontSize: 8.5, color: FAINT, lineHeight: 1.8 },
+  coverProduct: { fontSize: 13, fontWeight: 'bold', color: ACCENT, marginTop: 70, marginBottom: 10 },
+  coverQuestion: { fontSize: 29, fontWeight: 'bold', lineHeight: 1.14, letterSpacing: -0.6, color: INK, maxWidth: 440 },
+  coverObjective: { fontSize: 12, lineHeight: 1.55, color: DIM, marginTop: 16, maxWidth: 420 },
+  coverMetaBlock: { position: 'absolute', bottom: 56, left: 56, right: 56 },
+  coverMeta: { fontSize: 9.5, color: DIM, lineHeight: 1.7 },
   tocPage: { paddingTop: 60, paddingHorizontal: 64, paddingBottom: 44, fontFamily: 'Schibsted', color: INK },
-  tocHead: { fontFamily: 'Anton', fontSize: 24, marginBottom: 4 },
-  tocSub: { fontFamily: 'JetBrains', fontSize: 8, letterSpacing: 1.2, color: DIM, textTransform: 'uppercase', marginBottom: 14 },
+  tocHead: { fontSize: 24, fontWeight: 'bold', letterSpacing: -0.5, lineHeight: 1.2, marginBottom: 4 },
+  tocSub: { fontSize: 9.5, color: DIM, marginBottom: 14 },
   tocRow: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 6, borderBottomWidth: 0.5, borderBottomColor: LINE },
-  tocN: { width: 26, fontFamily: 'JetBrains', fontSize: 9, color: ACCENT, paddingTop: 2 },
-  tocTitle: { fontSize: 11.5, fontWeight: 'bold', color: INK },
+  tocN: { width: 26, fontSize: 11.5, fontWeight: 'bold', color: ACCENT },
+  tocTitle: { flex: 1, fontSize: 11.5, fontWeight: 'bold', color: INK },
   page: { paddingTop: 46, paddingHorizontal: 46, paddingBottom: 62, fontFamily: 'Schibsted', fontSize: 9.5, color: INK, lineHeight: 1.5 },
   summaryItem: { flexDirection: 'row', marginBottom: 7 },
   summaryText: { flex: 1 },
   blockRow: { flexDirection: 'row', marginBottom: 8 },
   blockBody: { flex: 1 },
-  analysisBlock: { backgroundColor: '#f4f4f2', borderLeftWidth: 2, borderLeftColor: FAINT, paddingLeft: 8, paddingVertical: 3 },
+  analysisBlock: { backgroundColor: WASH, paddingTop: 6, paddingRight: 8 },
   // One full chip style per provenance (react-pdf's Style typing does not
   // play well with an array of partial style objects), reused for both the
   // summary rows and the section blocks.
-  provChip: { width: 42, fontFamily: 'JetBrains', fontSize: 6.5, letterSpacing: 0.5, textTransform: 'uppercase', color: FAINT, paddingTop: 1.5 },
-  provChipAtlas: { width: 42, fontFamily: 'JetBrains', fontSize: 6.5, letterSpacing: 0.5, textTransform: 'uppercase', color: ACCENT, paddingTop: 1.5 },
-  provChipWeb: { width: 42, fontFamily: 'JetBrains', fontSize: 6.5, letterSpacing: 0.5, textTransform: 'uppercase', color: '#2d5bff', paddingTop: 1.5 },
-  provChipMixed: { width: 42, fontFamily: 'JetBrains', fontSize: 6.5, letterSpacing: 0.5, textTransform: 'uppercase', color: '#b8860b', paddingTop: 1.5 },
+  provChip: { width: 48, fontSize: 8, fontWeight: 'bold', color: FAINT, paddingTop: 1.5, paddingLeft: 4 },
+  provChipAtlas: { width: 48, fontSize: 8, fontWeight: 'bold', color: ACCENT, paddingTop: 1.5, paddingLeft: 4 },
+  provChipWeb: { width: 48, fontSize: 8, fontWeight: 'bold', color: BLUE, paddingTop: 1.5, paddingLeft: 4 },
+  provChipMixed: { width: 48, fontSize: 8, fontWeight: 'bold', color: '#8a6400', paddingTop: 1.5, paddingLeft: 4 },
   sourcesCol: { width: '50%', paddingRight: 14, marginBottom: 6, flexDirection: 'row' },
-  sourcesN: { width: 16, fontFamily: 'JetBrains', fontSize: 6.5, color: ACCENT, paddingTop: 1 },
+  sourcesN: { width: 16, fontSize: 7.5, fontWeight: 'bold', color: ACCENT },
   sourcesLabel: { fontSize: 7.5, lineHeight: 1.3, color: INK, textDecoration: 'none' },
   sourcesUrl: { fontSize: 6, lineHeight: 1.3, color: FAINT, marginTop: 1.5, textDecoration: 'none' },
 });
 
-const PROV_LABEL: Record<string, string> = { atlas: 'HALFTONE', web: 'WEB', mixed: 'MIXED', analysis: 'ANALYSIS' };
+const PROV_LABEL: Record<string, string> = { atlas: 'Halftone', web: 'Web', mixed: 'Mixed', analysis: 'Analysis' };
 function provChipStyle(prov: string) {
   if (prov === 'atlas') return p.provChipAtlas;
   if (prov === 'web') return p.provChipWeb;
@@ -75,7 +74,7 @@ const PAGE_W = 612;
 const PAGE_H = 792;
 
 function CoverArt({ id }: { id: string }) {
-  const lines = contourLines(id, { cx: 520, cy: 200, maxR: 260 });
+  const lines = contourLines(id, { cx: 560, cy: 570, maxR: 185 });
   return (
     <Svg width={PAGE_W} height={PAGE_H} style={p.coverArt}>
       {lines.map((line) => (
@@ -123,14 +122,13 @@ export async function renderFieldReportPdf(saved: SavedFieldReport, origin: stri
       <Page size="LETTER" style={p.cover}>
         <CoverArt id={saved.id} />
         <View style={p.coverMast}>
-          <Text style={p.coverWordmark}>HALFTONE</Text>
-          <Text style={p.coverProduct}>Field Report</Text>
-          <Text style={p.coverKicker}>{`FIELD REPORT · ${pack.size.toUpperCase()} · ${dateStr}`}</Text>
+          <NameMark name="halftone" size={30} color={ACCENT} />
+          <Text style={p.coverProduct}>{`Field Report, ${dateStr}`}</Text>
           <Text style={p.coverQuestion}>{glyphs(pack.question)}</Text>
           <Text style={p.coverObjective}>{pack.plan.objective}</Text>
         </View>
         <View style={p.coverMetaBlock}>
-          <Text style={p.coverMeta}>{`Researched by ${pack.models.research} · written by ${pack.models.writer}`}</Text>
+          <Text style={p.coverMeta}>{`Researched by ${pack.models.research}, written by ${pack.models.writer}`}</Text>
           <Text style={p.coverMeta}>
             {narrative.editor ? `Reviewed by ${narrative.editor.name} (${pack.models.editor})` : 'A Brief run, no editor review'}
           </Text>
@@ -140,7 +138,7 @@ export async function renderFieldReportPdf(saved: SavedFieldReport, origin: stri
 
       <Page size="LETTER" style={p.tocPage}>
         <Text style={p.tocHead}>Contents</Text>
-        <Text style={p.tocSub}>{`FIELD REPORT · ${dateStr}`}</Text>
+        <Text style={p.tocSub}>{`Field Report, ${dateStr}`}</Text>
         {contents.map((c, i) => (
           <Link key={c.key} src={`#${c.key}`} style={{ textDecoration: 'none', color: INK }}>
             <View style={p.tocRow} wrap={false}>
@@ -152,11 +150,11 @@ export async function renderFieldReportPdf(saved: SavedFieldReport, origin: stri
       </Page>
 
       <Page size="LETTER" style={p.page}>
-        <Text id="summary" style={s.sectionHead}>Summary</Text>
+        <Text id="summary" style={s.sectionHead} minPresenceAhead={70}>Summary</Text>
         {narrative.summary.map((b, i) => (
           <View key={i} style={p.summaryItem} wrap={false}>
             <Text style={provChipStyle(b.prov)}>{PROV_LABEL[b.prov]}</Text>
-            <View style={p.summaryText}><Html html={gate(b.html) ?? ''} origin={origin} /></View>
+            <View style={p.summaryText}><Html html={gate(b.html) ?? ''} origin={origin} link={ACCENT} /></View>
           </View>
         ))}
 
@@ -165,26 +163,26 @@ export async function renderFieldReportPdf(saved: SavedFieldReport, origin: stri
         {narrative.sections.flatMap((sec) => sec.blocks.flatMap((b, i) => [
           // The heading rides with the first block so it never ends a page alone.
           <View key={`${sec.key}-${i}`} wrap={false}>
-            {i === 0 && <Text id={sec.key} style={s.sectionHead}>{glyphs(sec.title)}</Text>}
+            {i === 0 && <Text id={sec.key} style={s.sectionHead} minPresenceAhead={70}>{glyphs(sec.title)}</Text>}
             <View style={b.prov === 'analysis' ? [p.blockRow, p.analysisBlock] : p.blockRow}>
               <Text style={provChipStyle(b.prov)}>{PROV_LABEL[b.prov]}</Text>
-              <View style={p.blockBody}><Html html={gate(b.html) ?? ''} origin={origin} /></View>
+              <View style={p.blockBody}><Html html={gate(b.html) ?? ''} origin={origin} link={ACCENT} /></View>
             </View>
           </View>,
           ...figuresAt(sec.key, i, sec.blocks.length).map((f) => (
-            <PdfFigure key={f.id} figure={f} index={figureNumber(f.id)} origin={origin} />
+            <PdfFigure key={f.id} figure={f} index={figureNumber(f.id)} origin={origin} accent={FIGURES} />
           )),
         ]))}
 
         {narrative.editor && (
           <View wrap={false} style={{ marginTop: 10 }}>
-            <Text id="editor" style={s.sectionHead}>Editor&apos;s note</Text>
+            <Text id="editor" style={s.sectionHead} minPresenceAhead={70}>Editor&apos;s note</Text>
             <Text style={s.note}>{narrative.editor.note}</Text>
             <Text style={s.small}>{`Signed, ${narrative.editor.name}`}</Text>
           </View>
         )}
 
-        <Text id="appendix-a" style={s.sectionHead}>Appendix A: how this report was researched</Text>
+        <Text id="appendix-a" style={s.sectionHead} minPresenceAhead={70}>Appendix A: how this report was researched</Text>
         <Text style={s.small}>
           {`${pack.research.rounds} research round${pack.research.rounds === 1 ? '' : 's'} · ${pack.research.webSearches} web search${pack.research.webSearches === 1 ? '' : 'es'}`}
         </Text>
@@ -203,13 +201,13 @@ export async function renderFieldReportPdf(saved: SavedFieldReport, origin: stri
           </View>
         )}
 
-        <Text id="appendix-b" style={s.sectionHead}>Appendix B: sources</Text>
+        <Text id="appendix-b" style={s.sectionHead} minPresenceAhead={70}>Appendix B: sources</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
           {cited.map((src, i) => (
             <View key={src.href} style={p.sourcesCol} wrap={false}>
               <Text style={p.sourcesN}>{String(i + 1)}</Text>
               <View style={{ flex: 1 }}>
-                <Link src={absolute(src.href)} style={p.sourcesLabel}>{src.label}</Link>
+                <Link src={absolute(src.href)} style={p.sourcesLabel}>{src.label.includes(' ') ? src.label : breakableUrl(src.label)}</Link>
                 <Link src={absolute(src.href)} style={p.sourcesUrl}>
                   {breakableUrl(isBrandName(src.host) ? `Halftone · ${src.href}` : displayUrl(src.href))}
                 </Link>
@@ -218,15 +216,15 @@ export async function renderFieldReportPdf(saved: SavedFieldReport, origin: stri
           ))}
         </View>
 
-        <View wrap={false} style={{ marginTop: 22, borderTopWidth: 1, borderTopColor: LINE, paddingTop: 8 }}>
+        <View wrap={false} style={{ marginTop: 24 }}>
           <Text style={s.disclaimer}>
-            {`Method: an AI research agent (${pack.models.research}) read Halftone's own records first, then searched the web for what they did not hold; a writer model (${pack.models.writer}) drafted the report from those notes. Every paragraph is labeled by where it came from: Halftone records, web sources, both, or Halftone's own analysis, which covers any paragraph without a citation. A citation gate removed any link the research did not turn up. Generated ${saved.generated_at.slice(0, 10)}.`}
+            {`Method: an AI research agent (${pack.models.research}) read Halftone's own records first, then searched the web for what they did not hold; a writer model (${pack.models.writer}) drafted the report from those notes. Every paragraph is labeled by where it came from: Halftone records, web sources, both, or Halftone's own analysis, which covers any paragraph without a citation. A citation gate removed any link the research did not turn up. Written ${dateStr}.`}
           </Text>
           <Text style={s.disclaimer}>
             Halftone is an orientation tool, not a research product. Nothing here is investment, legal, or professional advice.
           </Text>
         </View>
-        <PdfFooter label={`FIELD REPORT · ${dateStr} · HALFTONE`} />
+        <PdfFooter inset={46} label={`Field Report · ${dateStr} · Halftone`} />
       </Page>
     </Document>
   );

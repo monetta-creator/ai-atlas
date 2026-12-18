@@ -116,7 +116,7 @@ export function buildEditionDeck(edition: SavedEdition, origin: string): CostDec
 
   slides.push({
     kind: 'title',
-    kicker: `DAILY EDITION · No. ${pack.issueNumber}`,
+    kicker: `No. ${pack.issueNumber}`,
     title: frontLeadHeadline,
     subtitle: `${dateLabel(pack.day) ?? pack.day} · ${pack.numbers.itemsRead} items read from ${pack.numbers.outlets} outlets`,
     bigStat: { n: String(pack.numbers.clusters), l: "stories clustered from the day's intake" },
@@ -160,11 +160,11 @@ export function buildEditionDeck(edition: SavedEdition, origin: string): CostDec
   narrative.front.forEach((item, i) => {
     const bullets: Bullet[] = [{ lead: 'Why it matters', text: item.why }];
     if (item.numbers) bullets.push({ lead: 'By the numbers', text: item.numbers });
-    bullets.push({ lead: 'Coverage', text: item.coverage });
+    if (item.coverage?.trim()) bullets.push({ lead: 'Coverage', text: item.coverage });
     bullets.push({ lead: 'Go deeper', text: item.goDeeperLabel, href: abs(item.goDeeperHref) });
     slides.push({
       kind: 'bullets',
-      kicker: `FRONT · ${i + 1}/${frontN}`,
+      kicker: `Top story ${i + 1} of ${frontN}`,
       title: item.headline,
       bullets,
       takeaway: '',
@@ -187,7 +187,7 @@ export function buildEditionDeck(edition: SavedEdition, origin: string): CostDec
   columnChunks.forEach((paras, i) => {
     slides.push({
       kind: 'bullets',
-      kicker: `THE COLUMN · ${i + 1}/${columnChunks.length}`,
+      kicker: `The column, ${i + 1} of ${columnChunks.length}`,
       title: narrative.column.title,
       bullets: paras.map(paraToBullet),
       takeaway: '',
@@ -199,7 +199,7 @@ export function buildEditionDeck(edition: SavedEdition, origin: string): CostDec
   linkChunks.forEach((group, i) => {
     slides.push({
       kind: 'bullets',
-      kicker: linkChunks.length > 1 ? `THE COLUMN · LINKS · ${i + 1}/${linkChunks.length}` : 'The column · links',
+      kicker: linkChunks.length > 1 ? `The column, ${i + 1} of ${linkChunks.length}` : 'The column',
       title: 'Links from the column',
       bullets: group.map((l) => ({ lead: l.text || l.href, text: '', href: abs(l.href) })),
       takeaway: '',
@@ -212,7 +212,7 @@ export function buildEditionDeck(edition: SavedEdition, origin: string): CostDec
   thingsChunks.forEach((group, i) => {
     slides.push({
       kind: 'bullets',
-      kicker: `THINGS HAPPEN · ${i + 1}/${thingsChunks.length}`,
+      kicker: `Things happen, ${i + 1} of ${thingsChunks.length}`,
       title: 'Things happen',
       bullets: group.map((t) => ({
         lead: t.headline,
@@ -246,7 +246,7 @@ export function buildEditionDeck(edition: SavedEdition, origin: string): CostDec
   paperChunks.forEach((group, i) => {
     slides.push({
       kind: 'bullets',
-      kicker: paperChunks.length > 1 ? `RESEARCH · ${i + 1}/${paperChunks.length}` : 'Research',
+      kicker: paperChunks.length > 1 ? `Research, ${i + 1} of ${paperChunks.length}` : 'Research',
       title: 'Research',
       bullets: group.map((p) => ({ lead: p.title, text: p.whoCares ?? '', href: abs(p.href) })),
       takeaway: '',
@@ -287,7 +287,7 @@ export function buildEditionDeck(edition: SavedEdition, origin: string): CostDec
   srcChunks.forEach((group, i) => {
     slides.push({
       kind: 'bullets',
-      kicker: srcChunks.length > 1 ? `SOURCES · ${i + 1}/${srcChunks.length}` : 'Sources',
+      kicker: srcChunks.length > 1 ? `Sources, ${i + 1} of ${srcChunks.length}` : 'Sources',
       title: 'Sources',
       bullets: group.map((s) => ({
         lead: s.domain,

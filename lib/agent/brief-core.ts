@@ -30,7 +30,8 @@ function scrubList(items: { findingKey: string; text: string }[] | undefined, op
 // headline came back empty.
 export function validateMemo(memo: BriefMemo, openKeys: string[] | Set<string>): BriefMemo {
   const keys = openKeys instanceof Set ? openKeys : new Set(openKeys);
-  const headline = scrubDashes(typeof memo?.headline === 'string' ? memo.headline.trim() : '');
+  const said = scrubDashes(typeof memo?.headline === 'string' ? memo.headline.trim() : '');
+  const headline = /\p{L}/u.test(said) ? said : ''; // '...' was a whole brief on 2026-12-18
   const sections = Array.isArray(memo?.sections)
     ? memo.sections
         .map((s) => ({

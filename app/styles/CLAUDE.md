@@ -16,7 +16,7 @@ Halftone's look is the **Native** design system (2026-12-06): the site as a firs
 
 ## Accessibility floor (WCAG 2.2 AA)
 - **Text never takes a raw hue.** `--heat-*`, `--supports`, `--contradicts`, `--siglens-*`, `--accent` are tuned for marks (dots, bars, rings, stripes); text uses the `-text` variant (`--heat-2-text`, `--supports-text`, `--accent-text`, ...). In TSX use `heatTextVar()`, `significanceTextColor()`, `signalLensTextColor()` / `SIGNAL_LENS_TEXT_COLOR` from `lib/format.ts`; the plain helpers stay for backgrounds. Every text token is at 4.5:1 or better on `--bg`, `--bg-elevated`, `--bg-sunken` and a 12% tint of its own hue, light and dark: `scripts/test-design-tokens.mjs` computes it.
-- `--text-3` (`--faint-ink`) is the lightest text tone allowed; `--separator` and `--separator-strong` (`--line`, `--ink-faint`) are lines, never text. PDFs keep their own palette in `lib/pdf/*` (out of the web redesign).
+- `--text-3` (`--faint-ink`) is the lightest text tone allowed; `--separator` and `--separator-strong` (`--line`, `--ink-faint`) are lines, never text. PDFs keep their own palette in `lib/pdf/shell.tsx`.
 - Font-size floor 11px. Colour never carries meaning alone (a number, a word or a glyph beside it). Visible `:focus-visible` ring everywhere (`--focus`). Reduce Motion, Reduce Transparency and Increase Contrast each have an answer in the sheets.
 - Skip link: `app/layout.tsx` renders `.skip-link` → `#main`, a zero-size focus target before `{children}`. Not a wrapper: the chat home styles itself as a direct child of `<body>` (`body:has(> .ask-page)`).
 

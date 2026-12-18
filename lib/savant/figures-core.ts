@@ -273,7 +273,7 @@ export function interleave(html: string | null, figures: SavantFigure[]): Sectio
 
 // ---------------------------------------------------------------- layout
 
-export type Tone = 'ink' | 'cobalt' | 'cobaltSoft' | 'dim' | 'faint' | 'line' | 'paper' | 'none';
+export type Tone = 'ink' | 'accent' | 'accentSoft' | 'dim' | 'faint' | 'line' | 'paper' | 'none';
 export type Prim =
   | { t: 'rect'; x: number; y: number; w: number; h: number; fill: Tone; stroke?: Tone; r?: number; href?: string | null }
   | { t: 'circle'; cx: number; cy: number; r: number; fill: Tone; stroke?: Tone; href?: string | null }
@@ -314,15 +314,15 @@ const shortDate = (iso: string): string => {
 
 function layoutTimeline(f: TimelineFigure): FigureLayout {
   const n = f.events.length;
-  const padX = 40; const axisY = 96; const h = 190;
+  const padX = 62; const axisY = 96; const h = 190; // half of the widest label, so the end dates never clip
   const step = n > 1 ? (FIG_W - padX * 2) / (n - 1) : 0;
   const prims: Prim[] = [{ t: 'line', x1: padX - 10, y1: axisY, x2: FIG_W - padX + 10, y2: axisY, stroke: 'line', width: 1.5 }];
   f.events.forEach((e, i) => {
     const x = padX + step * i;
     const above = i % 2 === 0;
     const lines = wrapText(e.label, 22, 3);
-    prims.push({ t: 'circle', cx: x, cy: axisY, r: 5, fill: 'cobalt', href: e.href });
-    prims.push({ t: 'text', x, y: above ? axisY - 14 - lines.length * 12 - 4 : axisY + 22, text: shortDate(e.date).toUpperCase(), size: 8, fill: 'dim', anchor: 'middle', font: 'mono' });
+    prims.push({ t: 'circle', cx: x, cy: axisY, r: 5, fill: 'accent', href: e.href });
+    prims.push({ t: 'text', x, y: above ? axisY - 14 - lines.length * 12 - 4 : axisY + 22, text: shortDate(e.date), size: 8, fill: 'dim', anchor: 'middle', font: 'mono' });
     lines.forEach((ln, k) => {
       const y = above ? axisY - 12 - (lines.length - 1 - k) * 12 : axisY + 34 + k * 12;
       prims.push({ t: 'text', x, y, text: ln, size: 9.5, fill: 'ink', anchor: 'middle', href: e.href });
@@ -340,7 +340,7 @@ function layoutCompare(f: CompareFigure): FigureLayout {
     const y = top + i * rowH;
     const w = Math.max(2, (Math.abs(b.value) / max) * barW);
     prims.push({ t: 'text', x: labelW - 8, y: y + 16, text: wrapText(b.label, 30, 1)[0], size: 9.5, fill: 'ink', anchor: 'end', href: b.href });
-    prims.push({ t: 'rect', x: labelW, y: y + 5, w, h: rowH - 10, fill: i === 0 ? 'cobalt' : 'cobaltSoft', href: b.href });
+    prims.push({ t: 'rect', x: labelW, y: y + 5, w, h: rowH - 10, fill: i === 0 ? 'accent' : 'accentSoft', href: b.href });
     const v = Math.abs(b.value) >= 100 ? Math.round(b.value).toLocaleString('en-US') : String(Math.round(b.value * 100) / 100);
     const valueText = `${b.value < 0 ? '-' : ''}${v}${f.unit ? ` ${f.unit}` : ''}`;
     const inside = w > textWidth(valueText, 9) * 1.15 + 16;
@@ -358,7 +358,7 @@ function layoutSteps(f: StepsFigure): FigureLayout {
   let noteLines = 0;
   f.steps.forEach((s, i) => {
     const x = pad + i * (w + gap);
-    prims.push({ t: 'rect', x, y: top, w, h: boxH, fill: i === 0 ? 'cobalt' : 'paper', stroke: i === 0 ? 'cobalt' : 'line', r: 3 });
+    prims.push({ t: 'rect', x, y: top, w, h: boxH, fill: i === 0 ? 'accent' : 'paper', stroke: i === 0 ? 'accent' : 'line', r: 3 });
     const lines = wrapText(s.label, Math.max(8, Math.floor(w / 5.6)), 2);
     lines.forEach((ln, k) => prims.push({ t: 'text', x: x + w / 2, y: top + boxH / 2 + (k - (lines.length - 1) / 2) * 12 + 4, text: ln, size: 9.5, fill: i === 0 ? 'paper' : 'ink', anchor: 'middle', bold: true }));
     if (i < n - 1) prims.push({ t: 'path', d: `M${x + w + 3} ${top + boxH / 2} l${gap - 6} 0 m-5 -4 l5 4 l-5 4`, stroke: 'dim', width: 1.2 });
@@ -378,12 +378,12 @@ function layoutMap(f: MapFigure): FigureLayout {
     { t: 'rect', x: left, y: top, w: plotW, h: plotH, fill: 'none', stroke: 'line' },
     { t: 'line', x1: left + plotW / 2, y1: top, x2: left + plotW / 2, y2: top + plotH, stroke: 'line', dash: true },
     { t: 'line', x1: left, y1: top + plotH / 2, x2: left + plotW, y2: top + plotH / 2, stroke: 'line', dash: true },
-    { t: 'text', x: left + plotW / 2, y: h - 30, text: f.x.label.toUpperCase(), size: 8, fill: 'dim', anchor: 'middle', font: 'mono' },
+    { t: 'text', x: left + plotW / 2, y: h - 30, text: f.x.label, size: 8, fill: 'dim', anchor: 'middle', font: 'mono' },
     { t: 'text', x: left, y: h - 16, text: f.x.low, size: 8.5, fill: 'faint', anchor: 'start' },
     { t: 'text', x: left + plotW, y: h - 16, text: f.x.high, size: 8.5, fill: 'faint', anchor: 'end' },
     { t: 'text', x: left - 8, y: top + 10, text: f.y.high, size: 8.5, fill: 'faint', anchor: 'end' },
     { t: 'text', x: left - 8, y: top + plotH - 2, text: f.y.low, size: 8.5, fill: 'faint', anchor: 'end' },
-    { t: 'text', x: left - 8, y: top + plotH / 2 + 3, text: f.y.label.toUpperCase(), size: 8, fill: 'dim', anchor: 'end', font: 'mono' },
+    { t: 'text', x: left - 8, y: top + plotH / 2 + 3, text: f.y.label, size: 8, fill: 'dim', anchor: 'end', font: 'mono' },
   ];
   // Labels nudge down when two points share a neighborhood.
   const placed: { x: number; y: number }[] = [];
@@ -395,7 +395,7 @@ function layoutMap(f: MapFigure): FigureLayout {
     placed.push({ x: cx, y: ly });
     const anchor = p.x > 0.8 ? 'end' : 'start';
     const lx = anchor === 'end' ? cx - 9 : cx + 9;
-    prims.push({ t: 'circle', cx, cy, r: 6, fill: 'cobalt', stroke: 'paper', href: p.entity.href });
+    prims.push({ t: 'circle', cx, cy, r: 6, fill: 'accent', stroke: 'paper', href: p.entity.href });
     prims.push({ t: 'text', x: lx, y: ly, text: wrapText(p.entity.label, 26, 1)[0], size: 9.5, fill: 'ink', anchor, bold: true, href: p.entity.href });
   }
   return { width: FIG_W, height: h, prims };
@@ -421,7 +421,7 @@ function layoutRelation(f: RelationFigure): FigureLayout {
   });
   const prims: Prim[] = [];
   groups.forEach((g, ci) => {
-    if (g) prims.push({ t: 'text', x: 10 + ci * colW + colW / 2, y: 14, text: g.toUpperCase(), size: 8, fill: 'dim', anchor: 'middle', font: 'mono' });
+    if (g) prims.push({ t: 'text', x: 10 + ci * colW + colW / 2, y: 14, text: g, size: 8, fill: 'dim', anchor: 'middle', font: 'mono' });
   });
   // Edges first, so boxes paint over them.
   for (const e of f.edges) {
@@ -440,8 +440,8 @@ function layoutRelation(f: RelationFigure): FigureLayout {
     const d = sameCol
       ? `M${sx} ${sy} C${sx + 40} ${sy}, ${ex + 40} ${ey}, ${ex} ${ey}`
       : `M${sx} ${sy} C${mx} ${sy + bow}, ${mx} ${ey + bow}, ${ex} ${ey}`;
-    prims.push({ t: 'path', d, stroke: 'cobalt', width: 1.2 });
-    prims.push({ t: 'circle', cx: ex, cy: ey, r: 2.5, fill: 'cobalt' });
+    prims.push({ t: 'path', d, stroke: 'accent', width: 1.2 });
+    prims.push({ t: 'circle', cx: ex, cy: ey, r: 2.5, fill: 'accent' });
     if (e.label) {
       const text = wrapText(e.label, span > 1 ? labelChars * 2 : labelChars, 1)[0];
       const lx = sameCol ? sx + 44 : mx; const ly = sameCol ? my : my + bow * 0.75 - 4;
@@ -452,7 +452,7 @@ function layoutRelation(f: RelationFigure): FigureLayout {
   }
   for (const n of f.nodes) {
     const p = pos.get(n.id)!;
-    prims.push({ t: 'rect', x: p.x, y: p.y, w: boxW, h: boxH, fill: 'paper', stroke: n.href ? 'cobalt' : 'line', r: 3, href: n.href });
+    prims.push({ t: 'rect', x: p.x, y: p.y, w: boxW, h: boxH, fill: 'paper', stroke: n.href ? 'accent' : 'line', r: 3, href: n.href });
     const lines = wrapText(n.label, Math.max(10, Math.floor(boxW / 5.4)), 2);
     lines.forEach((ln, k) => prims.push({ t: 'text', x: p.x + boxW / 2, y: p.y + boxH / 2 + (k - (lines.length - 1) / 2) * 11 + 4, text: ln, size: 9, fill: 'ink', anchor: 'middle', bold: true, href: n.href }));
   }

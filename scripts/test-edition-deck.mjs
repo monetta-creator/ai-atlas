@@ -119,7 +119,7 @@ check('slide order starts with a title slide', () => {
 });
 
 check('one bullets slide per front item, with an absolutized Go deeper href', () => {
-  const frontSlides = deck.slides.filter((s) => s.kind === 'bullets' && s.kicker.startsWith('FRONT ·'));
+  const frontSlides = deck.slides.filter((s) => s.kind === 'bullets' && s.kicker.startsWith('Top story'));
   assert.equal(frontSlides.length, edition.narrative.front.length);
   frontSlides.forEach((s, i) => {
     const item = edition.narrative.front[i];
@@ -132,13 +132,13 @@ check('one bullets slide per front item, with an absolutized Go deeper href', ()
 });
 
 check('front item numbers bullet only appears when the item has numbers', () => {
-  const frontSlides = deck.slides.filter((s) => s.kind === 'bullets' && s.kicker.startsWith('FRONT ·'));
+  const frontSlides = deck.slides.filter((s) => s.kind === 'bullets' && s.kicker.startsWith('Top story'));
   assert.ok(frontSlides[0].bullets.some((b) => b.lead === 'By the numbers'));
   assert.ok(!frontSlides[1].bullets.some((b) => b.lead === 'By the numbers'));
 });
 
 check('things-happen slides chunk at 7 items each', () => {
-  const thingsSlides = deck.slides.filter((s) => s.kind === 'bullets' && s.kicker.startsWith('THINGS HAPPEN ·'));
+  const thingsSlides = deck.slides.filter((s) => s.kind === 'bullets' && s.kicker.startsWith('Things happen,'));
   assert.equal(thingsSlides.length, 3);
   assert.equal(thingsSlides[0].bullets.length, 7);
   assert.equal(thingsSlides[1].bullets.length, 7);
@@ -146,7 +146,7 @@ check('things-happen slides chunk at 7 items each', () => {
 });
 
 check('a things-happen bullet carries a domain/tier meta line and an absolutized href', () => {
-  const thingsSlides = deck.slides.filter((s) => s.kind === 'bullets' && s.kicker.startsWith('THINGS HAPPEN ·'));
+  const thingsSlides = deck.slides.filter((s) => s.kind === 'bullets' && s.kicker.startsWith('Things happen,'));
   const first = thingsSlides[0].bullets[0];
   assert.equal(first.meta, 'minor-1.com · T1');
   assert.equal(first.href, ORIGIN + '/signals/minor-1');

@@ -1,14 +1,9 @@
-import { Sacramento } from "next/font/google";
 import type { ReportCard } from "@/lib/reports/cards";
 import { contourLines } from "@/lib/field-report/contour";
-
-// The Savant imprint's script signature for its cover card; the /savant
-// subtree loads the same face for its masthead (next/font dedupes it).
-const sacramento = Sacramento({ weight: "400", subsets: ["latin"], display: "swap" });
+import { NameMark } from "@/components/newsletters/Pictures";
 
 // A CSS miniature of the branded PDF cover (lib/pdf/shell.tsx PdfCover):
-// wordmark, double rule, kicker, title, subject, meta lines, footer
-// boilerplate. Paper-white in both themes on purpose, since it previews a
+// the name, what it is, title, subject, meta lines, a closing note. Paper-white in both themes on purpose, since it previews a
 // PDF page rather than a themed UI surface. No hooks, no client directive:
 // this is pure markup driven by the card.
 export default function ReportCover({ card }: { card: ReportCard }) {
@@ -24,11 +19,7 @@ export default function ReportCover({ card }: { card: ReportCard }) {
       aria-hidden="true"
     >
       <div className="rp-cover-page">
-        <div className="rp-cover-wordmark">HALFTONE</div>
-        <div className="rp-cover-rule">
-          <i />
-          <i />
-        </div>
+        <div className="rp-cover-wordmark">Halftone</div>
         <div className="rp-cover-kicker">{card.kindLabel}</div>
         <div className="rp-cover-title">{card.title}</div>
         {card.subject && <div className="rp-cover-subject">{card.subject}</div>}
@@ -48,7 +39,7 @@ export default function ReportCover({ card }: { card: ReportCard }) {
   );
 }
 
-// The deck variant: a 16:9 title slide (kicker, Anton headline, subtitle,
+// The deck variant: a 16:9 title slide (kicker, headline, subtitle,
 // slide-number strip) on a dark stage frame, so a deck reads as a different
 // object from the A4 report covers around it.
 function DeckCover({ card }: { card: ReportCard }) {
@@ -59,7 +50,7 @@ function DeckCover({ card }: { card: ReportCard }) {
         <div className="rp-deck-title">{card.title}</div>
         <div className="rp-deck-subtitle">{card.subject}</div>
         <div className="rp-deck-foot">
-          <span>HALFTONE</span>
+          <span>Halftone</span>
           <span>{card.metaLines[1]}</span>
         </div>
       </div>
@@ -69,29 +60,22 @@ function DeckCover({ card }: { card: ReportCard }) {
 }
 
 
-// The Savant variant: a miniature of its cobalt PDF cover (lib/pdf/savant-doc.tsx),
-// the wordmark and script signature, the issue number and week large, the
-// lead's title as the need-to-know line, and the colophon band. The dot
-// grid and arcs are CSS, so the card costs no image.
+// The Savant variant: its red cover in miniature (lib/pdf/savant-doc.tsx).
 function SavantCover({ card }: { card: ReportCard }) {
   const issue = card.metaLines[0] ?? 'Issue';
   const no = issue.replace(/^Issue\s*/i, '') || '1';
   return (
     <div className="rp-cover rp-cover--savant" data-kind="savant" data-draft={!card.isPublished || undefined} aria-hidden="true">
       <div className="rp-cover-page rp-sv">
-        <i className="rp-sv-arc rp-sv-arc-1" />
-        <i className="rp-sv-arc rp-sv-arc-2" />
-        <i className="rp-sv-arc rp-sv-arc-3" />
-        <div className="rp-sv-wordmark">HALFTONE</div>
-        <div className={`rp-sv-signature ${sacramento.className}`}>Savant</div>
+        <NameMark name="savant" className="rp-sv-name" />
         <div className="rp-sv-strap">An autonomous research agent with an editorial point of view.</div>
         <div className="rp-sv-issue">
-          <span className="rp-sv-kicker">ISSUE</span>
+          <span className="rp-sv-kicker">Issue</span>
           <span className="rp-sv-no">{no}</span>
           <span className="rp-sv-week">{card.subject}</span>
         </div>
         <div className="rp-sv-lead">
-          <span className="rp-sv-kicker">THIS WEEK&rsquo;S LEAD</span>
+          <span className="rp-sv-kicker">This week&rsquo;s lead</span>
           <span className="rp-sv-title">{card.title}</span>
         </div>
         <div className="rp-sv-band">Written by Savant, reviewed by an independent editor. For access-key holders.</div>
@@ -105,7 +89,7 @@ function SavantCover({ card }: { card: ReportCard }) {
 // card, plus its topographic contour motif (the same deterministic
 // generator the read view and the PDF cover use, keyed on the report id so
 // every card differs slightly) and a deep-green accent, visibly distinct
-// from Savant's cobalt cover.
+// from Savant's red cover.
 function FieldReportCover({ card }: { card: ReportCard }) {
   const lines = contourLines(card.id, { cx: 300, cy: 260, maxR: 240 });
   return (
@@ -116,8 +100,7 @@ function FieldReportCover({ card }: { card: ReportCard }) {
             <path key={line.ring} d={line.d} fill="none" stroke="#1f6f4a" strokeWidth={1.2} strokeOpacity={0.12 + line.ring * 0.045} />
           ))}
         </svg>
-        <div className="rp-cover-wordmark">HALFTONE</div>
-        <div className="rp-cover-rule"><i className="rp-field-rule" /><i className="rp-field-rule" /></div>
+        <div className="rp-cover-wordmark">Halftone</div>
         <div className="rp-cover-kicker rp-field-kicker">Field Report</div>
         <div className="rp-cover-title">{card.title}</div>
         {card.subject && <div className="rp-cover-subject">{card.subject}</div>}
@@ -158,7 +141,7 @@ function IntelDeckCover({ card }: { card: ReportCard }) {
           </div>
         </div>
         <div className="rp-intel-foot">
-          <span>HALFTONE</span>
+          <span>Halftone</span>
           <span>Weekday deck</span>
         </div>
         {!card.isPublished && <div className="rp-cover-ribbon">Draft</div>}

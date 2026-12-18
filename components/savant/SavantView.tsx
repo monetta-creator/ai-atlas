@@ -214,7 +214,7 @@ export default function SavantView({ saved, admin = false }: { saved: SavedSavan
             <thead><tr><th>Round</th><th>Tool</th><th>Query</th><th>Results</th></tr></thead>
             <tbody>
               {narrative.research.queries.map((q, i) => (
-                <tr key={i}><td>{q.round}</td><td>{q.tool}</td><td>{q.query}</td><td>{q.results}</td></tr>
+                <tr key={i}><td>{q.round}</td><td>{q.tool.replace('search_atlas', 'search').replace(/_/g, ' ')}</td><td>{q.query}</td><td>{q.results}</td></tr>
               ))}
             </tbody>
           </table>

@@ -389,7 +389,7 @@ export async function buildCostDeckData(): Promise<CostDeck> {
     {
       kind: 'table',
       kicker: 'The cron economy',
-      title: 'Six scheduled jobs run the whole collection day',
+      title: 'Scheduled jobs run the whole collection day',
       heads: ['Job', 'Schedule', 'Subsystem', 'What it does', 'This month'],
       rows: cronRows,
       takeaway: 'The daily automation runs on pennies, and each job is independently budget-capped and resumable.',
@@ -419,7 +419,7 @@ export async function buildCostDeckData(): Promise<CostDeck> {
     },
     {
       kind: 'matrix',
-      kicker: 'Appendix · capability',
+      kicker: 'Appendix: capability',
       title: 'Capability, side by side',
       cols: MATRIX_COLS,
       rows: MATRIX_ROWS,
@@ -428,7 +428,7 @@ export async function buildCostDeckData(): Promise<CostDeck> {
     },
     {
       kind: 'price-compare',
-      kicker: 'Appendix · price',
+      kicker: 'Appendix: price',
       title: 'Annual cost against the market',
       ours: { label: 'This system, all-in', usd: runningUsd * 12, unit: 'per year, unlimited internal readers of the exports' },
       items: COMPS.map((c) => ({

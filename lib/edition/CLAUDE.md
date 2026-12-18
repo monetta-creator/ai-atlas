@@ -64,11 +64,10 @@ A public AI newspaper written every weekday from what the engines already stored
 - Public page. `paperWeight` is guest-safe by construction: it shows the rigor BAND of the model's proposed score, never the number, never `rigor_prior`.
 
 ## PDFs
-- `/blotter/[day]/pdf`: newspaper PDF, US Letter, narrow margins, 2-3 dense pages, every link clickable, online edition linked from the masthead.
+- `/blotter/[day]/pdf`: newspaper PDF, US Letter, narrow margins, 3-4 dense pages, every link clickable, online edition linked from the masthead.
 - One flowing `<Page size="LETTER">` whose small `wrap={false}` blocks paginate by content.
 - The column is two balanced text columns kept whole (`wrap={false}`): it moves to the next page rather than splitting, since a split read as a mid-sentence jump. Things happen is one whole block of three balanced desk columns.
-- Section order is chosen for packing: front, research, column, builders, Things happen, sources. Two whole blocks adjacent gives 4 pages instead of 3.
-- Unwrap `<code>` first: the shell sets it in JetBrains and the fontkit ligature crash applies.
+- The masthead is the yellow picture from the email, full bleed. Section order is chosen for packing: front, the industry strip, column, research, builders, Things happen, sources, so a run of small rows follows each whole block. 3 to 4 pages, measured on the five editions of December 14 to 18.
 - `/blotter/[day]/deck/pdf`: the 16:9 deck, secondary, behind the smaller "Deck" button.
 - Both PDF routes must stay in `next.config.ts` `outputFileTracingIncludes`.
 - `scripts/render-edition-paper.mts` renders stored days locally.

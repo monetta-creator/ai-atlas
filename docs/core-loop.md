@@ -575,7 +575,7 @@ generic gate rather than duplicating it. External `http(s)` links keep
 `target="_blank" rel="noopener"`.
 
 **PDF pipeline.** `lib/pdf/shell.tsx` is the branded kit with fonts embedded from
-`lib/pdf/fonts/` (Anton, Schibsted, JetBrains, all OFL) registered by filesystem
+`lib/pdf/fonts/` (Schibsted, JetBrains, both OFL) registered by filesystem
 path and traced through `outputFileTracingIncludes` in `next.config.ts`.
 `sheet-doc.tsx`, `thesis-doc.tsx`, and `period-doc.tsx` render the documents. Two
 constraints of react-pdf 4.6 with React 19 are encoded in the shell: `fixed`

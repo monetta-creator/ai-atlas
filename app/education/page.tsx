@@ -13,9 +13,6 @@ import { Icon } from '@/components/ui/icons';
 // the summary, its topics and whether it ships a slide deck.
 export const dynamic = 'force-dynamic';
 
-// The registry stores the kicker in caps for the PDF deck; the page reads it
-// in sentence case, and the date as words.
-const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
 const dayLabel = (iso: string) => {
   const d = new Date(`${iso}T12:00:00Z`);
   return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -48,7 +45,7 @@ export default async function EducationPage() {
             <Link key={g.slug} href={`/education/${g.slug}`} className="edu-book">
               <span className="edu-book-icon" aria-hidden="true"><Icon name="cap" size={20} /></span>
               <span className="edu-book-body">
-                <span className="edu-book-meta">{sentence(g.kicker)}, added {dayLabel(g.addedOn)}</span>
+                <span className="edu-book-meta">{g.kicker}, added {dayLabel(g.addedOn)}</span>
                 <span className="edu-book-title">{g.title}</span>
                 <span className="edu-book-summary">{g.summary}</span>
                 <span className="edu-book-tags">

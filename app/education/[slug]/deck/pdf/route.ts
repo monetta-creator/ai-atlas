@@ -21,7 +21,7 @@ export async function GET(
 
   const deck = builder();
   const buf = await renderCostDeckPdf(deck, {
-    footerLabel: `EDUCATION · ${guide.kicker}`,
+    footerLabel: `Education · ${guide.title} · Halftone`,
     docTitle: `${guide.title}, Halftone`,
   });
   return new Response(new Uint8Array(buf), {

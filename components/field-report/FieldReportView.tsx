@@ -220,7 +220,7 @@ export default function FieldReportView({ saved, admin }: { saved: SavedFieldRep
               <thead><tr><th>Round</th><th>Track</th><th>Tool</th><th>Query</th><th>Results</th></tr></thead>
               <tbody>
                 {pack.research.log.map((r, i) => (
-                  <tr key={i}><td>{r.round}</td><td>{r.track}</td><td>{r.tool}</td><td>{r.query}</td><td>{r.tool === 'web_search' ? '' : r.results}</td></tr>
+                  <tr key={i}><td>{r.round}</td><td>{r.track}</td><td>{r.tool.replace('search_atlas', 'search').replace(/_/g, ' ')}</td><td>{r.query}</td><td>{r.tool === 'web_search' ? '' : r.results}</td></tr>
                 ))}
               </tbody>
             </table>

@@ -134,6 +134,8 @@ export async function runDailyBrief(now: Date = new Date()): Promise<{ id: strin
         feature: 'agent_brief',
       });
       memo = validateMemo(raw, openKeys);
+      // A reply with nothing in it is a failed call: send the raw list instead.
+      if (!memo.headline && !memo.sections.length) throw new Error('empty brief');
       if (!memo.headline) {
         memo.headline = scrubDashes(findings[0]?.title ?? 'Nothing to report today.');
       }

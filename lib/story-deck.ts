@@ -66,7 +66,7 @@ export async function buildStoryDeckData(): Promise<CostDeck> {
     },
     {
       kind: 'stat-grid',
-      kicker: 'Act 1 · the step change already happened',
+      kicker: 'Act 1: the step change already happened',
       title: 'Today’s ingestion, measured',
       stats: [
         { n: l.items14.toLocaleString(), l: 'documents ingested, trailing 14 days', sub: 'full text retained with provenance' },
@@ -81,7 +81,7 @@ export async function buildStoryDeckData(): Promise<CostDeck> {
     },
     {
       kind: 'table',
-      kicker: 'Act 1 · the machinery',
+      kicker: 'Act 1: the machinery',
       title: 'Three engines run the intake',
       heads: ['Engine', 'What it sweeps', 'Cadence', 'What comes out'],
       rows: [
@@ -94,7 +94,7 @@ export async function buildStoryDeckData(): Promise<CostDeck> {
     },
     {
       kind: 'before-after',
-      kicker: 'Act 1 · how it got cheap',
+      kicker: 'Act 1: how it got cheap',
       title: 'The same intake, re-engineered twice',
       pairs: [
         {
@@ -121,7 +121,7 @@ export async function buildStoryDeckData(): Promise<CostDeck> {
     },
     {
       kind: 'table',
-      kicker: 'Act 1 · why not just a frontier model',
+      kicker: 'Act 1: why not just a frontier model',
       title: 'A model reads. A system remembers.',
       heads: ['', 'A frontier model alone', 'This system'],
       rows: [
@@ -137,7 +137,7 @@ export async function buildStoryDeckData(): Promise<CostDeck> {
     { kind: 'divider', kicker: 'Act 2', title: 'The road to 1000x', subtitle: 'The question is not whether it can be done. It is what turning the dial costs, one order of magnitude at a time.' },
     {
       kind: 'table',
-      kicker: 'Act 2 · the dial, priced honestly',
+      kicker: 'Act 2: the dial, priced honestly',
       title: 'Each notch, priced at the retail ceiling',
       heads: ['Scale', 'Documents / day', 'Ceiling / month', 'What actually changes', 'In market terms'],
       rows: [
@@ -151,7 +151,7 @@ export async function buildStoryDeckData(): Promise<CostDeck> {
     },
     {
       kind: 'table',
-      kicker: 'Act 2 · what scale actually changes',
+      kicker: 'Act 2: what scale actually changes',
       title: 'The architecture carries; attention becomes the product',
       heads: ['Scale', 'Carried unchanged', 'The new frontier'],
       rows: [
@@ -164,7 +164,7 @@ export async function buildStoryDeckData(): Promise<CostDeck> {
     },
     {
       kind: 'stat-grid',
-      kicker: 'Act 2 · what the app gets',
+      kicker: 'Act 2: what the app gets',
       title: 'When the intake scales, all of Halftone compounds',
       stats: [
         { n: 'Signal board', l: 'from a handful of drafts a day to a ranked stream', sub: 'the human gate stays; selection gets sharper' },
