@@ -6,6 +6,12 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve("."),
   },
+  // A page loaded ahead of a click (components/shell/IntentPrefetch.tsx) is
+  // kept for 30 seconds, not the default five minutes: the pages read live
+  // data, and a click follows a hover within a second or two anyway.
+  experimental: {
+    staleTimes: { static: 30 },
+  },
   // Clickjacking: no page of this site may be framed by another origin (or by
   // itself), so a sign-in form or an admin button can never sit under a
   // decoy (ASVS 3.4.6). The site frames nothing of its own (the paper reader

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import ChromeGate from "@/components/ChromeGate";
 import StandaloneResume from "@/components/StandaloneResume";
+import IntentPrefetch from "@/components/shell/IntentPrefetch";
 import Header from "@/components/Header";
 import { Analytics } from "@vercel/analytics/next";
 import { ONE_LINER } from "@/lib/brand";
@@ -76,6 +77,7 @@ export default function RootLayout({
           <Header />
         </ChromeGate>
         <StandaloneResume />
+        <IntentPrefetch />
         <div id="main" tabIndex={-1} />
         {children}
         {/* Vercel Web Analytics: cookieless page views into the Vercel dashboard.

@@ -17,13 +17,6 @@ declare global {
   var __atlasPool: pg.Pool | undefined;
 }
 
-const POOL_OPTS = {
-  max: Number(process.env.DB_POOL_MAX || 3),
-  idleTimeoutMillis: 30_000,
-  connectionTimeoutMillis: 10_000,
-  ssl: { rejectUnauthorized: false },
-};
-
 // Production (Vercel serverless) MUST use the Supabase pooler via DATABASE_URL —
 // the direct db.<ref>.supabase.co host is IPv6-only and unreachable from
 // serverless. Local dev falls back to the discrete SUPABASE_DB_* (direct) vars,
@@ -32,6 +25,27 @@ const POOL_OPTS = {
 // On Vercel the pooler is forced onto its transaction port (:6543); the rule
 // and the EMAXCONNSESSION history live in lib/db-pooler.ts. DB_POOL_MODE=session opts out.
 const onVercel = Boolean(process.env.VERCEL) && process.env.DB_POOL_MODE !== 'session';
+
+// How many queries one instance may have in flight. A page fires its reads
+// together (a signed-in page: 8 to 30 of them), and every read past the pool
+// size waits for a free client, one network round trip per turn. Transaction
+// mode shares a few server connections between many clients, so a wider pool
+// costs nothing there (measured 2026-12-20, signed in: the home page went
+// from 270ms to about 150ms, /scout from 230ms to 120ms). Session mode and the direct
+// host pin one server connection per client, so they keep the small pool.
+// DB_POOL_MAX overrides either.
+function poolMax(): number {
+  const set = Number(process.env.DB_POOL_MAX);
+  if (Number.isInteger(set) && set > 0) return set;
+  return onVercel ? 8 : 3;
+}
+
+const POOL_OPTS = {
+  max: poolMax(),
+  idleTimeoutMillis: 30_000,
+  connectionTimeoutMillis: 10_000,
+  ssl: { rejectUnauthorized: false },
+};
 
 function makePool(): pg.Pool {
   const url = process.env.DATABASE_URL;
