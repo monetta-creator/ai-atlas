@@ -58,6 +58,7 @@ export const SUBSYSTEMS: Record<string, SubsystemGroup> = {
   research_thread_scan: 'research', research_runs: 'research',
   research_prefs: 'research', research_agent_prefs: 'research',
   preprint_issues: 'research', preprint_items: 'research', preprint_topic_notes: 'research', research_questions: 'research',
+  frontier_points: 'research', paper_links: 'research', frontier_days: 'research', research_question_states: 'research',
 
   // ---- scout --------------------------------------------------------------
   companies: 'scout', company_events: 'scout', company_documents: 'scout',
@@ -176,6 +177,10 @@ export const ACCESS_TIER: Record<string, TierInfo> = {
   preprint_items: { tier: 'public', reason: 'the brief itself; the writer notes behind an item are never sent' },
   preprint_topic_notes: { tier: 'public', reason: 'the topic pages' },
   research_questions: { tier: 'public', reason: 'the open questions on the Research page' },
+  frontier_points: { tier: 'public', reason: 'where each listed paper stands on the Frontier map (strength, novelty, the ring)' },
+  paper_links: { tier: 'public', reason: 'each paper\'s nearest earlier work, drawn as lines on the Frontier map' },
+  frontier_days: { tier: 'public', reason: 'one snapshot per issue day of how topics and open questions stood' },
+  research_question_states: { tier: 'public', reason: 'how each open question\'s tally stood each time it was refreshed' },
 
   // scout
   companies: { tier: 'public', reason: 'the scout-companies dataset ships tracked companies only; queued rows never leave the server' },

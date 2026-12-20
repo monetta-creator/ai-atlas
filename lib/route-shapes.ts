@@ -24,7 +24,7 @@ const DAY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 // that live next to [id] (they must never be judged as ids).
 const UUID_ROUTES: { prefix: string; statics: string[] }[] = [
   { prefix: '/signals', statics: ['new', 'drafts', 'digest'] },
-  { prefix: '/research', statics: ['brief', 'settings', 'threads', 'topics'] },
+  { prefix: '/research', statics: ['brief', 'frontier', 'settings', 'threads', 'topics'] },
   { prefix: '/scout', statics: ['console'] },
   { prefix: '/source', statics: [] },
   { prefix: '/theses', statics: ['new'] },
@@ -90,6 +90,10 @@ export const PUBLIC_API_PATHS: readonly string[] = [
   // Leaving the newsletters: opened from an inbox with no session. The token
   // in the link is the proof and only a POST changes anything.
   '/api/newsletters/unsubscribe',
+  // The Frontier map's dots and its paper panel: published research only,
+  // read by guests (the page is public).
+  '/api/research/frontier',
+  '/api/research/frontier/paper',
   // The redo's one chat box (admin + keyholders), its conversations, and the
   // MCP door (Bearer token, no atlas_* cookie): each gates in-route
   // (isAdmin/identityFromRequest, chatIdentity, mcpIdentity).

@@ -72,7 +72,7 @@ This root holds only cross-cutting rules and the surface index. **Each surface's
 | Reports | `/reports/*` | `lib/reports/` | |
 | Data Portal + access keys | `/datasets/*`, `/access` | `lib/datasets/`, `lib/portal/` | `docs/data-portal.md` |
 | Briefcase (context packs) | `/datasets/briefcase` | `lib/context-pack/` | `docs/context-pack.md` |
-| Research (Preprint, the daily brief) | `/research/*` | `lib/research/` | |
+| Research (Preprint, the daily brief; Frontier, the map) | `/research/*` | `lib/research/` | |
 | Newsletters (the three covers, recipients, sending) | `/newsletters`, `/newsletters/people`, `/unsubscribe/*` | `lib/newsletters/` | |
 | Startup Scout | `/scout/*` | `lib/scout/` | |
 | Tooling Monitor | `/tooling/*` | `lib/tooling/` | `docs/tooling-monitor.md` |

@@ -121,7 +121,7 @@ export default async function ResearchPage({ searchParams }: { searchParams: Pro
 
       {field.length > 0 && (
         <DocSection title={fieldHeadline(lanes)} id="topics">
-          <p className="rh-lede">The {field.length.toLocaleString('en-US')} strongest papers of the past four weeks, by topic and day.</p>
+          <p className="rh-lede">The {field.length.toLocaleString('en-US')} strongest papers of the past four weeks, by topic and day. <Link href="/research/frontier">The Frontier map</Link> goes back to the first paper, and lets you move through it.</p>
           <FieldChart
             lanes={lanes} days={FIELD_DAYS} dates={dates} today={issue?.items.map((i) => i.paper_id) ?? []}
             ticks={[0, 7, 14, 21, FIELD_DAYS - 1].map((at) => ({ at, label: dates[at] }))}

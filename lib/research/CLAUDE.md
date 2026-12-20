@@ -4,6 +4,7 @@ Research is a reading surface for one person: someone who builds AI products ins
 
 ## Pages (`app/research`, components in `components/research`, styles `.pp-*` in `app/styles/preprint.css`)
 - `/research` (public), the hub: one box (Enter searches, Ask sends the words to the home chat via `formAction="/"`), today's issue as a reading pane (`ReadingPane`, under the email's dot picture), "What the research is arguing about" (`OpenQuestions`), the field by topic (`FieldChart`, 28 days, scores of 75 and up), then "Also worth a look" and past issues. `?q=` searches the library. Admins also see Saved. Its styles are `.rh-*`.
+- `/research/frontier` (public): the Frontier map, below.
 - `/research/brief/[day]`: one past issue. `/research/topics/[slug]`: "What we know now", then the papers.
 - `/research/[id]`: plainest first: the three bullets or one plain line, the detail (`papers.extraction`), terms, abstract, and last, folded, the Argument Map links. Papers never write evidence.
 - `/research/settings` (admin): what to look for (steering), on/off, Run Now, recent runs, pending migrations. Recipients are on `/newsletters/people`.
@@ -30,6 +31,20 @@ Steps on `research_runs.step`: `pull` → `triage` (scoring; the enum name is ol
 - The example items in `prompts.ts` set the voice. They were checked by hand against their papers; keep them inside the limits (tested).
 - CLI: `npx -y tsx scripts/preprint.mts try|pull|rescore|score|issue|topics|questions`. `try` writes without saving; run it on a few papers after any prompt change. `issue` never emails.
 
+## Frontier (`frontier/`, migration `0094`, page `/research/frontier`)
+The map: every listed paper since scoring began, a lane per topic (or per open question), time left to right, one dot per paper on a canvas. It is the hub's dot chart grown up, and the Preprint email carries four weeks of it.
+- **No model call anywhere in it.** Two stored numbers per listed paper (`frontier_points`): `strength`, where its score stands in its own topic (scores run high in agent security and low in vision, so raw score cannot mark a frontier), and `novelty`, the embedding distance to the nearest paper published on an earlier day, ranked within its week (`novelty_pct`: early weeks have less library behind them). `FRONTIER_RULE` in `frontier/core.ts` rings a paper: score 75+, top twentieth of its topic, newest quarter of its week. Looser (0.9 / 0.5) ringed 533 of 1,795 strong papers, which marks nothing; this rings 157. Change the rule only with a count in hand, and `npx -y tsx scripts/frontier.mts rank` applies it.
+- `paper_links` holds each paper's three nearest earlier papers. **Nearest by meaning, not citations** (arXiv gives no reference lists); the page and the explainer say so. Never label them lineage or citations.
+- `frontier/core.ts` is PURE: the rule, the view (pan and zoom), the dot layout, the address state, `frontierLines` (the up-to-three "what moved" lines, built from counts, on the page and in the email) and `methodSections` (the How This Works dialog, written from the same constants so the text cannot drift from the code). Change a threshold and the explainer follows; `scripts/test-frontier.mjs` checks both.
+- `lib/mutations/frontier.ts`: `refreshFrontier` places papers that have an embedding and no novelty yet, then `rankFrontier` sets all three ranks for the whole map in three statements. Safe to call again. The engine calls it in the `brief` step (before the email) and again in `topics` (after the day's findings are embedded). A paper with no embedding yet has a point with a null novelty and cannot be ringed.
+- `frontier/snapshot.ts`: `frontier_days`, one row per issue day (topic shares and trends, question tallies, the week's ringed papers), written when the issue publishes. Topic notes, question tallies and scores are overwritten in place, so this row is the only record of how the field stood on a day; `rebuilt` rows were filled in afterwards and have no questions. `research_question_states` keeps a question's tally each time it is refreshed (`saveQuestions`).
+- The page ships the dots bare (id, day, score, topic, flags) and the client fetches their one-line text from `GET /api/research/frontier?min=` (public, the same kept-and-not-hidden test as the paper page); `GET /api/research/frontier/paper?id=` fills the panel. Lines ride along only for scores of 70 and up.
+- `components/research/frontier/`: `FrontierMap.tsx` holds the state, `draw.ts` paints (plain functions, no React) and returns what can be pointed at, `FrontierMethod.tsx` is the explainer dialog. Colours come from `--fr-*` in `preprint.css`, both dark blocks identical (tested). A plain scroll is left to the page; a pinch zooms, a sideways swipe or a drag moves through time. Three zoom levels (`levelOf`): weeks as single dots, papers, and papers with the day's strongest written underneath. The address carries the whole view (`parseState` / `stateQuery`), which is how the email links to its own day.
+- Ask on the map is a handoff: the box and the chips send a scoped question to the chat home (`/?q=`). Nothing on the map calls a model.
+- `papers.score_version` (`SCORE_VERSION` in `preprint/core.ts`): raise it with any change to `SCORE_SYSTEM`, or old and new scores mix on one map with no way to tell them apart.
+- A backfill that calls a model must not log under a slug in `RESEARCH_FEATURES` on a weekday: it eats the day's budget and scoring stops (seen 2026-12-18).
+- CLI: `npx -y tsx scripts/frontier.mts points|rank|days|day YYYY-MM-DD|status`.
+
 ## Findings, Ask, dataset
 - `analysis.ts`: the structured finding on a paper page. The day's Preprint papers first, then scores of 75 and up, 25 a day. Reads 60,000 characters; at the old 24,000 most findings said the text was cut off.
 - Papers and threads are in the Ask corpus (migration `0031` FTS). Papers mint `P`-tags on the same counter as signal `S`-tags.
@@ -37,4 +52,4 @@ Steps on `research_runs.step`: `pull` → `triage` (scoring; the enum name is ol
 - `roundup.ts` is only the citation gate for the retired `roundup` report kind. The Friday roundup never published once: it skipped weeks with no reviewed papers.
 
 ## Tests
-`node scripts/test-preprint.mjs` (window, picks, limits, facts, links, email, open questions, trends).
+`node scripts/test-preprint.mjs` (window, picks, limits, facts, links, email, open questions, trends). `node scripts/test-frontier.mjs` (the rule, pan and zoom, layout, address, what moved, the explainer, the email section, wiring), `node scripts/test-frontier-db.mjs` (the stored map obeys the rule; read-only), and `node scripts/e2e-frontier.mjs` against a running site (a real browser, desktop and iPhone; not in `npm test`).

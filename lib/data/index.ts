@@ -10,6 +10,7 @@ export * from './costs';
 export * from './concepts';
 export * from './research';
 export * from './preprint';
+export * from './frontier';
 export * from './theses';
 export * from './desk';
 export * from './scout';

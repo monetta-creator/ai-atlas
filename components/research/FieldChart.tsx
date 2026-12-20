@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useMemo, useState, type PointerEvent } from 'react';
+import { useMemo, useState, type MouseEvent } from 'react';
 import { packCell, type Trend } from '@/lib/research/preprint/questions-core';
 
 // [paper id, day index, score, plain line]
@@ -47,7 +47,7 @@ export default function FieldChart({ lanes, days, ticks, today, dates }: {
   const [hot, setHot] = useState<{ lane: number; p: Placed } | null>(null);
   const W = days * CELL;
 
-  function nearest(e: PointerEvent<SVGSVGElement>, lane: number): Placed | null {
+  function nearest(e: MouseEvent<SVGSVGElement>, lane: number): Placed | null {
     const box = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - box.left) / box.width) * W;
     const y = ((e.clientY - box.top) / box.height) * H;
@@ -74,7 +74,7 @@ export default function FieldChart({ lanes, days, ticks, today, dates }: {
                   viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${l.label}: ${l.dots.length} strong papers in ${days} days`}
                   onPointerMove={(e) => { const p = nearest(e, i); setHot(p ? { lane: i, p } : null); }}
                   onPointerLeave={() => setHot(null)}
-                  onClick={() => { if (tip) router.push(`/research/${tip.id}`); }}
+                  onClick={(e) => { const p = tip ?? nearest(e, i); if (p) router.push(`/research/${p.id}`); }} // a tap has no hover first
                   style={tip ? { cursor: 'pointer' } : undefined}
                 >
                   {RADIUS.map((r, b) => <path key={b} className="rh-dots" data-band={b} d={circles(placed[i].filter((p) => band(p.score) === b && !ringed.has(p.id)), r)} />)}
@@ -96,7 +96,7 @@ export default function FieldChart({ lanes, days, ticks, today, dates }: {
           <div className="rh-lane__plot">{ticks.map((t) => <span key={t.label} style={{ left: `${((t.at + 0.5) / days) * 100}%` }}>{t.label}</span>)}</div>
           <span />
         </div>
-        <p className="rh-field__key">Each dot is a paper. Bigger, bolder dots scored higher, and the yellow ones are in today&rsquo;s brief. Point at one to read it, or choose a topic.</p>
+        <p className="rh-field__key">Each dot is a paper. Bigger, bolder dots scored higher, and the yellow ones are in today&rsquo;s brief. Point at one to read it, or choose a topic. <Link href="/research/frontier">Open the full map</Link></p>
       </div>
       {sel && (
         <aside className="rh-know" aria-live="polite">

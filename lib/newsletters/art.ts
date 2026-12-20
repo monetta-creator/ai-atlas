@@ -4,6 +4,7 @@
 // the same shapes inline. Flat fills, paths, lines, rects and circles only:
 // the PNG renderer supports little else.
 
+import { packCell } from '../research/preprint/questions-core.ts';
 import { EM, WORDMARKS } from './letters.ts';
 
 export const ART_W = 600;
@@ -125,6 +126,36 @@ export function preprintArt(papers: PaperDot[]): string | null {
   const dots = f.layers.map((l) => `<path d="${l.d}" stroke="${l.color}" stroke-width="${l.width}" stroke-linecap="round" fill="none"/>`);
   const picks = f.picks.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="${r1(f.pickWidth / 2)}" fill="${YELLOW}"/>`);
   return svg(BLUE, dots.join('') + picks.join('') + name('preprint', 64, '#ffffff'));
+}
+
+// One topic's lane of the Frontier map, for the email: a column per day, a
+// dot per strong paper, larger and darker if it scored higher, the brief's
+// picks in yellow. The same drawing as the Research page's chart, a little
+// bolder because an email shows it smaller.
+export const STRIP_DAY = 20;
+export const STRIP_H = 42;
+export interface StripDot { day: number; score: number; pick: boolean }
+export function laneStrip(dots: StripDot[], days: number): string {
+  const w = days * STRIP_DAY;
+  const tones = ['#9ec3f0', '#4d92e3', BLUE];
+  const radii = [3.2, 3.8, 4.5];
+  const byDay = new Map<number, StripDot[]>();
+  for (const d of dots) if (d.day >= 0 && d.day < days) byDay.set(d.day, [...(byDay.get(d.day) ?? []), d]);
+  const plain: string[] = ['', '', ''];
+  const picks: string[] = [];
+  for (const [day, list] of byDay) {
+    list.sort((a, b) => Number(b.pick) - Number(a.pick) || b.score - a.score);
+    const cell = packCell(list.length, 4);
+    list.forEach((d, i) => {
+      const x = r1(day * STRIP_DAY + STRIP_DAY / 2 + cell[i].dx * 8);
+      const y = r1(STRIP_H / 2 + cell[i].dy * 8);
+      if (d.pick) { picks.push(`<circle cx="${x}" cy="${y}" r="5.4" fill="${YELLOW}" stroke="${INK}" stroke-width="1.3"/>`); return; }
+      const band = d.score >= 85 ? 2 : d.score >= 80 ? 1 : 0;
+      plain[band] += `<circle cx="${x}" cy="${y}" r="${radii[band]}"/>`;
+    });
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${STRIP_H}" width="${w * 2}" height="${STRIP_H * 2}"><rect width="${w}" height="${STRIP_H}" fill="#ffffff"/>` +
+    plain.map((c, b) => (c ? `<g fill="${tones[b]}">${c}</g>` : '')).join('') + picks.join('') + '</svg>';
 }
 
 // ------------------------------------------- Daily Edition: the month and the day

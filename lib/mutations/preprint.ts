@@ -1,6 +1,6 @@
 import type { Compare } from '../newsletters/compare-core';
 import { exec, one, q, withTx } from '../db';
-import type { ItemLink } from '../research/preprint/core';
+import { SCORE_VERSION, type ItemLink } from '../research/preprint/core';
 import type { WrittenItem } from '../research/preprint/write';
 
 // Preprint's writers (migration 0090): paper scores, the issue being built,
@@ -19,10 +19,10 @@ export async function savePaperScores(rows: PaperScoreRow[], model: string, keep
             triage_summary = coalesce(s.line, p.triage_summary),
             triage_status = case when s.score >= $3 or p.triage_status = 'kept' then 'kept' else 'rejected' end::paper_triage_t,
             triage_reason = case when p.triage_reason = 'in triage' then null else p.triage_reason end,
-            scored_by = $2, scored_at = now(), updated_at = now()
+            scored_by = $2, scored_at = now(), score_version = $4, updated_at = now()
        from jsonb_to_recordset($1::jsonb) as s(id uuid, score int, topic text, line text)
       where p.id = s.id`,
-    [JSON.stringify(rows), model, keepScore]
+    [JSON.stringify(rows), model, keepScore, SCORE_VERSION]
   );
 }
 
@@ -146,15 +146,27 @@ export async function saveQuestions(
     await c.query(`update research_questions set live = false where live`);
     for (const [i, r] of rows.entries()) {
       const values = [r.question, r.side_a, r.side_b, r.summary, JSON.stringify(r.papers), i, model];
-      if (r.id) {
+      let id = r.id;
+      if (id) {
         await c.query(
           `update research_questions set question = $1, side_a = $2, side_b = $3, summary = $4, papers = $5::jsonb, position = $6, model = $7, live = true, updated_at = now() where id = $8`,
-          [...values, r.id]
+          [...values, id]
         );
       } else {
-        await c.query(
-          `insert into research_questions (question, side_a, side_b, summary, papers, position, model) values ($1, $2, $3, $4, $5::jsonb, $6, $7)`,
+        const made = await c.query(
+          `insert into research_questions (question, side_a, side_b, summary, papers, position, model) values ($1, $2, $3, $4, $5::jsonb, $6, $7) returning id::text as id`,
           values
+        );
+        id = made.rows[0]?.id ?? null;
+      }
+      // The row above keeps only the latest state; this keeps how it stood
+      // each time (migration 0094), so the map can show a question moving.
+      const on = (side: string) => r.papers.filter((p) => p.side === side).length;
+      if (id) {
+        await c.query(
+          `insert into research_question_states (question_id, summary, papers, a, b, mid) values ($1, $2, $3::jsonb, $4, $5, $6)
+           on conflict (question_id, as_of) do update set summary = excluded.summary, papers = excluded.papers, a = excluded.a, b = excluded.b, mid = excluded.mid`,
+          [id, r.summary, JSON.stringify(r.papers), on('a'), on('b'), on('between')]
         );
       }
     }

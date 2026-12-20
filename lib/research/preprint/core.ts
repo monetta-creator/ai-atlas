@@ -6,6 +6,10 @@ import { isTopicSlug } from './topics.ts';
 // Node. The model proposes words; everything here decides what is published.
 
 export const ISSUE_SIZE = 5;
+// Raise this with any change to SCORE_SYSTEM (prompts.ts): it is stored on
+// every scored paper (papers.score_version), so old and new scores can be
+// told apart on the Frontier map.
+export const SCORE_VERSION = 1;
 export const KEEP_SCORE = 55;      // below this a paper is stored as rejected and never listed
 export const PICK_SCORE = 70;      // below this a paper cannot lead the brief
 export const CANDIDATE_DAYS = 7;   // how far back a paper can still be picked

@@ -26,6 +26,8 @@ const EXEMPT = {
   '/api/nav/viewer': "returns only the caller's own session flags (getChromeViewer), nothing else",
   '/api/tickets': 'public validated write; every field is checked and capped in-route (mirrors /api/access/request)',
   '/api/access/request': 'public validated write; every field is checked and capped in-route',
+  '/api/research/frontier': 'read-only: the same published papers the public /research page shows (kept and not hidden), input is one allow-listed number',
+  '/api/research/frontier/paper': 'read-only: one published paper by uuid, by the same kept-and-not-hidden test as /research/[id]',
   '/api/newsletters/unsubscribe': 'proof is the 256-bit token from the email; only POST writes, it can only unsubscribe, and the answer never depends on the token',
 };
 

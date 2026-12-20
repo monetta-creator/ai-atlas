@@ -123,6 +123,7 @@ export const NAV_TREE: NavGroup[] = [
     detailPrefixes: ['/research/'],
     children: [
       { href: '/research', label: 'Preprint', access: 'public' },
+      { href: '/research/frontier', label: 'Frontier', access: 'public' },
       { href: '/research/settings', label: 'Settings', access: 'admin' },
     ],
   },

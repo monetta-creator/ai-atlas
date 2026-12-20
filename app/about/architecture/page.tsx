@@ -55,7 +55,7 @@ const SECTIONS = [
         </li>
         <li>
           <strong>Tavily</strong> for the collection engines’ model-free news search, beside RSS feeds
-          and primary sources (SEC EDGAR, FDIC, CFPB, arXiv, Semantic Scholar, GitHub, Hacker News).
+          and primary sources (SEC EDGAR, FDIC, CFPB, arXiv, GitHub, Hacker News).
           Jina Reader is the fetch fallback for hosts that block a direct fetch.
         </li>
         <li>

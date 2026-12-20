@@ -35,7 +35,7 @@ const SECTIONS = [
         </p>
         <ul>
           <li>External Scan and the discovery pipeline: public RSS and Atom press feeds, Tavily news search, CourtListener for court dockets, and Anthropic’s web search tool as the fallback when Tavily is unavailable and for the pipeline’s post-run coverage check.</li>
-          <li>Research Portal: the arXiv API for papers, Semantic Scholar for citation counts.</li>
+          <li>Research: the arXiv API for papers.</li>
           <li>Intel Desk: company press feeds, Bing News RSS as the default news feed, Tavily search, SEC EDGAR filings and XBRL financials, FDIC call-report data, CFPB complaint statistics, Federal Reserve Y-9C holding-company reports (loaded quarterly from a downloaded public file), and the public Greenhouse and Lever job boards of tracked companies.</li>
           <li>Tooling Monitor: Tavily search, the Hacker News front page via Algolia, GitHub repository search, Product Hunt when an API token is configured, and Anthropic’s web search tool for category enumeration pulls and product deep dives.</li>
           <li>Startup Scout: Anthropic’s web search tool for company discovery and research sweeps.</li>
@@ -114,7 +114,7 @@ const SECTIONS = [
         </p>
         <ul>
           <li>The Daily Edition, written each weekday from what the engines already stored, by default by a GLM model via OpenRouter (the model is a setting).</li>
-          <li>Preprint, the weekday research brief: a model scores new arXiv papers, a Claude Haiku model reads the chosen ones in full and writes each item, and a second pass checks it against the paper. The topic notes on the Research pages are written the same way. The open questions there are chosen by the same Haiku model, and a Claude Sonnet model decides which side each paper supports.</li>
+          <li>Preprint, the weekday research brief: a model scores new arXiv papers, a Claude Haiku model reads the chosen ones in full and writes each item, and a second pass checks it against the paper. The topic notes on the Research pages are written the same way. The open questions there are chosen by the same Haiku model, and a Claude Sonnet model decides which side each paper supports. The Frontier map is drawn from those scores and from how close each paper sits to earlier ones in meaning (embeddings), with no further model call. It goes out with the brief as a picture.</li>
           <li>The Monday tooling entrants report, written by Claude Sonnet.</li>
           <li>The weekday company intel deck, written from the Intel Desk’s collected items, extracted facts, filings, and metric moves; it goes out to access-key holders and the admin only, never guests, since it names the companies the desk tracks.</li>
           <li>Savant, a weekly research report written from the same public engine data, researched from public documents and the web, drafted and checked by two separate model personas (a writer and a standards editor); it also goes out to access-key holders and the admin only, since it can name the companies the intelligence registry tracks.</li>

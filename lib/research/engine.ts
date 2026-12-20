@@ -5,6 +5,8 @@ import { scoreBacklog } from './preprint/score';
 import { buildPreprintIssue, refreshTopicNotes } from './preprint/run';
 import { refreshQuestions } from './preprint/questions';
 import { latestPreprintMail } from './preprint/email';
+import { saveTodaysFrontier } from './frontier/snapshot';
+import { refreshFrontier } from '../mutations/frontier';
 import { pullShouldWait, pullSince } from './window.ts';
 import { getResearchRun, getNextAnalysisCandidates } from '../data/research';
 import {
@@ -152,6 +154,10 @@ export async function advanceResearchRun(runId: string, deadlineAt: number): Pro
           const r = await buildPreprintIssue(run.day, { deadlineAt });
           notes.push(...r.notes);
           if (r.published || r.alreadyPublished) {
+            // The map's numbers for the day's papers, then the day's snapshot:
+            // the email quotes both. Neither may hold the email back.
+            await refreshFrontier({ deadlineAt, max: 200 }).catch((e) => notes.push(`frontier failed: ${errText(e)}`));
+            await saveTodaysFrontier(run.day).catch((e) => notes.push(`frontier snapshot failed: ${errText(e)}`));
             const mailed = await deliverPreprint(run.day, deadlineAt).catch((e) => `email failed: ${errText(e)}`);
             if (mailed) notes.push(mailed);
           } else if (Date.now() >= deadlineAt) {
@@ -177,6 +183,10 @@ export async function advanceResearchRun(runId: string, deadlineAt: number): Pro
         if (r.updated) notes.push(`topics: ${r.updated} note${r.updated === 1 ? '' : 's'} rewritten`);
         const open = await refreshQuestions({ deadlineAt }).catch((e) => ({ live: 0, notes: [`questions failed: ${errText(e)}`] }));
         notes.push(...open.notes);
+        // By now the day's findings are embedded: place the papers that were
+        // waiting for one (no model call), and rank the whole map again.
+        const map = await refreshFrontier({ deadlineAt, max: 600 }).catch((e) => { notes.push(`frontier failed: ${errText(e)}`); return null; });
+        if (map) notes.push(`frontier: ${map.placed} placed, ${map.frontier} ringed of ${map.points}${map.left ? ', more waiting' : ''}`);
         await updateResearchRun(runId, { step: 'complete', status: 'completed' });
         continue;
       }

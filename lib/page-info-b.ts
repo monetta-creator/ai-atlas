@@ -82,6 +82,29 @@ export const PAGE_INFO_B: Record<string, PageInfoContent> = {
       },
     ],
   },
+  '/research/frontier': {
+    title: 'How the Frontier map works',
+    summary:
+      'Every paper Preprint has listed, as a map: a row per topic, time from left to right, one dot per paper. It shows where AI research is moving for people who build AI products.',
+    sections: [
+      {
+        heading: 'Reading it',
+        body: 'A bigger, darker dot scored higher. Yellow dots were chosen for a daily brief. A ringed dot is at the frontier: strong, near the top of its own topic, and unlike the work that came before it. The How This Works button on the page explains each of these in full.',
+      },
+      {
+        heading: 'Moving around',
+        body: 'Drag sideways to move through time. Pinch, or use the plus and minus buttons, to zoom from the whole record down to a single week. Far out, a dot stands for a topic\'s whole week. Choose a dot to read the paper beside the map, with the nearest earlier work joined to it by lines.',
+      },
+      {
+        heading: 'Topics and questions',
+        body: 'Topics shows the 14 subjects Preprint files papers under. Questions shows the open questions the research is arguing about, with each paper above or below the line for the answer it supports.',
+      },
+      {
+        heading: 'What it is not',
+        body: 'It is not a map of all AI research. Papers are scored for one kind of reader from their summaries, by a model, with no person checking. Robotics, theory and training methods are left off on purpose.',
+      },
+    ],
+  },
   '/scout': {
     title: 'How Startup Scout works',
     summary:
