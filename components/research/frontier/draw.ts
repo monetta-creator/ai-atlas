@@ -114,7 +114,7 @@ function paintWeeks(ctx: CanvasRenderingContext2D, s: Scene, hits: Hit[]) {
     const r = Math.max(1.4, most * Math.sqrt(w.n / Math.max(1, s.weekMax)));
     ctx.beginPath(); ctx.arc(x, y, r, 0, TAU);
     ctx.fillStyle = s.palette.bands[bandOf(w.mean)]; ctx.fill();
-    if (w.frontier) { ctx.beginPath(); ctx.arc(x, y, r + 2.2, 0, TAU); ctx.lineWidth = 1.1; ctx.strokeStyle = s.palette.ink; ctx.stroke(); }
+    // No ring out here: nearly every week holds a ringed paper, so it would mark nothing.
     if (w.brief) {
       ctx.beginPath(); ctx.arc(x + r * 0.72, y - r * 0.72, 2.6, 0, TAU);
       ctx.fillStyle = s.palette.yellow; ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = s.palette.ink; ctx.stroke();

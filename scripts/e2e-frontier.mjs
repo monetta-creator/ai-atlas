@@ -188,6 +188,18 @@ try {
     await page.waitForFunction(() => new URLSearchParams(location.search).get('paper'));
     await page.waitForSelector('.fr-card h3');
   });
+  await check('far out (the whole record on a narrow screen) a dot is a week, and a tap zooms into it', async () => {
+    await page.getByRole('button', { name: 'Close' }).click();
+    await page.getByRole('button', { name: 'All', exact: true }).click();
+    await page.waitForFunction(() => document.querySelector('.fr-legend').textContent.includes('week'));
+    assert.ok((await painted(page)) > 0.004, 'nothing painted far out');
+    if (SHOTS) await page.screenshot({ path: `${OUT}/iphone-far.png` });
+    const dot = await aDot(page, 0);
+    assert.ok(dot);
+    await page.touchscreen.tap(dot.x, dot.y);
+    await page.waitForFunction(() => !document.querySelector('.fr-legend').textContent.includes('week'));
+    await page.waitForSelector('.fr-lane[data-on]');
+  });
   await check('controls are large enough to tap', async () => {
     const small = await page.evaluate(() => [...document.querySelectorAll('.fr-bar button, .fr-bar select, .fr-chips button')].filter((b) => { const r = b.getBoundingClientRect(); return r.width && (r.height < 30 || r.width < 30); }).map((b) => `${b.textContent || b.ariaLabel} ${Math.round(b.getBoundingClientRect().width)}x${Math.round(b.getBoundingClientRect().height)}`));
     assert.deepEqual(small, []);
