@@ -28,7 +28,7 @@ export default function FrontierMethod({ stats }: { stats: MethodStats }) {
             <p className="fb-sub">What a dot is, how it is scored, and what the ring means. Everything here is computed; no person picks or checks a paper.</p>
             <div className="fr-method__key fr" aria-hidden="true">
               <div>{BANDS.map((b, i) => <span key={b}><i data-band={i} />{b}{i === BANDS.length - 1 ? ' and up' : ''}</span>)}</div>
-              <div><span><i data-mark="brief" />In a daily brief</span><span><i data-mark="ring" />At the frontier</span></div>
+              <div><span><i data-mark="brief" />In a daily brief</span><span><i data-mark="ring" />At the frontier of its topic</span></div>
             </div>
             <div className="fr-method__body">
               {methodSections(stats).map((s) => (

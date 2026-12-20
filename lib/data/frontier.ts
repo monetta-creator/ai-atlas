@@ -1,5 +1,5 @@
 import { one, q } from '../db';
-import { FLAG_BRIEF, FLAG_FRONTIER, dayIndex, type FrontierDay, type MethodStats, type WireDot } from '../research/frontier/core';
+import { FLAG_BRIEF, FLAG_FRONTIER, buildLadders, dayIndex, type FrontierDay, type Ladder, type MethodStats, type WireDot } from '../research/frontier/core';
 import type { ItemLink } from '../research/preprint/core';
 import { TOPIC_SLUGS } from '../research/preprint/topics';
 import { NOT_HIDDEN } from './preprint';
@@ -107,6 +107,23 @@ export async function getFrontierStats(): Promise<Omit<MethodStats, 'first' | 't
   );
   const r = row ?? { scored: 0, at_pick: 0, listed: 0, strong: 0, frontier: 0, first: null };
   return { scored: r.scored, listed: r.listed, strong: r.strong, frontier: r.frontier, shareAtPick: r.scored ? r.at_pick / r.scored : 0, first: r.first };
+}
+
+// How scores stand inside each topic, and the lowest ringed score in each.
+// The ladder counts every scored paper on the topic, the same population the
+// ring's own test ranks (rankFrontier), so the two can never disagree.
+export async function getFrontierStanding(): Promise<{ ladders: Record<string, Ladder>; ringBars: { topic: string; score: number }[] }> {
+  const [rows, ringBars] = await Promise.all([
+    q<{ topic: string; score: number; n: number }>(
+      `select brief_topic as topic, brief_score as score, count(*)::int as n from papers
+        where brief_score is not null and brief_topic is not null and brief_topic <> 'other' group by 1, 2`
+    ),
+    q<{ topic: string; score: number }>(
+      `select f.topic, min(p.brief_score)::int as score from frontier_points f join papers p on p.id = f.paper_id
+        where f.frontier and ${SHOWN} group by 1`
+    ),
+  ]);
+  return { ladders: buildLadders(rows), ringBars };
 }
 
 export interface Leader { id: string; topic: string; score: number; line: string; day: string }

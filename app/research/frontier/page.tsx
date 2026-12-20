@@ -1,5 +1,5 @@
 import { isAdmin } from '@/lib/auth';
-import { getFrontierDots, getFrontierLeaders, getFrontierRange, getFrontierStats, getNavCounts, getTopicShares, listQuestions, listTopicNotes } from '@/lib/data';
+import { getFrontierDots, getFrontierLeaders, getFrontierRange, getFrontierStanding, getFrontierStats, getNavCounts, getTopicShares, listQuestions, listTopicNotes } from '@/lib/data';
 import { descriptionFor } from '@/lib/page-info';
 import { dayIndex, frontierLines, parseState, STRONG_SCORE, type WireDot } from '@/lib/research/frontier/core';
 import { frontierNow } from '@/lib/research/frontier/snapshot';
@@ -30,8 +30,8 @@ export default async function FrontierPage({ searchParams }: { searchParams: Pro
 
   const initial = parseState(sp, [...TOPIC_SLUGS]);
   const end = range.last;
-  const [dots, shares, notes, questions, leaders, stats, standing] = await Promise.all([
-    getFrontierDots(range.first, STRONG_SCORE), getTopicShares(end), listTopicNotes(), listQuestions(), getFrontierLeaders(end, 14, 24), getFrontierStats(), frontierNow(end),
+  const [dots, shares, notes, questions, leaders, stats, standing, stand] = await Promise.all([
+    getFrontierDots(range.first, STRONG_SCORE), getTopicShares(end), listTopicNotes(), listQuestions(), getFrontierLeaders(end, 14, 24), getFrontierStats(), frontierNow(end), getFrontierStanding(),
   ]);
   const all = shares.reduce((t, s) => ({ recent: t.recent + s.recent, before: t.before + s.before }), { recent: 0, before: 0 });
   const topics: TopicInfo[] = TOPICS.map((t) => {
@@ -41,6 +41,7 @@ export default async function FrontierPage({ searchParams }: { searchParams: Pro
       points: (notes.find((n) => n.topic === t.slug)?.points ?? []).slice(0, 3).map((x) => x.text),
     };
   });
+  const ringBars = TOPICS.flatMap((t) => { const b = stand.ringBars.find((x) => x.topic === t.slug); return b ? [{ label: t.label, score: b.score }] : []; });
   // The page ships the dots bare; the map fetches their text right after.
   const bare = dots.map((d): WireDot => [d[0], d[1], d[2], d[3], d[4], '']);
 
@@ -51,7 +52,7 @@ export default async function FrontierPage({ searchParams }: { searchParams: Pro
       <FrontierMap
         first={range.first} total={dayIndex(range.first, range.last) + 1} issueDays={range.issueDays.map((d) => dayIndex(range.first, d))}
         topics={topics} dots={bare} questions={questions} initial={initial} moved={frontierLines(standing.now, standing.prev)} leaders={leaders}
-        stats={{ ...stats, first: longDate(stats.first ?? range.first), topics: TOPICS.length }}
+        stats={{ ...stats, first: longDate(stats.first ?? range.first), topics: TOPICS.length, ringBars }} standing={stand.ladders}
       />
     </section>
   );

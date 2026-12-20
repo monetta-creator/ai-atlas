@@ -37,6 +37,34 @@ export function bandOf(score: number): number {
 }
 export const BAND_SIZE = [0.62, 0.8, 1, 1.18, 1.4];
 
+// Where a score stands inside its topic: [score, share of the topic's scored
+// papers at or above it], highest score first, down to the listing bar. Ties
+// count against the paper, so "top 7%" is never flattering.
+export type Ladder = [number, number][];
+export function buildLadders(rows: { topic: string; score: number; n: number }[]): Record<string, Ladder> {
+  const by = new Map<string, { score: number; n: number }[]>();
+  for (const r of rows) { const list = by.get(r.topic) ?? []; list.push(r); by.set(r.topic, list); }
+  const out: Record<string, Ladder> = {};
+  for (const [topic, list] of by) {
+    const total = list.reduce((t, r) => t + r.n, 0);
+    let above = 0;
+    const ladder: Ladder = [];
+    for (const r of [...list].sort((x, y) => y.score - x.score)) {
+      above += r.n;
+      if (r.score >= LISTED_SCORE) ladder.push([r.score, above / total]);
+    }
+    out[topic] = ladder;
+  }
+  return out;
+}
+// The whole-number "top N%" for a score, or null when it cannot be said.
+export function topPct(ladder: Ladder | undefined, score: number | null): number | null {
+  if (!ladder || score === null || score < LISTED_SCORE) return null;
+  let share: number | null = null;
+  for (const [at, s] of ladder) { if (at >= score) share = s; else break; }
+  return share === null ? null : Math.max(1, Math.ceil(share * 100 - 1e-9));
+}
+
 const DAY_MS = 86_400_000;
 export const dayIndex = (start: string, day: string) => Math.round((Date.parse(`${day}T00:00:00Z`) - Date.parse(`${start}T00:00:00Z`)) / DAY_MS);
 export const dayAt = (start: string, index: number) => new Date(Date.parse(`${start}T00:00:00Z`) + Math.round(index) * DAY_MS).toISOString().slice(0, 10);
@@ -212,10 +240,23 @@ export function tally(list: { side: Side }[]): { a: number; b: number; mid: numb
 
 // ------------------------------------------------------- how it works, in words
 
-export interface MethodStats { scored: number; listed: number; strong: number; frontier: number; shareAtPick: number; first: string; topics: number }
+// ringBars: the lowest ringed score in each topic that has a ring, by topic label.
+export interface MethodStats { scored: number; listed: number; strong: number; frontier: number; shareAtPick: number; first: string; topics: number; ringBars?: { label: string; score: number }[] }
 export interface MethodSection { heading: string; body: string[] }
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 const n = (v: number) => v.toLocaleString('en-US');
+
+// Why a ringed dot can be small: the ring is judged inside each topic.
+export function ringBarLine(bars: { label: string; score: number }[]): string {
+  const small = 'The ring is judged inside each topic and size is not, so a small ringed dot is the leading edge of a topic where scores run low, not a weak paper.';
+  if (!bars.length) return small;
+  const low = Math.min(...bars.map((b) => b.score));
+  const high = Math.max(...bars.map((b) => b.score));
+  // Topic names carry an "and" of their own, so a long list of them is unreadable.
+  const at = (score: number) => { const names = bars.filter((b) => b.score === score).map((b) => b.label); return names.length > 2 ? `${names.length} topics, ${names[0]} among them` : listOf(names); };
+  const today = low === high ? `Today the ring starts at a score of ${low} in every topic.` : `Today the ring starts at a score of ${low} in ${at(low)}, and at ${high} in ${at(high)}.`;
+  return `${today} ${small}`;
+}
 
 // The explainer behind the eye button. The numbers come from the constants
 // above and from live counts, so the text cannot drift from the code.
@@ -247,8 +288,9 @@ export function methodSections(s: MethodStats): MethodSection[] {
       heading: 'The ring: at the frontier',
       body: [
         'A ringed paper passes three tests, all computed from stored numbers with no further model call.',
-        `One: it scored ${FRONTIER_RULE.minScore} or more. Two: it is in the top ${Math.round((1 - FRONTIER_RULE.minStrength) * 100)}% of its own topic by score, because scores run higher in some topics than others. Three: it is less like earlier work than ${Math.round(FRONTIER_RULE.minNoveltyPct * 100)}% of the papers posted the same week.`,
+        `One: it scored ${FRONTIER_RULE.minScore} or more. Two: no more than ${Math.round((1 - FRONTIER_RULE.minStrength) * 100)}% of the papers on its own topic scored higher, because scores run higher in some topics than others. Three: it is less like earlier work than ${Math.round(FRONTIER_RULE.minNoveltyPct * 100)}% of the papers posted the same week.`,
         `That third test uses embeddings: each paper's title and summary are turned into a long list of numbers so that papers about similar things sit close together. A paper far from everything posted before it is new ground. ${n(s.frontier)} papers carry the ring today.`,
+        ringBarLine(s.ringBars ?? []),
       ],
     },
     {

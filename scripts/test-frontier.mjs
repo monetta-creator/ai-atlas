@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   BANDS, BAND_SIZE, EARLIER_LINKS, FAR_PX, FLAG_BRIEF, FLAG_FRONTIER, FRONTIER_RULE, LISTED_SCORE, MIN_SPAN, NEAR_PX, PICK_SCORE, SCORE_BARS, STRONG_SCORE,
-  bandOf, cellLayout, clampView, dayAt, dayIndex, frontierLines, isDay, isFrontier, leanText, levelOf, methodSections, panView, parseState, stateQuery, tally,
+  bandOf, buildLadders, ringBarLine, topPct, cellLayout, clampView, dayAt, dayIndex, frontierLines, isDay, isFrontier, leanText, levelOf, methodSections, panView, parseState, stateQuery, tally,
   tickDays, viewEnding, weekDots, zoomView,
 } from '../lib/research/frontier/core.ts';
 import { KEEP_SCORE, PICK_SCORE as BRIEF_PICK } from '../lib/research/preprint/core.ts';
@@ -47,6 +47,43 @@ check('a paper with no novelty yet (not embedded) is never ringed', () => {
 });
 check('the rule stays selective: top twentieth of a topic and the newest quarter', () => {
   assert.ok(FRONTIER_RULE.minStrength >= 0.95 && FRONTIER_RULE.minNoveltyPct >= 0.75 && FRONTIER_RULE.minScore >= STRONG_SCORE);
+});
+
+console.log('standing in a topic:');
+const ladders = buildLadders([
+  { topic: 'models', score: 88, n: 2 }, { topic: 'models', score: 78, n: 8 }, { topic: 'models', score: 75, n: 20 },
+  { topic: 'models', score: 60, n: 70 }, { topic: 'models', score: 30, n: 100 }, { topic: 'voice', score: 75, n: 1 }, { topic: 'voice', score: 20, n: 999 },
+]);
+check('the ladder counts every scored paper but lists only scores on the map', () => {
+  assert.deepEqual(ladders.models.map((x) => x[0]), [88, 78, 75, 60]);
+  assert.equal(ladders.models[0][1], 2 / 200);
+  assert.equal(ladders.models[2][1], 30 / 200);
+});
+check('ties count against the paper: a 75 shares its step with every other 75', () => {
+  assert.equal(topPct(ladders.models, 75), 15);
+  assert.equal(topPct(ladders.models, 78), 5);
+  assert.equal(topPct(ladders.models, 88), 1);
+});
+check('a share is rounded up, never down, and never shown as 0%', () => {
+  assert.equal(topPct(ladders.voice, 75), 1);
+  assert.equal(topPct(buildLadders([{ topic: 't', score: 80, n: 7 }, { topic: 't', score: 10, n: 93 }]).t, 80), 7, 'exactly 7% stays 7');
+  assert.equal(topPct(buildLadders([{ topic: 't', score: 80, n: 71 }, { topic: 't', score: 10, n: 929 }]).t, 80), 8, '7.1% is 8');
+});
+check('a score between two steps takes the step above it; nothing is said below the map or without a ladder', () => {
+  assert.equal(topPct(ladders.models, 76), 5);
+  assert.equal(topPct(ladders.models, 99), null);
+  assert.equal(topPct(ladders.models, 30), null);
+  assert.equal(topPct(ladders.models, null), null);
+  assert.equal(topPct(undefined, 80), null);
+});
+check('the ring bar line names the lowest and highest bars and explains a small ringed dot', () => {
+  const line = ringBarLine([{ label: 'Models', score: 75 }, { label: 'Voice', score: 75 }, { label: 'Vision', score: 75 }, { label: 'Agents', score: 80 }, { label: 'Agent security', score: 88 }]);
+  assert.ok(line.includes('75 in 3 topics, Models among them, and at 88 in Agent security'), line);
+  assert.ok(ringBarLine([{ label: 'Models', score: 75 }, { label: 'Voice', score: 75 }, { label: 'Agents', score: 80 }]).includes('75 in Models and Voice, and at 80 in Agents'));
+  assert.ok(line.includes('small ringed dot'));
+  assert.ok(ringBarLine([{ label: 'Models', score: 78 }, { label: 'Voice', score: 78 }]).includes('78 in every topic'));
+  assert.ok(ringBarLine([]).startsWith('The ring is judged inside each topic'));
+  assert.ok(!line.includes('\u2014'));
 });
 
 console.log('dots:');
@@ -273,7 +310,7 @@ check('tally counts each side', () => {
 });
 
 console.log('the explainer:');
-const stats = { scored: 30706, listed: 10473, strong: 1795, frontier: 157, shareAtPick: 0.1257, first: 'October 15, 2026', topics: 14 };
+const stats = { scored: 30706, listed: 10473, strong: 1795, frontier: 157, shareAtPick: 0.1257, first: 'October 15, 2026', topics: 14, ringBars: [{ label: 'Models', score: 75 }, { label: 'Agent security', score: 88 }] };
 const method = methodSections(stats);
 const methodText = method.flatMap((s) => [s.heading, ...s.body]).join('\n');
 check('it covers what a person needs to explain the map', () => {
@@ -284,7 +321,8 @@ check('it covers what a person needs to explain the map', () => {
 check('its numbers are the code\'s own', () => {
   assert.ok(methodText.includes(`needs ${LISTED_SCORE} to be on the map, ${PICK_SCORE} to be considered for the daily brief, and ${STRONG_SCORE} to show by default`));
   assert.ok(methodText.includes(`scored ${FRONTIER_RULE.minScore} or more`));
-  assert.ok(methodText.includes(`top ${Math.round((1 - FRONTIER_RULE.minStrength) * 100)}% of its own topic`));
+  assert.ok(methodText.includes(`no more than ${Math.round((1 - FRONTIER_RULE.minStrength) * 100)}% of the papers on its own topic scored higher`));
+  assert.ok(methodText.includes('75 in Models, and at 88 in Agent security'));
   assert.ok(methodText.includes(`than ${Math.round(FRONTIER_RULE.minNoveltyPct * 100)}% of the papers posted the same week`));
   assert.ok(methodText.includes(`${EARLIER_LINKS} closest papers`));
   assert.ok(methodText.includes(BANDS.join(', ')));

@@ -7,7 +7,7 @@ import { config } from 'dotenv';
 config({ path: '.env.local', quiet: true });
 import assert from 'node:assert/strict';
 import pg from 'pg';
-import { EARLIER_LINKS, FRONTIER_RULE, LISTED_SCORE, MAX_EARLIER_DISTANCE } from '../lib/research/frontier/core.ts';
+import { EARLIER_LINKS, FRONTIER_RULE, LISTED_SCORE, MAX_EARLIER_DISTANCE, buildLadders, topPct } from '../lib/research/frontier/core.ts';
 
 const c = new pg.Client({
   host: process.env.SUPABASE_DB_HOST, port: Number(process.env.SUPABASE_DB_PORT), user: process.env.SUPABASE_DB_USER,
@@ -73,6 +73,21 @@ try {
     assert.equal(bad, 0);
   });
 
+  await check('the "top N%" a reader is shown agrees with the stored standing, ties counted against the paper', async () => {
+    const rows = (await c.query(`select brief_topic as topic, brief_score as score, count(*)::int as n from papers
+      where brief_score is not null and brief_topic is not null and brief_topic <> 'other' group by 1, 2`)).rows;
+    const ladders = buildLadders(rows);
+    const steps = (await c.query(`select f.topic, p.brief_score as score, max(f.strength)::float8 as strength, bool_or(f.frontier) as ringed
+      from frontier_points f join papers p on p.id = f.paper_id where f.topic <> 'other' group by 1, 2`)).rows;
+    assert.ok(steps.length > 50);
+    for (const s of steps) {
+      const top = topPct(ladders[s.topic], s.score);
+      assert.ok(top !== null, `${s.topic} ${s.score} has no standing`);
+      // strength is the share at or below; the shown share is at or above, so it can only be the larger of the two.
+      assert.ok(top / 100 >= 1 - s.strength - 0.0001, `${s.topic} ${s.score}: shown top ${top}% but ${((1 - s.strength) * 100).toFixed(1)}% scored higher`);
+      if (s.ringed) assert.ok(top <= 15, `${s.topic} ${s.score} is ringed at top ${top}%`);
+    }
+  });
   await check('within a topic a higher score never has a lower strength', async () => {
     const bad = await n(
       `select count(*) n from (

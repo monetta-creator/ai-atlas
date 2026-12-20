@@ -78,6 +78,7 @@ try {
       await page.mouse.move(dot.x, dot.y);
       await page.waitForSelector('.fr-tip');
       assert.ok((await page.locator('.fr-tip b').innerText()).length > 20);
+      assert.match(await page.locator('.fr-tip span').innerText(), /score \d+ · top \d+% in \S/, 'the tip places the score inside its topic');
       await page.mouse.click(dot.x, dot.y);
       await page.waitForSelector('.fr-card h3');
       await page.waitForFunction(() => document.querySelector('.fr-card__stand') || document.querySelector('.fr-card__go'));

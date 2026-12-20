@@ -5,8 +5,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import { Badge, Button, ButtonLink, Chip, IconButton, Segmented, Select } from '@/components/ui';
 import type { FrontierPaper, Leader, ResearchQuestion } from '@/lib/data';
 import {
-  FLAG_BRIEF, FLAG_FRONTIER, SCORE_BARS, STRONG_SCORE, clampView, dayAt, dayIndex, leanText, panView, stateQuery, tally, tickDays, viewEnding, weekDots, zoomView,
-  type FrontierLine, type Lens, type MapState, type MethodStats, type ScoreBar, type View, type WireDot,
+  BANDS, FLAG_BRIEF, FLAG_FRONTIER, SCORE_BARS, STRONG_SCORE, clampView, dayAt, dayIndex, leanText, panView, stateQuery, tally, tickDays, topPct, viewEnding, weekDots, zoomView,
+  type FrontierLine, type Ladder, type Lens, type MapState, type MethodStats, type ScoreBar, type View, type WireDot,
 } from '@/lib/research/frontier/core';
 import type { Trend } from '@/lib/research/preprint/questions-core';
 import { index, levelFor, nearest, paint, paintStrip, pxPerDay, readPalette, type Hit, type QuestionDot } from './draw';
@@ -15,7 +15,7 @@ import FrontierMethod from './FrontierMethod';
 export interface TopicInfo { slug: string; label: string; about: string; recent: number; trend: Trend; points: string[] }
 export interface FrontierMapProps {
   first: string; total: number; issueDays: number[]; topics: TopicInfo[]; dots: WireDot[]; questions: ResearchQuestion[];
-  initial: MapState; moved: FrontierLine[]; leaders: Leader[]; stats: MethodStats;
+  initial: MapState; moved: FrontierLine[]; leaders: Leader[]; stats: MethodStats; standing: Record<string, Ladder>;
 }
 
 const TREND: Record<Trend, string> = { up: 'picking up', down: 'cooling', steady: '' };
@@ -26,6 +26,14 @@ const ask = (text: string) => `/?q=${encodeURIComponent(text)}`;
 
 function fmt(first: string, i: number, long = false): string {
   return new Date(`${dayAt(first, i)}T00:00:00Z`).toLocaleDateString('en-US', long ? { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' } : { month: 'short', day: 'numeric', timeZone: 'UTC' });
+}
+
+// " · top 7% in Models": where a dot's score stands inside its own topic, so
+// a 75 does not read as weak in a topic where few papers reach it.
+function standIn(p: FrontierMapProps, d: WireDot, short = false): string {
+  const t = p.topics[d[3]];
+  const top = t ? topPct(p.standing[t.slug], d[2]) : null;
+  return top === null || !t ? '' : ` · top ${top}% ${short ? 'of its topic' : `in ${t.label}`}`;
 }
 
 // Which dots stay bright when a filter is on; null = all of them.
@@ -368,7 +376,7 @@ export default function FrontierMap(p: FrontierMapProps) {
                   {tip.kind === 'week' && tip.week ? (
                     <><b>{p.topics[tip.week.topic]?.label}, week of {fmt(p.first, tip.week.week * 7)}</b><span>{tip.week.n} papers{tip.week.brief ? `, ${tip.week.brief} in a brief` : ''}{tip.week.frontier ? `, ${tip.week.frontier} at the frontier` : ''}. Choose it to zoom in.</span></>
                   ) : (
-                    <><b>{tipLine || 'Choose it to read this paper'}</b><span>{fmt(p.first, tip.day)}{tip.dot && tip.dot[2] > 0 ? ` · score ${tip.dot[2]}` : ''}{tip.dot && (tip.dot[4] & FLAG_FRONTIER) ? ' · at the frontier' : ''}{tip.dot && (tip.dot[4] & FLAG_BRIEF) ? ' · in a brief' : ''}</span></>
+                    <><b>{tipLine || 'Choose it to read this paper'}</b><span>{fmt(p.first, tip.day)}{tip.dot && tip.dot[2] > 0 ? ` · score ${tip.dot[2]}${standIn(p, tip.dot)}` : ''}{tip.dot && (tip.dot[4] & FLAG_FRONTIER) ? ' · at the frontier' : ''}{tip.dot && (tip.dot[4] & FLAG_BRIEF) ? ' · in a brief' : ''}</span></>
                   )}
                 </div>
               )}
@@ -389,7 +397,7 @@ export default function FrontierMap(p: FrontierMapProps) {
             <span className="fr-strip__label">{fmt(p.first, p.total - 1)}</span>
           </div>
 
-          <Legend lens={lens} level={level} />
+          <Legend lens={lens} level={level} min={min} />
 
           {listed.length > 0 && (
             <details className="fr-list">
@@ -398,7 +406,7 @@ export default function FrontierMap(p: FrontierMapProps) {
                 {listed.map((d) => (
                   <li key={d[0]}>
                     <button type="button" onClick={() => choose(d[0], d[1])}>{d[5]}</button>
-                    <span>{p.topics[d[3]]?.label} · {fmt(p.first, d[1])} · score {d[2]}{d[4] & FLAG_FRONTIER ? ' · at the frontier' : ''}{d[4] & FLAG_BRIEF ? ' · in a brief' : ''}</span>
+                    <span>{p.topics[d[3]]?.label} · {fmt(p.first, d[1])} · score {d[2]}{standIn(p, d, true)}{d[4] & FLAG_FRONTIER ? ' · at the frontier' : ''}{d[4] & FLAG_BRIEF ? ' · in a brief' : ''}</span>
                   </li>
                 ))}
               </ul>
@@ -408,7 +416,7 @@ export default function FrontierMap(p: FrontierMapProps) {
 
         <aside className="fr-panel" id="fr-panel" aria-live="polite">
           {paper ? (
-            <PaperCard key={paper} id={paper} detail={detail} first={p.first} topics={p.topics} onClose={() => setPaper(null)} onChoose={(id, day) => choose(id, dayIndex(p.first, day))} onQuestion={(id) => { setLens('questions'); setQuestion(id); }} />
+            <PaperCard key={paper} id={paper} detail={detail} first={p.first} topics={p.topics} standing={p.standing} onClose={() => setPaper(null)} onChoose={(id, day) => choose(id, dayIndex(p.first, day))} onQuestion={(id) => { setLens('questions'); setQuestion(id); }} />
           ) : lens === 'questions' && selQ ? (
             <QuestionCard x={selQ} onChoose={(id, day) => choose(id, day ? dayIndex(p.first, day) : undefined)} />
           ) : lens === 'topics' && sel ? (
@@ -422,16 +430,20 @@ export default function FrontierMap(p: FrontierMapProps) {
   );
 }
 
-function Legend({ lens, level }: { lens: Lens; level: string }) {
+function Legend({ lens, level, min }: { lens: Lens; level: string; min: number }) {
   if (lens === 'questions') {
     return <p className="fr-legend"><span><i data-side="a" />Supports the first answer (above the line)</span><span><i data-side="b" />Supports the second (below)</span><span><i data-side="mid" />It depends (on the line)</span></p>;
   }
   return (
     <p className="fr-legend">
-      <span className="fr-legend__scale" aria-hidden="true">{[0, 1, 2, 3, 4].map((b) => <i key={b} data-band={b} />)}</span>
-      <span>{level === 'far' ? 'A dot is a topic’s week: bigger means more papers, darker a higher average score' : 'A dot is a paper: bigger and darker scored higher'}</span>
+      {level === 'far' ? (
+        <span className="fr-legend__scale" aria-hidden="true">{BANDS.map((s, b) => <i key={s} data-band={b} />)}</span>
+      ) : (
+        <span className="fr-legend__steps">{BANDS.map((s, b) => <span key={s} data-off={s < min ? '' : undefined}><i data-band={b} />{s}{b === BANDS.length - 1 ? '+' : ''}</span>)}</span>
+      )}
+      <span>{level === 'far' ? 'A dot is a topic’s week: bigger means more papers, darker a higher average score' : 'A dot is a paper: bigger and darker scored higher, out of 100'}</span>
       <span><i data-mark="brief" />In a daily brief</span>
-      <span><i data-mark="ring" />At the frontier</span>
+      <span><i data-mark="ring" />At the frontier of its topic</span>
     </p>
   );
 }
@@ -459,13 +471,14 @@ function Near({ title, papers, onChoose }: { title: string; papers: { id: string
   );
 }
 
-function PaperCard({ id, detail, first, topics, onClose, onChoose, onQuestion }: {
-  id: string; detail: FrontierPaper | null | undefined; first: string; topics: TopicInfo[]; onClose: () => void; onChoose: (id: string, day: string) => void; onQuestion: (id: string) => void;
+function PaperCard({ id, detail, first, topics, standing, onClose, onChoose, onQuestion }: {
+  id: string; detail: FrontierPaper | null | undefined; first: string; topics: TopicInfo[]; standing: Record<string, Ladder>; onClose: () => void; onChoose: (id: string, day: string) => void; onQuestion: (id: string) => void;
 }) {
   if (detail === undefined) return <div className="fr-card" aria-busy="true"><p className="fr-card__meta">Opening the paper</p></div>;
   if (detail === null) return <div className="fr-card"><p>This paper is not in the library any more.</p><Button size="sm" onClick={onClose}>Close</Button></div>;
   const d = detail;
   const topic = topics.find((t) => t.slug === d.topic);
+  const top = d.topic ? topPct(standing[d.topic], d.score) : null;
   const scope = `About the AI research paper "${d.title}"${d.arxiv_id ? ` (arXiv ${d.arxiv_id})` : ''}:`;
   return (
     <div className="fr-card">
@@ -482,9 +495,9 @@ function PaperCard({ id, detail, first, topics, onClose, onChoose, onQuestion }:
           <p><b>Yes, but</b> {d.but}</p>
         </>
       ) : d.line && d.headline === null ? <p className="fr-card__title">{d.title}</p> : null}
-      {d.strength !== null && (
+      {top !== null && (
         <p className="fr-card__stand">
-          In the top {Math.max(1, Math.ceil((1 - d.strength) * 100))}% of {topic ? `${topic.label.toLowerCase()} papers` : 'papers on its topic'} by score
+          In the top {top}% of {topic ? `${topic.label.toLowerCase()} papers` : 'papers on its topic'} by score
           {d.novelty_pct !== null ? `, and less like earlier work than ${pct(d.novelty_pct)} of the papers from its week.` : '. How new it is has not been measured yet.'}
         </p>
       )}
